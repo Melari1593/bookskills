@@ -190,6 +190,8 @@ Los resúmenes están redactados con palabras propias. Las fuentes son EPUB sin 
 
 ## Grafo de El perfume (Vidal Valls)
 
+[`grafos/mocktails/grafo_mocktails.html`](grafos/mocktails/grafo_mocktails.html) es el mapa interactivo de dos libros de bebidas sin alcohol: *Mocktails* de Kathrin Narrell (2021; técnicas y 70 recetas) y *Mocktails, jus, smoothies, milk-shakes & Co.* de Dominique Sauvages (Mango, 2015; 100 recetas). Cada receta enlaza la técnica que usa y las alertas de evidencia que le aplican: pomelo y fármacos, azúcar y jugos, imitar cócteles en la recuperación, kombucha y trazas de alcohol, oxalato en jugos verdes, miel en lactantes, cafeína y otras (14 en total, verificadas en PubMed). Detalle en [`grafos/mocktails/`](grafos/mocktails/README.md).
+
 [`grafos/el-perfume/grafo_el_perfume.html`](grafos/el-perfume/grafo_el_perfume.html) es el mapa interactivo de *El perfume. Los secretos de la elaboración del perfume* (Agustí Vidal Valls, Parramón Paidotribo, ed. epub 2022): 4 capítulos (olfato y química; materias primas y familias olfativas; creación de un perfume; anexo de seguridad), 39 secciones, 44 conceptos clave, 3 anexos y 91 prerrequisitos. Tiene buscador, tres vistas y trazado de prerrequisitos. Los datos están en [`grafo_el_perfume.json`](grafos/el-perfume/grafo_el_perfume.json).
 
 Los resúmenes están redactados con palabras propias. El epub no tiene páginas impresas ni numera las secciones: la numeración sigue el orden del sumario. Las conexiones son una interpretación pedagógica. El anexo de seguridad describe IFRA y alérgenos según la normativa vigente al escribir el libro; hoy rige el Reglamento (UE) 2023/1545, que amplía la lista de alérgenos. Complementa la skill `crear-perfumes`.
