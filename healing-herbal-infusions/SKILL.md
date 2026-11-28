@@ -268,6 +268,21 @@ Revisión del 2026-11-27 en [`evidencia/oximieles.md`](evidencia/oximieles.md). 
 
 ---
 
+### 23. Bebidas de chocolate (fuera del libro)
+
+Revisión del 2026-11-28 en [`evidencia/chocolate.md`](evidencia/chocolate.md). Cruza las bebidas con evidencia y tradicionales con la curva del chocolate de FERRANDI y técnicas moleculares. Reglas:
+
+- **Cacao natural, no alcalinizado:** la alcalinización quita en promedio 60 % de los flavonoides. 10 g de cacao por taza es la receta tipo.
+- **Efecto pequeño:** la presión sistólica baja 1,76 mmHg (unos 4 en hipertensos). No reemplaza un antihipertensivo.
+- **Sin azúcar en el chocolate:** el chocolate de mesa azucarado no sirve para un objetivo cardiometabólico. Usa canela de Ceilán.
+- **Técnica:** haz primero una pasta con poco líquido caliente; no hiervas mucho tiempo; funde el chocolate oscuro sin pasar de 50 °C (FERRANDI) y añade el líquido en 3 partes. Para suspender, xantana 0,25 %; para espuma en sifón, gelatina 0,6 % y N₂O solo para alimentos.
+- **Hierro:** el cacao reduce 71 % la absorción del hierro no hemo. Sepárala 1 h de las comidas si hay anemia, embarazo o niños pequeños, y no la tomes con preparaciones con hierro. El queso en la taza suma el efecto del calcio.
+- **Cafeína y teobromina:** 10 g de cacao aportan unos 21 mg de cafeína y 190 mg de teobromina (cálculo). Cuéntalo en el embarazo y en niños.
+- **Metales:** pide el análisis de cadmio y plomo del lote.
+- **Recetas tipo:** ver [`cheatsheet.md`](cheatsheet.md).
+
+---
+
 ## Seguridad clínica
 
 Estas alertas complementan o corrigen el libro. Se verificaron el 2026-11-03 con PubMed y fuentes oficiales (EMA/HMPC, Cochrane, LactMed, CDC/CDPH, guías AAO-HNS y ACG). El detalle, las referencias completas, el log de búsqueda y los datos no confirmados están en [`verificacion/`](verificacion/). Las 7 filas siguientes vienen de la revisión de diarrea del 2026-11-04 ([`evidencia/diarrea.md`](evidencia/diarrea.md)). Las 6 filas siguientes vienen de la revisión de moringa del 2026-11-10 ([`evidencia/moringa.md`](evidencia/moringa.md)). Las 6 filas siguientes vienen de la revisión de fatiga del 2026-11-10 ([`evidencia/fatiga.md`](evidencia/fatiga.md)). Las 23 filas siguientes vienen de la verificación por receta del 2026-11-10 ([`evidencia/recetas.md`](evidencia/recetas.md)). Las 4 filas siguientes vienen de la revisión de limonaria del 2026-11-11 ([`evidencia/limonaria.md`](evidencia/limonaria.md)). Las 2 filas siguientes vienen de la revisión de goji del 2026-11-14 ([`evidencia/goji.md`](evidencia/goji.md)). Las 2 filas siguientes vienen de la revisión de jujube e higo seco del 2026-11-15 ([`evidencia/jujube-higo.md`](evidencia/jujube-higo.md)). La última fila viene de la revisión de tremella del 2026-11-17 ([`evidencia/tremella.md`](evidencia/tremella.md)). Veredictos: confirmada · confirmada con matices · corregir (la alerta original se corrigió) · sin evidencia suficiente. Entre paréntesis va la confianza.
@@ -365,6 +380,7 @@ Archivos de apoyo:
 - [`evidencia/limonaria.md`](evidencia/limonaria.md): revisión de limonaria con evidencia por uso, seguridad, regulación (FDA, UE, Vademécum Colombiano), química del citral y 5 preparaciones de gastronomía molecular.
 - [`evidencia/goji.md`](evidencia/goji.md): revisión de goji con lo que dice Duke (2002), evidencia por desenlace (lípidos, pigmento macular, glucemia), interacción con warfarina, alergia por LTP y log de búsqueda.
 - [`evidencia/jujube-higo.md`](evidencia/jujube-higo.md): revisión de jujube e higo seco con lo que dice Duke (2002), evidencia en estreñimiento, metabolismo y sueño (semilla de azufaifa ácida), fitofotodermatitis, aflatoxinas y log de búsqueda.
+- [`evidencia/chocolate.md`](evidencia/chocolate.md): 5 bebidas de chocolate con técnica FERRANDI y molecular, reglas de cacao natural, evidencia y seguridad (cafeína, hierro, metales, sifón).
 - [`evidencia/oximieles.md`](evidencia/oximieles.md): receta del libro en gramos, 5 oximieles con técnicas FERRANDI y perlas por esferificación inversa, evidencia de PubMed, seguridad (miel, escila, esófago, pH) y log de búsqueda.
 - [`evidencia/tremella.md`](evidencia/tremella.md): revisión de tremella (hongo de nieve) con evidencia en memoria, piel e inmunidad, riesgo de ácido bongkrékico por mal remojo, receta tipo y log de búsqueda.
 - [`evidencia/bebidas.md`](evidencia/bebidas.md): 15 bebidas con evidencia clínica (presión arterial, LDL, vías urinarias, digestión, sueño y ejercicio), con receta, dosis estudiada, efecto, veredicto, para quién no y 5 bebidas descartadas.
