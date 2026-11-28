@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 2026-11-23
+Documento de recetas y evidencia · actualizado 2026-11-28
 
 ## Resumen
 
-Veinticinco preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Veintiséis preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -33,6 +33,7 @@ Veinticinco preparaciones llevan un nutracéutico en una porción medida. La té
 | Semillas de calabaza (Cucurbita pepo) | Tostado fuerte oxida esteroles y tocoferoles; Salmonella en semilla; alergia | Tostado suave con mejorana (110 °C) y vinagreta fría con xantana 0,25 % | 10 g de semilla por porción (dosis diaria del GRANU) o 20 g de vinagreta = 10 g de aceite | Metaanálisis 2026: beneficio pequeño en IPSS a 3 meses; certeza baja a muy baja |
 | Arepa de maíz integral con bisglicinato ferroso | Fitato del maíz integral; queso y bebidas calientes inhiben; dosis uniforme por arepa | Dilución geométrica en la harina, ácido láctico 6 mg/g de maíz, bolas pesadas, salsa fría de guayaba | Nivel A: 3 mg de hierro por arepa (fortificación). Nivel B: 25 mg por arepa (dosis), 6 arepas | En maíz integral, el bisglicinato se absorbió 4 veces más que el sulfato ferroso |
 | Arepa con ácido fólico | Dosis en microgramos imposible de pesar en casa; folato natural inestable al cocinar | Tabletas de 0,4 o 1 mg trituradas, dilución geométrica en la harina, bolas pesadas | 400 µg de ácido fólico por arepa; 6 o 5 arepas según la tableta | Cochrane: el ácido fólico periconcepcional redujo los defectos del tubo neural (RR 0,31) |
+| Cacao con melena de león | Dos polvos que se asientan; sabor terroso; cacao inhibe el hierro | Bebida fría suspendida con xantana 0,3 % | 10 g de cacao natural + 3 g de melena de león por porción de 202 g | Sin estudios de la combinación; cada polvo conserva su evidencia (secciones 11 y 18) |
 
 **Reglas de uso en consulta**
 
@@ -1555,7 +1556,58 @@ Las cantidades de agua y sal son de cocina, no de una fuente.
 - **Rotulado:** escribe en cada arepa "400 µg de ácido fólico" y, si aplica, los mg de hierro.
 - **Estabilidad:** no encontré datos de retención del ácido fólico en arepa congelada.
 
-## 26. Seguridad para todas las preparaciones
+## 26. Cacao con melena de león: bebida fría suspendida
+
+**Objetivo.** Una bebida fría que junta las dos dosis del documento: 10 g de cacao natural (sección 11) y 3 g de melena de león de cuerpo fructífero (sección 18), sin que los polvos se asienten.
+
+**Evidencia de la combinación.** No encontré en PubMed estudios de melena de león con cacao. Cada polvo conserva su propia evidencia:
+
+- **Cacao (moderada):** en la revisión Cochrane, la presión sistólica bajó 1,76 mmHg, y unos 4 mmHg en hipertensos ([Ried 2017](https://doi.org/10.1002/14651858.CD008893.pub3)).
+- **Melena de león (baja):** 3 g/día por 16 semanas mejoró una escala cognitiva en deterioro cognitivo leve, y la mejora desapareció al suspenderla ([Mori 2009](https://doi.org/10.1002/ptr.2634)). Una dosis única no mejoró la cognición global ni el ánimo en adultos jóvenes ([Surendran 2025](https://doi.org/10.3389/fnut.2025.1405796)). La dosis óptima y la seguridad a largo plazo no están definidas ([Barišić 2026](https://doi.org/10.3390/nu18213469)).
+- **Juntos:** no hay datos de que uno potencie al otro *(interpretación)*.
+
+**Ingredientes** (4 porciones de unos 202 g)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Agua fría | 720 | 89,3 |
+| Cacao en polvo natural, sin alcalinizar | 40 | 5,0 |
+| Panela fina | 32 | 4,0 |
+| Melena de león en polvo (cuerpo fructífero) | 12 | 1,5 |
+| Goma xantana | 2,4 | 0,3 |
+
+Cada porción lleva 10 g de cacao y 3 g de melena de león.
+
+**Proceso**
+
+1. Mezcla en seco el cacao, la melena, la panela y la xantana. La panela dispersa la xantana.
+2. Pon el agua en la licuadora. Añade la mezcla seca con el motor en marcha.
+3. Licua 1 min.
+4. Reposa 10 min en la nevera para sacar las burbujas.
+5. Pesa porciones de 202 g. Agita antes de servir.
+6. Guarda en la nevera y úsala en 24 h *(propuesta, sin validar)*.
+
+**Por qué funciona.** Con la melena, la bebida lleva unos 13 g de polvo por porción en vez de 10 g. La xantana sube de 0,25 % (sección 11) a 0,3 % para sostener más partículas *(interpretación)*. El amargor del cacao tapa el sabor terroso del hongo.
+
+**Versión caliente.** Prepara el cacao caliente de la skill de infusiones (10 g de cacao en 250 g de agua a unos 80 °C). Añade la melena al final, fuera del fuego, y bate 30 s. No encontré datos de estabilidad al calor de las hericenonas ni de las erinacinas.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Capa de polvo en el fondo | Xantana baja o mal dispersa | Sube a 0,35 %; mezcla la xantana en seco con la panela |
+| Grumos | Polvo añadido de golpe | Añade la mezcla seca con el motor en marcha |
+| Muy espesa | Xantana alta | Baja a 0,25 % |
+| Sabor terroso fuerte | Melena de león | Sube la panela poco a poco; no bajes la melena si quieres la dosis del ensayo |
+
+**Seguridad**
+
+- **Melena de león:** usa cuerpo fructífero, no micelio cultivado sobre avena (gluten). No con alergia a hongos. Suspende si hay erupción o molestia gástrica. No en embarazo, lactancia ni niños como suplemento. No es tratamiento de demencia ni de Parkinson.
+- **Cacao:** unos 21 mg de cafeína y 190 mg de teobromina por porción *(cálculo con Shively 1984)*. Pide el análisis de cadmio y plomo del lote (sección 11).
+- **Hierro:** el cacao reduce la absorción del hierro no hemo. No la tomes con las preparaciones con hierro (secciones 20–24). Si hay anemia, séparala 1 h de las comidas.
+- **Azúcar:** 8 g de panela por porción. En diabetes, cúentala.
+
+## 27. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -1660,7 +1712,13 @@ Las cantidades de agua y sal son de cocina, no de una fuente.
 - Revisar si ya toma un prenatal con ácido fólico.
 - Si la arepa no se come cada día, tomar la tableta.
 
-## 27. Huecos y log de búsqueda
+**Cacao con melena de león (sección 26)**
+
+- Sin estudios de la combinación: presenta cada polvo con su evidencia.
+- No con las preparaciones con hierro; séparala 1 h de las comidas si hay anemia.
+- Melena de cuerpo fructífero; no con alergia a hongos ni en embarazo, lactancia o niños.
+
+## 28. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -1681,6 +1739,7 @@ Las cantidades de agua y sal son de cocina, no de una fuente.
 - Semillas de calabaza: contenido de zinc y magnesio por gramo, eliminación de *Salmonella* con tostado casero a 110 °C, vida útil de la semilla tostada y cadmio en la semilla.
 - Arepa con hierro: estabilidad del bisglicinato en la plancha y en congelación; efecto del ácido láctico sobre el bisglicinato en personas.
 - Arepa con ácido fólico: retención en arepa o tortilla asada y en congelación; uniformidad de la dosis con tabletas trituradas en casa.
+- Cacao con melena de león: sin estudios de la combinación; estabilidad al calor de hericenonas y erinacinas; vida útil de la bebida suspendida.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -1745,5 +1804,6 @@ Las cantidades de agua y sal son de cocina, no de una fuente.
 | pumpkin seed Cucurbita benign prostatic hyperplasia randomized; pumpkin seed\* AND (overactive bladder OR nocturia OR urinary symptoms); pumpkin seed\* AND (roasting OR roasted) AND (oil OR tocopherol OR pyrazine OR acrylamide); pumpkin seed\* AND (allergy OR anaphylaxis); pumpkin seed\* AND (aflatoxin OR mycotoxin OR cadmium OR Salmonella); pumpkin seed\* AND (zinc OR magnesium OR tryptophan) AND human (23-11-2026) | 5 / 27 / 14 / 34 / 32 / 27 | Benedicto 2026, Vahlensieck 2015, Zerafatjou 2021, Nishimura 2014, Dragoun 2022, Procida 2013, Raczyk 2017, Kozłowska 2025, Acikalin 2026, Jones 2026; sin dato de zinc ni de cadmio en semilla |
 | ferrous bisglycinate maize OR corn absorption; iron amino acid chelate precooked corn flour arepa Venezuela; calcium cheese inhibits nonheme iron absorption meal; nixtamalization phytate iron bioavailability maize (23-11-2026) | 2972 (query con OR amplio) / 0 / 2 / 3 | Bovell-Benjamin 2000, Hallberg y Hulthén 2000 (carta), Hallberg 1991, Proulx 2007; sin datos de arepa fortificada con bisglicinato |
 | folic acid AND (baking OR bread OR tortilla OR cooking) AND (retention OR stability OR losses); folic acid supplementation neural tube defects prevention Cochrane; De-Regil folic acid periconceptional neural tube defects systematic review; corn masa flour folic acid fortification neural tube defects Hispanic; folic acid fortification Colombia OR Latin America neural tube defects (23-11-2026) | 85 / 43 / 2 / 15 / 42 | De-Regil 2015, Rosenthal 2014, Hamner 2014, McNulty 2004, McNulty 2008, Wieringa 2014, Modupe 2021; sin datos de retención en arepa |
+| Hericium erinaceus AND (cocoa OR cacao OR chocolate) (28-11-2026) | 0 | Sin estudios de la combinación; se usan Ried 2017, Mori 2009, Surendran 2025, Barišić 2026 |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
