@@ -4,7 +4,7 @@ Documento de recetas y evidencia · actualizado 2026-11-29
 
 ## Resumen
 
-Veintisiete preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Veintiocho preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ Veintisiete preparaciones llevan un nutracéutico en una porción medida. La té
 | Arepa con ácido fólico | Dosis en microgramos imposible de pesar en casa; folato natural inestable al cocinar | Tabletas de 0,4 o 1 mg trituradas, dilución geométrica en la harina, bolas pesadas | 400 µg de ácido fólico por arepa; 6 o 5 arepas según la tableta | Cochrane: el ácido fólico periconcepcional redujo los defectos del tubo neural (RR 0,31) |
 | Cacao con melena de león | Dos polvos que se asientan; sabor terroso; cacao inhibe el hierro | Bebida fría suspendida con xantana 0,3 % | 10 g de cacao natural + 3 g de melena de león por porción de 202 g | Sin estudios de la combinación; cada polvo conserva su evidencia (secciones 11 y 18) |
 | Cardamomo (dosis de ensayo) | Terpenos volátiles que se pierden con el calor y en el polvo guardado; 3 g de sabor fuerte; cáscara que se asienta | Lassi frío de yogur entero con vaina recién molida y xantana 0,2 %, en dos porciones pesadas | 1,5 g de cardamomo verde por porción; 2 porciones = 3 g/día | Baja a moderada: triglicéridos −14 a −21 mg/dL; HbA1c y HOMA-IR con evidencia baja; presión sin cambio relevante |
+| Achiote (bixina y tocotrienoles) | Bixina liposoluble que se degrada con calor, luz, oxígeno y pH alcalino; la dosis de ensayo solo existe en extractos | Aceite tibio a 60 °C (no freír la semilla) y vinagreta fría con limón y xantana 0,25 % | 20 g de vinagreta = 10 g de aceite de achiote; bixina ≤ 4,6 mg (techo teórico) | Baja: el extracto (300–600 mg/día de tocotrienol) bajó marcadores de resorción ósea; como alimento, sin cambios en lípidos |
 
 **Reglas de uso en consulta**
 
@@ -1679,7 +1680,86 @@ Cada porción lleva 1,5 g de cardamomo. Las dos porciones dan 3 g, la dosis diar
 - **Embarazo, lactancia y niños:** no busqué la dosis de 3 g/día en estos grupos. Usa la dosis de aroma de la sección 19.
 - **Lácteos:** usa yogur pasteurizado. Si hay intolerancia a la lactosa, usa yogur sin lactosa o la versión de soya.
 
-## 28. Seguridad para todas las preparaciones
+## 28. Achiote: aceite tibio y vinagreta fría
+
+**Objetivo.** Llevar la bixina y los tocotrienoles de la semilla de achiote (*Bixa orellana*) a una grasa de cocina, sin el calor que los degrada, y servirlos en una porción medida de 20 g de vinagreta fría. Es una **dosis de alimento**. Las dosis de los ensayos (300–600 mg/día de tocotrienoles) vienen de extractos, no de la semilla.
+
+**El problema.**
+
+- La bixina es el pigmento principal de la semilla. Es liposoluble y se degrada con el oxígeno, la luz, el pH alcalino y el calor ([Enayati 2023](https://doi.org/10.1016/j.foodchem.2023.135479); [Varghese 2025](https://doi.org/10.1016/j.foodres.2025.117327)).
+- En una variedad de la India, la semilla tenía 4,58 mg de bixina por gramo ([Muthusamy 2024](https://doi.org/10.1080/07391102.2023.2268202)). El contenido de la semilla colombiana no está medido.
+- El aceite achiotado tradicional fríe la semilla en aceite caliente. A esa temperatura, parte de la bixina se pierde *(interpretación con las revisiones de estabilidad)*.
+
+**La técnica.** Extrae la bixina en aceite a 60 °C, no en aceite caliente. Guarda el aceite lejos de la luz. Úsalo en una vinagreta fría estabilizada con xantana a 0,25 %: el limón mantiene el pH ácido y la xantana impide que la emulsión se separe.
+
+**Paso A. Aceite de achiote tibio** (rinde unos 95 g)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Aceite de girasol alto oleico u oliva suave | 100 | 90,9 |
+| Semillas de achiote enteras | 10 | 9,1 |
+
+1. Pon el aceite y las semillas en un frasco de vidrio.
+2. Calienta el frasco en baño María hasta que el aceite llegue a 60 °C. Mide con termómetro.
+3. Mantén entre 55 y 60 °C por 20 min. Revuelve cada 5 min.
+4. Retira del fuego. Tapa y deja reposar 2 h a temperatura ambiente, en un lugar oscuro.
+5. Cuela con un colador fino. Desecha las semillas.
+6. Guarda el aceite en un frasco ámbar lleno, en la nevera. Úsalo en 2 semanas *(propuesta, sin validar)*.
+
+**Paso B. Vinagreta fría** (5 porciones de 20 g)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Aceite de achiote del paso A | 50 | 50,0 |
+| Jugo de limón | 25 | 25,0 |
+| Agua fría | 23,9 | 23,9 |
+| Sal fina | 0,85 | 0,85 |
+| Goma xantana | 0,25 | 0,25 |
+
+Cada porción de 20 g lleva 10 g de aceite de achiote.
+
+1. Pesa la xantana y la sal en una báscula de 0,01 g.
+2. Dispersa la xantana y la sal en el aceite con un tenedor. El aceite separa los granos de xantana.
+3. Pon el limón y el agua en un vaso alto.
+4. Añade el aceite mientras bates con la licuadora de inmersión. Bate 30 s.
+5. Guarda en un frasco opaco en la nevera. Úsala en 3 días *(propuesta, sin validar)*.
+6. Sirve 20 g sobre ensalada, arepa, aguacate o pescado frío. No la calientes.
+
+**Por qué funciona.** La bixina se disuelve en la grasa y no en el agua, por eso se extrae en aceite. A 60 °C el aceite extrae el pigmento sin freír la semilla *(interpretación)*. El limón mantiene el pH ácido; la bixina es inestable en pH alcalino. La xantana es estable en ácido y sal, y mantiene la emulsión. El frasco ámbar y lleno reduce la luz y el oxígeno.
+
+**Cuánta bixina lleva.** Si toda la bixina de 10 g de semilla (4,58 mg/g) pasara al aceite, cada porción llevaría como máximo unos 4,6 mg. Es un techo teórico: la extracción real y la semilla colombiana no están medidas *(cálculo con Muthusamy 2024)*.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Aceite pálido | Poca semilla o temperatura baja | Sube a 15 g de semilla por 100 g de aceite; mantén 60 °C por 30 min |
+| Aceite pardo o amargo | Calor alto o semilla quemada | No pases de 60 °C; no frías la semilla |
+| La vinagreta se separa | Xantana con grumos o mal dispersa | Dispersa la xantana en el aceite antes de batir; sube a 0,3 % |
+| El color se apaga en pocos días | Luz u oxígeno | Usa frasco ámbar lleno y guárdalo en la nevera |
+| Manchas en tablas y ropa | La bixina tiñe | Usa recipientes de vidrio; lava con agua y jabón enseguida |
+
+**Evidencia clínica** (según PubMed)
+
+- **Baja (hueso, con extracto):** en 89 mujeres posmenopáusicas con osteopenia, 300 o 600 mg/día de tocotrienol de achiote por 12 semanas bajaron un marcador de resorción ósea (NTX urinario), el sRANKL y un marcador de estrés oxidativo. El calcio urinario y la osteoprotegerina no cambiaron. El estudio no midió fracturas ni densidad ósea ([Shen 2018](https://doi.org/10.1007/s00198-017-4356-x)).
+- **Seguridad del extracto:** en el mismo ensayo, hasta 600 mg/día por 12 semanas no alteraron la función hepática ni la renal, y no hubo eventos adversos ([Shen 2018](https://doi.org/10.1186/s12906-018-2263-0)).
+- **Absorción:** en voluntarios sanos, el δ-tocotrienol de achiote se absorbió mejor que los tocotrienoles de palma ([Sharif 2023](https://doi.org/10.47391/JPMA.6008)). Dosis de 750 y 1000 mg/día fueron bien toleradas en un estudio pequeño ([Qureshi 2016](https://doi.org/10.4172/2155-9880.1000434)).
+- **Lípidos:** un alimento médico con 1,8 g de EPA, astaxantina y 100 mg de tocotrienoles de achiote bajó los triglicéridos 9,5 % frente al placebo. El efecto no se puede atribuir solo al achiote ([Maki 2015](https://doi.org/10.1016/j.plefa.2015.05.002)).
+- **Como alimento (Colombia):** en 105 adultos sanos, comer dos huevos al día con o sin achiote por 8 semanas no cambió los lípidos ni las apolipoproteínas ([Galvis 2023](https://doi.org/10.3390/nu15020369)).
+- **Preclínica (bixina):** efectos antiinflamatorios y antifibróticos en células y ratones, por ejemplo en riñón ([Cao 2025](https://doi.org/10.1016/j.biopha.2025.118745)) y en piel ([Rojo de la Vega 2017](https://doi.org/10.3390/nu9121371)). No hay ensayos en humanos.
+- **Hoja:** hay pocos estudios en humanos. Un estudio de 6 meses con 750 mg/día de polvo de hoja no mostró efectos adversos graves ([Stohs 2014](https://doi.org/10.1002/ptr.5088)). Esta receta usa la semilla, no la hoja.
+- **Qué aporta esta receta:** color, sabor y una cantidad no medida de bixina y tocotrienoles. No reproduce la dosis de ningún ensayo *(interpretación)*.
+
+**Seguridad**
+
+- **Alergia:** es rara, pero hay casos de anafilaxia con hipotensión ([Nish 1991](https://pubmed.ncbi.nlm.nih.gov/1994783/)), alergia mediada por IgE con queso teñido ([Ebo 2009](https://doi.org/10.1111/j.1398-9995.2009.02102.x)), un caso pediátrico ([Ramsey 2016](https://doi.org/10.1016/j.anai.2016.07.001)) y un caso confirmado con provocación oral controlada con placebo ([Sadowska 2021](https://doi.org/10.1016/j.anai.2021.07.019)). Pregunta por urticaria con quesos amarillos, snacks o cereales coloreados.
+- **Límite diario:** la EFSA fijó una ingesta diaria admisible de 6 mg/kg de peso para la bixina y de 0,3 mg/kg para la norbixina ([EFSA 2019](https://doi.org/10.2903/j.efsa.2019.5626)). Esta receta usa bixina en aceite. Con el techo teórico de 4,6 mg por porción, un adulto de 60 kg queda muy por debajo de 360 mg/día *(cálculo)*.
+- **Niños:** con aditivos de achiote, la exposición alta a norbixina en niños pequeños puede superar el límite (EFSA). No uses colorante en polvo hidrosoluble como fuente adicional.
+- **Contacto con la piel:** en ratones, el extracto de achiote fue sensibilizante, y el componente responsable fue la bixina, no la norbixina ([Auttachoat 2011](https://doi.org/10.1016/j.fct.2011.07.009)). Si manipulas mucha semilla, usa guantes *(interpretación)*.
+- **Síntomas digestivos:** una carta describe un caso de colon irritable atribuido al achiote ([Stein 2009](https://doi.org/10.1097/MCG.0b013e3181ae4e1b)). No hay resumen; no está verificado.
+- **Extractos de tocotrienol:** son suplementos, no esta receta. Interacciones con anticoagulantes, embarazo y lactancia no buscados.
+
+## 29. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -1796,7 +1876,13 @@ Cada porción lleva 1,5 g de cardamomo. Las dos porciones dan 3 g, la dosis diar
 - Pregunta por alergia a especias; hay anafilaxia descrita.
 - Con antidiabéticos, vigila la glucemia; con anticoagulantes, consulta antes.
 
-## 29. Huecos y log de búsqueda
+**Achiote (sección 28)**
+
+- Pregunta por urticaria o anafilaxia con quesos, snacks o cereales coloreados.
+- Límite EFSA: bixina 6 mg/kg/día y norbixina 0,3 mg/kg/día; en niños, no sumes colorante hidrosoluble.
+- Los extractos de tocotrienol son suplementos: embarazo, lactancia y anticoagulantes no buscados.
+
+## 30. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -1819,6 +1905,7 @@ Cada porción lleva 1,5 g de cardamomo. Las dos porciones dan 3 g, la dosis diar
 - Arepa con ácido fólico: retención en arepa o tortilla asada y en congelación; uniformidad de la dosis con tabletas trituradas en casa.
 - Cacao con melena de león: sin estudios de la combinación; estabilidad al calor de hericenonas y erinacinas; vida útil de la bebida suspendida.
 - Cardamomo: pérdida de terpenos en la molienda casera y en 12 h de nevera; equivalencia entre 1,5 g en bebida y las cápsulas; vaina entera frente a semilla sola; seguridad de 3 g/día en embarazo, lactancia y litiasis biliar.
+- Achiote: bixina y tocotrienoles de la semilla colombiana; rendimiento de la extracción en aceite a 60 °C frente al freído tradicional; vida útil del aceite y de la vinagreta; interacciones de los tocotrienoles con anticoagulantes.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -1886,5 +1973,8 @@ Cada porción lleva 1,5 g de cardamomo. Las dos porciones dan 3 g, la dosis diar
 | Hericium erinaceus AND (cocoa OR cacao OR chocolate) (28-11-2026) | 0 | Sin estudios de la combinación; se usan Ried 2017, Mori 2009, Surendran 2025, Barišić 2026 |
 | cardamom supplementation meta-analysis; Elettaria cardamomum randomized controlled trial; cardamom blood pressure hypertension Verma (29-11-2026) | 4 / 18 / 1 | Nameni 2022, Shekarchizadeh-Esfahani 2020, Asbaghi 2020, Izadi 2023, Zhang 2024, Aghasi 2019, Daneshi-Maskooni 2019, Kazemi 2017, Cheshmeh 2022, Azimi 2016, Verma 2009, Khatiban 2021, Kamalvand 2025 |
 | cardamom pesticide residues OR allergy OR contact dermatitis; cardamom cryogenic grinding OR storage volatile OR drying essential oil (29-11-2026) | 19 / 6 | Worm 2017, Bernal-Rubio 2024, Pratheeshkumar 2016, Ahammed Shabeer 2018, Mishra 2022, Hailegeorgis 2021 |
+| annatto tocotrienol randomized; Bixa orellana clinical trial OR annatto human (29-11-2026) | 15 / 125 | Shen 2018 (dos artículos), Sharif 2023, Qureshi 2016, Maki 2015, Galvis 2023, Stohs 2014 |
+| annatto\[Title\] AND (allergy OR anaphylaxis OR hypersensitivity OR urticaria); bixin\[Title\] AND (thermal OR heat OR degradation OR stability) (29-11-2026) | 8 / 84 | Nish 1991, Ebo 2009, Ramsey 2016, Sadowska 2021, Auttachoat 2011, Stein 2009, Enayati 2023, Varghese 2025, Muthusamy 2024, Cao 2025, Rojo de la Vega 2017 |
+| Web: EFSA annatto E 160b bixin norbixin acceptable daily intake (29-11-2026) | — | EFSA FAF 2019 (doi 10.2903/j.efsa.2019.5626), que cita la opinión ANS de 2016 |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
