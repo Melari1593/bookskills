@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 2026-11-28
+Documento de recetas y evidencia · actualizado 2026-11-29
 
 ## Resumen
 
-Veintiséis preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Veintisiete preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Veintiséis preparaciones llevan un nutracéutico en una porción medida. La té
 | Arepa de maíz integral con bisglicinato ferroso | Fitato del maíz integral; queso y bebidas calientes inhiben; dosis uniforme por arepa | Dilución geométrica en la harina, ácido láctico 6 mg/g de maíz, bolas pesadas, salsa fría de guayaba | Nivel A: 3 mg de hierro por arepa (fortificación). Nivel B: 25 mg por arepa (dosis), 6 arepas | En maíz integral, el bisglicinato se absorbió 4 veces más que el sulfato ferroso |
 | Arepa con ácido fólico | Dosis en microgramos imposible de pesar en casa; folato natural inestable al cocinar | Tabletas de 0,4 o 1 mg trituradas, dilución geométrica en la harina, bolas pesadas | 400 µg de ácido fólico por arepa; 6 o 5 arepas según la tableta | Cochrane: el ácido fólico periconcepcional redujo los defectos del tubo neural (RR 0,31) |
 | Cacao con melena de león | Dos polvos que se asientan; sabor terroso; cacao inhibe el hierro | Bebida fría suspendida con xantana 0,3 % | 10 g de cacao natural + 3 g de melena de león por porción de 202 g | Sin estudios de la combinación; cada polvo conserva su evidencia (secciones 11 y 18) |
+| Cardamomo (dosis de ensayo) | Terpenos volátiles que se pierden con el calor y en el polvo guardado; 3 g de sabor fuerte; cáscara que se asienta | Lassi frío de yogur entero con vaina recién molida y xantana 0,2 %, en dos porciones pesadas | 1,5 g de cardamomo verde por porción; 2 porciones = 3 g/día | Baja a moderada: triglicéridos −14 a −21 mg/dL; HbA1c y HOMA-IR con evidencia baja; presión sin cambio relevante |
 
 **Reglas de uso en consulta**
 
@@ -1063,7 +1064,7 @@ Cada porción lleva 1 g de jengibre, 0,5 g de cardamomo y 0,5 g de canela.
 - **Favorable, calidad baja (náusea del embarazo):** en 12 ensayos (1278 mujeres), el jengibre mejoró la náusea frente al placebo, pero no el número de vómitos ([Viljoen 2014](https://doi.org/10.1186/1475-2891-13-20)). Una revisión de 15 metaanálisis calificó su calidad metodológica de críticamente baja a baja ([Li 2024](https://doi.org/10.1080/09637486.2023.2284647)).
 - **Dosis de 1 g/día:** 250 mg de jengibre en cápsula cuatro veces al día (1 g) mejoraron la náusea en 85 % frente a 56 % con placebo, en 67 embarazadas ([Ozgoli 2009](https://doi.org/10.1089/acm.2008.0406)). 0,5 g dos veces al día fueron tan eficaces como 50 mg de dimenhidrinato, con menos somnolencia (5,88 % frente a 77,64 %) ([Pongrojpaw 2007](https://pubmed.ncbi.nlm.nih.gov/17957907/)).
 - **Frente a vitamina B6:** 500 mg tres veces al día no difirieron de 10 mg de vitamina B6 tres veces al día ([Sripramote 2003](https://pubmed.ncbi.nlm.nih.gov/14649969/)).
-- **Cardamomo y canela:** a 0,5 g por porción, están por debajo de las dosis de los ensayos (cardamomo 3 g/día; canela 120 mg a 6 g/día). Ver el documento de especias.
+- **Cardamomo y canela:** a 0,5 g por porción, están por debajo de las dosis de los ensayos (cardamomo 3 g/día; canela 120 mg a 6 g/día). Ver el documento de especias. Para el cardamomo a la dosis de los ensayos, ver la sección 27.
 - **Forma:** los ensayos usaron cápsulas repartidas en el día. Una bebida con 1 g en una sola toma no está probada *(interpretación)*.
 
 **Seguridad**
@@ -1607,7 +1608,78 @@ Cada porción lleva 10 g de cacao y 3 g de melena de león.
 - **Hierro:** el cacao reduce la absorción del hierro no hemo. No la tomes con las preparaciones con hierro (secciones 20–24). Si hay anemia, séparala 1 h de las comidas.
 - **Azúcar:** 8 g de panela por porción. En diabetes, cúentala.
 
-## 27. Seguridad para todas las preparaciones
+## 27. Cardamomo: lassi frío a la dosis de los ensayos
+
+**Objetivo.** Llevar el cardamomo verde (*Elettaria cardamomum*) a la dosis de los ensayos: 3 g/día de fruto en polvo, en dos tomas de 1,5 g con las comidas. La sección 19 usa 0,5 g, que es una dosis de aroma.
+
+**El problema.**
+
+- El aroma es volátil y poco soluble en agua. El aceite esencial es sobre todo acetato de α-terpinilo (62–68 %) y 1,8-cineol (7–12 %). Al secar las cápsulas a 40–60 °C, el aroma bajó después de 16–26 h ([Mishra 2022](https://doi.org/10.1007/s13197-022-05560-8)).
+- El polvo guardado pierde aceite volátil. En korarima (cardamomo de Etiopía, otra especie), el polvo almacenado perdió más calidad que la cápsula entera ([Hailegeorgis 2021](https://doi.org/10.1016/j.heliyon.2021.e08271)). Para *E. cardamomum* no encontré ese dato.
+- 3 g en una sola taza dan un sabor muy fuerte. La cáscara molida se asienta *(interpretación)*.
+
+**La técnica.** Muele las vainas enteras justo antes de usarlas. No calientes. Dispersa el polvo en yogur entero frío: la grasa láctea retiene los terpenos *(interpretación)*. La xantana a 0,2 % mantiene la fibra suspendida. Divide el lote en dos porciones pesadas, como las dos tomas de los ensayos.
+
+**Ingredientes** (1 día: 2 porciones de unos 197 g)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Yogur natural entero, sin azúcar | 250 | 63,4 |
+| Agua fría | 140 | 35,5 |
+| Cardamomo verde en vaina entera, recién molido | 3,0 | 0,76 |
+| Goma xantana | 0,8 | 0,20 |
+| Sal fina | 0,4 | 0,10 |
+
+Cada porción lleva 1,5 g de cardamomo. Las dos porciones dan 3 g, la dosis diaria de los ensayos. Los porcentajes suman 100 con el redondeo.
+
+**Proceso**
+
+1. Pesa 3,0 g de vainas enteras en una báscula de 0,01 g. No cuentes vainas: su peso cambia.
+2. Muele las vainas en un molinillo de café limpio, en pulsos de 10 s, hasta un polvo fino. No muelas más de 30 s seguidos, porque el molinillo se calienta *(interpretación)*.
+3. Mezcla en seco el cardamomo, la xantana y la sal.
+4. Pon el yogur y el agua fría en la licuadora. Añade la mezcla seca con el motor en marcha. Licua 30 s.
+5. Deja reposar 10 min en la nevera para hidratar la xantana y sacar las burbujas.
+6. Pesa dos porciones de 197 g en frascos con tapa.
+7. Toma una porción con el desayuno y otra con la cena. Agita antes de servir.
+8. Guarda la segunda porción en la nevera y úsala en 12 h *(propuesta, sin validar)*.
+
+**Por qué funciona.** Moler al momento evita la pérdida de volátiles del polvo guardado. Sin calor, los terpenos no se evaporan. El yogur entero aporta grasa, que disuelve los terpenos, y viscosidad. La xantana es estable en el ácido del yogur y sostiene la cáscara molida. Las dos tomas con comida copian el esquema de los ensayos: dos tomas en Verma 2009 y cápsulas con las comidas en Daneshi-Maskooni 2019.
+
+**Sabor.** El acetato de α-terpinilo da la nota floral y dulce. El 1,8-cineol da la nota fresca de eucalipto. La sal baja el amargor de la cáscara. La receta no lleva azúcar a propósito, porque los ensayos se hicieron en diabetes, prediabetes e hígado graso.
+
+**Versión sin lácteos.** Cambia el yogur y el agua por 390 g de bebida de soya sin azúcar. Sube la xantana a 1,2 g (0,3 %), porque la bebida es más fluida *(interpretación)*.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Sedimento en el fondo | Cáscara gruesa o xantana mal dispersa | Muele más fino; mezcla la xantana en seco; sube a 0,25 % (1,0 g) |
+| Sabor muy fuerte | 1,5 g en poco volumen | No bajes el cardamomo si buscas la dosis; sube el agua a 200 g y pesa porciones de 227 g |
+| Aroma apagado | Polvo comprado ya molido o guardado | Usa vainas enteras y muele al momento |
+| Muy espeso | Yogur griego o xantana alta | Usa yogur natural fluido; baja la xantana a 0,15 % (0,6 g) |
+| Textura arenosa | Cáscara fibrosa | Muele más pulsos; no cueles, porque perderías dosis |
+
+**Evidencia clínica** (según PubMed). Casi todos los ensayos son de Irán, pequeños, de 8 a 16 semanas y con 3 g/día en cápsulas.
+
+- **Baja a moderada (triglicéridos):** en 5 ensayos, los triglicéridos bajaron 20,55 mg/dL, sin cambio en colesterol total, LDL ni HDL ([Shekarchizadeh-Esfahani 2020](https://doi.org/10.1002/ptr.6543)). En 12 ensayos (989 personas), bajaron el colesterol total (−8,56 mg/dL), los triglicéridos (−14,09 mg/dL), la PCR ultrasensible y la IL-6, sin cambio en LDL ni HDL ([Zhang 2024](https://doi.org/10.1016/j.nutres.2024.03.002)).
+- **Baja (glucemia):** en 6 publicaciones (410 personas), 3 g/día por 8 semanas a 3 meses bajaron la HbA1c y el HOMA-IR. La glucosa en ayunas, la insulina, el peso y la cintura no cambiaron ([Nameni 2022](https://doi.org/10.1016/j.dsx.2022.102523)). En 83 personas con diabetes tipo 2, 3 g/día por 10 semanas bajaron la HbA1c 0,4 % y los triglicéridos 39,9 mg/dL frente al placebo ([Aghasi 2019](https://doi.org/10.1002/jsfa.9617)).
+- **Baja (hígado graso):** en 87 personas con sobrepeso u obesidad, 3 g/día por 3 meses mejoraron el grado de hígado graso, el HDL, los triglicéridos y la insulina. La glucosa, el colesterol total y el IMC no cambiaron ([Daneshi-Maskooni 2019](https://doi.org/10.1186/s12906-019-2465-0)).
+- **Efecto muy pequeño (presión arterial):** en 8 informes (595 pacientes), la diastólica bajó 0,91 mmHg y la sistólica no cambió. La PCR ultrasensible bajó 1,21 mg/L ([Izadi 2023](https://doi.org/10.1002/ptr.7648)). Un estudio sin grupo control (20 hipertensos en estadio 1, 3 g/día en dos tomas por 12 semanas) informó baja de la presión ([Verma 2009](https://pubmed.ncbi.nlm.nih.gov/20361714/)). Con 3 g en té negro por 8 semanas, la presión no cambió frente al té solo en 204 diabéticos ([Azimi 2016](https://doi.org/10.3109/08037051.2015.1111020)).
+- **Inflamación:** en prediabetes, 3 g/día por 8 semanas bajaron la PCR ultrasensible ([Kazemi 2017](https://doi.org/10.1002/jsfa.8414)). En síndrome de ovario poliquístico, con dieta baja en calorías por 4 meses, bajaron TNF-α, IL-6 y PCR ([Cheshmeh 2022](https://doi.org/10.1007/s40519-021-01223-3)).
+- **Peso:** sin efecto. En 3 estudios pequeños, el IMC subió ([Asbaghi 2020](https://doi.org/10.1016/j.clnesp.2020.03.015)).
+- **Náusea:** la evidencia es de aceite esencial inhalado o en hielo sublingual, no de cardamomo comido ([Khatiban 2021](https://doi.org/10.1016/j.jopan.2021.09.008); [Kamalvand 2025](https://doi.org/10.1016/j.explore.2025.103261)). No uses esta receta para la náusea.
+- **Forma:** los ensayos usaron cápsulas. Una bebida con 1,5 g por toma no está probada *(interpretación)*.
+
+**Seguridad**
+
+- **Alergia:** es rara, pero hay anafilaxia en registros ([Worm 2017](https://doi.org/10.1007/s40629-017-0042-y)). La α-L-fucosidasa es un alérgeno posible ([Bernal-Rubio 2024](https://doi.org/10.18176/jiaci.0957)). Pregunta por alergia a especias antes de indicarla.
+- **Plaguicidas:** después de aplicar imidacloprid, el cardamomo curado tuvo hasta 7,23 µg/g, y los residuos bajaron del límite de cuantificación en 21–28 días ([Pratheeshkumar 2016](https://doi.org/10.1007/s10661-015-5058-5)). En muestras de mercado, los residuos no dieron riesgo agudo ([Ahammed Shabeer 2018](https://doi.org/10.1016/j.chemosphere.2017.10.133)). Compra de marca con registro sanitario. Para 3 g/día por meses, prefiere un producto con análisis de residuos *(interpretación)*.
+- **Antidiabéticos:** puede bajar la HbA1c. Vigila la glucemia *(interpretación)*.
+- **Anticoagulantes o antiagregantes:** Verma 2009 midió más fibrinólisis. No encontré casos de sangrado. Con warfarina o anticoagulantes directos, consulta antes *(interpretación)*.
+- **Embarazo, lactancia y niños:** no busqué la dosis de 3 g/día en estos grupos. Usa la dosis de aroma de la sección 19.
+- **Lácteos:** usa yogur pasteurizado. Si hay intolerancia a la lactosa, usa yogur sin lactosa o la versión de soya.
+
+## 28. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -1718,7 +1790,13 @@ Cada porción lleva 10 g de cacao y 3 g de melena de león.
 - No con las preparaciones con hierro; séparala 1 h de las comidas si hay anemia.
 - Melena de cuerpo fructífero; no con alergia a hongos ni en embarazo, lactancia o niños.
 
-## 28. Huecos y log de búsqueda
+**Cardamomo (sección 27)**
+
+- 3 g/día solo en adultos; en embarazo, lactancia y niños no está buscado: usa la dosis de aroma de la sección 19.
+- Pregunta por alergia a especias; hay anafilaxia descrita.
+- Con antidiabéticos, vigila la glucemia; con anticoagulantes, consulta antes.
+
+## 29. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -1740,6 +1818,7 @@ Cada porción lleva 10 g de cacao y 3 g de melena de león.
 - Arepa con hierro: estabilidad del bisglicinato en la plancha y en congelación; efecto del ácido láctico sobre el bisglicinato en personas.
 - Arepa con ácido fólico: retención en arepa o tortilla asada y en congelación; uniformidad de la dosis con tabletas trituradas en casa.
 - Cacao con melena de león: sin estudios de la combinación; estabilidad al calor de hericenonas y erinacinas; vida útil de la bebida suspendida.
+- Cardamomo: pérdida de terpenos en la molienda casera y en 12 h de nevera; equivalencia entre 1,5 g en bebida y las cápsulas; vaina entera frente a semilla sola; seguridad de 3 g/día en embarazo, lactancia y litiasis biliar.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -1805,5 +1884,7 @@ Cada porción lleva 10 g de cacao y 3 g de melena de león.
 | ferrous bisglycinate maize OR corn absorption; iron amino acid chelate precooked corn flour arepa Venezuela; calcium cheese inhibits nonheme iron absorption meal; nixtamalization phytate iron bioavailability maize (23-11-2026) | 2972 (query con OR amplio) / 0 / 2 / 3 | Bovell-Benjamin 2000, Hallberg y Hulthén 2000 (carta), Hallberg 1991, Proulx 2007; sin datos de arepa fortificada con bisglicinato |
 | folic acid AND (baking OR bread OR tortilla OR cooking) AND (retention OR stability OR losses); folic acid supplementation neural tube defects prevention Cochrane; De-Regil folic acid periconceptional neural tube defects systematic review; corn masa flour folic acid fortification neural tube defects Hispanic; folic acid fortification Colombia OR Latin America neural tube defects (23-11-2026) | 85 / 43 / 2 / 15 / 42 | De-Regil 2015, Rosenthal 2014, Hamner 2014, McNulty 2004, McNulty 2008, Wieringa 2014, Modupe 2021; sin datos de retención en arepa |
 | Hericium erinaceus AND (cocoa OR cacao OR chocolate) (28-11-2026) | 0 | Sin estudios de la combinación; se usan Ried 2017, Mori 2009, Surendran 2025, Barišić 2026 |
+| cardamom supplementation meta-analysis; Elettaria cardamomum randomized controlled trial; cardamom blood pressure hypertension Verma (29-11-2026) | 4 / 18 / 1 | Nameni 2022, Shekarchizadeh-Esfahani 2020, Asbaghi 2020, Izadi 2023, Zhang 2024, Aghasi 2019, Daneshi-Maskooni 2019, Kazemi 2017, Cheshmeh 2022, Azimi 2016, Verma 2009, Khatiban 2021, Kamalvand 2025 |
+| cardamom pesticide residues OR allergy OR contact dermatitis; cardamom cryogenic grinding OR storage volatile OR drying essential oil (29-11-2026) | 19 / 6 | Worm 2017, Bernal-Rubio 2024, Pratheeshkumar 2016, Ahammed Shabeer 2018, Mishra 2022, Hailegeorgis 2021 |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
