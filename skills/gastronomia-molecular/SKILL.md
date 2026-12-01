@@ -1,13 +1,13 @@
 ---
 name: gastronomia-molecular
-description: "Técnicas y química de la gastronomía molecular con dosis verificadas: hidrocoloides (alginato, agar, gelana, xantana, metilcelulosa, lecitina), esferificación, geles, espumas, emulsiones, sous vide, nitrógeno líquido y transglutaminasa, y las reacciones que las explican (Maillard, caramelización, proteínas, almidón, pH). Úsala siempre que pidan diseñar o corregir una textura, calcular gramos de un aditivo, explicar por qué una preparación funciona o falla, o revisar la seguridad de una técnica de cocina moderna, aunque no digan \"gastronomía molecular\"."
+description: "Técnicas y química de la gastronomía molecular con dosis verificadas: hidrocoloides (alginato, agar, gelana, xantana, metilcelulosa, lecitina), esferificación, geles, espumas, emulsiones, sous vide, nitrógeno líquido, transglutaminasa y nixtamalización, y las reacciones que las explican (Maillard, caramelización, proteínas, almidón, pH). Úsala siempre que pidan diseñar o corregir una textura, calcular gramos de un aditivo, explicar por qué una preparación funciona o falla, o revisar la seguridad de una técnica de cocina moderna, aunque no digan \"gastronomía molecular\"."
 ---
 
 <!-- argument-hint: [técnica, agente, reacción o problema de textura] -->
 
 # Gastronomía molecular
 
-**Generada:** 2026-11-10 · **Fuentes:** PubMed, JECFA, EFSA, FDA (21 CFR, Food Code, GRAS), USDA FSIS, FSA, Codex, normas de Colombia, y *Texture* de Lersch (v2.2) para dosis técnicas.
+**Generada:** 2026-11-10 · **Actualizada:** 2026-12-01 · **Fuentes:** PubMed, JECFA, EFSA, FDA (21 CFR, Food Code, GRAS), USDA FSIS, FSA, Codex, normas de Colombia, y *Texture* de Lersch (v2.2) para dosis técnicas.
 
 Esta skill tiene dos capas:
 - **Técnica:** qué agente usar, a qué concentración, a qué temperatura y qué hacer si falla.
@@ -24,6 +24,7 @@ Lee el archivo que corresponde antes de dar cifras. No des concentraciones de me
 | [`references/hidrocoloides.md`](references/hidrocoloides.md) | Elegir o dosificar un agente; diagnosticar un gel o una salsa que falla; regulación y alergenos | Tabla maestra de 21 agentes (concentración, hidratación, gelificación, fusión, sensibilidades, estado JECFA/EFSA/Colombia), 14 sinergias, 22 fallas con su corrección |
 | [`references/tecnicas.md`](references/tecnicas.md) | Preparar una técnica paso a paso; sous vide; nitrógeno líquido; N₂O; transglutaminasa | 10 técnicas con receta base, puntos críticos y seguridad; tablas de pasteurización USDA FSIS y FDA Food Code; tabla resumen de 24 filas |
 | [`references/reacciones.md`](references/reacciones.md) | Explicar por qué pasa algo; diseñar sabor, color o textura con química | Maillard y acrilamida, caramelización, proteínas, almidón, emulsiones, agua y calor (con altitud), pH y color, fermentación y umami |
+| [`references/nixtamalizacion.md`](references/nixtamalizacion.md) | Nixtamalizar maíz; masa para tortilla, arepa o tamal; micotoxinas del maíz; seguridad de la cal | Receta base en gramos (cal 1 %, agua 3:1, reposo 8–12 h), química del pericarpio, calcio, niacina, fitato y almidón; reducción de aflatoxinas y fumonisinas; acrilamida en totopos; quemaduras oculares por cal |
 
 Cada archivo termina con referencias (DOI o URL), log de búsqueda y **datos no confirmados**. Si una cifra está en "datos no confirmados", dilo y no la inventes.
 
@@ -92,6 +93,7 @@ Las cifras vienen de `references/tecnicas.md` y `references/reacciones.md`.
 | **Transglutaminasa** | Las piezas pegadas llevan la superficie al interior. Cocínalas como carne molida (63 °C por 3 min o 70 °C instantáneo). Declara su uso. En celiaquía, EFSA (2026) dice que no se puede descartar una contribución al riesgo; la evidencia es mecanística, sin ensayos clínicos. |
 | **Ceviche y ácidos** | El limón desnaturaliza la proteína, pero **no pasteuriza**. Redujo *Salmonella* solo 1–2 log y no mata *Anisakis*. Para pescado crudo, congela antes a −20 °C por 7 días o a −35 °C por 15 h. |
 | **Acrilamida** | Se forma por encima de 120 °C con baja humedad. En papa: remoja 30 min a 2 h, fríe por debajo de 175 °C y busca un color dorado claro, no café. No guardes la papa por debajo de 6 °C. |
+| **Cal (nixtamalización)** | El hidróxido de calcio es un álcali fuerte: hay quemaduras graves de córnea, también en niños. Usa guantes y gafas, cal de grado alimentario y frasco rotulado fuera del alcance de los niños. Si entra al ojo, lava con agua abundante y ve a urgencias. La nixtamalización reduce las micotoxinas, pero no limpia un maíz mohoso: desecha antes los granos dañados. Ver `nixtamalizacion.md`. |
 | **Ahumado y asado fuerte** | Generan hidrocarburos aromáticos policíclicos y aminas heterocíclicas. Evita el contacto directo con la llama y la carne carbonizada. |
 | **Alergenos y origen** | La lecitina de soja se declara como alergeno en la UE. La gelatina es de cerdo, res o pescado (restricciones religiosas). El origen de la maltodextrina importa en celiaquía. |
 | **Lactantes** | Varios hidrocoloides tienen límites o restricciones en alimentos para lactantes. Consulta `hidrocoloides.md` §4.3 antes de usarlos para niños menores de 1 año. |

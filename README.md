@@ -202,7 +202,7 @@ Los resúmenes están redactados con palabras propias. El epub no tiene páginas
 
 ## Skill de gastronomía molecular
 
-[`skills/gastronomia-molecular/`](skills/gastronomia-molecular/SKILL.md) reúne técnicas y química de la gastronomía molecular, construidas desde PubMed, JECFA, EFSA, FDA, USDA FSIS y normas de Colombia. Incluye una tabla maestra de 21 hidrocoloides con concentraciones, temperaturas, sensibilidades y estado regulatorio; 10 técnicas (esferificación, geles, espumas, emulsiones, sous vide con tablas de pasteurización, nitrógeno líquido, óxido nitroso, transglutaminasa y otras); y la química de Maillard, caramelización, proteínas, almidón, emulsiones, pH y altitud. Cada referencia trae fuentes, log de búsqueda y datos no confirmados.
+[`skills/gastronomia-molecular/`](skills/gastronomia-molecular/SKILL.md) reúne técnicas y química de la gastronomía molecular, construidas desde PubMed, JECFA, EFSA, FDA, USDA FSIS y normas de Colombia. Incluye una tabla maestra de 21 hidrocoloides con concentraciones, temperaturas, sensibilidades y estado regulatorio; 10 técnicas (esferificación, geles, espumas, emulsiones, sous vide con tablas de pasteurización, nitrógeno líquido, óxido nitroso, transglutaminasa y otras); una referencia de nixtamalización (receta base en gramos, micotoxinas, niacina, fitato y seguridad de la cal); y la química de Maillard, caramelización, proteínas, almidón, emulsiones, pH y altitud. Cada referencia trae fuentes, log de búsqueda y datos no confirmados.
 
 ## Skill de Healing Herbal Infusions
 
