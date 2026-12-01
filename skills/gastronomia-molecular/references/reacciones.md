@@ -321,6 +321,7 @@ Fuente: Exploratorium [D-Exploratorium]. Es divulgación de un museo de ciencia,
 - Si la salsa va a congelarse, prefiere almidón de raíz o tubérculo (yuca) sobre almidón de cereal [P-Waxy2010].
 - Si quieres más almidón resistente, enfría el arroz cocido antes de comerlo [P-Rice2023, P-RiceT1D2022].
 - Si quieres un pan blando por más tiempo, evita guardarlo en nevera. La retrogradación aumenta a menor temperatura [P-Rice2023]. Este dato es de arroz; se extrapola al pan.
+- Si nixtamalizas maíz, el calcio y la cocción alcalina cambian el almidón y forman almidón resistente. Ver `nixtamalizacion.md`.
 
 ### 5.6 Riesgos
 
