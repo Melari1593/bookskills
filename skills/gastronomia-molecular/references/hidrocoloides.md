@@ -140,6 +140,7 @@ Regla: use solo combinaciones confirmadas. Las demás van a "Datos no confirmado
 - **Garrofín.** JECFA 2025: margen 9 a 1000 mg/L; 1,5 a 6000 mg/L; < 1 a 10 000 mg/L (riesgo potencial) [J-410].
 - **Pectina.** JECFA 2016: hasta 0,2 % en fórmula, riesgo bajo [J-440]. EFSA 2021: bajar el nivel máximo [E-pectina2021].
 - **Guar.** EFSA 2024: datos insuficientes para lactantes y niños pequeños [E-guar2024].
+- **Guar como fibra (dosis de gramos, no de textura).** Tomada en polvo seco o en tabletas, la goma guar causó obstrucción del esófago y del intestino delgado. Hidrátala siempre antes de comerla. Para la dosis de ensayo (PHGG 6 g/día; goma guar 5 g por comida) y las interacciones con medicamentos, ver la skill `nutraceuticos`, sección 29 de `recetas-evidencia.md`.
 - **Lactato de calcio.** JECFA: no usar ácido láctico D(−) ni DL en alimentos infantiles [J-327].
 - Regla práctica para la skill: si la receta es para menores de 1 año, no aplique las dosis de este documento. Consulte la norma de alimentos infantiles.
 

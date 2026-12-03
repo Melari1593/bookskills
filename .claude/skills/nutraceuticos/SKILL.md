@@ -7,13 +7,13 @@ description: Nutracéuticos para consulta clínica con recetas de gastronomía m
 
 # Nutracéuticos: recetas dosificadas y evidencia
 
-**Actualizada:** 2026-11-29 · **Uso:** consulta clínica de Espacio Clínico · Dra. Karla.
+**Actualizada:** 2026-12-03 · **Uso:** consulta clínica de Espacio Clínico · Dra. Karla.
 
 Esta skill tiene cuatro partes:
 
 | Parte | Archivo | Contenido |
 |---|---|---|
-| Recetas y evidencia | `references/recetas-evidencia.md` | 28 preparaciones con gramos, proceso, fallas, evidencia por nivel de confianza, seguridad y log de búsqueda |
+| Recetas y evidencia | `references/recetas-evidencia.md` | 29 preparaciones con gramos, proceso, fallas, evidencia por nivel de confianza, seguridad y log de búsqueda |
 | Grafo del libro | `references/grafo_flavonoids.json`, `assets/grafo_flavonoids_as_nutraceuticals.html`, `scripts/ruta.py` | *Flavonoids as Nutraceuticals* (Kesharwani et al., Apple Academic Press, 2024): 13 capítulos, 184 secciones, 43 conceptos, 84 prerrequisitos |
 | Grafo del libro | `references/grafo_functional_foods.json`, `assets/grafo_functional_foods_chronic_diseases.html`, `scripts/ruta.py --grafo cronicas` | *Applications of Functional Foods and Nutraceuticals for Chronic Diseases, Vol. I* (Mohan, Abdollahi y Pathak, eds., CRC Press, 2023): 15 capítulos, 189 secciones, 50 conceptos, 67 prerrequisitos |
 | Grafo del libro | `references/grafo_prenatal.json`, `assets/grafo_nutraceuticos_prenatal_materno.html`, `scripts/ruta.py --grafo prenatal` | *Nutraceuticals for Prenatal, Maternal and Offspring's Nutritional Health* (Bhatt, Miraghajani, Pathak y otros, eds., CRC Press): 19 capítulos, 195 secciones, 56 conceptos, 71 prerrequisitos |
@@ -52,8 +52,9 @@ Responde en español. Usa frases cortas, una instrucción por frase y la condici
 | 26 | Cacao con melena de león | Bebida fría suspendida con xantana 0,3 %: 10 g de cacao natural y 3 g de melena por porción | Sin estudios de la combinación; no con preparaciones con hierro; melena de cuerpo fructífero |
 | 27 | Cardamomo (dosis de ensayo) | Lassi frío de yogur entero con vaina recién molida y xantana 0,2 %: 1,5 g por porción, 2 porciones = 3 g/día | Alergia con anafilaxia rara; antidiabéticos y anticoagulantes; embarazo y niños no buscados |
 | 28 | Achiote (bixina y tocotrienoles) | Aceite tibio a 60 °C y vinagreta fría con limón y xantana 0,25 %: 20 g = 10 g de aceite | Alergia con anafilaxia (quesos y snacks coloreados); límite EFSA de bixina y norbixina; extractos de tocotrienol son suplementos |
+| 29 | Guar (PHGG y goma guar) | Nivel A: 6 g de PHGG disuelta en bebida. Nivel B: 5 g de goma guar hidratada en licuadora dentro de una crema tibia, como primer plato (máx. 15 g/día) | Obstrucción esofágica con goma seca o tabletas; separar metformina, digoxina y penicilina; asma ocupacional y anafilaxia rara |
 
-Las secciones 29 y 30 traen la tabla de seguridad por situación del paciente, los datos no confirmados y el log de búsqueda de PubMed.
+Las secciones 30 y 31 traen la tabla de seguridad por situación del paciente, los datos no confirmados y el log de búsqueda de PubMed.
 
 **Especias.** El perfil aromático, la evidencia de salud y la seguridad de 12 especias están en el documento [Especias: odorantes clave, salud y seguridad](https://claude.ai/artifact/4CDxKYH1jZVe7VdBJ5gYms). Sus odorantes están en `odorantes-db` (lote 12); consúltalos con `python3 odorantes-db/scripts/consulta.py jengibre cardamomo`.
 
@@ -64,7 +65,7 @@ Las secciones 29 y 30 traen la tabla de seguridad por situación del paciente, l
 1. **Si el compuesto está en el documento:** lee su sección completa antes de dar cifras. Copia gramos, porcentajes y citas tal como están. No des concentraciones de memoria.
 2. **Si piden la receta:** entrega objetivo, tabla de ingredientes, proceso numerado, "por qué funciona", tabla de fallas y seguridad.
 3. **Si piden evidencia:** separa los niveles de confianza (alta, moderada, baja, preclínica). Cita con enlace DOI. Marca *(interpretación)* lo que no viene de una fuente.
-4. **Si la pregunta es clínica:** revisa primero la sección 29 (seguridad por situación del paciente). Di cuándo la receta da dosis de alimento y cuándo da dosis de ensayo.
+4. **Si la pregunta es clínica:** revisa primero la sección 30 (seguridad por situación del paciente). Di cuándo la receta da dosis de alimento y cuándo da dosis de ensayo.
 5. **Si el compuesto no está en el documento:** sigue el método de abajo y ofrece agregarlo como sección nueva.
 
 ## Método para agregar un nutracéutico nuevo

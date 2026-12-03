@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 2026-11-29
+Documento de recetas y evidencia · actualizado 2026-12-03
 
 ## Resumen
 
-Veintiocho preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Veintinueve preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Veintiocho preparaciones llevan un nutracéutico en una porción medida. La téc
 | Cacao con melena de león | Dos polvos que se asientan; sabor terroso; cacao inhibe el hierro | Bebida fría suspendida con xantana 0,3 % | 10 g de cacao natural + 3 g de melena de león por porción de 202 g | Sin estudios de la combinación; cada polvo conserva su evidencia (secciones 11 y 18) |
 | Cardamomo (dosis de ensayo) | Terpenos volátiles que se pierden con el calor y en el polvo guardado; 3 g de sabor fuerte; cáscara que se asienta | Lassi frío de yogur entero con vaina recién molida y xantana 0,2 %, en dos porciones pesadas | 1,5 g de cardamomo verde por porción; 2 porciones = 3 g/día | Baja a moderada: triglicéridos −14 a −21 mg/dL; HbA1c y HOMA-IR con evidencia baja; presión sin cambio relevante |
 | Achiote (bixina y tocotrienoles) | Bixina liposoluble que se degrada con calor, luz, oxígeno y pH alcalino; la dosis de ensayo solo existe en extractos | Aceite tibio a 60 °C (no freír la semilla) y vinagreta fría con limón y xantana 0,25 % | 20 g de vinagreta = 10 g de aceite de achiote; bixina ≤ 4,6 mg (techo teórico) | Baja: el extracto (300–600 mg/día de tocotrienol) bajó marcadores de resorción ósea; como alimento, sin cambios en lípidos |
+| Guar (PHGG y goma guar) | La goma viscosa forma grumos y un bolo que obstruye si se toma seca; la PHGG produce gases | Nivel A: PHGG disuelta en bebida. Nivel B: goma guar hidratada en el vórtice de la licuadora dentro de una crema tibia, como primer plato | A: 6 g de PHGG/día. B: 5 g de goma guar por comida, máximo 15 g/día | Moderada: goma guar baja colesterol total (−19 a −20 mg/dL) y LDL (−16 a −17 mg/dL); HbA1c −0,47 %; peso sin efecto. Baja: PHGG mejora la distensión en SII |
 
 **Reglas de uso en consulta**
 
@@ -1759,7 +1760,99 @@ Cada porción de 20 g lleva 10 g de aceite de achiote.
 - **Síntomas digestivos:** una carta describe un caso de colon irritable atribuido al achiote ([Stein 2009](https://doi.org/10.1097/MCG.0b013e3181ae4e1b)). No hay resumen; no está verificado.
 - **Extractos de tocotrienol:** son suplementos, no esta receta. Interacciones con anticoagulantes, embarazo y lactancia no buscados.
 
-## 29. Seguridad para todas las preparaciones
+## 29. Guar (*Cyamopsis tetragonoloba*): PHGG en bebida y goma guar hidratada en crema
+
+**Objetivo.** Usar la fibra de la semilla de guar en dos formas distintas, cada una con su indicación:
+
+- **Nivel A, intestino:** goma guar parcialmente hidrolizada (PHGG), 6 g/día disueltos en una bebida. Es la dosis del ensayo en síndrome de intestino irritable con distensión.
+- **Nivel B, metabolismo:** goma guar viscosa (E412), 5 g por comida, hidratada dentro de una crema y comida como primer plato. Es la dosis de un ensayo en diabetes tipo 2 (5 g tres veces al día).
+
+Ambas son **dosis de ensayo**, no dosis de alimento.
+
+**El problema.**
+
+- La goma guar viscosa forma grumos y un bolo pegajoso. Tomada seca o en tabletas causó obstrucción del esófago y del intestino delgado ([Lewis 1992](https://pubmed.ncbi.nlm.nih.gov/1329494/)).
+- Su efecto metabólico depende de la viscosidad. Si se rompe la viscosidad, se pierde el mecanismo *(interpretación)*.
+- La PHGG se obtiene por hidrólisis enzimática de la goma guar con β-endo-mananasa. Es soluble, muy fermentable y de baja viscosidad ([Cantón Blanco 2017](https://doi.org/10.20960/nh.998)). Se disuelve sin grumos, pero produce gases al fermentar *(interpretación)*.
+
+**La técnica.**
+
+- **Nivel A:** disuelve la PHGG en una bebida a temperatura ambiente. No necesita hidrocoloide ni licuadora.
+- **Nivel B:** hidrata la goma guar por completo antes de comerla. Dispersa el polvo en el vórtice de la licuadora, dentro de una crema tibia. La crema da un volumen de agua suficiente y una textura que se come con cuchara. La goma guar es viscosa en frío y algo menos en caliente (`gastronomia-molecular/hidrocoloides.md`).
+
+**Nivel A. Bebida con PHGG** (1 porción al día)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Agua, jugo o caldo a temperatura ambiente | 250 | 97,7 |
+| Goma guar parcialmente hidrolizada (PHGG) | 6 | 2,3 |
+
+1. Revisa la etiqueta: debe decir "goma guar parcialmente hidrolizada". No la cambies por goma guar común ni por otra fibra.
+2. La primera semana, usa 3 g. Si no hay gases ni dolor, sube a 6 g *(propuesta: el ensayo de Abe 2023 usó 3 y 5 g/día)*.
+3. Pesa la PHGG en una báscula de 0,1 g.
+4. Añádela a la bebida. Revuelve 20 s hasta que se disuelva.
+5. Toma la bebida con el desayuno.
+
+**Nivel B. Crema tibia de ahuyama con goma guar** (1 porción, antes de la comida principal)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Ahuyama cocida | 200 | 57,1 |
+| Caldo de verduras tibio | 140 | 40,0 |
+| Aceite de oliva | 4 | 1,14 |
+| Sal fina | 1 | 0,29 |
+| Goma guar (E412) | 5 | 1,43 |
+
+1. Licua la ahuyama, el caldo, el aceite y la sal hasta tener una crema lisa. La crema debe estar tibia, a 60 °C o menos *(interpretación)*.
+2. Pesa la goma guar en una báscula de 0,1 g.
+3. Con la licuadora en marcha a velocidad media, echa la goma guar en forma de lluvia en el centro del vórtice.
+4. Licua 60 s. Si ves grumos, licua 30 s más.
+5. Deja reposar 10 min para que la goma termine de hidratarse.
+6. Come la crema con cuchara, al inicio de la comida.
+7. Bebe un vaso de agua (250 g) con la crema.
+8. No comas más de una porción por comida ni más de tres al día (15 g de goma guar).
+
+**Por qué funciona.** La PHGG casi no aumenta la viscosidad y por eso se disuelve en cualquier bebida. Se fermenta en el colon y produce ácidos grasos de cadena corta ([Cantón Blanco 2017](https://doi.org/10.20960/nh.998)). La goma guar viscosa forma un medio espeso en el intestino. Ese medio frena la absorción de glucosa y de colesterol *(mecanismo propuesto, interpretación)*. Hidratada antes de comer, no puede hincharse en el esófago.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Grumos en la crema | Goma guar echada de golpe o crema fría y espesa | Echa la goma en lluvia en el vórtice; licua 30 s más; usa la crema tibia |
+| Crema muy pegajosa | Más de 1,5 % de goma guar | Pesa la goma; sube el caldo a 180 g |
+| Gases o dolor con la PHGG | Dosis inicial alta | Vuelve a 3 g por una semana y sube después |
+| La bebida con PHGG se espesa | Es goma guar común, no PHGG | Revisa la etiqueta; no la tomes en bebida |
+
+**Evidencia clínica** (según PubMed)
+
+*Goma guar viscosa (nivel B)*
+
+- **Moderada (lípidos):** en 19 ensayos, la goma guar bajó el colesterol total 19,34 mg/dL y el LDL 16,19 mg/dL, sin cambio en triglicéridos ni HDL ([Setayesh 2023](https://doi.org/10.1017/S0007114522002136)). En 25 ensayos, bajaron el colesterol total 20,41 mg/dL y el LDL 17,37 mg/dL ([Lin 2021](https://doi.org/10.1016/j.numecd.2021.08.040)). En diabetes tipo 2 (11 artículos), el colesterol total bajó 20,32 mg/dL y el LDL 14,52 mg/dL. Los triglicéridos bajaron solo con 20 g/día o más ([Li 2023](https://doi.org/10.1080/10408398.2021.1981228)).
+- **Baja a moderada (glucemia):** en 14 ensayos, la HbA1c bajó 0,47 %. La glucosa en ayunas bajó solo en diabetes tipo 2 y con más de 15 g/día. La presión y el peso no cambiaron ([Javad Alaeian 2023](https://doi.org/10.1016/j.diabres.2023.110604)). En 19 personas con diabetes tipo 2 y obesidad, 5 g tres veces al día por 3 meses bajaron la glucosa en ayunas de 11,4 a 9,5 mmol/L ([Lalor 1990](https://doi.org/10.1111/j.1464-5491.1990.tb01378.x)).
+- **Agudo:** en 18 personas con diabetes tipo 2, la goma guar bajó la glucosa posprandial ([Cherta-Murillo 2025](https://doi.org/10.1038/s41387-025-00375-w)). Como precarga de 5 g en agua, fue menos eficaz que la proteína de suero y no frenó el vaciamiento gástrico ([Watson 2019](https://doi.org/10.1016/j.clnu.2018.12.014)).
+- **Peso:** sin efecto. En 11 ensayos, la diferencia fue −0,04 kg. Los autores concluyeron que los riesgos superan los beneficios para bajar de peso ([Pittler 2001](<https://doi.org/10.1016/s0002-9343(01)00702-1>)).
+
+*PHGG (nivel A)*
+
+- **Baja (síndrome de intestino irritable):** en 108 pacientes, 6 g/día por 12 semanas mejoraron la distensión y los gases frente al placebo. No mejoraron los demás síntomas ni la calidad de vida ([Niv 2016](https://doi.org/10.1186/s12986-016-0070-5)).
+- **Baja (forma de las heces):** en 44 adultos con tendencia a la diarrea, la PHGG por 3 meses normalizó la forma de las heces y aumentó las bifidobacterias ([Yasukawa 2019](https://doi.org/10.3390/nu11092170)).
+- **Estreñimiento:** en residentes de hogares geriátricos, la PHGG por 4 semanas no cambió la frecuencia de las deposiciones, pero bajó el uso de laxantes ([Chan 2022](https://doi.org/10.1007/s12603-022-1747-2)). En mujeres estreñidas, inulina con PHGG fue igual al placebo en la frecuencia ([Linetzky Waitzberg 2012](https://doi.org/10.1590/S0212-16112012000100014)).
+- **Nutrición enteral:** la PHGG es útil en la diarrea asociada a la nutrición enteral ([Cantón Blanco 2017](https://doi.org/10.20960/nh.998)). Después de cirugía gastrointestinal, una fórmula con PHGG no fue inferior en diarrea y mejoró la tolerancia con más de 900 kcal/día ([Han 2026](https://doi.org/10.1016/j.clnu.2025.12.002)).
+- **Diarrea aguda en niños:** añadida a las SRO de la OMS, la PHGG acortó la diarrea aguda no colérica en niños pequeños ([Alam 2000](https://doi.org/10.1097/00005176-200011000-00010)) y en niños con desnutrición grave ([Alam 2015](https://doi.org/10.1186/s41043-015-0003-3)). Esto es en un entorno clínico; esta receta no la reemplaza.
+- **Preclínica (hierro):** en ratas anémicas, la PHGG aumentó la absorción de hierro ([Freitas 2006](https://doi.org/10.1016/j.clnu.2006.02.010)). No hay datos en humanos.
+
+**Seguridad**
+
+- **Obstrucción:** con una pastilla para adelgazar con goma guar hubo 18 obstrucciones esofágicas y 7 del intestino delgado. La mitad de los casos esofágicos tenía una enfermedad previa del esófago o del estómago ([Lewis 1992](https://pubmed.ncbi.nlm.nih.gov/1329494/)). Una sola dosis de 5 g obstruyó el esófago de un diabético de 63 años. El agua suficiente y un esófago normal son indispensables, y no se debe tomar con alcohol ([Ranft 1983](https://doi.org/10.1055/s-2008-1069859)).
+  - No tomes goma guar viscosa en polvo seco ni en tabletas.
+  - No la uses con disfagia, estenosis o enfermedad del esófago, ni después de cirugía gástrica.
+- **Medicamentos:** la goma guar bajó la velocidad de absorción de la metformina en 6 voluntarios ([Gin 1989](https://doi.org/10.1055/s-2007-1009156)). También bajó el pico y el área bajo la curva de la penicilina V, y la digoxina temprana ([Huupponen 1984](https://doi.org/10.1007/BF00630301)). Separa los medicamentos de la crema al menos 2 h *(interpretación)*. Con insulina o sulfonilureas, vigila la glucosa *(interpretación)*.
+- **Alergia:** en una planta de alfombras, 5 % de los trabajadores tuvo prueba cutánea positiva y 8,3 % tuvo IgE contra la goma guar ([Malo 1990](<https://doi.org/10.1016/s0091-6749(05)80213-1>)). Hay asma ocupacional confirmada con provocación ([Lagier 1990](<https://doi.org/10.1016/0091-6749(90)90199-e>)) y dos casos de anafilaxia por alimentos con goma guar ([Dumanoglu 2022](https://doi.org/10.7759/cureus.28022)). Pesa el polvo sin levantarlo al aire.
+- **Contaminación:** en julio de 2007, la UE encontró pentaclorofenol y dioxinas en lotes de goma guar de la India e impuso controles de importación ([Reglamento UE 2015/175](https://eur-lex.europa.eu/eli/reg_impl/2015/175/oj/eng)). Compra goma guar y PHGG con registro sanitario.
+- **Lactantes y niños pequeños:** la EFSA (2024) consideró insuficientes los datos de la goma guar en alimentos para lactantes (`gastronomia-molecular/hidrocoloides.md`). No apliques estas dosis en menores de 1 año.
+- **Tolerancia:** dolor abdominal, gases, diarrea y cólicos fueron los efectos adversos más frecuentes con la goma guar ([Pittler 2001](<https://doi.org/10.1016/s0002-9343(01)00702-1>)).
+
+## 30. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -1882,7 +1975,13 @@ Cada porción de 20 g lleva 10 g de aceite de achiote.
 - Límite EFSA: bixina 6 mg/kg/día y norbixina 0,3 mg/kg/día; en niños, no sumes colorante hidrosoluble.
 - Los extractos de tocotrienol son suplementos: embarazo, lactancia y anticoagulantes no buscados.
 
-## 30. Huecos y log de búsqueda
+**Guar (sección 29)**
+
+- Nunca goma guar viscosa en polvo seco ni en tabletas; no con disfagia, estenosis esofágica o cirugía gástrica.
+- Separa metformina, digoxina y penicilina al menos 2 h; con insulina o sulfonilureas, vigila la glucosa.
+- Pregunta por asma o alergia a la goma guar; compra con registro sanitario (pentaclorofenol y dioxinas en 2007).
+
+## 31. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -1906,6 +2005,7 @@ Cada porción de 20 g lleva 10 g de aceite de achiote.
 - Cacao con melena de león: sin estudios de la combinación; estabilidad al calor de hericenonas y erinacinas; vida útil de la bebida suspendida.
 - Cardamomo: pérdida de terpenos en la molienda casera y en 12 h de nevera; equivalencia entre 1,5 g en bebida y las cápsulas; vaina entera frente a semilla sola; seguridad de 3 g/día en embarazo, lactancia y litiasis biliar.
 - Achiote: bixina y tocotrienoles de la semilla colombiana; rendimiento de la extracción en aceite a 60 °C frente al freído tradicional; vida útil del aceite y de la vinagreta; interacciones de los tocotrienoles con anticoagulantes.
+- Guar: viscosidad de la crema con 1,43 % de goma guar y su efecto glucémico frente a la goma en agua; intervalo real con los medicamentos; PHGG y absorción de hierro en humanos; seguridad en embarazo; normas del INVIMA para la PHGG.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -1976,5 +2076,8 @@ Cada porción de 20 g lleva 10 g de aceite de achiote.
 | annatto tocotrienol randomized; Bixa orellana clinical trial OR annatto human (29-11-2026) | 15 / 125 | Shen 2018 (dos artículos), Sharif 2023, Qureshi 2016, Maki 2015, Galvis 2023, Stohs 2014 |
 | annatto\[Title\] AND (allergy OR anaphylaxis OR hypersensitivity OR urticaria); bixin\[Title\] AND (thermal OR heat OR degradation OR stability) (29-11-2026) | 8 / 84 | Nish 1991, Ebo 2009, Ramsey 2016, Sadowska 2021, Auttachoat 2011, Stein 2009, Enayati 2023, Varghese 2025, Muthusamy 2024, Cao 2025, Rojo de la Vega 2017 |
 | Web: EFSA annatto E 160b bixin norbixin acceptable daily intake (29-11-2026) | — | EFSA FAF 2019 (doi 10.2903/j.efsa.2019.5626), que cita la opinión ANS de 2016 |
+| "partially hydrolyzed guar gum"\[Title\] AND (meta-analysis OR systematic review OR randomized); "guar gum"\[Title\] AND (meta-analysis OR randomized controlled trial) (03-12-2026) | 25 / 73 | Niv 2016, Yasukawa 2019, Chan 2022, Linetzky Waitzberg 2012, Han 2026, Alam 2000, Alam 2015, Freitas 2006, Cantón Blanco 2017, Abe 2023, Setayesh 2023, Lin 2021, Li 2023, Javad Alaeian 2023, Lalor 1990, Cherta-Murillo 2025, Watson 2019, Pittler 2001 |
+| guar\[Title\] AND (esophageal obstruction OR occupational asthma OR dioxin OR pentachlorophenol); "guar gum"\[Title\] AND (digoxin OR metformin OR penicillin) (03-12-2026) | 8 / 36 | Lewis 1992, Ranft 1983, Malo 1990, Lagier 1990, Dumanoglu 2022, Gin 1989, Huupponen 1984 |
+| Web: guar gum India pentachlorophenol dioxins 2007 European Commission (03-12-2026) | — | Decisión 2008/352/CE, Reglamento (UE) 258/2010 y Reglamento de Ejecución (UE) 2015/175 |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
