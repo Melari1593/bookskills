@@ -208,6 +208,16 @@ Los resúmenes están redactados con palabras propias. El epub no tiene páginas
 
 [`healing-herbal-infusions/`](healing-herbal-infusions/SKILL.md) convierte los capítulos 1 a 6 de *Healing Herbal Infusions* (Colleen Codekas, 2018) en una skill. Incluye la elección del medio de infusión (agua, alcohol, vinagre, miel, oximiel, glicerina, aceite), la regla de hierba fresca o seca, los métodos para aceite y la receta base de ungüento. También tiene un cheatsheet de 53 recetas con edad mínima, un glosario con nombres científicos y una tabla de seguridad clínica. Esa tabla agrega los riesgos que el libro omite: miel en menores de 1 año, interacciones del hipérico, consuelda en piel abierta, salicilatos y síndrome de Reye, y el tejo como conífera tóxica. Los capítulos 7 a 9 no están extraídos. La revisión de oximieles ([`evidencia/oximieles.md`](healing-herbal-infusions/evidencia/oximieles.md)) pasa la receta del libro a gramos, suma 4 versiones con técnicas de FERRANDI y revisa la evidencia y la seguridad. La revisión de bebidas de chocolate ([`evidencia/chocolate.md`](healing-herbal-infusions/evidencia/chocolate.md)) suma 5 bebidas con la curva del chocolate de FERRANDI y técnicas moleculares.
 
+## Grafo de Topological Defect Propagation to Classify Knitted Fabrics
+
+[`grafos/amimono-topologia/grafo_amimono_topologia.html`](grafos/amimono-topologia/grafo_amimono_topologia.html) es el mapa interactivo de *Topological Defect Propagation to Classify Knitted Fabrics* (Daisuke S. Shimamoto, Keiko Shimamoto, Sonia Mahmoudi y Samuel Poincloux, [arXiv:2506.22369v1](https://arxiv.org/abs/2506.22369) [cond-mat.soft], 2025): 9 secciones más el apéndice, 27 apartados, 23 conceptos clave, 4 figuras de referencia y 73 prerrequisitos. Tiene buscador, tres vistas y trazado de prerrequisitos. Los datos están en [`grafo_amimono_topologia.json`](grafos/amimono-topologia/grafo_amimono_topologia.json).
+
+El paper define con teoría de nudos qué estructura es tejible: una tela es tejible si introducirle una fila de defectos topológicos la convierte en un enlace trivial mientras que sin defectos no lo es. De ahí salen dos criterios que separan punto de crochet según la dirección en que se propaga el defecto, el conjunto de propagación como heurística práctica (el jersey es `{(1,0)}`; el crochet, `{(0,-1)}`), el amimono como textil marginalmente restringido (ν = −Ñ/N → 0) y la carrera de la malla como fractura topológica reversible. El último resultado es de diseño: dos telas igualmente tejibles, una que encoge el daño al propagarlo y otra que se destruye con un solo defecto.
+
+La carpeta incluye además `grafo_amimono_topologia.graphml` y los CSV de nodos y aristas (64 nodos, 130 aristas) para abrir el mismo grafo en Gephi, Cytoscape o networkx. Se regeneran desde el JSON con [`grafos/exportar_csv_graphml.py`](grafos/exportar_csv_graphml.py). Detalle en [`grafos/amimono-topologia/README.md`](grafos/amimono-topologia/README.md).
+
+Los resúmenes están redactados con palabras propias y no reproducen figuras ni ecuaciones del paper. Las páginas son las impresas del PDF. El paper no numera sus apartados: la numeración (`I.1`, `VIII.3`) es propia del grafo, igual que la red de prerrequisitos, que es una interpretación de la lógica interna del argumento.
+
 ## Grafo de Material Selections by a Hybrid Multi-Criteria Approach (D'Errico)
 
 [`grafos/derrico-qfd4mat/grafo_derrico_qfd4mat.html`](grafos/derrico-qfd4mat/grafo_derrico_qfd4mat.html) es el mapa interactivo de *Material Selections by a Hybrid Multi-Criteria Approach* (Fabrizio D'Errico, SpringerBriefs in Materials, 2015): 4 capítulos, 26 secciones, 24 conceptos clave, 3 recursos y 61 prerrequisitos, con la paginación impresa del índice original. Tiene buscador, tres vistas y trazado de prerrequisitos. Los datos están en [`grafo_derrico_qfd4mat.json`](grafos/derrico-qfd4mat/grafo_derrico_qfd4mat.json).
@@ -219,6 +229,7 @@ El trazado más útil es el del concepto QFD4Mat: lleva hacia atrás hasta los m
 Los resúmenes están redactados con palabras propias. Los números de ecuación (1.7, 2.13, 2.14) se verificaron en el texto; donde no fue posible confirmarlos, se omitieron. La red de prerrequisitos es una interpretación de la estructura del libro.
 
 La carpeta incluye además `grafo_derrico_qfd4mat.graphml` y los CSV de nodos y aristas (57 nodos, 119 aristas) para abrir el mismo grafo en Gephi, Cytoscape o networkx. Se regeneran desde el JSON con [`grafos/exportar_csv_graphml.py`](grafos/exportar_csv_graphml.py). Detalle en [`grafos/derrico-qfd4mat/README.md`](grafos/derrico-qfd4mat/README.md).
+
 
 ## Aplicación Python de Graphify
 

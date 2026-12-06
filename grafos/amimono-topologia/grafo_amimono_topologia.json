@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "title": "Topological Defect Propagation to Classify Knitted Fabrics",
+    "subtitle": "Shimamoto, Shimamoto, Mahmoudi y Poincloux · arXiv:2506.22369v1 [cond-mat.soft], 2025 · Un criterio de teoría de nudos para decidir qué estructura es tejible",
+    "itemLabel": "Concepto",
+    "itemLabelPlural": "Conceptos",
+    "resourceLabel": "Recurso",
+    "resourceLabelPlural": "Recursos",
+    "chapterLabel": "Sección",
+    "sectionLabel": "Apartado",
+    "pageLabel": "p.",
+    "searchHint": "Buscar: amimono, Reidemeister, carrera…"
+  },
+  "blocks": {
+    "planteamiento": {"name": "Planteamiento", "color": "#43667F"},
+    "herramientas": {"name": "Herramientas topológicas", "color": "#8E5BA6"},
+    "defectos": {"name": "Defectos y criterios", "color": "#B0622A"},
+    "consecuencias": {"name": "Consecuencias y diseño", "color": "#2F7050"}
+  },
+  "chapters": [
+    {
+      "num": "I",
+      "title": "Introduction",
+      "block": "planteamiento",
+      "page": 1,
+      "summary": "Sitúa los tejidos como metamateriales mecánicos: hilos inextensibles que producen telas muy elásticas. Señala el vacío que el paper viene a llenar: faltaba una definición topológica de qué hace que una estructura sea realizable tejiendo.",
+      "sections": [
+        {"num": "I.1", "title": "Tejidos como metamateriales", "page": 1, "summary": "Las propiedades macroscópicas del punto y el crochet no nacen de la composición del hilo sino de la geometría y la topología. La disposición de los cruces determina en gran medida la respuesta mecánica."},
+        {"num": "I.2", "title": "Reducción dimensional y teoría de nudos", "page": 1, "summary": "Una estructura física tridimensional se modela como ensamblaje plano de curvas unidimensionales que pasan por encima y por debajo. Esa reducción permite estudiar textiles con herramientas de teoría de nudos."},
+        {"num": "I.3", "title": "Amimono y el problema de la tejibilidad", "page": 1, "summary": "Punto y crochet difieren en proceso y propiedades, pero comparten la formación de enredos en bucle a lo largo de un hilo continuo. Los autores adoptan el término japonés amimono para ambos y llaman tejible a lo que puede fabricarse así.", "items": ["amimono"]}
+      ]
+    },
+    {
+      "num": "II",
+      "title": "Knitting Process and Textile Classification",
+      "block": "planteamiento",
+      "page": 2,
+      "summary": "Traduce las restricciones físicas del tejido a mano en condiciones matemáticas. Define el borde de trabajo como punto débil y establece tres condiciones que descartan no tejidos, telas de calada y cotas de malla.",
+      "sections": [
+        {"num": "II.1", "title": "El proceso: solo manipulación local", "page": 2, "summary": "En el amimono solo se permite manipular el hilo localmente mientras sus dos extremos están fijos. Se desliza un bucle en forma de omega dentro de otro anterior; enhebrar el hilo a través de un bucle previo está prohibido. Por eso se teje con un ovillo y dos agujas, en cualquier parte y sin maquinaria.", "items": ["manipulacion-local"]},
+        {"num": "II.2", "title": "El borde de trabajo como punto débil", "page": 2, "summary": "El borde de trabajo es el hilo que forma la fila más alta de puntos. Las manipulaciones locales son reversibles allí y solo allí. Una tela amimono se caracteriza entonces como la que puede desenredarse únicamente por su borde de trabajo, mientras el interior queda protegido topológicamente.", "items": ["borde-trabajo"]},
+        {"num": "II.3", "title": "Las tres condiciones y el diagrama de Venn", "page": 2, "summary": "Periodicidad discreta en dos direcciones transversales; infinitos hilos en direcciones paralelas con cada hilo cruzando exactamente otros dos; y ningún hilo cerrado. La primera descarta los no tejidos, la segunda las telas de calada y los trenzados, la tercera las cotas de malla. En el centro del diagrama quedan el punto real y el punto falso, que son difíciles de distinguir a simple vista.", "items": ["tres-condiciones"]}
+      ]
+    },
+    {
+      "num": "III",
+      "title": "Topological Model of Doubly Periodic Textiles",
+      "block": "herramientas",
+      "page": 3,
+      "summary": "Presenta en lenguaje llano las herramientas de teoría de nudos que el resto del paper necesita: enlaces, diagramas, movimientos de Reidemeister y nudo trivial. Luego construye el diagrama en el toro a partir de un textil doblemente periódico.",
+      "sections": [
+        {"num": "III.1", "title": "Enlaces, nudos y diagramas", "page": 3, "summary": "La teoría de nudos estudia curvas cerradas y enredadas en el espacio, llamadas enlaces; un enlace de una sola componente es un nudo. Dos enlaces son equivalentes si uno se deforma en el otro sin cortar ni pegar. El diagrama reduce el problema 3D a uno combinatorio en 2D, marcando qué hebra pasa por encima en cada cruce.", "items": ["teoria-nudos", "diagrama-nudo"]},
+        {"num": "III.2", "title": "Los tres movimientos de Reidemeister", "page": 3, "summary": "RI añade o quita un bucle, RII añade o quita dos cruces, RIII desliza una hebra más allá de un cruce. El teorema de Reidemeister establece que dos enlaces son equivalentes si y solo si sus diagramas se relacionan por una secuencia finita de estos movimientos.", "items": ["reidemeister", "nudo-trivial"]},
+        {"num": "III.3", "title": "Del textil al toro y de vuelta al espacio", "page": 3, "summary": "Se extrae un paralelogramo del patrón, se pegan sus lados opuestos para formar un toro, se interpreta el diagrama sobre el toro como curva en 3D y se quita el toro. El resultado del ejemplo es un nudo de trébol. El enlace obtenido depende de qué celda se elija, así que definir bien la celda es paso crucial.", "items": ["diagrama-toro", "toro-engrosado"]}
+      ]
+    },
+    {
+      "num": "IV",
+      "title": "Unit Cell",
+      "block": "herramientas",
+      "page": 4,
+      "summary": "Por analogía con los cristales, extrae celdas unitarias del diagrama periódico. Impone tres condiciones de selección que reflejan el proceso real de tejer y permiten representar la tela como una matriz.",
+      "sections": [
+        {"num": "IV.1", "title": "La tela como matriz de celdas", "page": 4, "summary": "Para cualquier diagrama doblemente periódico existen infinitas celdas unitarias y la elección es arbitraria. La representación natural del amimono es una matriz: el hilo viaja a lo largo de las filas y los bucles se conectan por columnas; fabricar consiste en añadir una fila encima."},
+        {"num": "IV.2", "title": "Las tres condiciones de la celda", "page": 4, "summary": "Todos los hilos que pasan por las aristas verticales deben ser de la misma pasada; la celda debe abarcar solo dos pasadas de hilo; y debe ser la de área mínima. Las dos primeras son esenciales para definir los defectos; la tercera reduce el número de celdas posibles y permite comparar patrones de forma coherente.", "items": ["celda-unidad", "pasada-hilo"]}
+      ]
+    },
+    {
+      "num": "V",
+      "title": "Definition and Propagation of Defects",
+      "block": "defectos",
+      "page": 5,
+      "summary": "Núcleo del método. Define el defecto como la versión menos enredada de una celda, obtenida invirtiendo cruces, y formaliza cómo ese defecto puede contagiarse a las celdas vecinas mediante movimientos de Reidemeister.",
+      "sections": [
+        {"num": "V.1", "title": "La celda defecto como alter ego", "page": 5, "summary": "Se transforma la celda A en su defecto desenredando los hilos que la atraviesan: se invierten los cruces de hilos de pasadas distintas, de modo que el hilo de la línea i quede siempre por debajo del de la línea i+1.", "items": ["operacion-desanudado", "numero-cruces", "celda-defecto"]},
+        {"num": "V.2", "title": "Propagación a celdas vecinas", "page": 5, "summary": "Colocando varios defectos en una cuadrícula y evaluando la equivalencia por movimientos de Reidemeister, se determina si las celdas vecinas pueden convertirse en defectos. Los defectos no se propagan necesariamente a lo largo del hilo: pueden hacerlo en varias direcciones, y muchas topologías no permiten propagación alguna."},
+        {"num": "V.3", "title": "El conjunto de propagación", "page": 5, "summary": "Conjunto de posiciones relativas de celdas vecinas que, convertidas en defecto, permiten transformar la celda de origen en defecto. Debe ser mínimo: se excluyen los conjuntos que se obtienen repetiendo otro patrón. El jersey tiene conjunto {(1,0)}; un patrón tipo crochet, {(0,−1)}. Una vez establecido el conjunto, la topología del patrón ya no hace falta.", "items": ["conjunto-propagacion"]}
+      ]
+    },
+    {
+      "num": "VI",
+      "title": "Knittability Criteria",
+      "block": "defectos",
+      "page": 6,
+      "summary": "Construye dos criterios formales de tejibilidad. Ambos comparan un parche sin defectos contra uno con defectos: si el segundo produce un enlace trivial y el primero no, el patrón es tejible.",
+      "sections": [
+        {"num": "VI.1", "title": "El montaje común: Gc frente a Gno", "page": 6, "summary": "Se parte de una cuadrícula de l filas por m columnas de celdas A. Se reemplazan n filas por filas de defectos, lo que introduce de hecho un borde de trabajo. Pegando los lados opuestos de ambas cuadrículas se obtienen diagramas en el toro comparables."},
+        {"num": "VI.2", "title": "Criterio I — el enlace", "page": 6, "summary": "Sin torsión del toro. El patrón es tejible según el Criterio I si el enlace con defectos resulta trivial en el espacio tridimensional mientras el enlace sin defectos no lo es.", "items": ["criterio-I"]},
+        {"num": "VI.3", "title": "Criterio II — el nudo con toro torcido", "page": 6, "summary": "Se tuerce el toro a lo largo del meridiano, de modo que cada fila se pega a la superior de un lado y a la inferior del otro. El resultado es un nudo único de trayectoria helicoidal. El patrón es tejible según el Criterio II si el nudo con defectos es trivial y el nudo sin defectos no lo es. El modelado topológico del crochet por torsión del toro es construcción original del trabajo.", "items": ["criterio-II"]}
+      ]
+    },
+    {
+      "num": "VII",
+      "title": "Criteria Implementation",
+      "block": "defectos",
+      "page": 7,
+      "summary": "Convierte los criterios en un procedimiento aplicable. Como decidir si un nudo es trivial tiene costo computacional que crece de forma exponencial con el número de cruces, los autores usan el conjunto de propagación como método heurístico.",
+      "sections": [
+        {"num": "VII.1", "title": "Por qué hace falta una heurística", "page": 7, "summary": "La clasificación y el desanudado son problemas abiertos de la teoría de nudos, y los algoritmos existentes crecen de forma exponencial con el número de cruces. El conjunto de propagación ofrece una alternativa práctica."},
+        {"num": "VII.2", "title": "Cómo el conjunto decide el criterio", "page": 7, "summary": "Si los defectos se propagan por columna, perpendicular al hilo, se cumplen ambos criterios. Si se propagan a lo largo del hilo, solo se cumple el Criterio II. Si la celda A es equivalente a su defecto por movimientos de Reidemeister dentro de la celda, la tela no es tejible porque no se enreda al construirse."},
+        {"num": "VII.3", "title": "El procedimiento en tres pasos y los dieciséis patrones", "page": 7, "summary": "Determinar el defecto, comprobar si es equivalente a la celda original, y evaluar el conjunto de propagación. Aplicado a dieciséis patrones, el método distingue los tejibles de los no tejibles: ocho de ellos resultan tejibles. Los de propagación vertical se clasifican como punto; los de componente horizontal, como crochet.", "items": ["clasificacion-knit-crochet"]}
+      ]
+    },
+    {
+      "num": "VIII",
+      "title": "Discussion",
+      "block": "consecuencias",
+      "page": 10,
+      "summary": "Interpreta el resultado en dos direcciones: el amimono como sistema marginalmente restringido, y la carrera de la malla como fractura topológica que se puede diseñar a voluntad.",
+      "sections": [
+        {"num": "VIII.1", "title": "Amimono como textil marginalmente restringido", "page": 10, "summary": "Por analogía con el conteo de restricciones en metamateriales y en transiciones de rigidez, se define ν como la razón entre el número mínimo de defectos necesarios para desenredar el parche y el número de celdas. Los textiles no tejibles dan ν = −1, es decir sobrerrestringidos. En el amimono los defectos se propagan, así que ν converge al límite isostático ν = 0.", "items": ["restriccion-marginal"]},
+        {"num": "VIII.2", "title": "Identificar una tela cortando un hilo", "page": 10, "summary": "Implicación práctica inmediata: basta cortar un hilo y observar si el daño se propaga para inferir el método de fabricación. Cuando el método destructivo no sirve, como en textiles arqueológicos o sintetizados a escala molecular, se extrae la estructura topológica y se colocan defectos de forma virtual."},
+        {"num": "VIII.3", "title": "La carrera de la malla como fractura topológica", "page": 11, "summary": "Cuando se salta un punto o se corta el hilo, se forma una carrera. Es la visualización directa de la propagación del defecto: el daño es topológico, no material, porque salvo el corte inicial la hebra queda intacta. La dirección la fija la topología, no el hilo. Y es reversible: rehacer los bucles impone la secuencia de movimientos de Reidemeister que sana la fractura.", "items": ["carrera"]},
+        {"num": "VIII.4", "title": "Diseñar la resistencia al daño", "page": 11, "summary": "Dos telas igualmente tejibles con resistencia opuesta. Con conjunto S = {(0,1),(1,1)}, de n defectos contiguos el hilo de abajo recibe n−1: el daño se encoge al propagarse. Con S = {{(−1,1)},{(0,1)}} hay dos direcciones de propagación y un solo defecto destruye la tela entera.", "items": ["diseno-resistencia"]},
+        {"num": "VIII.5", "title": "Analogía con modelos cinéticamente restringidos", "page": 11, "summary": "Que una celda pueda cambiar entre sus dos estados depende de la configuración de sus vecinas. Esa es la característica definitoria de los modelos cinéticamente restringidos.", "items": ["kcm"]}
+      ]
+    },
+    {
+      "num": "IX",
+      "title": "Conclusion",
+      "block": "consecuencias",
+      "page": 12,
+      "summary": "Resume el marco: punto y crochet se obtienen manipulando un hilo de extremos fijos, y esa restricción queda codificada en la topología de la tela. Proyecta el método hacia robótica blanda, química de polímeros y macromoléculas biológicas.",
+      "sections": [
+        {"num": "IX.1", "title": "Síntesis del marco y proyección", "page": 12, "summary": "El recorrido va de patrones doblemente periódicos a matriz de celdas, de ahí a defectos topológicos y su propagación, y de ahí a los criterios. Las aplicaciones proyectadas salen del textil: robótica blanda, química de polímeros y macromoléculas biológicas."}
+      ]
+    },
+    {
+      "num": "X",
+      "title": "Appendix: Reidemeister Move Sequences",
+      "block": "consecuencias",
+      "page": 13,
+      "summary": "Detalla las secuencias concretas de movimientos de Reidemeister que permiten la propagación del defecto en los dos ejemplos del cuerpo del paper: el jersey y el patrón tipo crochet.",
+      "sections": [
+        {"num": "X.1", "title": "Secuencias para los patrones de la Fig. 6", "page": 13, "summary": "Para el primer patrón, una cadena de movimientos RII. Para el segundo, combinaciones de RI, RII y RIII. Es la verificación explícita de que la propagación afirmada en la sección V se sostiene."}
+      ]
+    }
+  ],
+  "items": {
+    "amimono": {"title": "Amimono", "summary": "Término japonés que los autores adoptan para punto y crochet juntos, por compartir la formación de enredos en bucle a lo largo de un hilo continuo. Abarca punto por urdimbre, punto por trama plano y circular, crochet y encaje."},
+    "manipulacion-local": {"title": "Manipulación local con extremos fijos", "summary": "Única operación permitida: deslizar un bucle en forma de omega dentro de uno anterior, sin mover los extremos del hilo. Enhebrar el hilo a través de un bucle previo queda prohibido."},
+    "borde-trabajo": {"title": "Borde de trabajo", "summary": "Hilo que forma la fila más alta de puntos. Es el único lugar donde las manipulaciones son reversibles, y por eso el punto débil de la tela."},
+    "tres-condiciones": {"title": "Las tres condiciones del patrón", "formula": "(i) periodicidad 2D · (ii) cada hilo cruza otros dos · (iii) sin hilos cerrados", "summary": "Filtro inicial que descarta no tejidos, telas de calada, trenzados y cotas de malla, y deja solo los patrones donde la distinción es sutil."},
+    "teoria-nudos": {"title": "Teoría de nudos", "summary": "Estudio de curvas cerradas y enredadas en el espacio. Un enlace de una sola componente es un nudo. Dos enlaces son equivalentes si uno se deforma en el otro sin cortar ni pegar."},
+    "diagrama-nudo": {"title": "Diagrama de enlace", "summary": "Proyección bidimensional de un enlace donde se marca en cada intersección qué arco pasa por encima. Convierte un problema 3D difícil en uno combinatorio 2D."},
+    "reidemeister": {"title": "Movimientos de Reidemeister", "formula": "RI añade o quita un bucle · RII añade o quita dos cruces · RIII desliza una hebra", "summary": "Los tres movimientos locales que capturan toda deformación continua. El teorema: dos enlaces son equivalentes si y solo si sus diagramas se relacionan por una secuencia finita de ellos."},
+    "nudo-trivial": {"title": "Nudo y enlace trivial", "summary": "Un nudo es trivial si su diagrama puede transformarse en un círculo sin cruces. Un enlace trivial es un conjunto de círculos disjuntos. Es el criterio de decisión de todo el método."},
+    "diagrama-toro": {"title": "Diagrama en el toro", "summary": "Resultado de pegar los lados opuestos de la celda unitaria. Formalmente, el cociente del diagrama doblemente periódico bajo una red periódica."},
+    "toro-engrosado": {"title": "Toro engrosado T²×I", "summary": "El diagrama en el toro se eleva a un conjunto de curvas enredadas en el toro engrosado, y de ahí se obtiene un enlace en el espacio tridimensional olvidando el toro."},
+    "celda-unidad": {"title": "Celda unitaria", "formula": "(I) una sola pasada en aristas verticales · (II) solo dos pasadas · (III) área mínima", "summary": "Porción del diagrama que teselada en dos direcciones reproduce la tela. Existen infinitas; las tres condiciones seleccionan las que reflejan el proceso de tejer."},
+    "pasada-hilo": {"title": "Pasada de hilo", "summary": "Trayecto continuo de un hilo a través de la tela. Cada fila de la matriz corresponde a una pasada; las aristas no paralelas a su dirección son las aristas verticales."},
+    "operacion-desanudado": {"title": "Operación de desanudado", "summary": "Invertir la información de qué hebra pasa por encima en un cruce. Repetida, lleva la celda al mínimo número de cruces alcanzable."},
+    "numero-cruces": {"title": "Número de cruces", "summary": "Mínimo número de cruces de un diagrama salvo movimientos de Reidemeister. Es el objetivo que persigue la secuencia de operaciones de desanudado."},
+    "celda-defecto": {"title": "Celda defecto Ã", "summary": "Versión menos enredada de la celda A, obtenida invirtiendo cruces para que el hilo de la línea i quede siempre bajo el de la línea i+1. Si A y Ã son equivalentes, la tela no es tejible."},
+    "conjunto-propagacion": {"title": "Conjunto de propagación S", "formula": "jersey S = {(1,0)} · crochet S = {(0,−1)}", "summary": "Conjunto mínimo de posiciones relativas que, convertidas en defecto, permiten convertir en defecto la celda de origen. Una vez conocido, sustituye a la topología del patrón en todo el análisis."},
+    "criterio-I": {"title": "Criterio de tejibilidad I", "formula": "L'o trivial y L'c no trivial", "summary": "El patrón es tejible si el enlace formado desde la cuadrícula con defectos es trivial mientras el formado sin defectos no lo es. Los patrones que lo cumplen se clasifican como punto."},
+    "criterio-II": {"title": "Criterio de tejibilidad II", "formula": "K'o trivial y K'c no trivial", "summary": "Igual que el anterior pero torciendo el toro por el meridiano, lo que desplaza la recombinación una fila. El resultado es un nudo helicoidal único. Los patrones que solo cumplen este se clasifican como crochet."},
+    "clasificacion-knit-crochet": {"title": "Clasificación punto / crochet", "summary": "Propagación solo vertical satisface ambos criterios: es punto, y abarca el punto por trama clásico. Propagación con componente horizontal satisface solo el Criterio II: es crochet, y abarca crochet y punto por urdimbre."},
+    "restriccion-marginal": {"title": "Restricción marginal", "formula": "ν = −Ñ/N → 0", "summary": "Razón entre defectos mínimos para desenredar y número de celdas. Los no tejibles dan ν = −1, sobrerrestringidos. El amimono converge al límite isostático ν = 0: estable, pero destruible con pocos defectos."},
+    "carrera": {"title": "Carrera de la malla", "summary": "Fractura topológica, no material: salvo el corte inicial la hebra queda intacta, la dirección la fija la topología y no el hilo, y es reversible rehaciendo los bucles."},
+    "diseno-resistencia": {"title": "Diseño de resistencia al daño", "formula": "S={(0,1),(1,1)} encoge el daño · S={{(−1,1)},{(0,1)}} lo amplifica", "summary": "Dos telas igualmente tejibles con comportamiento opuesto ante el daño. La resistencia a la carrera se puede escribir en la topología del patrón."},
+    "kcm": {"title": "Modelos cinéticamente restringidos", "summary": "Que una celda pueda cambiar de estado depende de la configuración de sus vecinas, igual que el volteo de espín en estos modelos de física estadística."}
+  },
+  "resources": [
+    {"id": "FIG2", "title": "Fig. 2 — Diagrama de Venn de clasificación de textiles, con punto real y punto falso en el centro", "page": 2, "usedBy": ["II.3"]},
+    {"id": "FIG6", "title": "Fig. 6 — Celda y su defecto, con propagación en jersey y en crochet", "page": 6, "usedBy": ["V.1", "V.3", "X.1"]},
+    {"id": "FIG8", "title": "Fig. 8 — Los dieciséis patrones con su celda, defecto, conjunto de propagación y criterios satisfechos", "page": 9, "usedBy": ["VII.3"]},
+    {"id": "FIG10", "title": "Fig. 10 — Carrera de la malla y las dos telas de resistencia opuesta al daño", "page": 11, "usedBy": ["VIII.3", "VIII.4"]}
+  ],
+  "requires": {
+    "chapters": {
+      "II": ["I"],
+      "III": ["II"],
+      "IV": ["III"],
+      "V": ["IV"],
+      "VI": ["V"],
+      "VII": ["VI"],
+      "VIII": ["VII"],
+      "IX": ["VIII"],
+      "X": ["V"]
+    },
+    "sections": {
+      "I.2": ["I.1"],
+      "I.3": ["I.2"],
+      "II.1": ["I.3"],
+      "II.2": ["II.1"],
+      "II.3": ["II.1"],
+      "III.1": ["I.2"],
+      "III.2": ["III.1"],
+      "III.3": ["III.2", "II.3"],
+      "IV.1": ["III.3"],
+      "IV.2": ["IV.1"],
+      "V.1": ["IV.2", "III.2"],
+      "V.2": ["V.1"],
+      "V.3": ["V.2"],
+      "VI.1": ["V.3", "II.2"],
+      "VI.2": ["VI.1", "III.3"],
+      "VI.3": ["VI.2"],
+      "VII.1": ["VI.3"],
+      "VII.2": ["VII.1", "V.3"],
+      "VII.3": ["VII.2"],
+      "VIII.1": ["VII.3"],
+      "VIII.2": ["VIII.1"],
+      "VIII.3": ["V.3", "II.2"],
+      "VIII.4": ["VIII.3"],
+      "VIII.5": ["V.2"],
+      "IX.1": ["VIII.4"],
+      "X.1": ["V.3"]
+    },
+    "items": {
+      "borde-trabajo": ["manipulacion-local"],
+      "tres-condiciones": ["amimono"],
+      "diagrama-nudo": ["teoria-nudos"],
+      "reidemeister": ["diagrama-nudo"],
+      "nudo-trivial": ["reidemeister"],
+      "diagrama-toro": ["diagrama-nudo", "tres-condiciones"],
+      "toro-engrosado": ["diagrama-toro"],
+      "celda-unidad": ["diagrama-toro"],
+      "pasada-hilo": ["celda-unidad"],
+      "operacion-desanudado": ["diagrama-nudo"],
+      "numero-cruces": ["operacion-desanudado", "reidemeister"],
+      "celda-defecto": ["celda-unidad", "numero-cruces", "pasada-hilo"],
+      "conjunto-propagacion": ["celda-defecto", "reidemeister"],
+      "criterio-I": ["conjunto-propagacion", "toro-engrosado", "nudo-trivial", "borde-trabajo"],
+      "criterio-II": ["criterio-I"],
+      "clasificacion-knit-crochet": ["criterio-I", "criterio-II"],
+      "restriccion-marginal": ["conjunto-propagacion", "clasificacion-knit-crochet"],
+      "carrera": ["conjunto-propagacion", "borde-trabajo"],
+      "diseno-resistencia": ["carrera", "clasificacion-knit-crochet"],
+      "kcm": ["celda-defecto"]
+    }
+  }
+}

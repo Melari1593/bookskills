@@ -1,0 +1,849 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="I">
+      <data key="label">Introduction</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Sitúa los tejidos como metamateriales mecánicos: hilos inextensibles que producen telas muy elásticas. Señala el vacío que el paper viene a llenar: faltaba una definición topológica de qué hace que una estructura sea realizable tejiendo.</data>
+    </node>
+    <node id="I.1">
+      <data key="label">Tejidos como metamateriales</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Las propiedades macroscópicas del punto y el crochet no nacen de la composición del hilo sino de la geometría y la topología. La disposición de los cruces determina en gran medida la respuesta mecánica.</data>
+    </node>
+    <node id="I.2">
+      <data key="label">Reducción dimensional y teoría de nudos</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Una estructura física tridimensional se modela como ensamblaje plano de curvas unidimensionales que pasan por encima y por debajo. Esa reducción permite estudiar textiles con herramientas de teoría de nudos.</data>
+    </node>
+    <node id="I.3">
+      <data key="label">Amimono y el problema de la tejibilidad</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Punto y crochet difieren en proceso y propiedades, pero comparten la formación de enredos en bucle a lo largo de un hilo continuo. Los autores adoptan el término japonés amimono para ambos y llaman tejible a lo que puede fabricarse así.</data>
+    </node>
+    <node id="II">
+      <data key="label">Knitting Process and Textile Classification</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">2</data>
+      <data key="resumen">Traduce las restricciones físicas del tejido a mano en condiciones matemáticas. Define el borde de trabajo como punto débil y establece tres condiciones que descartan no tejidos, telas de calada y cotas de malla.</data>
+    </node>
+    <node id="II.1">
+      <data key="label">El proceso: solo manipulación local</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">2</data>
+      <data key="resumen">En el amimono solo se permite manipular el hilo localmente mientras sus dos extremos están fijos. Se desliza un bucle en forma de omega dentro de otro anterior; enhebrar el hilo a través de un bucle previo está prohibido. Por eso se teje con un ovillo y dos agujas, en cualquier parte y sin maquinaria.</data>
+    </node>
+    <node id="II.2">
+      <data key="label">El borde de trabajo como punto débil</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">2</data>
+      <data key="resumen">El borde de trabajo es el hilo que forma la fila más alta de puntos. Las manipulaciones locales son reversibles allí y solo allí. Una tela amimono se caracteriza entonces como la que puede desenredarse únicamente por su borde de trabajo, mientras el interior queda protegido topológicamente.</data>
+    </node>
+    <node id="II.3">
+      <data key="label">Las tres condiciones y el diagrama de Venn</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Planteamiento</data>
+      <data key="pagina">2</data>
+      <data key="resumen">Periodicidad discreta en dos direcciones transversales; infinitos hilos en direcciones paralelas con cada hilo cruzando exactamente otros dos; y ningún hilo cerrado. La primera descarta los no tejidos, la segunda las telas de calada y los trenzados, la tercera las cotas de malla. En el centro del diagrama quedan el punto real y el punto falso, que son difíciles de distinguir a simple vista.</data>
+    </node>
+    <node id="III">
+      <data key="label">Topological Model of Doubly Periodic Textiles</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">3</data>
+      <data key="resumen">Presenta en lenguaje llano las herramientas de teoría de nudos que el resto del paper necesita: enlaces, diagramas, movimientos de Reidemeister y nudo trivial. Luego construye el diagrama en el toro a partir de un textil doblemente periódico.</data>
+    </node>
+    <node id="III.1">
+      <data key="label">Enlaces, nudos y diagramas</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">3</data>
+      <data key="resumen">La teoría de nudos estudia curvas cerradas y enredadas en el espacio, llamadas enlaces; un enlace de una sola componente es un nudo. Dos enlaces son equivalentes si uno se deforma en el otro sin cortar ni pegar. El diagrama reduce el problema 3D a uno combinatorio en 2D, marcando qué hebra pasa por encima en cada cruce.</data>
+    </node>
+    <node id="III.2">
+      <data key="label">Los tres movimientos de Reidemeister</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">3</data>
+      <data key="resumen">RI añade o quita un bucle, RII añade o quita dos cruces, RIII desliza una hebra más allá de un cruce. El teorema de Reidemeister establece que dos enlaces son equivalentes si y solo si sus diagramas se relacionan por una secuencia finita de estos movimientos.</data>
+    </node>
+    <node id="III.3">
+      <data key="label">Del textil al toro y de vuelta al espacio</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">3</data>
+      <data key="resumen">Se extrae un paralelogramo del patrón, se pegan sus lados opuestos para formar un toro, se interpreta el diagrama sobre el toro como curva en 3D y se quita el toro. El resultado del ejemplo es un nudo de trébol. El enlace obtenido depende de qué celda se elija, así que definir bien la celda es paso crucial.</data>
+    </node>
+    <node id="IV">
+      <data key="label">Unit Cell</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">4</data>
+      <data key="resumen">Por analogía con los cristales, extrae celdas unitarias del diagrama periódico. Impone tres condiciones de selección que reflejan el proceso real de tejer y permiten representar la tela como una matriz.</data>
+    </node>
+    <node id="IV.1">
+      <data key="label">La tela como matriz de celdas</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">4</data>
+      <data key="resumen">Para cualquier diagrama doblemente periódico existen infinitas celdas unitarias y la elección es arbitraria. La representación natural del amimono es una matriz: el hilo viaja a lo largo de las filas y los bucles se conectan por columnas; fabricar consiste en añadir una fila encima.</data>
+    </node>
+    <node id="IV.2">
+      <data key="label">Las tres condiciones de la celda</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Herramientas topológicas</data>
+      <data key="pagina">4</data>
+      <data key="resumen">Todos los hilos que pasan por las aristas verticales deben ser de la misma pasada; la celda debe abarcar solo dos pasadas de hilo; y debe ser la de área mínima. Las dos primeras son esenciales para definir los defectos; la tercera reduce el número de celdas posibles y permite comparar patrones de forma coherente.</data>
+    </node>
+    <node id="V">
+      <data key="label">Definition and Propagation of Defects</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">5</data>
+      <data key="resumen">Núcleo del método. Define el defecto como la versión menos enredada de una celda, obtenida invirtiendo cruces, y formaliza cómo ese defecto puede contagiarse a las celdas vecinas mediante movimientos de Reidemeister.</data>
+    </node>
+    <node id="V.1">
+      <data key="label">La celda defecto como alter ego</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">5</data>
+      <data key="resumen">Se transforma la celda A en su defecto desenredando los hilos que la atraviesan: se invierten los cruces de hilos de pasadas distintas, de modo que el hilo de la línea i quede siempre por debajo del de la línea i+1.</data>
+    </node>
+    <node id="V.2">
+      <data key="label">Propagación a celdas vecinas</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">5</data>
+      <data key="resumen">Colocando varios defectos en una cuadrícula y evaluando la equivalencia por movimientos de Reidemeister, se determina si las celdas vecinas pueden convertirse en defectos. Los defectos no se propagan necesariamente a lo largo del hilo: pueden hacerlo en varias direcciones, y muchas topologías no permiten propagación alguna.</data>
+    </node>
+    <node id="V.3">
+      <data key="label">El conjunto de propagación</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">5</data>
+      <data key="resumen">Conjunto de posiciones relativas de celdas vecinas que, convertidas en defecto, permiten transformar la celda de origen en defecto. Debe ser mínimo: se excluyen los conjuntos que se obtienen repetiendo otro patrón. El jersey tiene conjunto {(1,0)}; un patrón tipo crochet, {(0,−1)}. Una vez establecido el conjunto, la topología del patrón ya no hace falta.</data>
+    </node>
+    <node id="VI">
+      <data key="label">Knittability Criteria</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">6</data>
+      <data key="resumen">Construye dos criterios formales de tejibilidad. Ambos comparan un parche sin defectos contra uno con defectos: si el segundo produce un enlace trivial y el primero no, el patrón es tejible.</data>
+    </node>
+    <node id="VI.1">
+      <data key="label">El montaje común: Gc frente a Gno</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">6</data>
+      <data key="resumen">Se parte de una cuadrícula de l filas por m columnas de celdas A. Se reemplazan n filas por filas de defectos, lo que introduce de hecho un borde de trabajo. Pegando los lados opuestos de ambas cuadrículas se obtienen diagramas en el toro comparables.</data>
+    </node>
+    <node id="VI.2">
+      <data key="label">Criterio I — el enlace</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">6</data>
+      <data key="resumen">Sin torsión del toro. El patrón es tejible según el Criterio I si el enlace con defectos resulta trivial en el espacio tridimensional mientras el enlace sin defectos no lo es.</data>
+    </node>
+    <node id="VI.3">
+      <data key="label">Criterio II — el nudo con toro torcido</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">6</data>
+      <data key="resumen">Se tuerce el toro a lo largo del meridiano, de modo que cada fila se pega a la superior de un lado y a la inferior del otro. El resultado es un nudo único de trayectoria helicoidal. El patrón es tejible según el Criterio II si el nudo con defectos es trivial y el nudo sin defectos no lo es. El modelado topológico del crochet por torsión del toro es construcción original del trabajo.</data>
+    </node>
+    <node id="VII">
+      <data key="label">Criteria Implementation</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">7</data>
+      <data key="resumen">Convierte los criterios en un procedimiento aplicable. Como decidir si un nudo es trivial tiene costo computacional que crece de forma exponencial con el número de cruces, los autores usan el conjunto de propagación como método heurístico.</data>
+    </node>
+    <node id="VII.1">
+      <data key="label">Por qué hace falta una heurística</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">7</data>
+      <data key="resumen">La clasificación y el desanudado son problemas abiertos de la teoría de nudos, y los algoritmos existentes crecen de forma exponencial con el número de cruces. El conjunto de propagación ofrece una alternativa práctica.</data>
+    </node>
+    <node id="VII.2">
+      <data key="label">Cómo el conjunto decide el criterio</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">7</data>
+      <data key="resumen">Si los defectos se propagan por columna, perpendicular al hilo, se cumplen ambos criterios. Si se propagan a lo largo del hilo, solo se cumple el Criterio II. Si la celda A es equivalente a su defecto por movimientos de Reidemeister dentro de la celda, la tela no es tejible porque no se enreda al construirse.</data>
+    </node>
+    <node id="VII.3">
+      <data key="label">El procedimiento en tres pasos y los dieciséis patrones</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Defectos y criterios</data>
+      <data key="pagina">7</data>
+      <data key="resumen">Determinar el defecto, comprobar si es equivalente a la celda original, y evaluar el conjunto de propagación. Aplicado a dieciséis patrones, el método distingue los tejibles de los no tejibles: ocho de ellos resultan tejibles. Los de propagación vertical se clasifican como punto; los de componente horizontal, como crochet.</data>
+    </node>
+    <node id="VIII">
+      <data key="label">Discussion</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">10</data>
+      <data key="resumen">Interpreta el resultado en dos direcciones: el amimono como sistema marginalmente restringido, y la carrera de la malla como fractura topológica que se puede diseñar a voluntad.</data>
+    </node>
+    <node id="VIII.1">
+      <data key="label">Amimono como textil marginalmente restringido</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">10</data>
+      <data key="resumen">Por analogía con el conteo de restricciones en metamateriales y en transiciones de rigidez, se define ν como la razón entre el número mínimo de defectos necesarios para desenredar el parche y el número de celdas. Los textiles no tejibles dan ν = −1, es decir sobrerrestringidos. En el amimono los defectos se propagan, así que ν converge al límite isostático ν = 0.</data>
+    </node>
+    <node id="VIII.2">
+      <data key="label">Identificar una tela cortando un hilo</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">10</data>
+      <data key="resumen">Implicación práctica inmediata: basta cortar un hilo y observar si el daño se propaga para inferir el método de fabricación. Cuando el método destructivo no sirve, como en textiles arqueológicos o sintetizados a escala molecular, se extrae la estructura topológica y se colocan defectos de forma virtual.</data>
+    </node>
+    <node id="VIII.3">
+      <data key="label">La carrera de la malla como fractura topológica</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">11</data>
+      <data key="resumen">Cuando se salta un punto o se corta el hilo, se forma una carrera. Es la visualización directa de la propagación del defecto: el daño es topológico, no material, porque salvo el corte inicial la hebra queda intacta. La dirección la fija la topología, no el hilo. Y es reversible: rehacer los bucles impone la secuencia de movimientos de Reidemeister que sana la fractura.</data>
+    </node>
+    <node id="VIII.4">
+      <data key="label">Diseñar la resistencia al daño</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">11</data>
+      <data key="resumen">Dos telas igualmente tejibles con resistencia opuesta. Con conjunto S = {(0,1),(1,1)}, de n defectos contiguos el hilo de abajo recibe n−1: el daño se encoge al propagarse. Con S = {{(−1,1)},{(0,1)}} hay dos direcciones de propagación y un solo defecto destruye la tela entera.</data>
+    </node>
+    <node id="VIII.5">
+      <data key="label">Analogía con modelos cinéticamente restringidos</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">11</data>
+      <data key="resumen">Que una celda pueda cambiar entre sus dos estados depende de la configuración de sus vecinas. Esa es la característica definitoria de los modelos cinéticamente restringidos.</data>
+    </node>
+    <node id="IX">
+      <data key="label">Conclusion</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">12</data>
+      <data key="resumen">Resume el marco: punto y crochet se obtienen manipulando un hilo de extremos fijos, y esa restricción queda codificada en la topología de la tela. Proyecta el método hacia robótica blanda, química de polímeros y macromoléculas biológicas.</data>
+    </node>
+    <node id="IX.1">
+      <data key="label">Síntesis del marco y proyección</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">12</data>
+      <data key="resumen">El recorrido va de patrones doblemente periódicos a matriz de celdas, de ahí a defectos topológicos y su propagación, y de ahí a los criterios. Las aplicaciones proyectadas salen del textil: robótica blanda, química de polímeros y macromoléculas biológicas.</data>
+    </node>
+    <node id="X">
+      <data key="label">Appendix: Reidemeister Move Sequences</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">13</data>
+      <data key="resumen">Detalla las secuencias concretas de movimientos de Reidemeister que permiten la propagación del defecto en los dos ejemplos del cuerpo del paper: el jersey y el patrón tipo crochet.</data>
+    </node>
+    <node id="X.1">
+      <data key="label">Secuencias para los patrones de la Fig. 6</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Consecuencias y diseño</data>
+      <data key="pagina">13</data>
+      <data key="resumen">Para el primer patrón, una cadena de movimientos RII. Para el segundo, combinaciones de RI, RII y RIII. Es la verificación explícita de que la propagación afirmada en la sección V se sostiene.</data>
+    </node>
+    <node id="amimono">
+      <data key="label">Amimono</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Término japonés que los autores adoptan para punto y crochet juntos, por compartir la formación de enredos en bucle a lo largo de un hilo continuo. Abarca punto por urdimbre, punto por trama plano y circular, crochet y encaje.</data>
+    </node>
+    <node id="manipulacion-local">
+      <data key="label">Manipulación local con extremos fijos</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Única operación permitida: deslizar un bucle en forma de omega dentro de uno anterior, sin mover los extremos del hilo. Enhebrar el hilo a través de un bucle previo queda prohibido.</data>
+    </node>
+    <node id="borde-trabajo">
+      <data key="label">Borde de trabajo</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Hilo que forma la fila más alta de puntos. Es el único lugar donde las manipulaciones son reversibles, y por eso el punto débil de la tela.</data>
+    </node>
+    <node id="tres-condiciones">
+      <data key="label">Las tres condiciones del patrón</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">(i) periodicidad 2D · (ii) cada hilo cruza otros dos · (iii) sin hilos cerrados</data>
+      <data key="resumen">Filtro inicial que descarta no tejidos, telas de calada, trenzados y cotas de malla, y deja solo los patrones donde la distinción es sutil.</data>
+    </node>
+    <node id="teoria-nudos">
+      <data key="label">Teoría de nudos</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Estudio de curvas cerradas y enredadas en el espacio. Un enlace de una sola componente es un nudo. Dos enlaces son equivalentes si uno se deforma en el otro sin cortar ni pegar.</data>
+    </node>
+    <node id="diagrama-nudo">
+      <data key="label">Diagrama de enlace</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Proyección bidimensional de un enlace donde se marca en cada intersección qué arco pasa por encima. Convierte un problema 3D difícil en uno combinatorio 2D.</data>
+    </node>
+    <node id="reidemeister">
+      <data key="label">Movimientos de Reidemeister</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">RI añade o quita un bucle · RII añade o quita dos cruces · RIII desliza una hebra</data>
+      <data key="resumen">Los tres movimientos locales que capturan toda deformación continua. El teorema: dos enlaces son equivalentes si y solo si sus diagramas se relacionan por una secuencia finita de ellos.</data>
+    </node>
+    <node id="nudo-trivial">
+      <data key="label">Nudo y enlace trivial</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Un nudo es trivial si su diagrama puede transformarse en un círculo sin cruces. Un enlace trivial es un conjunto de círculos disjuntos. Es el criterio de decisión de todo el método.</data>
+    </node>
+    <node id="diagrama-toro">
+      <data key="label">Diagrama en el toro</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Resultado de pegar los lados opuestos de la celda unitaria. Formalmente, el cociente del diagrama doblemente periódico bajo una red periódica.</data>
+    </node>
+    <node id="toro-engrosado">
+      <data key="label">Toro engrosado T²×I</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">El diagrama en el toro se eleva a un conjunto de curvas enredadas en el toro engrosado, y de ahí se obtiene un enlace en el espacio tridimensional olvidando el toro.</data>
+    </node>
+    <node id="celda-unidad">
+      <data key="label">Celda unitaria</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">(I) una sola pasada en aristas verticales · (II) solo dos pasadas · (III) área mínima</data>
+      <data key="resumen">Porción del diagrama que teselada en dos direcciones reproduce la tela. Existen infinitas; las tres condiciones seleccionan las que reflejan el proceso de tejer.</data>
+    </node>
+    <node id="pasada-hilo">
+      <data key="label">Pasada de hilo</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Trayecto continuo de un hilo a través de la tela. Cada fila de la matriz corresponde a una pasada; las aristas no paralelas a su dirección son las aristas verticales.</data>
+    </node>
+    <node id="operacion-desanudado">
+      <data key="label">Operación de desanudado</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Invertir la información de qué hebra pasa por encima en un cruce. Repetida, lleva la celda al mínimo número de cruces alcanzable.</data>
+    </node>
+    <node id="numero-cruces">
+      <data key="label">Número de cruces</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Mínimo número de cruces de un diagrama salvo movimientos de Reidemeister. Es el objetivo que persigue la secuencia de operaciones de desanudado.</data>
+    </node>
+    <node id="celda-defecto">
+      <data key="label">Celda defecto Ã</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Versión menos enredada de la celda A, obtenida invirtiendo cruces para que el hilo de la línea i quede siempre bajo el de la línea i+1. Si A y Ã son equivalentes, la tela no es tejible.</data>
+    </node>
+    <node id="conjunto-propagacion">
+      <data key="label">Conjunto de propagación S</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">jersey S = {(1,0)} · crochet S = {(0,−1)}</data>
+      <data key="resumen">Conjunto mínimo de posiciones relativas que, convertidas en defecto, permiten convertir en defecto la celda de origen. Una vez conocido, sustituye a la topología del patrón en todo el análisis.</data>
+    </node>
+    <node id="criterio-I">
+      <data key="label">Criterio de tejibilidad I</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">L'o trivial y L'c no trivial</data>
+      <data key="resumen">El patrón es tejible si el enlace formado desde la cuadrícula con defectos es trivial mientras el formado sin defectos no lo es. Los patrones que lo cumplen se clasifican como punto.</data>
+    </node>
+    <node id="criterio-II">
+      <data key="label">Criterio de tejibilidad II</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">K'o trivial y K'c no trivial</data>
+      <data key="resumen">Igual que el anterior pero torciendo el toro por el meridiano, lo que desplaza la recombinación una fila. El resultado es un nudo helicoidal único. Los patrones que solo cumplen este se clasifican como crochet.</data>
+    </node>
+    <node id="clasificacion-knit-crochet">
+      <data key="label">Clasificación punto / crochet</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Propagación solo vertical satisface ambos criterios: es punto, y abarca el punto por trama clásico. Propagación con componente horizontal satisface solo el Criterio II: es crochet, y abarca crochet y punto por urdimbre.</data>
+    </node>
+    <node id="restriccion-marginal">
+      <data key="label">Restricción marginal</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">ν = −Ñ/N → 0</data>
+      <data key="resumen">Razón entre defectos mínimos para desenredar y número de celdas. Los no tejibles dan ν = −1, sobrerrestringidos. El amimono converge al límite isostático ν = 0: estable, pero destruible con pocos defectos.</data>
+    </node>
+    <node id="carrera">
+      <data key="label">Carrera de la malla</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Fractura topológica, no material: salvo el corte inicial la hebra queda intacta, la dirección la fija la topología y no el hilo, y es reversible rehaciendo los bucles.</data>
+    </node>
+    <node id="diseno-resistencia">
+      <data key="label">Diseño de resistencia al daño</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">S={(0,1),(1,1)} encoge el daño · S={{(−1,1)},{(0,1)}} lo amplifica</data>
+      <data key="resumen">Dos telas igualmente tejibles con comportamiento opuesto ante el daño. La resistencia a la carrera se puede escribir en la topología del patrón.</data>
+    </node>
+    <node id="kcm">
+      <data key="label">Modelos cinéticamente restringidos</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Que una celda pueda cambiar de estado depende de la configuración de sus vecinas, igual que el volteo de espín en estos modelos de física estadística.</data>
+    </node>
+    <node id="FIG2">
+      <data key="label">Fig. 2 — Diagrama de Venn de clasificación de textiles, con punto real y punto falso en el centro</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina">2</data>
+      <data key="resumen"></data>
+    </node>
+    <node id="FIG6">
+      <data key="label">Fig. 6 — Celda y su defecto, con propagación en jersey y en crochet</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina">6</data>
+      <data key="resumen"></data>
+    </node>
+    <node id="FIG8">
+      <data key="label">Fig. 8 — Los dieciséis patrones con su celda, defecto, conjunto de propagación y criterios satisfechos</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina">9</data>
+      <data key="resumen"></data>
+    </node>
+    <node id="FIG10">
+      <data key="label">Fig. 10 — Carrera de la malla y las dos telas de resistencia opuesta al daño</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina">11</data>
+      <data key="resumen"></data>
+    </node>
+    <edge id="e0" source="I" target="I.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e1" source="I" target="I.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e2" source="I" target="I.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e3" source="I.3" target="amimono">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e4" source="II" target="II.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e5" source="II.1" target="manipulacion-local">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e6" source="II" target="II.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e7" source="II.2" target="borde-trabajo">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e8" source="II" target="II.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e9" source="II.3" target="tres-condiciones">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e10" source="III" target="III.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e11" source="III.1" target="teoria-nudos">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e12" source="III.1" target="diagrama-nudo">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e13" source="III" target="III.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e14" source="III.2" target="reidemeister">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e15" source="III.2" target="nudo-trivial">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e16" source="III" target="III.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e17" source="III.3" target="diagrama-toro">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e18" source="III.3" target="toro-engrosado">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e19" source="IV" target="IV.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e20" source="IV" target="IV.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e21" source="IV.2" target="celda-unidad">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e22" source="IV.2" target="pasada-hilo">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e23" source="V" target="V.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e24" source="V.1" target="operacion-desanudado">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e25" source="V.1" target="numero-cruces">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e26" source="V.1" target="celda-defecto">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e27" source="V" target="V.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e28" source="V" target="V.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e29" source="V.3" target="conjunto-propagacion">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e30" source="VI" target="VI.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e31" source="VI" target="VI.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e32" source="VI.2" target="criterio-I">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e33" source="VI" target="VI.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e34" source="VI.3" target="criterio-II">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e35" source="VII" target="VII.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e36" source="VII" target="VII.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e37" source="VII" target="VII.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e38" source="VII.3" target="clasificacion-knit-crochet">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e39" source="VIII" target="VIII.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e40" source="VIII.1" target="restriccion-marginal">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e41" source="VIII" target="VIII.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e42" source="VIII" target="VIII.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e43" source="VIII.3" target="carrera">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e44" source="VIII" target="VIII.4">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e45" source="VIII.4" target="diseno-resistencia">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e46" source="VIII" target="VIII.5">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e47" source="VIII.5" target="kcm">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e48" source="IX" target="IX.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e49" source="X" target="X.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e50" source="FIG2" target="II.3">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e51" source="FIG6" target="V.1">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e52" source="FIG6" target="V.3">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e53" source="FIG6" target="X.1">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e54" source="FIG8" target="VII.3">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e55" source="FIG10" target="VIII.3">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e56" source="FIG10" target="VIII.4">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e57" source="I" target="II">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e58" source="II" target="III">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e59" source="III" target="IV">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e60" source="IV" target="V">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e61" source="V" target="VI">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e62" source="VI" target="VII">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e63" source="VII" target="VIII">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e64" source="VIII" target="IX">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e65" source="V" target="X">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e66" source="I.1" target="I.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e67" source="I.2" target="I.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e68" source="I.3" target="II.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e69" source="II.1" target="II.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e70" source="II.1" target="II.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e71" source="I.2" target="III.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e72" source="III.1" target="III.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e73" source="III.2" target="III.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e74" source="II.3" target="III.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e75" source="III.3" target="IV.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e76" source="IV.1" target="IV.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e77" source="IV.2" target="V.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e78" source="III.2" target="V.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e79" source="V.1" target="V.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e80" source="V.2" target="V.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e81" source="V.3" target="VI.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e82" source="II.2" target="VI.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e83" source="VI.1" target="VI.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e84" source="III.3" target="VI.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e85" source="VI.2" target="VI.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e86" source="VI.3" target="VII.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e87" source="VII.1" target="VII.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e88" source="V.3" target="VII.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e89" source="VII.2" target="VII.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e90" source="VII.3" target="VIII.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e91" source="VIII.1" target="VIII.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e92" source="V.3" target="VIII.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e93" source="II.2" target="VIII.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e94" source="VIII.3" target="VIII.4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e95" source="V.2" target="VIII.5">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e96" source="VIII.4" target="IX.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e97" source="V.3" target="X.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e98" source="manipulacion-local" target="borde-trabajo">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e99" source="amimono" target="tres-condiciones">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e100" source="teoria-nudos" target="diagrama-nudo">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e101" source="diagrama-nudo" target="reidemeister">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e102" source="reidemeister" target="nudo-trivial">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e103" source="diagrama-nudo" target="diagrama-toro">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e104" source="tres-condiciones" target="diagrama-toro">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e105" source="diagrama-toro" target="toro-engrosado">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e106" source="diagrama-toro" target="celda-unidad">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e107" source="celda-unidad" target="pasada-hilo">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e108" source="diagrama-nudo" target="operacion-desanudado">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e109" source="operacion-desanudado" target="numero-cruces">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e110" source="reidemeister" target="numero-cruces">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e111" source="celda-unidad" target="celda-defecto">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e112" source="numero-cruces" target="celda-defecto">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e113" source="pasada-hilo" target="celda-defecto">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e114" source="celda-defecto" target="conjunto-propagacion">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e115" source="reidemeister" target="conjunto-propagacion">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e116" source="conjunto-propagacion" target="criterio-I">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e117" source="toro-engrosado" target="criterio-I">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e118" source="nudo-trivial" target="criterio-I">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e119" source="borde-trabajo" target="criterio-I">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e120" source="criterio-I" target="criterio-II">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e121" source="criterio-I" target="clasificacion-knit-crochet">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e122" source="criterio-II" target="clasificacion-knit-crochet">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e123" source="conjunto-propagacion" target="restriccion-marginal">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e124" source="clasificacion-knit-crochet" target="restriccion-marginal">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e125" source="conjunto-propagacion" target="carrera">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e126" source="borde-trabajo" target="carrera">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e127" source="carrera" target="diseno-resistencia">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e128" source="clasificacion-knit-crochet" target="diseno-resistencia">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e129" source="celda-defecto" target="kcm">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+  </graph>
+</graphml>
