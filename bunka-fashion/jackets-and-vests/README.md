@@ -1,0 +1,2 @@
+# Bunka Fashion College — Jackets & Vests (2009)
+Grafo temático basado en el índice y revisión visual selectiva. Páginas impresas; PDF = impresa + 2. Las relaciones transversales son interpretaciones pedagógicas. No contiene moldes a escala ni transcripción exhaustiva. Abrir HTML localmente.
