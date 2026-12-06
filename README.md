@@ -218,6 +218,19 @@ La carpeta incluye además `grafo_amimono_topologia.graphml` y los CSV de nodos 
 
 Los resúmenes están redactados con palabras propias y no reproducen figuras ni ecuaciones del paper. Las páginas son las impresas del PDF. El paper no numera sus apartados: la numeración (`I.1`, `VIII.3`) es propia del grafo, igual que la red de prerrequisitos, que es una interpretación de la lógica interna del argumento.
 
+## Grafo de Material Selections by a Hybrid Multi-Criteria Approach (D'Errico)
+
+[`grafos/derrico-qfd4mat/grafo_derrico_qfd4mat.html`](grafos/derrico-qfd4mat/grafo_derrico_qfd4mat.html) es el mapa interactivo de *Material Selections by a Hybrid Multi-Criteria Approach* (Fabrizio D'Errico, SpringerBriefs in Materials, 2015): 4 capítulos, 26 secciones, 24 conceptos clave, 3 recursos y 61 prerrequisitos, con la paginación impresa del índice original. Tiene buscador, tres vistas y trazado de prerrequisitos. Los datos están en [`grafo_derrico_qfd4mat.json`](grafos/derrico-qfd4mat/grafo_derrico_qfd4mat.json).
+
+El libro propone QFD4Mat, un método híbrido para elegir materiales. Parte de separar los métodos explícitos (los índices de Ashby, que despejan la función objetivo y rankean candidatos) de los implícitos (la matriz QFD, que traduce la voz del cliente en requisitos técnicos sin límite de criterios). El capítulo 2 lleva el lado explícito hasta la función de penalización y las curvas de trade-off, donde las constantes de intercambio deciden el resultado. El capítulo 3 construye el método: un Índice Global de Material que mete varios índices de Ashby, convertidos a escala 0–5 y ponderados, dentro de la matriz QFD, más el análisis de causa raíz de falla para justificar un material más caro. El capítulo 4 lo visualiza con la curva de valor y con el mapa de burbujas PCR (Performance, Cost, Receptiveness), aporte original del autor.
+
+El trazado más útil es el del concepto QFD4Mat: lleva hacia atrás hasta los métodos explícito e implícito del capítulo 1 y muestra en una imagen la tesis del libro, que es que el método híbrido necesita las dos ramas.
+
+Los resúmenes están redactados con palabras propias. Los números de ecuación (1.7, 2.13, 2.14) se verificaron en el texto; donde no fue posible confirmarlos, se omitieron. La red de prerrequisitos es una interpretación de la estructura del libro.
+
+La carpeta incluye además `grafo_derrico_qfd4mat.graphml` y los CSV de nodos y aristas (57 nodos, 119 aristas) para abrir el mismo grafo en Gephi, Cytoscape o networkx. Se regeneran desde el JSON con [`grafos/exportar_csv_graphml.py`](grafos/exportar_csv_graphml.py). Detalle en [`grafos/derrico-qfd4mat/README.md`](grafos/derrico-qfd4mat/README.md).
+
+
 ## Aplicación Python de Graphify
 
 [`apps/graphify-py/`](apps/graphify-py/) instala la distribución oficial `graphifyy==0.9.91` con soporte para PDF y Office, y expone el comando `bookskills-graphify`. Incluye instrucciones para generar un grafo de código local y consultarlo. El código del proyecto original permanece en su distribución oficial bajo licencia Apache 2.0.

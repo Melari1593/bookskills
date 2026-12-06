@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">The Material Selection Strategy</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Plantea la selección de materiales como problema multifacético de equipos multidisciplinarios, no como tarea del especialista en materiales. Divide el campo en métodos derivativos (explícitos) y no derivativos (implícitos) y presenta las herramientas disponibles de cada lado.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Introduction</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Arranca con una anécdota de aula de 2011: un ingeniero de una multinacional explica a estudiantes que las decisiones de material se toman en reuniones donde conviven áreas distintas de la empresa.</data>
+    </node>
+    <node id="1.2">
+      <data key="label">Scope of Material Selection</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">5</data>
+      <data key="resumen">Define la selección como estrategia y no como método: planes y acciones con impacto de largo plazo en el éxito del producto. La estrategia tiene tres tareas consecutivas, empezando por traducir necesidades del cliente en requisitos técnicos y no técnicos.</data>
+    </node>
+    <node id="1.3">
+      <data key="label">Material Selection Methodologies: An Overview</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">8</data>
+      <data key="resumen">Encuadra el problema como optimización multiobjetivo. Enuncia tres condiciones de frontera: las propiedades de los materiales están en conflicto, más allá de cierto punto mejorar una empeora otra, y el equilibrio se alcanza resolviendo compromisos y descartando lo que viola restricciones.</data>
+    </node>
+    <node id="1.4">
+      <data key="label">The "Free-Search" Approach by Ashby</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">15</data>
+      <data key="resumen">Presenta el método explícito más generalizado y eficiente. Identifica cuatro elementos: función del componente, restricciones, objetivos y variables libres. Despeja la función objetivo en términos de las variables libres del material para obtener un índice de ranking.</data>
+    </node>
+    <node id="1.5">
+      <data key="label">The Expert Survey Strategy, an Implicit Method</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">21</data>
+      <data key="resumen">Método basado en captura de conocimiento experto mediante cuestionarios. Es implícito porque no establece relaciones generales cuantificadas entre propiedades y desempeño. Depende de tener acceso a expertos competentes, que además tienden a no coincidir.</data>
+    </node>
+    <node id="1.6">
+      <data key="label">Revolutionary Design and Material Design by Analogy</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">24</data>
+      <data key="resumen">La analogía como telescopio mental: comparar dos elementos sin conexión aparente para derivar una idea nueva. El ejemplo es Gaudí, que tradujo formas naturales en columnas arborescentes para la Sagrada Familia.</data>
+    </node>
+    <node id="1.7">
+      <data key="label">Databases and Expert Systems Software</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">27</data>
+      <data key="resumen">Software de selección asistida por computador: algoritmos de cribado sobre bases de datos con enlaces a procesos de manufactura y fabricantes. Los algoritmos genéticos, de tipo caja negra, ofrecen alternativas que una búsqueda humana no alcanzaría.</data>
+    </node>
+    <node id="1.8">
+      <data key="label">New Computer-Aided Approaches for Optimal Geometry in Brief</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Estrategia y métodos</data>
+      <data key="pagina">29</data>
+      <data key="resumen">Sección invitada de Mauro Linari. La simulación sustituye ensayos costosos: elegir un material cambia rigidez y límites de resistencia, y la optimización busca diseños que cumplan restricciones. Si no hay solución, se modifica geometría o se cambia de material.</data>
+    </node>
+    <node id="2">
+      <data key="label">Multi-Objective Optimization in Engineering Design</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">33</data>
+      <data key="resumen">Desarrolla la optimización con objetivos en conflicto. Del lado explícito llega hasta las curvas de penalización y trade-off; del lado implícito introduce la matriz QFD. Cierra comparando ambos y mostrando por qué ninguno basta solo.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Single-Objective and Multiple Constraint Optimization</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">33</data>
+      <data key="resumen">Retoma el problema de diseño limitado por resistencia a masa mínima: un objetivo, varias restricciones. Es el caso que el método explícito resuelve bien.</data>
+    </node>
+    <node id="2.2">
+      <data key="label">Decision-Making with Multiple Conflicting Objectives</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">36</data>
+      <data key="resumen">Maximizar desempeño no garantiza éxito comercial. Cuatro objetivos habituales entran en conflicto entre sí: reducir peso, aumentar resistencia, reducir volumen y reducir huella de carbono. Aligerar baja la resistencia, lo que obliga a añadir sección, lo que choca con reducir volumen.</data>
+    </node>
+    <node id="2.3">
+      <data key="label">Origin and Scope in Brief</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">37</data>
+      <data key="resumen">Introduce el espacio de decisión y la noción económica de utilidad. Vilfredo Pareto fue el primero en estudiar matemáticamente la agregación de criterios en conflicto en un índice compuesto. El ejemplo didáctico son bananos y kiwis con presupuesto limitado.</data>
+    </node>
+    <node id="2.4">
+      <data key="label">The Penalty and Trade-Off Curves</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">43</data>
+      <data key="resumen">Método gráfico para dos objetivos en conflicto. La función de penalización agrega los objetivos en una sola moneda mediante constantes de intercambio. La solución óptima es el punto de tangencia entre la línea de trade-off y la familia de curvas de penalización.</data>
+    </node>
+    <node id="2.5">
+      <data key="label">The Implicit Approach Using the QFD Matrix</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">50</data>
+      <data key="resumen">QFD nació a finales de los sesenta en el astillero Kobe de Mitsubishi, con Yoji Akao y Shigeru Mizuno. Traduce la voz del cliente en requisitos técnicos mediante una matriz, llamada casa de la calidad por su forma. Su regla básica: no hablar en nombre del público.</data>
+    </node>
+    <node id="2.6">
+      <data key="label">Which Method — Explicit or Implicit — Is to be Preferred?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Optimización multiobjetivo</data>
+      <data key="pagina">66</data>
+      <data key="resumen">Los métodos cuantificadores son precisos y verificables, pero en la práctica manejan dos objetivos en conflicto con gráficos. Los no cuantificadores no tienen límite de número de criterios: el caso del sillín maneja 12 requisitos y 16 características de ingeniería. La conclusión apunta a combinarlos.</data>
+    </node>
+    <node id="3">
+      <data key="label">The Total Explicit–Implicit Approach: QFD4Mat</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">69</data>
+      <data key="resumen">Construye la herramienta híbrida. Organiza los atributos clave del material, incorpora análisis de causa raíz de falla, y embebe los índices de desempeño de Ashby dentro de la matriz QFD mediante un Índice Global de Material.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Organizing the Material Key Attributes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">70</data>
+      <data key="resumen">Primero hay que definir quién es el cliente: suele ser una cadena, no una persona. Para un sillín de bicicleta son el fabricante, las tiendas, los vendedores de posventa en línea y el ciclista. Retoma las clases de propiedades de material de Ashby: económica, física general, mecánica, térmica, eléctrica, ambiental y de producción.</data>
+    </node>
+    <node id="3.2">
+      <data key="label">Why Does not the CEO Understand Me?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">74</data>
+      <data key="resumen">El problema de traducción entre el especialista en materiales y la dirección. Un material más caro puede justificarse si reduce no conformidades futuras, pero ese argumento necesita expresarse en el lenguaje del negocio.</data>
+    </node>
+    <node id="3.3">
+      <data key="label">The Use of RCFA in Material Selection</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">79</data>
+      <data key="resumen">El poka-yoke japonés de los años sesenta y el FMEA de ingeniería buscan detectar fallas en etapa temprana de diseño. Lo que el ingeniero llama FMEA, el especialista en materiales lo llama Root Cause Failure Analysis. Aplicarlo permite valorar un material más caro por las no conformidades que evita.</data>
+    </node>
+    <node id="3.4">
+      <data key="label">Embedding the Material Performance Indexes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">89</data>
+      <data key="resumen">Procedimiento de seis pasos para meter varios índices de desempeño en un solo parámetro. Primero se invierte cada indicador de tendencia positiva, luego se convierte a escala 0–5, y después se asignan factores de peso.</data>
+    </node>
+    <node id="3.5">
+      <data key="label">The Global Index in QFD4Mat: Going Behind the Scenes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">91</data>
+      <data key="resumen">Demostración de por qué funciona. Se convierten todos los índices a tendencia negativa, de modo que menor valor signifique mayor desempeño. Graficados I1' contra I2', la mejor solución es el punto que queda dentro de un área rectangular que se encoge hacia el origen.</data>
+    </node>
+    <node id="3.6">
+      <data key="label">Construct the Graphic Tool: Completing the QFD4Mat</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">El método QFD4Mat</data>
+      <data key="pagina">95</data>
+      <data key="resumen">Caso del cigüeñal. Combina diseño limitado por rigidez (minimizar ρ/G^1/2 en torsión y ρ/E^1/2 en flexión) con diseño limitado por resistencia (minimizar ρ/σf^2/3). Luego se desglosan los costos de cuna a puerta en categorías primaria, secundaria y terciaria, y se completa la categoría de receptividad.</data>
+    </node>
+    <node id="4">
+      <data key="label">The Use of QFD4Mat and Graphic Tools in Product Development</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">99</data>
+      <data key="resumen">Lleva la herramienta al proceso de desarrollo de producto y presenta dos formas de visualizar su resultado: la curva de valor, tomada de la literatura de estrategia, y el mapa de burbujas PCR, aporte original del autor.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Introduction</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">99</data>
+      <data key="resumen">Plantea la pregunta que recorre la literatura de desarrollo de producto: si la innovación debe partir de la demanda del mercado o de ofrecer soluciones tecnológicas nuevas.</data>
+    </node>
+    <node id="4.2">
+      <data key="label">The New Product Design (NPD) Process in Brief</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">100</data>
+      <data key="resumen">Resume las etapas del proceso de diseño de producto nuevo, para ubicar en cuál de ellas interviene la decisión de material.</data>
+    </node>
+    <node id="4.3">
+      <data key="label">How to Generate an Efficient Design Proposal</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">105</data>
+      <data key="resumen">Parte de una analogía con la pintura de Paolo Troilo, hecha solo con dos colores y los dedos: condensar mucha información en una sola imagen. De ahí deriva la necesidad de visualizar el resultado del QFD4Mat, y toma la curva de valor de Kim y Mauborgne.</data>
+    </node>
+    <node id="4.4">
+      <data key="label">Positioning on Market: PCR Bubbles</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">109</data>
+      <data key="resumen">La curva de valor tiene un límite: construida desde las características técnicas, incorpora las brechas 1 y 2 del modelo de gaps, es decir los desalineamientos entre la voz del cliente y la experiencia final del usuario. El mapa de burbujas busca superarlo.</data>
+    </node>
+    <node id="4.5">
+      <data key="label">The PCR Bubble Map: Origin in Brief</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">110</data>
+      <data key="resumen">El carácter del producto se divide en contexto, materiales y procesos, usabilidad y personalidad. Esas categorías se reagrupan en tres ejes: Performance, Cost y Receptiveness. Detrás hay seis dimensiones de innovación: tecnológica, de mercado, económica, ambiental, social y de negocio.</data>
+    </node>
+    <node id="4.6">
+      <data key="label">A Case Study: QFD4Mat Results by Bubbles Visualization</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Aplicación y visualización</data>
+      <data key="pagina">113</data>
+      <data key="resumen">Construye el mapa de burbujas con los datos del cigüeñal del capítulo 3. Las burbujas de oferta ubicadas fuera de la burbuja de demanda revelan desajuste del proceso: o cambios competitivos, o precio más alto con exceso de prestaciones que nadie pidió.</data>
+    </node>
+    <node id="metodo-explicito">
+      <data key="label">Método explícito (derivativo)</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Parte de traducir requisitos en una función objetivo y la expresa en términos de variables del material y parámetros de diseño, para rankear candidatos.</data>
+    </node>
+    <node id="metodo-implicito">
+      <data key="label">Método implícito (no derivativo)</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Correlaciona lo que se requiere con lo que hay que poner en el producto, sin relaciones matemáticas generales entre propiedades y desempeño.</data>
+    </node>
+    <node id="funcion-objetivo">
+      <data key="label">Función objetivo</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">m = ρ·A·L</data>
+      <data key="resumen">Ecuación que expresa la meta del diseño. Se reescribe sustituyendo las restricciones para que quede solo en función de las variables libres del material.</data>
+    </node>
+    <node id="indice-ashby">
+      <data key="label">Índice de desempeño de material</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">I₁ = σf^½/ρ · I₂ = E^⅓/ρ</data>
+      <data key="resumen">Agrupación de propiedades que permite rankear materiales para una combinación dada de función, restricción y objetivo. Es el resultado de despejar la función objetivo.</data>
+    </node>
+    <node id="factor-sustitucion">
+      <data key="label">Factor de sustitución</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">0,44 Mg · 0,49 Al · 1,00 acero</data>
+      <data key="resumen">Kilogramos de material alternativo por kilogramo del material base para la misma función. Traduce el índice en ahorro de masa concreto.</data>
+    </node>
+    <node id="matriz-puntuacion">
+      <data key="label">Matriz de puntuación ponderada</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">escala 1–10 · pesos sobre 10 o 100</data>
+      <data key="resumen">Modelo de scoring donde cada candidato recibe una nota por criterio y los criterios llevan peso relativo. La escala es arbitraria: más gradaciones dan más sensibilidad.</data>
+    </node>
+    <node id="diseno-analogia">
+      <data key="label">Diseño por analogía</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Comparar dos elementos sin relación aparente, uno del problema y otro de otro dominio, para derivar una idea nueva.</data>
+    </node>
+    <node id="algoritmos-geneticos">
+      <data key="label">Algoritmos genéticos</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Búsqueda estocástica inspirada en la evolución natural, con modelos de John Henry Holland de los años setenta. Ofrecen muchas alternativas en lugar de una sola solución.</data>
+    </node>
+    <node id="utilidad-pareto">
+      <data key="label">Utilidad y frontera de Pareto</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Si A se prefiere a B, la utilidad de A es mayor. Pareto fue el primero en estudiar matemáticamente cómo agregar criterios en conflicto en un índice compuesto.</data>
+    </node>
+    <node id="curvas-indiferencia">
+      <data key="label">Curvas de indiferencia</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Curvas que unen combinaciones de dos bienes con la misma utilidad. Trasladadas a materiales, unen combinaciones de masa y costo que dejan igual al decisor.</data>
+    </node>
+    <node id="funcion-penalizacion">
+      <data key="label">Función de penalización</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">Z = α₁·m + α₂·V + α₃·E + C</data>
+      <data key="resumen">Agrega varios objetivos en una sola moneda. Convierte masa, volumen e impacto ambiental a unidades monetarias y los suma al costo.</data>
+    </node>
+    <node id="constante-intercambio">
+      <data key="label">Constante de intercambio α</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">$/kg · $/cm³ · $/kgCO₂eq</data>
+      <data key="resumen">Mide cuánto sube la penalización por incremento unitario de una métrica. Si α de masa es −2 $/kg, cada kilogramo ahorrado encarece el componente en 2 dólares. El valor asignado decide el resultado de la selección.</data>
+    </node>
+    <node id="linea-trade-off">
+      <data key="label">Línea de trade-off</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Frontera de las soluciones no dominadas. El óptimo es su punto de tangencia con la familia de curvas de penalización; cambiar la pendiente cambia el material elegido.</data>
+    </node>
+    <node id="qfd">
+      <data key="label">Quality Function Deployment</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Matriz que cruza demandas del cliente con los medios técnicos para satisfacerlas. Llamada casa de la calidad por su forma, nació en el astillero Kobe de Mitsubishi a finales de los sesenta.</data>
+    </node>
+    <node id="total-weighted-score">
+      <data key="label">Total Weighted Score</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Número único que resulta de reensamblar la matriz QFD. Permite comparar soluciones sin límite en el número de criterios considerados.</data>
+    </node>
+    <node id="atributos-clave">
+      <data key="label">Atributos clave del material</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Requisitos del producto recogidos de toda la cadena de clientes, organizados según las clases de propiedades de Ashby: económica, física, mecánica, térmica, eléctrica, ambiental y de producción.</data>
+    </node>
+    <node id="rcfa">
+      <data key="label">Root Cause Failure Analysis</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">El FMEA aplicado a materiales: descompone el sistema en funciones, analiza modos de falla y sus causas, y estima impactos para justificar medidas preventivas.</data>
+    </node>
+    <node id="conversion-05">
+      <data key="label">Conversión a escala 0–5</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina">Convertido = (valor / promedio) × 3</data>
+      <data key="resumen">Paso que vuelve comparables índices de unidades distintas. Antes hay que invertir los indicadores de tendencia positiva para que todos apunten en el mismo sentido.</data>
+    </node>
+    <node id="indice-global">
+      <data key="label">Índice Global de Material</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Un solo parámetro que agrupa varios índices de desempeño ya convertidos y ponderados. Graficados en ejes, el óptimo es el punto que resiste el encogimiento de un área rectangular hacia el origen.</data>
+    </node>
+    <node id="qfd4mat">
+      <data key="label">QFD4Mat</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Matriz QFD personalizada para selección de material, con el Índice Global embebido como característica técnica. Cruza requisitos de producto con factores clave en tres categorías: desempeño, costo y receptividad.</data>
+    </node>
+    <node id="npd">
+      <data key="label">Proceso NPD</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Etapas del desarrollo de producto nuevo, desde generación de idea hasta entrega, que sitúan en qué momento la decisión de material todavía es reversible.</data>
+    </node>
+    <node id="curva-valor">
+      <data key="label">Curva de valor</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Visualización tomada de Kim y Mauborgne. Compara el nivel de cada característica clave entre competidores. Su límite: arrastra las brechas entre la voz del cliente y la experiencia real del usuario.</data>
+    </node>
+    <node id="categorias-pcr">
+      <data key="label">Categorías P, C, R</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Performance (lo técnico y funcional), Cost (lo económico y de negocio) y Receptiveness (la psicología del producto: usabilidad, emociones, imagen, percepción de equidad).</data>
+    </node>
+    <node id="mapa-burbujas">
+      <data key="label">Mapa de burbujas PCR</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Herramienta original del autor. Enfrenta la burbuja de demanda con las de oferta en los tres ejes PCR. Una burbuja de oferta fuera de la de demanda revela precio más alto con prestaciones que nadie pidió.</data>
+    </node>
+    <node id="WEB">
+      <data key="label">Plataforma qfd4mat.com: matriz base descargable, listas de índices de material, tablas de costos y casos de estudio de posgrado</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="REF">
+      <data key="label">Referencias (p. 121): Ashby, Farag, Dieter, Charles, Lewis, Porter, Kim y Mauborgne</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina">121</data>
+      <data key="resumen"></data>
+    </node>
+    <node id="POST">
+      <data key="label">Postface (p. 119)</data>
+      <data key="tipo">recurso</data>
+      <data key="bloque"></data>
+      <data key="pagina">119</data>
+      <data key="resumen"></data>
+    </node>
+    <edge id="e0" source="1" target="1.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e1" source="1" target="1.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e2" source="1" target="1.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e3" source="1.3" target="metodo-explicito">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e4" source="1.3" target="metodo-implicito">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e5" source="1" target="1.4">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e6" source="1.4" target="funcion-objetivo">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e7" source="1.4" target="indice-ashby">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e8" source="1.4" target="factor-sustitucion">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e9" source="1" target="1.5">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e10" source="1.5" target="matriz-puntuacion">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e11" source="1" target="1.6">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e12" source="1.6" target="diseno-analogia">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e13" source="1" target="1.7">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e14" source="1.7" target="algoritmos-geneticos">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e15" source="1" target="1.8">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e16" source="2" target="2.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e17" source="2" target="2.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e18" source="2" target="2.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e19" source="2.3" target="utilidad-pareto">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e20" source="2.3" target="curvas-indiferencia">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e21" source="2" target="2.4">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e22" source="2.4" target="funcion-penalizacion">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e23" source="2.4" target="constante-intercambio">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e24" source="2.4" target="linea-trade-off">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e25" source="2" target="2.5">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e26" source="2.5" target="qfd">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e27" source="2.5" target="total-weighted-score">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e28" source="2" target="2.6">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e29" source="3" target="3.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e30" source="3.1" target="atributos-clave">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e31" source="3" target="3.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e32" source="3" target="3.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e33" source="3.3" target="rcfa">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e34" source="3" target="3.4">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e35" source="3.4" target="conversion-05">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e36" source="3" target="3.5">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e37" source="3.5" target="indice-global">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e38" source="3" target="3.6">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e39" source="3.6" target="qfd4mat">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e40" source="4" target="4.1">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e41" source="4" target="4.2">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e42" source="4.2" target="npd">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e43" source="4" target="4.3">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e44" source="4.3" target="curva-valor">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e45" source="4" target="4.4">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e46" source="4.4" target="categorias-pcr">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e47" source="4" target="4.5">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e48" source="4.5" target="mapa-burbujas">
+      <data key="relacion">presenta</data>
+    </edge>
+    <edge id="e49" source="4" target="4.6">
+      <data key="relacion">contiene</data>
+    </edge>
+    <edge id="e50" source="WEB" target="3.4">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e51" source="WEB" target="3.6">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e52" source="WEB" target="4.6">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e53" source="REF" target="1.2">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e54" source="REF" target="1.3">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e55" source="REF" target="3.1">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e56" source="REF" target="4.3">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e57" source="POST" target="4.6">
+      <data key="relacion">usado_en</data>
+    </edge>
+    <edge id="e58" source="1" target="2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e59" source="1" target="3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e60" source="2" target="3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e61" source="3" target="4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e62" source="1.1" target="1.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e63" source="1.2" target="1.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e64" source="1.3" target="1.4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e65" source="1.3" target="1.5">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e66" source="1.3" target="1.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e67" source="1.4" target="1.7">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e68" source="1.5" target="1.7">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e69" source="1.4" target="1.8">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e70" source="1.4" target="2.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e71" source="2.1" target="2.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e72" source="2.2" target="2.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e73" source="2.3" target="2.4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e74" source="1.5" target="2.5">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e75" source="2.4" target="2.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e76" source="2.5" target="2.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e77" source="2.5" target="3.1">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e78" source="3.1" target="3.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e79" source="3.2" target="3.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e80" source="1.4" target="3.4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e81" source="2.6" target="3.4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e82" source="3.4" target="3.5">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e83" source="3.1" target="3.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e84" source="3.3" target="3.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e85" source="3.5" target="3.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e86" source="4.1" target="4.2">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e87" source="3.6" target="4.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e88" source="4.2" target="4.3">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e89" source="4.3" target="4.4">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e90" source="4.4" target="4.5">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e91" source="4.5" target="4.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e92" source="3.6" target="4.6">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e93" source="metodo-explicito" target="funcion-objetivo">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e94" source="funcion-objetivo" target="indice-ashby">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e95" source="indice-ashby" target="factor-sustitucion">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e96" source="metodo-implicito" target="matriz-puntuacion">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e97" source="metodo-implicito" target="qfd">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e98" source="utilidad-pareto" target="curvas-indiferencia">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e99" source="utilidad-pareto" target="funcion-penalizacion">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e100" source="indice-ashby" target="funcion-penalizacion">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e101" source="funcion-penalizacion" target="constante-intercambio">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e102" source="funcion-penalizacion" target="linea-trade-off">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e103" source="curvas-indiferencia" target="linea-trade-off">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e104" source="qfd" target="total-weighted-score">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e105" source="matriz-puntuacion" target="total-weighted-score">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e106" source="qfd" target="atributos-clave">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e107" source="atributos-clave" target="rcfa">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e108" source="indice-ashby" target="indice-global">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e109" source="conversion-05" target="indice-global">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e110" source="qfd" target="qfd4mat">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e111" source="indice-global" target="qfd4mat">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e112" source="rcfa" target="qfd4mat">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e113" source="atributos-clave" target="qfd4mat">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e114" source="qfd4mat" target="curva-valor">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e115" source="atributos-clave" target="categorias-pcr">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e116" source="qfd4mat" target="mapa-burbujas">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e117" source="categorias-pcr" target="mapa-burbujas">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+    <edge id="e118" source="curva-valor" target="mapa-burbujas">
+      <data key="relacion">prerrequisito</data>
+    </edge>
+  </graph>
+</graphml>

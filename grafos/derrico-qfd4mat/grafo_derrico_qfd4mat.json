@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "title": "Material Selections by a Hybrid Multi-Criteria Approach",
+    "subtitle": "Fabrizio D'Errico · SpringerBriefs in Materials, 2015 · El método QFD4Mat: unir el enfoque explícito de Ashby con la matriz QFD",
+    "itemLabel": "Concepto",
+    "itemLabelPlural": "Conceptos",
+    "resourceLabel": "Recurso",
+    "resourceLabelPlural": "Recursos",
+    "chapterLabel": "Capítulo",
+    "sectionLabel": "Sección",
+    "pageLabel": "p.",
+    "searchHint": "Buscar: QFD4Mat, penalización, Ashby…"
+  },
+  "blocks": {
+    "estrategia": {"name": "Estrategia y métodos", "color": "#43667F"},
+    "optimizacion": {"name": "Optimización multiobjetivo", "color": "#8E5BA6"},
+    "qfd4mat": {"name": "El método QFD4Mat", "color": "#B0622A"},
+    "aplicacion": {"name": "Aplicación y visualización", "color": "#2F7050"}
+  },
+  "chapters": [
+    {
+      "num": "1",
+      "title": "The Material Selection Strategy",
+      "block": "estrategia",
+      "page": 1,
+      "summary": "Plantea la selección de materiales como problema multifacético de equipos multidisciplinarios, no como tarea del especialista en materiales. Divide el campo en métodos derivativos (explícitos) y no derivativos (implícitos) y presenta las herramientas disponibles de cada lado.",
+      "sections": [
+        {"num": "1.1", "title": "Introduction", "page": 1, "summary": "Arranca con una anécdota de aula de 2011: un ingeniero de una multinacional explica a estudiantes que las decisiones de material se toman en reuniones donde conviven áreas distintas de la empresa."},
+        {"num": "1.2", "title": "Scope of Material Selection", "page": 5, "summary": "Define la selección como estrategia y no como método: planes y acciones con impacto de largo plazo en el éxito del producto. La estrategia tiene tres tareas consecutivas, empezando por traducir necesidades del cliente en requisitos técnicos y no técnicos."},
+        {"num": "1.3", "title": "Material Selection Methodologies: An Overview", "page": 8, "summary": "Encuadra el problema como optimización multiobjetivo. Enuncia tres condiciones de frontera: las propiedades de los materiales están en conflicto, más allá de cierto punto mejorar una empeora otra, y el equilibrio se alcanza resolviendo compromisos y descartando lo que viola restricciones.", "items": ["metodo-explicito", "metodo-implicito"]},
+        {"num": "1.4", "title": "The \"Free-Search\" Approach by Ashby", "page": 15, "summary": "Presenta el método explícito más generalizado y eficiente. Identifica cuatro elementos: función del componente, restricciones, objetivos y variables libres. Despeja la función objetivo en términos de las variables libres del material para obtener un índice de ranking.", "items": ["funcion-objetivo", "indice-ashby", "factor-sustitucion"]},
+        {"num": "1.5", "title": "The Expert Survey Strategy, an Implicit Method", "page": 21, "summary": "Método basado en captura de conocimiento experto mediante cuestionarios. Es implícito porque no establece relaciones generales cuantificadas entre propiedades y desempeño. Depende de tener acceso a expertos competentes, que además tienden a no coincidir.", "items": ["matriz-puntuacion"]},
+        {"num": "1.6", "title": "Revolutionary Design and Material Design by Analogy", "page": 24, "summary": "La analogía como telescopio mental: comparar dos elementos sin conexión aparente para derivar una idea nueva. El ejemplo es Gaudí, que tradujo formas naturales en columnas arborescentes para la Sagrada Familia.", "items": ["diseno-analogia"]},
+        {"num": "1.7", "title": "Databases and Expert Systems Software", "page": 27, "summary": "Software de selección asistida por computador: algoritmos de cribado sobre bases de datos con enlaces a procesos de manufactura y fabricantes. Los algoritmos genéticos, de tipo caja negra, ofrecen alternativas que una búsqueda humana no alcanzaría.", "items": ["algoritmos-geneticos"]},
+        {"num": "1.8", "title": "New Computer-Aided Approaches for Optimal Geometry in Brief", "page": 29, "summary": "Sección invitada de Mauro Linari. La simulación sustituye ensayos costosos: elegir un material cambia rigidez y límites de resistencia, y la optimización busca diseños que cumplan restricciones. Si no hay solución, se modifica geometría o se cambia de material."}
+      ]
+    },
+    {
+      "num": "2",
+      "title": "Multi-Objective Optimization in Engineering Design",
+      "block": "optimizacion",
+      "page": 33,
+      "summary": "Desarrolla la optimización con objetivos en conflicto. Del lado explícito llega hasta las curvas de penalización y trade-off; del lado implícito introduce la matriz QFD. Cierra comparando ambos y mostrando por qué ninguno basta solo.",
+      "sections": [
+        {"num": "2.1", "title": "Single-Objective and Multiple Constraint Optimization", "page": 33, "summary": "Retoma el problema de diseño limitado por resistencia a masa mínima: un objetivo, varias restricciones. Es el caso que el método explícito resuelve bien."},
+        {"num": "2.2", "title": "Decision-Making with Multiple Conflicting Objectives", "page": 36, "summary": "Maximizar desempeño no garantiza éxito comercial. Cuatro objetivos habituales entran en conflicto entre sí: reducir peso, aumentar resistencia, reducir volumen y reducir huella de carbono. Aligerar baja la resistencia, lo que obliga a añadir sección, lo que choca con reducir volumen."},
+        {"num": "2.3", "title": "Origin and Scope in Brief", "page": 37, "summary": "Introduce el espacio de decisión y la noción económica de utilidad. Vilfredo Pareto fue el primero en estudiar matemáticamente la agregación de criterios en conflicto en un índice compuesto. El ejemplo didáctico son bananos y kiwis con presupuesto limitado.", "items": ["utilidad-pareto", "curvas-indiferencia"]},
+        {"num": "2.4", "title": "The Penalty and Trade-Off Curves", "page": 43, "summary": "Método gráfico para dos objetivos en conflicto. La función de penalización agrega los objetivos en una sola moneda mediante constantes de intercambio. La solución óptima es el punto de tangencia entre la línea de trade-off y la familia de curvas de penalización.", "items": ["funcion-penalizacion", "constante-intercambio", "linea-trade-off"]},
+        {"num": "2.5", "title": "The Implicit Approach Using the QFD Matrix", "page": 50, "summary": "QFD nació a finales de los sesenta en el astillero Kobe de Mitsubishi, con Yoji Akao y Shigeru Mizuno. Traduce la voz del cliente en requisitos técnicos mediante una matriz, llamada casa de la calidad por su forma. Su regla básica: no hablar en nombre del público.", "items": ["qfd", "total-weighted-score"]},
+        {"num": "2.6", "title": "Which Method — Explicit or Implicit — Is to be Preferred?", "page": 66, "summary": "Los métodos cuantificadores son precisos y verificables, pero en la práctica manejan dos objetivos en conflicto con gráficos. Los no cuantificadores no tienen límite de número de criterios: el caso del sillín maneja 12 requisitos y 16 características de ingeniería. La conclusión apunta a combinarlos."}
+      ]
+    },
+    {
+      "num": "3",
+      "title": "The Total Explicit–Implicit Approach: QFD4Mat",
+      "block": "qfd4mat",
+      "page": 69,
+      "summary": "Construye la herramienta híbrida. Organiza los atributos clave del material, incorpora análisis de causa raíz de falla, y embebe los índices de desempeño de Ashby dentro de la matriz QFD mediante un Índice Global de Material.",
+      "sections": [
+        {"num": "3.1", "title": "Organizing the Material Key Attributes", "page": 70, "summary": "Primero hay que definir quién es el cliente: suele ser una cadena, no una persona. Para un sillín de bicicleta son el fabricante, las tiendas, los vendedores de posventa en línea y el ciclista. Retoma las clases de propiedades de material de Ashby: económica, física general, mecánica, térmica, eléctrica, ambiental y de producción.", "items": ["atributos-clave"]},
+        {"num": "3.2", "title": "Why Does not the CEO Understand Me?", "page": 74, "summary": "El problema de traducción entre el especialista en materiales y la dirección. Un material más caro puede justificarse si reduce no conformidades futuras, pero ese argumento necesita expresarse en el lenguaje del negocio."},
+        {"num": "3.3", "title": "The Use of RCFA in Material Selection", "page": 79, "summary": "El poka-yoke japonés de los años sesenta y el FMEA de ingeniería buscan detectar fallas en etapa temprana de diseño. Lo que el ingeniero llama FMEA, el especialista en materiales lo llama Root Cause Failure Analysis. Aplicarlo permite valorar un material más caro por las no conformidades que evita.", "items": ["rcfa"]},
+        {"num": "3.4", "title": "Embedding the Material Performance Indexes", "page": 89, "summary": "Procedimiento de seis pasos para meter varios índices de desempeño en un solo parámetro. Primero se invierte cada indicador de tendencia positiva, luego se convierte a escala 0–5, y después se asignan factores de peso.", "items": ["conversion-05"]},
+        {"num": "3.5", "title": "The Global Index in QFD4Mat: Going Behind the Scenes", "page": 91, "summary": "Demostración de por qué funciona. Se convierten todos los índices a tendencia negativa, de modo que menor valor signifique mayor desempeño. Graficados I1' contra I2', la mejor solución es el punto que queda dentro de un área rectangular que se encoge hacia el origen.", "items": ["indice-global"]},
+        {"num": "3.6", "title": "Construct the Graphic Tool: Completing the QFD4Mat", "page": 95, "summary": "Caso del cigüeñal. Combina diseño limitado por rigidez (minimizar ρ/G^1/2 en torsión y ρ/E^1/2 en flexión) con diseño limitado por resistencia (minimizar ρ/σf^2/3). Luego se desglosan los costos de cuna a puerta en categorías primaria, secundaria y terciaria, y se completa la categoría de receptividad.", "items": ["qfd4mat"]}
+      ]
+    },
+    {
+      "num": "4",
+      "title": "The Use of QFD4Mat and Graphic Tools in Product Development",
+      "block": "aplicacion",
+      "page": 99,
+      "summary": "Lleva la herramienta al proceso de desarrollo de producto y presenta dos formas de visualizar su resultado: la curva de valor, tomada de la literatura de estrategia, y el mapa de burbujas PCR, aporte original del autor.",
+      "sections": [
+        {"num": "4.1", "title": "Introduction", "page": 99, "summary": "Plantea la pregunta que recorre la literatura de desarrollo de producto: si la innovación debe partir de la demanda del mercado o de ofrecer soluciones tecnológicas nuevas."},
+        {"num": "4.2", "title": "The New Product Design (NPD) Process in Brief", "page": 100, "summary": "Resume las etapas del proceso de diseño de producto nuevo, para ubicar en cuál de ellas interviene la decisión de material.", "items": ["npd"]},
+        {"num": "4.3", "title": "How to Generate an Efficient Design Proposal", "page": 105, "summary": "Parte de una analogía con la pintura de Paolo Troilo, hecha solo con dos colores y los dedos: condensar mucha información en una sola imagen. De ahí deriva la necesidad de visualizar el resultado del QFD4Mat, y toma la curva de valor de Kim y Mauborgne.", "items": ["curva-valor"]},
+        {"num": "4.4", "title": "Positioning on Market: PCR Bubbles", "page": 109, "summary": "La curva de valor tiene un límite: construida desde las características técnicas, incorpora las brechas 1 y 2 del modelo de gaps, es decir los desalineamientos entre la voz del cliente y la experiencia final del usuario. El mapa de burbujas busca superarlo.", "items": ["categorias-pcr"]},
+        {"num": "4.5", "title": "The PCR Bubble Map: Origin in Brief", "page": 110, "summary": "El carácter del producto se divide en contexto, materiales y procesos, usabilidad y personalidad. Esas categorías se reagrupan en tres ejes: Performance, Cost y Receptiveness. Detrás hay seis dimensiones de innovación: tecnológica, de mercado, económica, ambiental, social y de negocio.", "items": ["mapa-burbujas"]},
+        {"num": "4.6", "title": "A Case Study: QFD4Mat Results by Bubbles Visualization", "page": 113, "summary": "Construye el mapa de burbujas con los datos del cigüeñal del capítulo 3. Las burbujas de oferta ubicadas fuera de la burbuja de demanda revelan desajuste del proceso: o cambios competitivos, o precio más alto con exceso de prestaciones que nadie pidió."}
+      ]
+    }
+  ],
+  "items": {
+    "metodo-explicito": {"title": "Método explícito (derivativo)", "summary": "Parte de traducir requisitos en una función objetivo y la expresa en términos de variables del material y parámetros de diseño, para rankear candidatos."},
+    "metodo-implicito": {"title": "Método implícito (no derivativo)", "summary": "Correlaciona lo que se requiere con lo que hay que poner en el producto, sin relaciones matemáticas generales entre propiedades y desempeño."},
+    "funcion-objetivo": {"title": "Función objetivo", "ref": "Ec. 1.7", "formula": "m = ρ·A·L", "summary": "Ecuación que expresa la meta del diseño. Se reescribe sustituyendo las restricciones para que quede solo en función de las variables libres del material."},
+    "indice-ashby": {"title": "Índice de desempeño de material", "formula": "I₁ = σf^½/ρ · I₂ = E^⅓/ρ", "summary": "Agrupación de propiedades que permite rankear materiales para una combinación dada de función, restricción y objetivo. Es el resultado de despejar la función objetivo."},
+    "factor-sustitucion": {"title": "Factor de sustitución", "formula": "0,44 Mg · 0,49 Al · 1,00 acero", "summary": "Kilogramos de material alternativo por kilogramo del material base para la misma función. Traduce el índice en ahorro de masa concreto."},
+    "matriz-puntuacion": {"title": "Matriz de puntuación ponderada", "formula": "escala 1–10 · pesos sobre 10 o 100", "summary": "Modelo de scoring donde cada candidato recibe una nota por criterio y los criterios llevan peso relativo. La escala es arbitraria: más gradaciones dan más sensibilidad."},
+    "diseno-analogia": {"title": "Diseño por analogía", "summary": "Comparar dos elementos sin relación aparente, uno del problema y otro de otro dominio, para derivar una idea nueva."},
+    "algoritmos-geneticos": {"title": "Algoritmos genéticos", "summary": "Búsqueda estocástica inspirada en la evolución natural, con modelos de John Henry Holland de los años setenta. Ofrecen muchas alternativas en lugar de una sola solución."},
+    "utilidad-pareto": {"title": "Utilidad y frontera de Pareto", "summary": "Si A se prefiere a B, la utilidad de A es mayor. Pareto fue el primero en estudiar matemáticamente cómo agregar criterios en conflicto en un índice compuesto."},
+    "curvas-indiferencia": {"title": "Curvas de indiferencia", "summary": "Curvas que unen combinaciones de dos bienes con la misma utilidad. Trasladadas a materiales, unen combinaciones de masa y costo que dejan igual al decisor."},
+    "funcion-penalizacion": {"title": "Función de penalización", "ref": "Ec. 2.13", "formula": "Z = α₁·m + α₂·V + α₃·E + C", "summary": "Agrega varios objetivos en una sola moneda. Convierte masa, volumen e impacto ambiental a unidades monetarias y los suma al costo."},
+    "constante-intercambio": {"title": "Constante de intercambio α", "formula": "$/kg · $/cm³ · $/kgCO₂eq", "summary": "Mide cuánto sube la penalización por incremento unitario de una métrica. Si α de masa es −2 $/kg, cada kilogramo ahorrado encarece el componente en 2 dólares. El valor asignado decide el resultado de la selección."},
+    "linea-trade-off": {"title": "Línea de trade-off", "summary": "Frontera de las soluciones no dominadas. El óptimo es su punto de tangencia con la familia de curvas de penalización; cambiar la pendiente cambia el material elegido."},
+    "qfd": {"title": "Quality Function Deployment", "summary": "Matriz que cruza demandas del cliente con los medios técnicos para satisfacerlas. Llamada casa de la calidad por su forma, nació en el astillero Kobe de Mitsubishi a finales de los sesenta."},
+    "total-weighted-score": {"title": "Total Weighted Score", "summary": "Número único que resulta de reensamblar la matriz QFD. Permite comparar soluciones sin límite en el número de criterios considerados."},
+    "atributos-clave": {"title": "Atributos clave del material", "summary": "Requisitos del producto recogidos de toda la cadena de clientes, organizados según las clases de propiedades de Ashby: económica, física, mecánica, térmica, eléctrica, ambiental y de producción."},
+    "rcfa": {"title": "Root Cause Failure Analysis", "summary": "El FMEA aplicado a materiales: descompone el sistema en funciones, analiza modos de falla y sus causas, y estima impactos para justificar medidas preventivas."},
+    "conversion-05": {"title": "Conversión a escala 0–5", "ref": "Ec. 2.14", "formula": "Convertido = (valor / promedio) × 3", "summary": "Paso que vuelve comparables índices de unidades distintas. Antes hay que invertir los indicadores de tendencia positiva para que todos apunten en el mismo sentido."},
+    "indice-global": {"title": "Índice Global de Material", "summary": "Un solo parámetro que agrupa varios índices de desempeño ya convertidos y ponderados. Graficados en ejes, el óptimo es el punto que resiste el encogimiento de un área rectangular hacia el origen."},
+    "qfd4mat": {"title": "QFD4Mat", "summary": "Matriz QFD personalizada para selección de material, con el Índice Global embebido como característica técnica. Cruza requisitos de producto con factores clave en tres categorías: desempeño, costo y receptividad."},
+    "npd": {"title": "Proceso NPD", "summary": "Etapas del desarrollo de producto nuevo, desde generación de idea hasta entrega, que sitúan en qué momento la decisión de material todavía es reversible."},
+    "curva-valor": {"title": "Curva de valor", "summary": "Visualización tomada de Kim y Mauborgne. Compara el nivel de cada característica clave entre competidores. Su límite: arrastra las brechas entre la voz del cliente y la experiencia real del usuario."},
+    "categorias-pcr": {"title": "Categorías P, C, R", "summary": "Performance (lo técnico y funcional), Cost (lo económico y de negocio) y Receptiveness (la psicología del producto: usabilidad, emociones, imagen, percepción de equidad)."},
+    "mapa-burbujas": {"title": "Mapa de burbujas PCR", "summary": "Herramienta original del autor. Enfrenta la burbuja de demanda con las de oferta en los tres ejes PCR. Una burbuja de oferta fuera de la de demanda revela precio más alto con prestaciones que nadie pidió."}
+  },
+  "resources": [
+    {"id": "WEB", "title": "Plataforma qfd4mat.com: matriz base descargable, listas de índices de material, tablas de costos y casos de estudio de posgrado", "usedBy": ["3.4", "3.6", "4.6"]},
+    {"id": "REF", "title": "Referencias (p. 121): Ashby, Farag, Dieter, Charles, Lewis, Porter, Kim y Mauborgne", "page": 121, "usedBy": ["1.2", "1.3", "3.1", "4.3"]},
+    {"id": "POST", "title": "Postface (p. 119)", "page": 119, "usedBy": ["4.6"]}
+  ],
+  "requires": {
+    "chapters": {
+      "2": ["1"],
+      "3": ["1", "2"],
+      "4": ["3"]
+    },
+    "sections": {
+      "1.2": ["1.1"],
+      "1.3": ["1.2"],
+      "1.4": ["1.3"],
+      "1.5": ["1.3"],
+      "1.6": ["1.3"],
+      "1.7": ["1.4", "1.5"],
+      "1.8": ["1.4"],
+      "2.1": ["1.4"],
+      "2.2": ["2.1"],
+      "2.3": ["2.2"],
+      "2.4": ["2.3"],
+      "2.5": ["1.5"],
+      "2.6": ["2.4", "2.5"],
+      "3.1": ["2.5"],
+      "3.2": ["3.1"],
+      "3.3": ["3.2"],
+      "3.4": ["1.4", "2.6"],
+      "3.5": ["3.4"],
+      "3.6": ["3.1", "3.3", "3.5"],
+      "4.2": ["4.1"],
+      "4.3": ["3.6", "4.2"],
+      "4.4": ["4.3"],
+      "4.5": ["4.4"],
+      "4.6": ["4.5", "3.6"]
+    },
+    "items": {
+      "funcion-objetivo": ["metodo-explicito"],
+      "indice-ashby": ["funcion-objetivo"],
+      "factor-sustitucion": ["indice-ashby"],
+      "matriz-puntuacion": ["metodo-implicito"],
+      "qfd": ["metodo-implicito"],
+      "curvas-indiferencia": ["utilidad-pareto"],
+      "funcion-penalizacion": ["utilidad-pareto", "indice-ashby"],
+      "constante-intercambio": ["funcion-penalizacion"],
+      "linea-trade-off": ["funcion-penalizacion", "curvas-indiferencia"],
+      "total-weighted-score": ["qfd", "matriz-puntuacion"],
+      "atributos-clave": ["qfd"],
+      "rcfa": ["atributos-clave"],
+      "indice-global": ["indice-ashby", "conversion-05"],
+      "qfd4mat": ["qfd", "indice-global", "rcfa", "atributos-clave"],
+      "curva-valor": ["qfd4mat"],
+      "categorias-pcr": ["atributos-clave"],
+      "mapa-burbujas": ["qfd4mat", "categorias-pcr", "curva-valor"]
+    }
+  }
+}
