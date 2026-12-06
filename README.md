@@ -218,6 +218,8 @@ El trazado más útil es el del concepto QFD4Mat: lleva hacia atrás hasta los m
 
 Los resúmenes están redactados con palabras propias. Los números de ecuación (1.7, 2.13, 2.14) se verificaron en el texto; donde no fue posible confirmarlos, se omitieron. La red de prerrequisitos es una interpretación de la estructura del libro.
 
+La carpeta incluye además `grafo_derrico_qfd4mat.graphml` y los CSV de nodos y aristas (57 nodos, 119 aristas) para abrir el mismo grafo en Gephi, Cytoscape o networkx. Se regeneran desde el JSON con [`grafos/exportar_csv_graphml.py`](grafos/exportar_csv_graphml.py). Detalle en [`grafos/derrico-qfd4mat/README.md`](grafos/derrico-qfd4mat/README.md).
+
 ## Aplicación Python de Graphify
 
 [`apps/graphify-py/`](apps/graphify-py/) instala la distribución oficial `graphifyy==0.9.91` con soporte para PDF y Office, y expone el comando `bookskills-graphify`. Incluye instrucciones para generar un grafo de código local y consultarlo. El código del proyecto original permanece en su distribución oficial bajo licencia Apache 2.0.
