@@ -214,6 +214,8 @@ Los resúmenes están redactados con palabras propias. El epub no tiene páginas
 
 El paper define con teoría de nudos qué estructura es tejible: una tela es tejible si introducirle una fila de defectos topológicos la convierte en un enlace trivial mientras que sin defectos no lo es. De ahí salen dos criterios que separan punto de crochet según la dirección en que se propaga el defecto, el conjunto de propagación como heurística práctica (el jersey es `{(1,0)}`; el crochet, `{(0,-1)}`), el amimono como textil marginalmente restringido (ν = −Ñ/N → 0) y la carrera de la malla como fractura topológica reversible. El último resultado es de diseño: dos telas igualmente tejibles, una que encoge el daño al propagarlo y otra que se destruye con un solo defecto.
 
+La carpeta incluye además `grafo_amimono_topologia.graphml` y los CSV de nodos y aristas (64 nodos, 130 aristas) para abrir el mismo grafo en Gephi, Cytoscape o networkx. Se regeneran desde el JSON con [`grafos/exportar_csv_graphml.py`](grafos/exportar_csv_graphml.py). Detalle en [`grafos/amimono-topologia/README.md`](grafos/amimono-topologia/README.md).
+
 Los resúmenes están redactados con palabras propias y no reproducen figuras ni ecuaciones del paper. Las páginas son las impresas del PDF. El paper no numera sus apartados: la numeración (`I.1`, `VIII.3`) es propia del grafo, igual que la red de prerrequisitos, que es una interpretación de la lógica interna del argumento.
 
 ## Aplicación Python de Graphify
