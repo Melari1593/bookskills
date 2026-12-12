@@ -206,7 +206,7 @@ Revisión del 2026-11-11 en [`evidencia/bebidas.md`](evidencia/bebidas.md): 15 b
 
 ### 18. Recetas en clave molecular
 
-[`molecular.md`](molecular.md) adapta 17 recetas del libro y 1 de fuera del libro (moringa, receta 18) para comer o beber con técnicas de la skill `gastronomia-molecular` (esferificación, agar, gelana, gelatina, xantana, lecitina, sifón y polvo de grasa). Excluye 19 recetas con su motivo. Reglas:
+[`molecular.md`](molecular.md) adapta 17 recetas del libro y 2 de fuera del libro (moringa, receta 18; lulo, receta 19) para comer o beber con técnicas de la skill `gastronomia-molecular` (esferificación, agar, gelana, gelatina, xantana, lecitina, sifón y polvo de grasa). Excluye 19 recetas con su motivo. Reglas:
 
 - **Una porción molecular = una dosis de la receta original.** Haz el gel, las perlas o el postre con una taza de té (250 g) o con la dosis del jarabe o del oximiel. No multipliques porciones.
 - **Conserva el veredicto y las alertas** de la receta original. La técnica cambia la textura, no la indicación.
@@ -280,6 +280,17 @@ Revisión del 2026-11-28 en [`evidencia/chocolate.md`](evidencia/chocolate.md). 
 - **Cafeína y teobromina:** 10 g de cacao aportan unos 21 mg de cafeína y 190 mg de teobromina (cálculo). Cuéntalo en el embarazo y en niños.
 - **Metales:** pide el análisis de cadmio y plomo del lote.
 - **Recetas tipo:** ver [`cheatsheet.md`](cheatsheet.md).
+
+### 24. Lulo (el libro no lo trata)
+
+Revisión de evidencia del 2026-12-07 en [`evidencia/lulo.md`](evidencia/lulo.md). Versión molecular (lulada fría suspendida con xantana) en [`molecular.md`](molecular.md), receta 19. Reglas:
+
+- **Es un alimento.** No hay ensayos en humanos con lulo para ningún uso.
+- **Hipertensión:** el uso casero solo tiene inhibición de la ECA in silico e in vitro. No lo presentes como tratamiento ni como reemplazo de un antihipertensivo.
+- **Sin datos de seguridad:** no hay reportes de toxicidad, alergia ni interacciones en PubMed. Dilo así: sin datos, no "seguro".
+- **Técnica:** machaca la pulpa y no licúes las semillas (el amargor sube al procesar y las semillas concentran los compuestos amargos). Prepáralo en frío y sírvelo al momento (el calor daña el aroma). Por el ácido, usa xantana 0,2 % o esferificación inversa; no alginato directo ni gelatina.
+- **Vitamina C modesta:** unos 12,5 mg por 100 g de pulpa. No lo presentes como fuente principal.
+- **Azúcar:** poco. Con solo stevia, una bebida de lulo tuvo la menor aceptación.
 
 ---
 
@@ -370,7 +381,7 @@ Estas alertas complementan o corrigen el libro. Se verificaron el 2026-11-03 con
 
 Archivos de apoyo:
 - [`cheatsheet.md`](cheatsheet.md): las 53 recetas de los capítulos 2 a 6, con forma, hierbas clave, edad mínima, alertas y veredicto de evidencia. Al final tiene las recetas tipo de las revisiones fuera del libro: diarrea, moringa, fatiga, limonaria y 15 bebidas con evidencia clínica.
-- [`molecular.md`](molecular.md): 17 recetas del libro y 1 de fuera del libro (moringa) adaptadas con gastronomía molecular (técnica, gramos, proceso, química, fallas y seguridad) y 19 recetas excluidas con su motivo.
+- [`molecular.md`](molecular.md): 17 recetas del libro y 2 de fuera del libro (moringa y lulo) adaptadas con gastronomía molecular (técnica, gramos, proceso, química, fallas y seguridad) y 19 recetas excluidas con su motivo.
 - [`evidencia/recetas.md`](evidencia/recetas.md): verificación de las 53 recetas por capítulo, con veredicto, seguridad nueva, referencias y log de búsqueda.
 - [`glossary.md`](glossary.md): términos del libro en inglés y en español, con nombre científico.
 - [`patterns.md`](patterns.md): patrones reutilizables y antipatrones.

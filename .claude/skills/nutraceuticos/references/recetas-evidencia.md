@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 2026-12-03
+Documento de recetas y evidencia · actualizado 2026-12-07
 
 ## Resumen
 
-Veintinueve preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Treinta y una preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,8 @@ Veintinueve preparaciones llevan un nutracéutico en una porción medida. La té
 | Cardamomo (dosis de ensayo) | Terpenos volátiles que se pierden con el calor y en el polvo guardado; 3 g de sabor fuerte; cáscara que se asienta | Lassi frío de yogur entero con vaina recién molida y xantana 0,2 %, en dos porciones pesadas | 1,5 g de cardamomo verde por porción; 2 porciones = 3 g/día | Baja a moderada: triglicéridos −14 a −21 mg/dL; HbA1c y HOMA-IR con evidencia baja; presión sin cambio relevante |
 | Achiote (bixina y tocotrienoles) | Bixina liposoluble que se degrada con calor, luz, oxígeno y pH alcalino; la dosis de ensayo solo existe en extractos | Aceite tibio a 60 °C (no freír la semilla) y vinagreta fría con limón y xantana 0,25 % | 20 g de vinagreta = 10 g de aceite de achiote; bixina ≤ 4,6 mg (techo teórico) | Baja: el extracto (300–600 mg/día de tocotrienol) bajó marcadores de resorción ósea; como alimento, sin cambios en lípidos |
 | Guar (PHGG y goma guar) | La goma viscosa forma grumos y un bolo que obstruye si se toma seca; la PHGG produce gases | Nivel A: PHGG disuelta en bebida. Nivel B: goma guar hidratada en el vórtice de la licuadora dentro de una crema tibia, como primer plato | A: 6 g de PHGG/día. B: 5 g de goma guar por comida, máximo 15 g/día | Moderada: goma guar baja colesterol total (−19 a −20 mg/dL) y LDL (−16 a −17 mg/dL); HbA1c −0,47 %; peso sin efecto. Baja: PHGG mejora la distensión en SII |
+| Caqui (Diospyros kaki) | Carotenoides retenidos por la pectina; taninos solubles: astringencia y bezoar | Crema fría de pulpa madura con leche entera y xantana 0,25 % | 50 g de pulpa por porción de 100 g | Baja: fibra de caqui joven (5 g 3 veces al día) bajó colesterol total y LDL; extracto de hoja con heterogeneidad alta; sin ensayos con la fruta madura |
+| Café y té (yuanyang negro) | Cafeína variable según el método; cafestol del café sin filtrar; la leche anula el efecto vascular del té; temperatura muy alta | Café filtrado y té negro sin leche, a 60 °C o menos o frío, con aire de té con lecitina 0,6 % | Unos 70 mg de cafeína por porción de 200 g (estimación con valores de EFSA) | Café: asociaciones observacionales favorables con 3–4 tazas/día; daño en el embarazo. Té negro: LDL −0,43 mmol/L y PAS −1,85 mmHg (Cochrane) |
 
 **Reglas de uso en consulta**
 
@@ -1852,7 +1854,125 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - **Lactantes y niños pequeños:** la EFSA (2024) consideró insuficientes los datos de la goma guar en alimentos para lactantes (`gastronomia-molecular/hidrocoloides.md`). No apliques estas dosis en menores de 1 año.
 - **Tolerancia:** dolor abdominal, gases, diarrea y cólicos fueron los efectos adversos más frecuentes con la goma guar ([Pittler 2001](<https://doi.org/10.1016/s0002-9343(01)00702-1>)).
 
-## 30. Seguridad para todas las preparaciones
+## 30. Caqui (*Diospyros kaki*): crema fría con leche entera
+
+**Objetivo.** Una crema fría, lisa y sin astringencia, con la pulpa madura y leche entera. La grasa de la leche saca los carotenoides de la pulpa, que la pectina retiene. La xantana mantiene la crema homogénea.
+
+**Problema del compuesto.** El caqui aporta carotenoides, sobre todo β-criptoxantina, y fibra con pectina. Cruda y sola, la pulpa libera muy pocos carotenoides en la digestión: la pectina frena la formación de micelas. El fruto también tiene taninos solubles (proantocianidinas). Dan astringencia y, en exceso, forman bezoares.
+
+**Ingredientes** (4 porciones de 100 g)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Pulpa de caqui maduro, sin piel, sin cáliz y sin semillas | 200 | 50 |
+| Leche entera pasteurizada (3–3,6 % de grasa), fría | 199 | 49,75 |
+| Goma xantana | 1,0 | 0,25 |
+
+Cada porción lleva 50 g de pulpa, menos de medio fruto mediano *(interpretación)*.
+
+**Proceso**
+
+1. Elige el fruto. Si es de tipo no astringente (tipo Fuyu), úsalo firme-maduro. Si es astringente (tipo Hachiya o Rojo Brillante sin tratar), espera a que esté blando como gelatina.
+2. Prueba un trozo pequeño. Si deja la boca seca o áspera, no lo uses: tiene taninos solubles.
+3. Pela, quita el cáliz y las semillas. Pesa 200 g de pulpa.
+4. Pon la leche fría en la licuadora y enciéndela a velocidad media hasta formar un vórtice.
+5. Espolvorea la xantana en el vórtice durante 10 s. Licua 30 s más.
+6. Añade la pulpa. Licua 60 s a velocidad máxima.
+7. Reparte en 4 porciones de 100 g. Sirve fría, con una comida.
+8. Guarda tapada en nevera y consume el mismo día *(interpretación: vida útil no buscada)*.
+
+**Por qué funciona.** Los carotenoides son liposolubles y necesitan grasa para pasar a las micelas. En un postre lácteo con caqui, la leche entera dio más de 21 % más bioaccesibilidad de carotenoides que la leche descremada; con fruto entero y leche entera, los carotenoides provitamina A llegaron a 38 % ([García-Cayuela 2018](https://doi.org/10.1002/jsfa.8827)). En la pulpa sin procesar solo quedaron trazas al final de la digestión, por la pectina; el procesado subió la bioaccesibilidad a 54 % con alta presión y a 25 % con calor ([Cano 2019](https://doi.org/10.1016/j.foodres.2019.05.017)). La licuadora rompe las células, pero no equivale a la alta presión *(interpretación)*. La xantana tolera el ácido y no necesita calor; el agar no sirve aquí, porque los taninos lo inhiben (ver `hidrocoloides.md`).
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Boca seca o áspera | Taninos solubles: fruto astringente sin madurar | Descarta el lote. Espera a que el fruto esté blando o usa uno no astringente |
+| Grumos o leche cortada | Los taninos solubles precipitan la proteína de la leche *(interpretación del mecanismo de astringencia)* | Misma corrección: fruto más maduro |
+| Se separa en capas | Xantana mal dispersa | Licua otra vez en vórtice 30 s |
+| Muy espesa | Pectina de la pulpa | Añade 20 g de leche y licua 10 s |
+| Se oscurece | Oxidación al aire | Sirve al momento |
+
+**Contenido de β-criptoxantina: variable.** El caqui es una de las frutas que más aportan β-criptoxantina en la dieta española ([Estévez-Santiago 2016](https://doi.org/10.1039/c5fo01242b)). No confirmé el contenido por gramo del caqui que se vende en Colombia.
+
+**Evidencia clínica** (según PubMed, 07-12-2026)
+
+- **Baja, con un producto distinto de la fruta:** en 40 adultos con colesterol de 180–259 mg/dL, barras con 3 o 5 g de fibra rica en taninos de caqui **joven**, 3 veces al día por 12 semanas, bajaron el colesterol total; la dosis de 5 g bajó también el LDL ([Gato 2013](https://doi.org/10.1159/000343787)). Es un concentrado de fruto verde, no la pulpa madura de esta receta.
+- **Baja, con hoja y no con fruta:** un metaanálisis de 16 ensayos (1572 pacientes) con extracto de hoja de caqui, casi siempre combinado con otros tratamientos, mejoró el perfil lipídico. Hubo heterogeneidad alta y fallas de método ([Dong 2025](https://doi.org/10.3389/fphar.2025.1572678)).
+- **Preclínica:** un extracto de carotenoides de caqui rico en β-criptoxantina mejoró la glucosa y el hígado graso en ratones ([Moreno-Chamba 2026](https://doi.org/10.1002/jsfa.70276)). Las proantocianidinas de caqui alargaron la vida de ratones de envejecimiento acelerado ([Yokozawa 2009](https://doi.org/10.1089/jmf.2009.0113)).
+- Uso indicado por la evidencia: fruta como fuente de fibra y carotenoides. No la presentes como tratamiento del colesterol ni de la glucosa.
+
+**Seguridad**
+
+- **Diospirobezoar.** Los taninos del caqui forman bezoares duros que obstruyen el estómago o el intestino. Los factores de riesgo son cirugía gástrica (incluida la manga gástrica), diabetes y edad avanzada. Un hombre de 93 años sin otros factores necesitó cirugía tras comer 2 caquis al día; la masa era más de 98 % tanino ([Habuka 2025](https://doi.org/10.7759/cureus.87850); [Powell 2022](https://doi.org/10.7759/cureus.27561)). La Coca-Cola disolvió al primer intento solo 23 % de los diospirobezoares, frente a 60,6 % de otros fitobezoares ([Ladas 2013](https://doi.org/10.1111/apt.12141)).
+- No indiques esta crema tras gastrectomía, bypass o manga gástrica, ni con gastroparesia *(interpretación a partir de los factores de riesgo)*. En mayores, una porción al día y nunca fruto astringente.
+- **Alergia.** Hay anafilaxia por caqui en adultos y en un niño ([Prandini 1999](https://doi.org/10.1034/j.1398-9995.1999.00273.x); Rodríguez-Jiménez 2015, PMID 25997312). En adultos con alergia al plátano, 58,8 % reaccionó también al caqui ([Julanon 2023](https://doi.org/10.3390/foods12132456)). Pregunta por alergia al plátano, al kiwi y al aguacate.
+- Alergia a la leche: no hay variante probada. Una bebida vegetal con grasa añadida no tiene estudio de bioaccesibilidad con caqui.
+- Embarazo, lactancia e interacciones: no buscados.
+
+## 31. Café y té: yuanyang negro con aire de té
+
+**Objetivo.** Una bebida de café filtrado y té negro, sin leche, servida tibia (60 °C o menos) o fría, con un aire de té encima. La porción tiene una cantidad estimada de cafeína y conserva lo que dice la evidencia: filtro de papel, sin leche y sin temperatura muy alta. El yuanyang de Hong Kong mezcla café y té con leche; esta versión quita la leche *(interpretación del plato tradicional)*.
+
+**Problema del compuesto.**
+- **Cafeína:** la dosis varía con el método. El cold brew de molienda gruesa dio bastante más cafeína que el café caliente con el mismo grano ([Fuller 2017](https://doi.org/10.1038/s41598-017-18247-4)). Por eso la receta usa café filtrado en caliente, con un valor de referencia de EFSA.
+- **Diterpenos:** el cafestol del café sin filtrar sube el LDL ([Urgert 1997](https://doi.org/10.1093/ajcn/65.2.519)). El filtro de papel lo retiene *(interpretación: la retención no se cuantificó en esta búsqueda)*.
+- **Leche:** con leche, el té negro perdió su efecto sobre la función vascular ([Ahmad 2018](https://doi.org/10.1039/c8fo01019f)).
+- **Temperatura:** beber muy caliente (más de 65 °C) se asocia a cáncer de esófago ([Islami 2009](https://doi.org/10.1002/ijc.24445); [Okaru 2018](https://doi.org/10.1186/s12885-018-4060-z)).
+- **Aroma:** los odorantes más volátiles del té se pierden en la mezcla. El aire los pone en la superficie, cerca de la nariz *(interpretación)*.
+
+**Ingredientes** (2 porciones de 200 g más el aire)
+
+| Ingrediente | g | Nota |
+| --- | --- | --- |
+| Café arábica molido medio | 12 | Filtro de papel |
+| Agua para el café, recién hervida | 220 | Rinde unos 200 g de café |
+| Té negro en hoja o bolsita | 2,4 | 2 g por 250 g de agua, como en la receta de té negro |
+| Agua para el té, recién hervida | 300 | 200 g para la mezcla y 100 g para el aire |
+| Lecitina de soja (para el aire) | 0,6 | 0,6 % de 100 g de té |
+| Cáscara de naranja (opcional) | 1 tira | Sin la parte blanca |
+
+**Cafeína estimada por porción: unos 70 mg.** Cálculo con los valores típicos de EFSA: café filtrado, 90 mg por 200 mL (45 mg por 100 mL); té, 50 mg por 220 mL (unos 23 mg por 100 mL). Cada porción lleva 100 g de café y 100 g de té ([EFSA 2015](https://doi.org/10.2903/j.efsa.2015.4102)). La cifra real depende del grano, la molienda y el tiempo: no está medida.
+
+**Proceso**
+
+1. Prepara el café en filtro de papel con 12 g de café y 220 g de agua recién hervida. Pesa 200 g.
+2. Infusiona el té negro en 300 g de agua recién hervida durante 3–4 min. Cuela.
+3. Separa 100 g de té para el aire. Mezcla los 200 g de té restantes con los 200 g de café.
+4. Si usas la naranja, frota la cáscara sobre la mezcla y retírala.
+5. Deja enfriar la mezcla hasta 60 °C o menos. Mide con termómetro. Para servirla fría, enfríala en nevera y sirve con hielo.
+6. Disuelve la lecitina en los 100 g de té. Inclina el recipiente y pasa la licuadora de inmersión por la superficie durante 1–2 min.
+7. Reparte la mezcla en 2 vasos de 200 g. Deja reposar el aire 1 min y recoge con cuchara la espuma de arriba sobre cada vaso.
+8. Sirve al momento. No añadas leche.
+
+**Por qué funciona.** El café y el té comparten cinco odorantes clave con confianza alta: tres aldehídos de Strecker de nota malteada (2-metilbutanal, 3-metilbutanal y 2-metilpropanal), linalol (floral) y furaneol (caramelo). En el café los confirmaron estudios con recombinación y omisión ([Czerny 1999](https://doi.org/10.1021/jf980759i); [Chen 2025](https://doi.org/10.3390/foods14183192)). En el té negro, estudios con AEDA, SIDA y OAV ([Schuh 2006](https://doi.org/10.1021/jf052495n); [Tao 2022](https://doi.org/10.3390/foods11050628); [Zhou 2023](https://doi.org/10.1021/acs.jafc.3c02813)). Es un puente fuerte: las dos bebidas suman notas parecidas y se refuerzan. La naranja también tiene linalol (nivel C, base `odorantes-db`) y suma la nota floral. La lecitina forma el aire en el líquido acuoso y no necesita calor (`hidrocoloides.md`).
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| El aire no se forma | Licuadora sumergida del todo | Deja la cuchilla en la superficie, con el recipiente inclinado |
+| El aire se cae enseguida | Demasiada lecitina o té caliente | Usa 0,6 % y té tibio o frío |
+| Muy amarga | Café sobreextraído o té infusionado más de 4 min | Respeta los tiempos; molienda media |
+| Sabe plana | Aroma perdido al reposar | Sirve al momento |
+
+**Evidencia clínica** (según PubMed, 07-12-2026)
+
+- **Café, observacional (calidad variable):** en una revisión paraguas de 201 metaanálisis, tomar 3–4 tazas al día frente a ninguna se asoció a menor mortalidad total (RR 0,83) y cardiovascular (RR 0,81). En el embarazo, el consumo alto se asoció a bajo peso al nacer (OR 1,31) y pérdida del embarazo (OR 1,46). En mujeres se asoció a más fracturas ([Poole 2017](https://doi.org/10.1136/bmj.j5024)). Son asociaciones, no causalidad.
+- **Café, ensayos:** el café subió los lípidos séricos (con heterogeneidad alta) y la cafeína subió la presión arterial ([Grosso 2017](https://doi.org/10.1146/annurev-nutr-071816-064941)).
+- **Té, ensayos (Cochrane):** el té negro bajó el LDL en 0,43 mmol/L y la presión sistólica en 1,85 mmHg; el té verde, 0,64 mmol/L y 3,18 mmHg. Sin datos de eventos cardiovasculares ([Hartley 2013](https://doi.org/10.1002/14651858.CD009934.pub2)).
+- **Esta mezcla:** sin estudios. Cada bebida conserva su evidencia.
+
+**Seguridad**
+
+- **Cafeína (EFSA 2015):** hasta 400 mg al día y 200 mg por toma en adultos no embarazadas; hasta 200 mg al día en el embarazo y la lactancia; 3 mg/kg al día en niños y adolescentes. Cuenta también el chocolate, las gaseosas y las bebidas energéticas.
+- **Hierro:** con una comida, una taza de café bajó la absorción del hierro no hemo 39 % y el té 64 %. Tomado 1 h **antes** de la comida, el café no la bajó; tomado 1 h **después**, la bajó igual que con la comida ([Morck 1983](https://doi.org/10.1093/ajcn/37.3.416)). Si hay anemia o embarazo, tómala 1 h antes de comer, no después.
+- **Temperatura:** no la sirvas a más de 65 °C.
+- **Café sin filtrar** (prensa francesa, olla, turco): sube el LDL y la ALT por el cafestol ([Urgert 1997](https://doi.org/10.1093/ajcn/65.2.519)). En dislipidemia, usa filtro de papel.
+- **Lecitina de soja:** es un alérgeno. Con alergia a la soya, sirve sin aire.
+- **Sueño:** 100 mg de cafeína pueden alterar el sueño cerca de la hora de dormir (EFSA). No la sirvas en la tarde o la noche.
+
+## 32. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -1981,7 +2101,19 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - Separa metformina, digoxina y penicilina al menos 2 h; con insulina o sulfonilureas, vigila la glucosa.
 - Pregunta por asma o alergia a la goma guar; compra con registro sanitario (pentaclorofenol y dioxinas en 2007).
 
-## 31. Huecos y log de búsqueda
+**Café y té (sección 31)**
+
+- Cafeína: máximo 400 mg/día en adultos (200 mg por toma); 200 mg/día en embarazo y lactancia; 3 mg/kg/día en niños y adolescentes.
+- Anemia o embarazo: tómala 1 h antes de la comida, no después.
+- Sin leche, con filtro de papel y a 65 °C o menos. Sin aire si hay alergia a la soya.
+
+**Caqui (sección 30)**
+
+- No tras cirugía gástrica (gastrectomía, bypass, manga) ni con gastroparesia: riesgo de diospirobezoar.
+- Nunca fruto astringente; en mayores, una porción al día.
+- Pregunta por alergia al plátano, al kiwi y al aguacate.
+
+## 33. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -2005,6 +2137,8 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - Cacao con melena de león: sin estudios de la combinación; estabilidad al calor de hericenonas y erinacinas; vida útil de la bebida suspendida.
 - Cardamomo: pérdida de terpenos en la molienda casera y en 12 h de nevera; equivalencia entre 1,5 g en bebida y las cápsulas; vaina entera frente a semilla sola; seguridad de 3 g/día en embarazo, lactancia y litiasis biliar.
 - Achiote: bixina y tocotrienoles de la semilla colombiana; rendimiento de la extracción en aceite a 60 °C frente al freído tradicional; vida útil del aceite y de la vinagreta; interacciones de los tocotrienoles con anticoagulantes.
+- Café y té: cafeína real por porción con el café y el té comprados en Colombia; retención del cafestol en el filtro de papel; estabilidad del aire de té; datos de cold brew de té.
+- Caqui: β-criptoxantina por gramo del caqui vendido en Colombia; taninos solubles residuales por variedad y grado de madurez; vida útil de la crema; equivalencia entre licuadora y alta presión; si el calor vuelve astringente un fruto destanizado.
 - Guar: viscosidad de la crema con 1,43 % de goma guar y su efecto glucémico frente a la goma en agua; intervalo real con los medicamentos; PHGG y absorción de hierro en humanos; seguridad en embarazo; normas del INVIMA para la PHGG.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
@@ -2079,5 +2213,13 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 | "partially hydrolyzed guar gum"\[Title\] AND (meta-analysis OR systematic review OR randomized); "guar gum"\[Title\] AND (meta-analysis OR randomized controlled trial) (03-12-2026) | 25 / 73 | Niv 2016, Yasukawa 2019, Chan 2022, Linetzky Waitzberg 2012, Han 2026, Alam 2000, Alam 2015, Freitas 2006, Cantón Blanco 2017, Abe 2023, Setayesh 2023, Lin 2021, Li 2023, Javad Alaeian 2023, Lalor 1990, Cherta-Murillo 2025, Watson 2019, Pittler 2001 |
 | guar\[Title\] AND (esophageal obstruction OR occupational asthma OR dioxin OR pentachlorophenol); "guar gum"\[Title\] AND (digoxin OR metformin OR penicillin) (03-12-2026) | 8 / 36 | Lewis 1992, Ranft 1983, Malo 1990, Lagier 1990, Dumanoglu 2022, Gin 1989, Huupponen 1984 |
 | Web: guar gum India pentachlorophenol dioxins 2007 European Commission (03-12-2026) | — | Decisión 2008/352/CE, Reglamento (UE) 258/2010 y Reglamento de Ejecución (UE) 2015/175 |
+| persimmon (Diospyros kaki) randomized controlled trial humans; persimmon (cholesterol OR tannin OR glucose OR blood pressure) randomized (07-12-2026) | 2 / 10 | Gato 2013, Dong 2025, Moreno-Chamba 2026, Yokozawa 2009; Khan 2017 y Sukatta 2025 descartados (extractos de hoja o mezcla) |
+| diospyrobezoar OR (persimmon bezoar); gastric phytobezoar Coca-Cola treatment systematic review (07-12-2026) | 139 / 1 | Habuka 2025, Powell 2022, Ohya 2023, Ladas 2013 |
+| persimmon allergy anaphylaxis (07-12-2026) | 8 | Prandini 1999, Rodríguez-Jiménez 2015, Julanon 2023 |
+| persimmon beta-cryptoxanthin bioaccessibility carotenoids digestion; persimmon astringency removal soluble tannin CO2 ethanol deastringency (07-12-2026) | 3 / 3 | Estévez-Santiago 2016, García-Cayuela 2018, Cano 2019, Amorim 2020, Zhu 2016 |
+| coffee consumption health outcomes umbrella review; coffee diterpenes cafestol serum cholesterol unfiltered; very hot beverages temperature esophageal cancer tea coffee (07-12-2026) | 6 / 16 / 11 | Poole 2017, Grosso 2017, Urgert 1997, Islami 2009, Okaru 2018 |
+| coffee tea nonheme iron absorption inhibition meal; cold brew coffee chlorogenic acid caffeine extraction compared hot brew (07-12-2026) | 2 / 5 | Morck 1983, Fuller 2017 |
+| Web: EFSA 2015 scientific opinion safety of caffeine (07-12-2026) | — | EFSA NDA 2015 (doi 10.2903/j.efsa.2015.4102); valores por bebida citados por EUFIC |
+| odorantes-db: cafe_tostado + te_negro (07-12-2026) | 5 compartidos | Czerny 1999, Chen 2025, Schuh 2006, Tao 2022, Zhou 2023 |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
