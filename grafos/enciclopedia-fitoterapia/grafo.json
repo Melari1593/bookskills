@@ -1,0 +1,1736 @@
+{
+ "meta": {
+  "title": "Enciclopedia de fitoterapia y plantas medicinales como grafo",
+  "subtitle": "Josep Lluís Berdonces (2019, RBA Integral) · Unas 330 fichas de plantas, preparaciones caseras, toxicidad y tratamientos por sistemas",
+  "language": "es",
+  "itemLabel": "Planta o concepto",
+  "itemLabelPlural": "Plantas y conceptos",
+  "resourceLabel": "Apéndice",
+  "resourceLabelPlural": "Apéndices",
+  "searchHint": "Buscar: valeriana, decocción, hipérico…"
+ },
+ "blocks": {
+  "fund": {
+   "name": "Fundamentos e historia",
+   "color": "#A05A3C"
+  },
+  "prep": {
+   "name": "Preparaciones y formas de uso",
+   "color": "#3C7DA0"
+  },
+  "seg": {
+   "name": "Toxicidad y seguridad",
+   "color": "#C0392B"
+  },
+  "dicc": {
+   "name": "Diccionario de plantas",
+   "color": "#4E8A3E"
+  },
+  "trat": {
+   "name": "Tratamientos por sistemas",
+   "color": "#8E5AA8"
+  },
+  "ref": {
+   "name": "Glosario de efectos",
+   "color": "#B08A2E"
+  }
+ },
+ "chapters": [
+  {
+   "num": 0,
+   "title": "Presentación",
+   "block": "fund",
+   "page": 6,
+   "summary": "El autor explica su trayectoria (posgrado en Montpellier, Medicina Naturista en la Universidad de Barcelona) y el propósito del libro: una obra para el gran público, reducida a unas 350 plantas cercanas y disponibles, que sirva para preparar remedios caseros.",
+   "sections": [
+    {
+     "num": "0.1",
+     "title": "Propósito y criterios de selección",
+     "page": 6,
+     "summary": "Por qué se pasó de 700 a cerca de 350 plantas: prioridad a la proximidad, la disponibilidad y la calidad frente a plantas exóticas.",
+     "items": []
+    }
+   ]
+  },
+  {
+   "num": 1,
+   "title": "Historia y bases científicas",
+   "block": "fund",
+   "page": 10,
+   "summary": "Recorrido histórico de la fitoterapia, la planta como organismo y los principios activos que explican su acción.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Breve historia de la fitoterapia",
+     "page": 10,
+     "summary": "De los remedios empíricos y mágicos a los herbarios escritos y la botánica moderna, con atención a la tradición hispánica.",
+     "items": [
+      "c_historia_fitoterapia"
+     ]
+    },
+    {
+     "num": "1.2",
+     "title": "El mundo vegetal",
+     "page": 20,
+     "summary": "Órganos de la planta y metabolismo primario y secundario.",
+     "items": [
+      "c_metabolismo_secundario"
+     ]
+    },
+    {
+     "num": "1.3",
+     "title": "Los principios activos",
+     "page": 24,
+     "summary": "Grupos químicos, sinergias y factores de biodisponibilidad.",
+     "items": [
+      "c_principios_activos",
+      "c_alcaloides",
+      "c_taninos",
+      "c_biodisponibilidad"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Fitoterapia farmacéutica y casera",
+   "block": "prep",
+   "page": 30,
+   "summary": "Qué es la fitoterapia, sus ventajas como tratamiento principal o coadyuvante, y cómo cultivar, recolectar, conservar y tomar las plantas.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "La fitoterapia farmacéutica",
+     "page": 30,
+     "summary": "Definición, ventajas y formas industriales.",
+     "items": [
+      "c_fitoterapia_farmaceutica"
+     ]
+    },
+    {
+     "num": "2.2",
+     "title": "Cultivo, recolección y conservación",
+     "page": 32,
+     "summary": "Pautas para el huerto urbano, el secado y el almacenaje.",
+     "items": [
+      "t_recoleccion_secado"
+     ]
+    },
+    {
+     "num": "2.3",
+     "title": "¿Cómo tomar las plantas medicinales?",
+     "page": 34,
+     "summary": "Planta cruda o fresca, jugos, alimentación medicinal y formas orales.",
+     "items": [
+      "c_formas_galenicas"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Preparaciones caseras",
+   "block": "prep",
+   "page": 38,
+   "summary": "Guía de elaboración según el disolvente: agua, alcohol, vinagre o aceite.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Preparaciones en agua",
+     "page": 38,
+     "summary": "Infusión, decocción, maceración, jarabes, gargarismos, cataplasmas, baños y vahos.",
+     "items": [
+      "t_infusion",
+      "t_decoccion",
+      "t_maceracion",
+      "t_jarabe"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "Preparaciones en alcohol",
+     "page": 42,
+     "summary": "Tinturas y alcoholaturos en frascos de vidrio oscuro.",
+     "items": [
+      "t_tintura"
+     ]
+    },
+    {
+     "num": "3.3",
+     "title": "Preparaciones en vinagre",
+     "page": 43,
+     "summary": "Vinagres aromáticos y licores medicinales.",
+     "items": [
+      "t_vinagres_licores"
+     ]
+    },
+    {
+     "num": "3.4",
+     "title": "Preparaciones en aceite",
+     "page": 44,
+     "summary": "Aceites fijos, macerados, mantecas, aceites fritos y esencias.",
+     "items": [
+      "t_aceites_vegetales"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Toxicidad y uso del libro",
+   "block": "seg",
+   "page": 48,
+   "summary": "Por qué se incluyen plantas tóxicas, qué factores determinan la toxicidad y cómo leer las fichas del diccionario.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "La toxicidad de las plantas medicinales",
+     "page": 48,
+     "summary": "Dosis, vía de administración y grupos químicos peligrosos.",
+     "items": [
+      "c_toxicidad",
+      "c_alcaloides_pirrolizidinicos"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "Cómo utilizar este libro",
+     "page": 50,
+     "summary": "Señales de alerta, símbolos del tipo de planta, botiquín básico y remisión al apartado de tratamientos.",
+     "items": [
+      "c_botiquin_basico"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Diccionario de plantas: A",
+   "block": "dicc",
+   "page": 54,
+   "summary": "Fichas de abedul a azafrán. Cada ficha recoge familia, nombres populares (también en catalán, euskera, gallego, francés e inglés), hábitat, composición, usos y remedios.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "De abedul a alcaravea",
+     "page": 54,
+     "summary": "Incluye plantas tóxicas como el acónito y la adormidera, amargos como el ajenjo y alimentos medicinales como el ajo y la alcachofa.",
+     "items": [
+      "p_abedul",
+      "p_aconito",
+      "p_adormidera",
+      "p_ajenjo",
+      "p_ajo",
+      "p_alcachofa",
+      "p_albahaca"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "De algarrobo a azafrán",
+     "page": 70,
+     "summary": "Áloe, anises, arándanos, árnica, adaptógenos como la ashwagandha y tónicos como la avena.",
+     "items": [
+      "p_aloe",
+      "p_amapola_california",
+      "p_anis_estrellado",
+      "p_anis_verde",
+      "p_angelica",
+      "p_milenrama",
+      "p_arandano",
+      "p_arbol_del_te",
+      "p_arnica",
+      "p_ashwagandha",
+      "p_avena",
+      "p_azafran"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Diccionario de plantas: B–C",
+   "block": "dicc",
+   "page": 82,
+   "summary": "De bacopa a cúrcuma: depurativos, solanáceas tóxicas, estimulantes (café, cacao, coca), hepatoprotectores y plantas cicatrizantes.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Letra B",
+     "page": 82,
+     "summary": "Bardana, belladona, boldo, borraja y otras.",
+     "items": [
+      "p_bardana",
+      "p_belladona",
+      "p_boldo",
+      "p_borraja"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "De cacao a cebolla",
+     "page": 90,
+     "summary": "Estimulantes, especias, laxantes y venotónicos.",
+     "items": [
+      "p_cafe",
+      "p_calabaza",
+      "p_calendula",
+      "p_canela",
+      "p_capsicum",
+      "p_cardo_mariano",
+      "p_cascara_sagrada",
+      "p_castano_indias",
+      "p_cebolla"
+     ]
+    },
+    {
+     "num": "6.3",
+     "title": "De celidonia a cúrcuma",
+     "page": 101,
+     "summary": "Plantas hepáticas, tóxicas clásicas (cicuta, cólquico) y cicatrizantes como la consuelda.",
+     "items": [
+      "p_celidonia",
+      "p_centella",
+      "p_cicuta",
+      "p_cimifuga",
+      "p_clavo",
+      "p_coca",
+      "p_cola_caballo",
+      "p_colquico",
+      "p_consuelda",
+      "p_curcuma"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "title": "Diccionario de plantas: D–G",
+   "block": "dicc",
+   "page": 112,
+   "summary": "De damiana a guayaco: cardiotónicos, plantas respiratorias, inmunoestimulantes, amargos y adaptógenos.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Letras D y E",
+     "page": 112,
+     "summary": "Diente de león, digital, drosera, efedra, equinácea, espino blanco, eucalipto…",
+     "items": [
+      "p_diente_de_leon",
+      "p_digital",
+      "p_drosera",
+      "p_efedra",
+      "p_enebro",
+      "p_equinacea",
+      "p_espino_blanco",
+      "p_estramonio",
+      "p_eucalipto"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "Letra F",
+     "page": 126,
+     "summary": "Fenogreco, frángula, fucus, fumaria…",
+     "items": [
+      "p_fenogreco",
+      "p_frangula",
+      "p_fucus"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "Letra G",
+     "page": 130,
+     "summary": "Galega, gayuba, genciana, ginkgo, los ginsengs, gordolobo…",
+     "items": [
+      "p_galega",
+      "p_gayuba",
+      "p_genciana",
+      "p_ginkgo",
+      "p_ginseng",
+      "p_eleuterococo",
+      "p_rodiola",
+      "p_gordolobo"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "title": "Diccionario de plantas: H–L",
+   "block": "dicc",
+   "page": 140,
+   "summary": "De hamamelis a lúpulo: venotónicos, antiinflamatorios, digestivos aromáticos, sedantes y el hipérico.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Letra H",
+     "page": 140,
+     "summary": "Hamamelis, harpagofito, hiedra, hierbaluisa, hinojo, hipérico…",
+     "items": [
+      "p_hamamelis",
+      "p_harpagofito",
+      "p_hiedra",
+      "p_hierbaluisa",
+      "p_hinojo",
+      "p_hiperico"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "Letras I, J y K",
+     "page": 148,
+     "summary": "Ínula, ipecacuana, jengibre, kava, kola…",
+     "items": [
+      "p_jengibre",
+      "p_kava"
+     ]
+    },
+    {
+     "num": "8.3",
+     "title": "Letra L",
+     "page": 152,
+     "summary": "Lapacho, laurel, lavanda, lino, limón, llantén, lúpulo…",
+     "items": [
+      "p_lavanda",
+      "p_lino",
+      "p_limon",
+      "p_llanten",
+      "p_lupulo"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 9,
+   "title": "Diccionario de plantas: M–O",
+   "block": "dicc",
+   "page": 160,
+   "summary": "De maca a ortosifón: emolientes, manzanillas, cannabis, labiadas aromáticas, aceites ricos en ácidos grasos y diuréticos.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "De maca a matricaria",
+     "page": 160,
+     "summary": "Maca, malvas, manzanillas, marihuana, marrubio, matricaria…",
+     "items": [
+      "p_maca",
+      "p_malva",
+      "p_malvavisco",
+      "p_manzanilla",
+      "p_marihuana",
+      "p_marrubio",
+      "p_matricaria"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "De mate a musgo de Irlanda",
+     "page": 167,
+     "summary": "Mate, mejorana, melisa, menta, muérdago…",
+     "items": [
+      "p_melisa",
+      "p_menta",
+      "p_muerdago"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "Letras N, Ñ y O",
+     "page": 174,
+     "summary": "Naranjo amargo, nogal, nuez vómica, olivo, onagra, orégano, ortiga, ortosifón…",
+     "items": [
+      "p_nogal",
+      "p_nuez_vomica",
+      "p_olivo",
+      "p_onagra",
+      "p_oregano",
+      "p_ortiga",
+      "p_ortosifon"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "title": "Diccionario de plantas: P–R",
+   "block": "dicc",
+   "page": 181,
+   "summary": "De papaya a rusco: sedantes, laxantes de volumen, antiprostáticos, la quina, el regaliz y el romero.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Letra P",
+     "page": 181,
+     "summary": "Pasiflora, perejil, pino, plantagos, poleo, prímula, pygeum…",
+     "items": [
+      "p_pasiflora",
+      "p_perejil",
+      "p_pino",
+      "p_plantago_psyllium",
+      "p_poleo",
+      "p_pygeum"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "Letras Q y R",
+     "page": 192,
+     "summary": "Quina, regaliz, ricino, romero, rosas, ruda, ruibarbo, rusco…",
+     "items": [
+      "p_quina",
+      "p_regaliz",
+      "p_ricino",
+      "p_romero",
+      "p_rosal_silvestre",
+      "p_ruda",
+      "p_rusco"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 11,
+   "title": "Diccionario de plantas: S–Z",
+   "block": "dicc",
+   "page": 201,
+   "summary": "De sabal a zarzaparrilla: salvias, sauce, saúco, laxantes, té, tilo, tomillo, valeriana y plantas tropicales.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Letra S",
+     "page": 201,
+     "summary": "Sabal, salvia, sasafrás, sauce, saúco, sauzgatillo, sen, soja…",
+     "items": [
+      "p_sabal",
+      "p_salvia",
+      "p_sasafras",
+      "p_sauce",
+      "p_sauco",
+      "p_sauzgatillo",
+      "p_sen",
+      "p_soja"
+     ]
+    },
+    {
+     "num": "11.2",
+     "title": "Letra T",
+     "page": 212,
+     "summary": "Tanaceto, té, tejo, tilo, tomillo, tusílago…",
+     "items": [
+      "p_tanaceto",
+      "p_te",
+      "p_tejo",
+      "p_tilo",
+      "p_tomillo",
+      "p_tusilago"
+     ]
+    },
+    {
+     "num": "11.3",
+     "title": "Letras U y V",
+     "page": 220,
+     "summary": "Ulmaria, uña de gato, valeriana, verbena, vinca…",
+     "items": [
+      "p_ulmaria",
+      "p_una_de_gato",
+      "p_valeriana",
+      "p_verbena",
+      "p_vinca"
+     ]
+    },
+    {
+     "num": "11.4",
+     "title": "Letras Y y Z",
+     "page": 228,
+     "summary": "Yacón, ylang-ylang, yohimbe, zanahoria, zarzamora, zarzaparrilla.",
+     "items": [
+      "p_yohimbe",
+      "p_zarzamora",
+      "p_zarzaparrilla"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "title": "Tratamientos por aparatos y sistemas",
+   "block": "trat",
+   "page": 234,
+   "summary": "Listas de plantas para cada dolencia (en negrita las más recomendadas) con remisión a los remedios descritos en el diccionario.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Sistema nervioso",
+     "page": 234,
+     "summary": "Insomnio, depresión, ansiedad, astenia y circulación cerebral.",
+     "items": [
+      "p_valeriana",
+      "p_pasiflora",
+      "p_hiperico",
+      "p_ginkgo",
+      "p_ginseng"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "Inmunidad y alergia",
+     "page": 238,
+     "summary": "Fiebre, defensas y tratamiento complementario del cáncer.",
+     "items": [
+      "p_equinacea",
+      "p_sauco",
+      "p_una_de_gato",
+      "p_muerdago"
+     ]
+    },
+    {
+     "num": "12.3",
+     "title": "Ginecología",
+     "page": 240,
+     "summary": "Reglas irregulares o dolorosas, menopausia, endometriosis, infecciones vaginales y lactancia.",
+     "items": [
+      "p_sauzgatillo",
+      "p_cimifuga",
+      "p_salvia",
+      "p_galega"
+     ]
+    },
+    {
+     "num": "12.4",
+     "title": "Urología",
+     "page": 244,
+     "summary": "Diuréticos, cálculos renales, ácido úrico, cistitis y próstata.",
+     "items": [
+      "p_gayuba",
+      "p_ortosifon",
+      "p_sabal",
+      "p_pygeum"
+     ]
+    },
+    {
+     "num": "12.5",
+     "title": "Reumatología",
+     "page": 248,
+     "summary": "Inflamación, osteoporosis, artrosis y remedios externos.",
+     "items": [
+      "p_harpagofito",
+      "p_sauce",
+      "p_cola_caballo",
+      "p_arnica"
+     ]
+    },
+    {
+     "num": "12.6",
+     "title": "Cardiovascular",
+     "page": 252,
+     "summary": "Angina de pecho, colesterol, hipertensión, varices y hemorroides.",
+     "items": [
+      "p_espino_blanco",
+      "p_ajo",
+      "p_olivo",
+      "p_castano_indias"
+     ]
+    },
+    {
+     "num": "12.7",
+     "title": "Respiratorio",
+     "page": 256,
+     "summary": "Mucosidad, tos, asma y bronquitis espasmódica.",
+     "items": [
+      "p_tomillo",
+      "p_eucalipto",
+      "p_drosera",
+      "p_malvavisco"
+     ]
+    },
+    {
+     "num": "12.8",
+     "title": "Otorrinolaringología",
+     "page": 260,
+     "summary": "Faringitis, otitis y sinusitis.",
+     "items": [
+      "p_limon",
+      "p_salvia"
+     ]
+    },
+    {
+     "num": "12.9",
+     "title": "Digestivo",
+     "page": 262,
+     "summary": "Bilis, tónicos amargos, gastritis, Helicobacter, espasmos, gases, parásitos, estreñimiento y diarrea.",
+     "items": [
+      "p_alcachofa",
+      "p_genciana",
+      "p_regaliz",
+      "p_manzanilla",
+      "p_plantago_psyllium"
+     ]
+    },
+    {
+     "num": "12.10",
+     "title": "Sistema hormonal",
+     "page": 270,
+     "summary": "Delgadez, obesidad, tiroides y diabetes.",
+     "items": [
+      "p_fucus",
+      "p_galega"
+     ]
+    },
+    {
+     "num": "12.11",
+     "title": "Oftalmología",
+     "page": 273,
+     "summary": "Glaucoma, conjuntivitis y vista cansada.",
+     "items": [
+      "p_arandano",
+      "p_manzanilla"
+     ]
+    },
+    {
+     "num": "12.12",
+     "title": "Dermatología",
+     "page": 274,
+     "summary": "Sabañones, heridas, tropismo cutáneo, parásitos, arrugas, psoriasis y abscesos.",
+     "items": [
+      "p_calendula",
+      "p_bardana",
+      "p_arbol_del_te"
+     ]
+    },
+    {
+     "num": "12.13",
+     "title": "Boca y dientes",
+     "page": 280,
+     "summary": "Llagas, gingivitis, dolor dental y ulceraciones.",
+     "items": [
+      "p_clavo",
+      "p_zarzamora"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 13,
+   "title": "Diccionario de efectos terapéuticos",
+   "block": "ref",
+   "page": 284,
+   "summary": "Glosario alfabético de los términos de acción (antiagregante, carminativo, colagogo, emenagogo, uricosúrico, etc.) usados en las fichas.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "Términos de acción",
+     "page": 284,
+     "summary": "Definiciones breves de los efectos atribuidos a las plantas.",
+     "items": [
+      "c_adaptogeno",
+      "c_tonico_amargo",
+      "c_emoliente_mucilago",
+      "c_carminativo"
+     ]
+    }
+   ]
+  }
+ ],
+ "items": {
+  "p_abedul": {
+   "title": "Abedul (Betula alba)",
+   "formula": "Corteza, hojas y savia · diurético, depurativo y amargo digestivo · decocción, infusión, savia fresca",
+   "summary": "El autor lo presenta como diurético para edemas y ácido úrico, con hojas ricas en salicilatos de efecto antiinflamatorio; por fuera lo emplea como astringente en piel húmeda, llagas y caída del cabello."
+  },
+  "p_aconito": {
+   "title": "Acónito (Aconitum napellus)",
+   "formula": "Raíz y hojas · anestésico local en neuralgias · solo uso externo y bajo prescripción",
+   "summary": "Planta mortal por la aconitina; el libro insiste en que nunca se toma por vía interna y describe el cuadro de intoxicación. Solo menciona linimentos externos para neuralgias bajo control médico."
+  },
+  "p_adormidera": {
+   "title": "Adormidera (Papaver somniferum)",
+   "formula": "Cápsulas y látex · origen del opio y la morfina · interés histórico y farmacéutico",
+   "summary": "El libro la trata como la fuente de los primeros alcaloides aislados (morfina, codeína) y repasa su historia; subraya su potencia narcótica y que su uso queda fuera del botiquín casero."
+  },
+  "p_ajenjo": {
+   "title": "Ajenjo (Artemisia absinthium)",
+   "formula": "Planta florida · tónico amargo, vermífugo y emenagogo · infusión breve",
+   "summary": "Según el autor estimula el apetito, la bilis y la digestión y combate áscaris; advierte que la tuyona lo hace convulsivante, por lo que lo desaconseja en niños y embarazadas y pide supervisión profesional."
+  },
+  "p_ajo": {
+   "title": "Ajo (Allium sativum)",
+   "formula": "Bulbo crudo · antiagregante, hipotensor, hipocolesterolemiante y antiséptico · alimento, macerados",
+   "summary": "Uno de los remedios cardiovasculares estrella del libro: le atribuye acción sobre colesterol, tensión y coagulación, además de ser antihelmíntico y antimicrobiano."
+  },
+  "p_alcachofa": {
+   "title": "Alcachofa (Cynara scolymus)",
+   "formula": "Hojas · colagoga y colerética (cinarina) · extracto, infusión amarga",
+   "summary": "El autor la recomienda como protector hepatobiliar en digestiones pesadas, colesterol elevado y como diurético suave."
+  },
+  "p_albahaca": {
+   "title": "Albahaca y tulsi (Ocimum basilicum, O. sanctum)",
+   "formula": "Hojas · digestiva, espasmolítica; el tulsi inmunoestimulante · infusión, condimento",
+   "summary": "La albahaca común aparece como digestivo aromático y calmante; la albahaca sagrada o tulsi se describe como inmunoestimulante y antiinflamatoria en procesos febriles y bronquitis."
+  },
+  "p_aloe": {
+   "title": "Áloe (Aloe vera, A. ferox)",
+   "formula": "Gel de hoja y acíbar (látex) · gel cicatrizante; acíbar laxante · uso externo / bebida",
+   "summary": "El libro distingue el gel, emoliente y cicatrizante para quemaduras y piel, del acíbar, purgante y colagogo, que desaconseja en lactancia y embarazo.",
+   "caution": "El Reglamento (UE) 2021/468 prohíbe en alimentos y complementos los preparados de áloe con derivados hidroxiantracénicos (aloína, aloe-emodina) por su genotoxicidad. Afecta al acíbar laxante, no al gel purificado."
+  },
+  "p_amapola_california": {
+   "title": "Amapola de California (Eschscholzia californica)",
+   "formula": "Planta florida · sedante suave e inductora del sueño · infusión, extracto",
+   "summary": "Se propone para insomnio y nerviosismo, incluso en niños, como sedante sin efecto narcótico marcado."
+  },
+  "p_anis_estrellado": {
+   "title": "Anís estrellado (Illicium verum)",
+   "formula": "Frutos · carminativo, digestivo y galactogogo · infusión, licor",
+   "summary": "Según el autor es estomacal y carminativo; advierte que el aceite esencial a dosis altas puede ser convulsivante."
+  },
+  "p_anis_verde": {
+   "title": "Anís verde (Pimpinella anisum)",
+   "formula": "Frutos · carminativo, espasmolítico, expectorante y galactogogo · infusión",
+   "summary": "Planta del botiquín básico del libro para gases, cólicos y tos, y para estimular la leche materna."
+  },
+  "p_angelica": {
+   "title": "Angélica (Angelica archangelica)",
+   "formula": "Raíz y frutos · tónico digestivo y carminativo · infusión, licores",
+   "summary": "El libro la presenta como estimulante digestivo y carminativo, tradicional en licores de hierbas."
+  },
+  "p_milenrama": {
+   "title": "Milenrama o aquilea (Achillea millefolium)",
+   "formula": "Sumidades floridas · antiinflamatoria, hemostática y reguladora menstrual · infusión",
+   "summary": "Se recomienda en reglas dolorosas o abundantes, problemas digestivos y heridas."
+  },
+  "p_arandano": {
+   "title": "Arándanos (Vaccinium myrtillus, V. macrocarpon)",
+   "formula": "Hojas y bayas · antidiarreico; proantocianidinas antiadherentes · fruto, zumo, extracto",
+   "summary": "El autor recomienda el arándano rojo para prevenir cistitis y los arándanos en general para la vista, la circulación y la diarrea."
+  },
+  "p_arbol_del_te": {
+   "title": "Árbol del té (Melaleuca alternifolia)",
+   "formula": "Aceite esencial · antiséptico y antifúngico · solo externo y diluido",
+   "summary": "El libro lo usa diluido en heridas, picaduras, acné y hongos; prohíbe la vía interna."
+  },
+  "p_arnica": {
+   "title": "Árnica (Arnica montana)",
+   "formula": "Flores · antiinflamatorio y antiequimótico · pomadas, tintura externa",
+   "summary": "Remedio clásico de golpes y hematomas; el autor desaconseja su uso interno y en niños o embarazadas."
+  },
+  "p_ashwagandha": {
+   "title": "Ashwagandha (Withania somnifera)",
+   "formula": "Raíz · adaptógena, relajante y somnífera · polvo, cápsulas",
+   "summary": "Se propone para estrés y ansiedad; el libro pide prudencia en dosis altas, embarazo y trastornos psiquiátricos."
+  },
+  "p_avena": {
+   "title": "Avena (Avena sativa)",
+   "formula": "Semillas, harina y paja · tónica y sedante ligera · alimento, baños",
+   "summary": "El autor la recomienda en convalecencia, fatiga, nerviosismo y, en baños, para la piel irritada."
+  },
+  "p_azafran": {
+   "title": "Azafrán (Crocus sativus)",
+   "formula": "Estigmas · estomacal, emenagogo y antidepresivo suave · infusión, condimento",
+   "summary": "Según el libro estimula la digestión y regula la menstruación; también lo vincula al estado de ánimo."
+  },
+  "p_bardana": {
+   "title": "Bardana (Arctium lappa)",
+   "formula": "Raíz · depurativa, diurética y antimicrobiana · decocción",
+   "summary": "Planta de elección del autor para acné, eccemas y dermatosis crónicas, por su acción hepática y diurética."
+  },
+  "p_belladona": {
+   "title": "Belladona (Atropa belladonna)",
+   "formula": "Hojas y raíz · antiespasmódica (atropina) · solo preparados farmacéuticos",
+   "summary": "El libro describe su potente acción anticolinérgica en cólicos y asma, y su elevada toxicidad; no es planta de uso casero."
+  },
+  "p_boldo": {
+   "title": "Boldo (Peumus boldus)",
+   "formula": "Hojas · regulador biliar y digestivo · infusión",
+   "summary": "Se aconseja en digestiones lentas y para estimular la bilis, con un leve efecto sedante."
+  },
+  "p_borraja": {
+   "title": "Borraja (Borago officinalis)",
+   "formula": "Hojas, flores y aceite de semilla · sudorífica, emoliente; aceite rico en GLA · infusión, aceite",
+   "summary": "El autor la usa en catarros y fiebre y su aceite en piel y síndrome premenstrual; advierte que por sus alcaloides pirrolizidínicos no debe comerse a diario."
+  },
+  "p_cafe": {
+   "title": "Café (Coffea arabica)",
+   "formula": "Semillas tostadas · estimulante nervioso (cafeína) · bebida",
+   "summary": "El libro lo presenta como antisoporífico y estimulante, con matices sobre tolerancia y exceso."
+  },
+  "p_calabaza": {
+   "title": "Calabaza (Cucurbita pepo)",
+   "formula": "Semillas y pulpa · vermífugo y protector prostático · semillas crudas",
+   "summary": "Según el autor las semillas combaten oxiuros y ayudan en la hiperplasia benigna de próstata sin toxicidad."
+  },
+  "p_calendula": {
+   "title": "Caléndula (Calendula officinalis)",
+   "formula": "Flores · cicatrizante, antiinflamatoria y emenagoga · aceite macerado, pomada, infusión",
+   "summary": "Planta del botiquín básico: el libro la usa en piel irritada, heridas y quemaduras, y en reglas irregulares."
+  },
+  "p_canela": {
+   "title": "Canela (Cinnamomum zeylanicum)",
+   "formula": "Corteza y esencia · digestiva, antidiarreica y hemostática uterina · infusión, condimento",
+   "summary": "El autor la recomienda en diarreas, náuseas y flatulencia, y señala su efecto uterotónico."
+  },
+  "p_capsicum": {
+   "title": "Guindilla o capsicum (Capsicum spp.)",
+   "formula": "Frutos · estimulante digestivo; capsaicina analgésica tópica · condimento, pomadas",
+   "summary": "Se usa por vía externa como rubefaciente en dolores reumáticos y neuralgias; irritante en exceso."
+  },
+  "p_cardo_mariano": {
+   "title": "Cardo mariano (Silybum marianum)",
+   "formula": "Frutos · hepatoprotector (silimarina) · extracto, decocción",
+   "summary": "El libro lo considera el gran protector hepático, en cirrosis, hepatitis e intoxicaciones."
+  },
+  "p_cascara_sagrada": {
+   "title": "Cáscara sagrada (Rhamnus purshiana)",
+   "formula": "Corteza envejecida un año · laxante antraquinónico · decocción, polvo",
+   "summary": "Laxante de estímulo para el estreñimiento pertinaz; el autor exige corteza envejecida para reducir su agresividad.",
+   "caution": "La FDA (norma final de 2002) retiró la cáscara sagrada y el áloe de los laxantes sin receta por no haberse demostrado que sean seguros; los laxantes estimulantes no deben usarse de forma prolongada."
+  },
+  "p_castano_indias": {
+   "title": "Castaño de Indias (Aesculus hippocastanum)",
+   "formula": "Semillas y corteza · tónico venoso y antiedematoso · extractos, cápsulas, supositorios",
+   "summary": "Recomendado en varices, piernas pesadas y hemorroides."
+  },
+  "p_cebolla": {
+   "title": "Cebolla (Allium cepa)",
+   "formula": "Bulbo · cardiovascular, expectorante y diurética · alimento, jarabe",
+   "summary": "El libro la presenta como alimento preventivo cardiovascular y remedio para tos y catarros."
+  },
+  "p_celidonia": {
+   "title": "Celidonia (Chelidonium majus)",
+   "formula": "Planta y látex · colagoga y espasmolítica; látex contra verrugas · infusión, jugo fresco",
+   "summary": "El autor la indica en cólicos biliares, ictericia y espasmos, y su látex para verrugas.",
+   "caution": "El HMPC de la EMA (2011) considera negativo el balance beneficio-riesgo de la celidonia por vía oral por los casos de hepatotoxicidad. Proponerla para enfermedades del hígado resulta especialmente desaconsejable."
+  },
+  "p_centella": {
+   "title": "Centella asiática (Centella asiatica)",
+   "formula": "Hojas · cicatrizante y venotónica · extractos, cremas",
+   "summary": "Se usa en piel, cicatrices, celulitis e insuficiencia venosa."
+  },
+  "p_cicuta": {
+   "title": "Cicuta (Conium maculatum)",
+   "formula": "Frutos y hojas · narcótica (coniína) · nunca vía interna",
+   "summary": "El libro la incluye como veneno histórico: describe su intoxicación y prohíbe su uso interno."
+  },
+  "p_cimifuga": {
+   "title": "Cimífuga (Cimicifuga racemosa)",
+   "formula": "Rizoma · reguladora hormonal femenina · extractos",
+   "summary": "Se propone para sofocos y molestias de la menopausia y el síndrome premenstrual; el libro la desaconseja en embarazo.",
+   "caution": "La EMA (EMEA/HMPC, 2006) asoció la cimífuga con casos de hepatotoxicidad y pide suspenderla ante cansancio, ictericia u orina oscura. El libro no lo advierte."
+  },
+  "p_clavo": {
+   "title": "Clavo de olor (Syzygium aromaticum)",
+   "formula": "Botón floral y esencia · antiséptico y analgésico dental · esencia, infusión",
+   "summary": "Remedio clásico del dolor de muelas y componente del agua del Carmen."
+  },
+  "p_coca": {
+   "title": "Coca (Erythroxylum coca)",
+   "formula": "Hojas · estimulante y anestésica · mascada o infusión tradicional andina",
+   "summary": "El autor describe su uso andino contra el cansancio y la altura y sus efectos estimulantes y anestésicos.",
+   "caution": "La hoja de coca sigue en la Lista I de la Convención Única de 1961; el comité de expertos de la OMS recomendó mantener ese control en diciembre de 2025. Su uso fuera de los países andinos que lo permiten es ilegal."
+  },
+  "p_cola_caballo": {
+   "title": "Cola de caballo (Equisetum arvense)",
+   "formula": "Tallos estériles · diurética y remineralizante (sílice) · decocción",
+   "summary": "Indicada para retención de líquidos, osteoporosis, uñas y cabello frágiles y fracturas."
+  },
+  "p_colquico": {
+   "title": "Cólquico (Colchicum autumnale)",
+   "formula": "Semillas y bulbo · antigotoso (colchicina) · solo fármaco",
+   "summary": "El libro recuerda su toxicidad, con dosis mortales pequeñas, y que solo se usa como medicamento contra la gota."
+  },
+  "p_consuelda": {
+   "title": "Consuelda (Symphytum officinale)",
+   "formula": "Raíz · cicatrizante y emoliente · cataplasmas, pomadas",
+   "summary": "El autor la elogia para heridas, úlceras y fisuras; reconoce los alcaloides pirrolizidínicos, aunque también cita usos internos tradicionales.",
+   "caution": "En 2001 la FDA pidió retirar del mercado los suplementos orales de consuelda por sus alcaloides pirrolizidínicos, que causan enfermedad venooclusiva hepática. Solo debe usarse por vía externa y sobre piel intacta."
+  },
+  "p_curcuma": {
+   "title": "Cúrcuma (Curcuma longa)",
+   "formula": "Rizoma · colagoga, antiinflamatoria y antioxidante · condimento, comprimidos",
+   "summary": "El libro le atribuye beneficios hepatobiliares, articulares, neurológicos y anticancerosos y afirma que carece de toxicidad.",
+   "caution": "LiverTox (NIH) recoge casos de lesión hepática por suplementos de cúrcuma o curcumina, algunos graves; no es cierto que carezca de toxicidad."
+  },
+  "p_diente_de_leon": {
+   "title": "Diente de león (Taraxacum officinale)",
+   "formula": "Raíz y hojas · depurativo, diurético y colagogo · decocción, ensalada",
+   "summary": "Planta del botiquín básico para hígado perezoso, retención de líquidos y piel."
+  },
+  "p_digital": {
+   "title": "Digital (Digitalis purpurea)",
+   "formula": "Hojas · cardiotónica (digitálicos) · solo preparados farmacéuticos",
+   "summary": "El libro advierte del alto riesgo de sobredosis y la reserva al ámbito médico."
+  },
+  "p_drosera": {
+   "title": "Drosera (Drosera rotundifolia)",
+   "formula": "Planta entera · antitusiva y espasmolítica · tintura, jarabe",
+   "summary": "Recomendada en tos irritativa, tosferina y bronquitis espasmódica."
+  },
+  "p_efedra": {
+   "title": "Efedra (Ephedra spp.)",
+   "formula": "Planta · broncodilatadora y estimulante (efedrina) · infusión, extracto",
+   "summary": "El autor explica su origen en la medicina china para el asma y enumera sus efectos adrenérgicos.",
+   "caution": "La FDA prohibió en 2004 los suplementos con alcaloides de efedra por riesgo cardiovascular inaceptable (infartos, ictus, arritmias). No es planta para usar por cuenta propia."
+  },
+  "p_enebro": {
+   "title": "Enebro (Juniperus communis)",
+   "formula": "Bayas y esencia · diurético, antiséptico y digestivo · infusión, esencia",
+   "summary": "Se indica en retención de líquidos e infecciones urinarias; el libro avisa de que en exceso irrita el riñón."
+  },
+  "p_equinacea": {
+   "title": "Equinácea (Echinacea purpurea)",
+   "formula": "Raíz y planta · inmunoestimulante y antiinflamatoria · tintura, extracto",
+   "summary": "Planta del botiquín básico para prevenir y acortar resfriados e infecciones."
+  },
+  "p_espino_blanco": {
+   "title": "Espino blanco (Crataegus spp.)",
+   "formula": "Flores y hojas · cardiotónico suave y sedante · infusión, extracto",
+   "summary": "El autor lo considera el gran regulador cardíaco en palpitaciones, hipertensión leve y ansiedad."
+  },
+  "p_estramonio": {
+   "title": "Estramonio (Datura stramonium)",
+   "formula": "Hojas y semillas · antiespasmódico (alcaloides tropánicos) · sin uso casero",
+   "summary": "El libro desaconseja las tisanas por su toxicidad."
+  },
+  "p_eucalipto": {
+   "title": "Eucalipto (Eucalyptus globulus)",
+   "formula": "Hojas y esencia · balsámico y expectorante; hipoglucemiante leve · vahos, infusión",
+   "summary": "Planta del botiquín básico para tos, bronquitis y sinusitis."
+  },
+  "p_fenogreco": {
+   "title": "Fenogreco (Trigonella foenum-graecum)",
+   "formula": "Semillas · reconstituyente, hipoglucemiante y emoliente · polvo, decocción",
+   "summary": "El libro lo propone como fortificante, para la gastritis y como apoyo en diabetes."
+  },
+  "p_frangula": {
+   "title": "Frángula (Rhamnus frangula)",
+   "formula": "Corteza envejecida · laxante · decocción-maceración",
+   "summary": "Laxante antraquinónico parecido a la cáscara sagrada."
+  },
+  "p_fucus": {
+   "title": "Fucus (Fucus vesiculosus)",
+   "formula": "Talo · estimulante tiroideo por el yodo · cápsulas, polvo",
+   "summary": "El autor lo usa para obesidad y bocio; lo contraindica en hipertiroidismo."
+  },
+  "p_galega": {
+   "title": "Galega (Galega officinalis)",
+   "formula": "Planta florida · hipoglucemiante y galactogoga · infusión",
+   "summary": "Planta de la que deriva la metformina; el libro la propone en diabetes tipo 2 y para la leche materna."
+  },
+  "p_gayuba": {
+   "title": "Gayuba (Arctostaphylos uva-ursi)",
+   "formula": "Hojas · antiséptico urinario (arbutina) · decocción, polvo",
+   "summary": "Remedio clásico para cistitis de repetición."
+  },
+  "p_genciana": {
+   "title": "Genciana (Gentiana lutea)",
+   "formula": "Raíz · tónico amargo · maceración, tintura, licor",
+   "summary": "Prototipo de amargo para falta de apetito y dispepsia."
+  },
+  "p_ginkgo": {
+   "title": "Ginkgo (Ginkgo biloba)",
+   "formula": "Hojas · vasodilatador y antioxidante · extracto estandarizado",
+   "summary": "Planta del botiquín básico: el autor la presenta como tratamiento de elección para la circulación cerebral, la memoria, el vértigo y los acúfenos.",
+   "caution": "El ensayo GEM (DeKosky et al., JAMA 2008), con más de 3.000 mayores, no encontró que el ginkgo previniera la demencia ni el Alzheimer, en contra de lo que afirma el libro. Consultar antes de combinarlo con anticoagulantes."
+  },
+  "p_ginseng": {
+   "title": "Ginseng (Panax ginseng)",
+   "formula": "Raíz · adaptógeno y estimulante · polvo, decocción, extracto",
+   "summary": "El libro lo considera el tónico por excelencia en fatiga física y mental."
+  },
+  "p_eleuterococo": {
+   "title": "Eleuterococo (Eleutherococcus senticosus)",
+   "formula": "Raíz · adaptógeno · extracto",
+   "summary": "Ginseng siberiano: antifatiga y mejora de la resistencia al estrés."
+  },
+  "p_rodiola": {
+   "title": "Rodiola (Rhodiola rosea)",
+   "formula": "Raíz · adaptógena · extracto estandarizado",
+   "summary": "Se propone para estrés, cansancio y bajo ánimo."
+  },
+  "p_gordolobo": {
+   "title": "Gordolobo (Verbascum thapsus)",
+   "formula": "Flores · pectoral y emoliente · infusión bien colada",
+   "summary": "Mucilaginoso para tos y bronquitis; el libro recuerda filtrar los pelillos irritantes."
+  },
+  "p_hamamelis": {
+   "title": "Hamamelis (Hamamelis virginiana)",
+   "formula": "Hojas y corteza · venotónico y astringente · agua de hamamelis, decocción",
+   "summary": "Para varices, hemorroides y piel irritada."
+  },
+  "p_harpagofito": {
+   "title": "Harpagofito (Harpagophytum procumbens)",
+   "formula": "Raíz secundaria · antiinflamatorio y analgésico · cápsulas, decocción",
+   "summary": "El libro lo recomienda en artrosis y reumatismo crónico, no en crisis agudas."
+  },
+  "p_hiedra": {
+   "title": "Hiedra (Hedera helix)",
+   "formula": "Hojas · expectorante y espasmolítica · extractos, jarabes",
+   "summary": "Pectoral en bronquitis; también se usa por fuera contra la celulitis."
+  },
+  "p_hierbaluisa": {
+   "title": "Hierbaluisa (Aloysia citrodora)",
+   "formula": "Hojas · digestiva y sedante · infusión",
+   "summary": "Aromatizante de tisanas digestivas y relajantes."
+  },
+  "p_hinojo": {
+   "title": "Hinojo (Foeniculum vulgare)",
+   "formula": "Frutos · carminativo y galactogogo · infusión, licor",
+   "summary": "Clásico para gases, cólicos del lactante y producción de leche."
+  },
+  "p_hiperico": {
+   "title": "Hipérico (Hypericum perforatum)",
+   "formula": "Sumidades floridas · antidepresivo (extracto seco); aceite cicatrizante · extracto, aceite rojo",
+   "summary": "Planta del botiquín básico: el autor la propone en depresión leve y su aceite en contusiones, quemaduras y hemorroides; menciona la fotosensibilización.",
+   "caution": "NCCIH: el hipérico induce enzimas hepáticas y la glicoproteína P y reduce la eficacia de anticonceptivos, ciclosporina, warfarina, digoxina, antirretrovirales y otros fármacos. El libro no menciona estas interacciones."
+  },
+  "p_jengibre": {
+   "title": "Jengibre (Zingiber officinale)",
+   "formula": "Rizoma · antiemético, digestivo y antiinflamatorio · decocción, fresco",
+   "summary": "Recomendado en náuseas, mareo, digestiones frías y dolores articulares."
+  },
+  "p_kava": {
+   "title": "Kava (Piper methysticum)",
+   "formula": "Raíz · ansiolítica y relajante muscular · bebida tradicional, extracto",
+   "summary": "El libro la describe como depresor del sistema nervioso, relajante y diurética.",
+   "caution": "LiverTox (NIH) clasifica la kava como causa conocida de daño hepático, con casos de hepatitis e insuficiencia hepática; el libro no lo menciona. Evitar si hay enfermedad hepática o consumo de alcohol."
+  },
+  "p_lavanda": {
+   "title": "Lavanda y espliego (Lavandula spp.)",
+   "formula": "Sumidades floridas y esencia · sedante, antiséptica y cicatrizante · infusión, esencia, baños",
+   "summary": "Se usa para insomnio y ansiedad y, por fuera, en heridas y quemaduras."
+  },
+  "p_lino": {
+   "title": "Lino (Linum usitatissimum)",
+   "formula": "Semillas y aceite · laxante mucilaginoso; omega 3 · semillas, cataplasma",
+   "summary": "El autor lo recomienda en estreñimiento crónico y su harina en cataplasmas emolientes."
+  },
+  "p_limon": {
+   "title": "Limón (Citrus limon)",
+   "formula": "Fruto y corteza · antiséptico, vasoprotector · zumo, gargarismos",
+   "summary": "Para resfriados, faringitis y fragilidad capilar."
+  },
+  "p_llanten": {
+   "title": "Llantén (Plantago major)",
+   "formula": "Hojas · pectoral, antiinflamatorio y cicatrizante · infusión, emplasto",
+   "summary": "Mucilaginoso para tos y faringitis; cicatrizante en picaduras y heridas."
+  },
+  "p_lupulo": {
+   "title": "Lúpulo (Humulus lupulus)",
+   "formula": "Estróbilos · sedante e hipnótico · infusión, extracto",
+   "summary": "Para insomnio y nerviosismo; el libro también lo cita en cefaleas de origen nervioso."
+  },
+  "p_maca": {
+   "title": "Maca (Lepidium meyenii)",
+   "formula": "Raíz tostada · adaptógena y tónica sexual · polvo",
+   "summary": "El autor la propone como revitalizante y para la libido."
+  },
+  "p_malva": {
+   "title": "Malva (Malva sylvestris)",
+   "formula": "Flores y hojas · emoliente y pectoral · infusión, lavados",
+   "summary": "Planta del botiquín básico para tos, irritaciones digestivas y piel."
+  },
+  "p_malvavisco": {
+   "title": "Malvavisco (Althaea officinalis)",
+   "formula": "Raíz · demulcente · maceración en frío",
+   "summary": "Protege mucosas respiratorias, digestivas y urinarias."
+  },
+  "p_manzanilla": {
+   "title": "Manzanilla (Matricaria chamomilla y Chamaemelum nobile)",
+   "formula": "Capítulos florales · digestiva, espasmolítica, antiinflamatoria · infusión, compresas",
+   "summary": "Planta del botiquín básico: el libro la usa en digestiones pesadas, cólicos, irritaciones oculares y ginecológicas."
+  },
+  "p_marihuana": {
+   "title": "Marihuana (Cannabis sativa)",
+   "formula": "Sumidades femeninas · sedante, analgésica y antiemética · usos médicos regulados",
+   "summary": "El autor repasa su farmacología y usos sintomáticos en dolor y cáncer, y menciona los cannabinoides farmacéuticos."
+  },
+  "p_marrubio": {
+   "title": "Marrubio (Marrubium vulgare)",
+   "formula": "Hojas y sumidades · expectorante y tónico amargo · infusión, tintura",
+   "summary": "Para tos productiva y falta de apetito."
+  },
+  "p_matricaria": {
+   "title": "Matricaria (Tanacetum parthenium)",
+   "formula": "Hojas · antimigrañosa · hojas frescas, cápsulas",
+   "summary": "El libro la propone en la prevención de la migraña y en reglas dolorosas."
+  },
+  "p_melisa": {
+   "title": "Melisa (Melissa officinalis)",
+   "formula": "Hojas · sedante, digestiva y antiviral tópica · infusión, agua del Carmen",
+   "summary": "Para nerviosismo, palpitaciones y digestiones nerviosas; su esencia contra el herpes."
+  },
+  "p_menta": {
+   "title": "Menta (Mentha × piperita)",
+   "formula": "Hojas · carminativa, espasmolítica y colagoga · infusión, esencia",
+   "summary": "Para gases, cólicos y náuseas; la esencia refresca y alivia cefaleas."
+  },
+  "p_muerdago": {
+   "title": "Muérdago (Viscum album)",
+   "formula": "Hojas y ramas · hipotensor; extractos en cáncer (antroposofía) · solo bajo indicación médica",
+   "summary": "El libro lo cita en hipertensión y como complemento del cáncer en medicina antroposófica, siempre bajo control médico."
+  },
+  "p_nogal": {
+   "title": "Nogal (Juglans regia)",
+   "formula": "Hojas y pericarpio · astringente y antifúngico · decocción, lavados",
+   "summary": "Para afecciones cutáneas, hongos y diarreas."
+  },
+  "p_nuez_vomica": {
+   "title": "Nuez vómica (Strychnos nux-vomica)",
+   "formula": "Semillas · tónico amargo (estricnina) · muy tóxica",
+   "summary": "El autor la describe como estimulante nervioso peligroso, solo de interés histórico o farmacéutico."
+  },
+  "p_olivo": {
+   "title": "Olivo (Olea europaea)",
+   "formula": "Hojas y aceite · hipotensor e hipoglucemiante · decocción de hojas, aceite crudo",
+   "summary": "Las hojas se proponen en hipertensión; el aceite, como alimento protector."
+  },
+  "p_onagra": {
+   "title": "Onagra (Oenothera biennis)",
+   "formula": "Aceite de semillas · rico en ácido gamma-linolénico · cápsulas",
+   "summary": "Para síndrome premenstrual, eccema y piel seca."
+  },
+  "p_oregano": {
+   "title": "Orégano (Origanum vulgare)",
+   "formula": "Planta florida · espasmolítico, antiséptico · infusión, esencia",
+   "summary": "Para tos, digestiones e infecciones; el aceite esencial es muy antiséptico."
+  },
+  "p_ortiga": {
+   "title": "Ortiga (Urtica dioica)",
+   "formula": "Hojas, raíz y semillas · depurativa, remineralizante; raíz prostática · decocción, jugo",
+   "summary": "Para gota, anemia, caída del cabello y, la raíz, para la próstata."
+  },
+  "p_ortosifon": {
+   "title": "Ortosifón (Orthosiphon stamineus)",
+   "formula": "Hojas · diurético · infusión",
+   "summary": "Té de Java para retención de líquidos y cálculos renales."
+  },
+  "p_pasiflora": {
+   "title": "Pasiflora (Passiflora incarnata)",
+   "formula": "Partes aéreas · sedante y ansiolítica · infusión, extracto",
+   "summary": "Planta del botiquín básico para ansiedad e insomnio."
+  },
+  "p_perejil": {
+   "title": "Perejil (Petroselinum crispum)",
+   "formula": "Frutos, hojas y raíz · diurético y emenagogo · infusión, alimento",
+   "summary": "El autor prefiere el fruto a la hoja o la raíz y lo usa como diurético y regulador menstrual, con prudencia."
+  },
+  "p_pino": {
+   "title": "Pino (Pinus sylvestris)",
+   "formula": "Yemas, resina y esencia · balsámico y antiséptico respiratorio · vahos, jarabe",
+   "summary": "Para bronquitis y catarros; la resina solo por fuera."
+  },
+  "p_plantago_psyllium": {
+   "title": "Zaragatona o psyllium (Plantago psyllium/ovata)",
+   "formula": "Semillas y cutícula · laxante de volumen · semillas con mucha agua",
+   "summary": "Regulador intestinal en estreñimiento y diarrea."
+  },
+  "p_poleo": {
+   "title": "Poleo (Mentha pulegium)",
+   "formula": "Hojas y flores · digestivo y carminativo · infusión",
+   "summary": "El autor lo recomienda tras comidas copiosas y advierte que la esencia (pulegona) es abortiva y tóxica para hígado y pulmones."
+  },
+  "p_pygeum": {
+   "title": "Pygeum (Prunus africana)",
+   "formula": "Corteza · antiprostático (fitoesteroles) · extracto lipídico",
+   "summary": "Para la hiperplasia benigna de próstata."
+  },
+  "p_quina": {
+   "title": "Quina (Cinchona spp.)",
+   "formula": "Corteza · febrífuga y tónica amarga (quinina) · decocción, vino quinado",
+   "summary": "El libro repasa su historia antipalúdica y su uso como tónico."
+  },
+  "p_regaliz": {
+   "title": "Regaliz (Glycyrrhiza glabra)",
+   "formula": "Raíz · antiulceroso, expectorante y antiinflamatorio · decocción, palo",
+   "summary": "Planta del botiquín básico para gastritis, úlcera y tos; el autor la contraindica en diabetes, hipertensión y embarazo."
+  },
+  "p_ricino": {
+   "title": "Ricino (Ricinus communis)",
+   "formula": "Aceite de semillas · purgante · aceite",
+   "summary": "El libro distingue el aceite, laxante potente, de las semillas, muy venenosas por la ricina."
+  },
+  "p_romero": {
+   "title": "Romero (Rosmarinus officinalis)",
+   "formula": "Hojas · tónico circulatorio, colagogo y antirreumático externo · infusión, alcohol de romero",
+   "summary": "Planta del botiquín básico para hipotensión, fatiga, digestión y dolores musculares."
+  },
+  "p_rosal_silvestre": {
+   "title": "Rosal silvestre (Rosa canina)",
+   "formula": "Escaramujos · rico en vitamina C, tónico · decocción, mermelada",
+   "summary": "Para convalecencia y defensas; el aceite de rosa mosqueta, para cicatrices."
+  },
+  "p_ruda": {
+   "title": "Ruda (Ruta graveolens)",
+   "formula": "Hojas · emenagoga y vasoprotectora · uso restringido",
+   "summary": "El libro recuerda que es abortiva y que su aceite esencial es peligroso."
+  },
+  "p_rusco": {
+   "title": "Rusco (Ruscus aculeatus)",
+   "formula": "Rizoma · venotónico · extracto, cápsulas",
+   "summary": "Para varices, piernas pesadas y hemorroides."
+  },
+  "p_sabal": {
+   "title": "Sabal (Serenoa repens)",
+   "formula": "Frutos · antiprostático · extracto lipídico",
+   "summary": "Para la hiperplasia benigna de próstata."
+  },
+  "p_salvia": {
+   "title": "Salvia (Salvia officinalis)",
+   "formula": "Hojas · antisudoral, reguladora menstrual y antiséptica bucal · infusión, gargarismos",
+   "summary": "Planta del botiquín básico para sofocos, sudores y faringitis; reduce la leche materna."
+  },
+  "p_sasafras": {
+   "title": "Sasafrás (Sassafras albidum)",
+   "formula": "Corteza de raíz · sudorífico y depurativo · decocción",
+   "summary": "El autor lo describe como depurativo y anticatarral con una toxicidad que califica de discreta.",
+   "caution": "La FDA prohibió en 1960 el safrol y el aceite de sasafrás en alimentos por ser cancerígenos en animales; el riesgo va más allá de la toxicidad discreta que menciona el libro."
+  },
+  "p_sauce": {
+   "title": "Sauce (Salix alba)",
+   "formula": "Corteza · analgésico, antiinflamatorio y febrífugo (salicina) · decocción, extracto",
+   "summary": "Antecesor de la aspirina, para dolor, fiebre y reumatismo."
+  },
+  "p_sauco": {
+   "title": "Saúco (Sambucus nigra)",
+   "formula": "Flores y bayas maduras · sudorífico y antiviral · infusión, jarabe",
+   "summary": "Para gripe y resfriados."
+  },
+  "p_sauzgatillo": {
+   "title": "Sauzgatillo (Vitex agnus-castus)",
+   "formula": "Frutos · regulador del ciclo · extracto, polvo",
+   "summary": "Para síndrome premenstrual e irregularidades menstruales."
+  },
+  "p_sen": {
+   "title": "Sen (Senna alexandrina)",
+   "formula": "Foliolos y frutos · laxante de contacto · infusión",
+   "summary": "El libro lo reserva para estreñimiento ocasional y lo evita en embarazo, lactancia e inflamación intestinal."
+  },
+  "p_soja": {
+   "title": "Soja (Glycine max)",
+   "formula": "Semillas · isoflavonas, hipocolesterolemiante · alimento, extracto",
+   "summary": "Para síntomas de la menopausia y colesterol."
+  },
+  "p_tanaceto": {
+   "title": "Tanaceto (Tanacetum vulgare)",
+   "formula": "Sumidades · vermífugo · uso restringido",
+   "summary": "El libro lo desaconseja por vía interna y en embarazo por la tuyona."
+  },
+  "p_te": {
+   "title": "Té (Camellia sinensis)",
+   "formula": "Hojas · estimulante, astringente y antioxidante · infusión",
+   "summary": "Repasa los tipos de té y su uso en diarreas, colesterol y como estimulante."
+  },
+  "p_tejo": {
+   "title": "Tejo (Taxus baccata)",
+   "formula": "Hojas · de él deriva el taxol · muy tóxico",
+   "summary": "El autor lo incluye por el anticanceroso taxol y advierte que es solo de uso farmacéutico."
+  },
+  "p_tilo": {
+   "title": "Tilo (Tilia spp.)",
+   "formula": "Flores con bráctea · sedante, sudorífico · infusión",
+   "summary": "Planta del botiquín básico para nervios, insomnio y estados gripales."
+  },
+  "p_tomillo": {
+   "title": "Tomillo (Thymus vulgaris)",
+   "formula": "Sumidades · antiséptico, expectorante y digestivo · infusión, esencia, gargarismos",
+   "summary": "Planta del botiquín básico para tos, infecciones y digestiones."
+  },
+  "p_tusilago": {
+   "title": "Tusílago (Tussilago farfara)",
+   "formula": "Flores y hojas · antitusivo · uso desaconsejado hoy",
+   "summary": "El libro admite que sus alcaloides pirrolizidínicos lo han dejado en desuso."
+  },
+  "p_ulmaria": {
+   "title": "Ulmaria (Filipendula ulmaria)",
+   "formula": "Flores · antiinflamatoria y diurética (salicilatos) · infusión",
+   "summary": "Para reumatismo, fiebre y acidez."
+  },
+  "p_una_de_gato": {
+   "title": "Uña de gato (Uncaria tomentosa)",
+   "formula": "Corteza · inmunoestimulante y antiinflamatoria · cápsulas, decocción",
+   "summary": "El autor la recomienda en artrosis, infecciones crónicas y cáncer.",
+   "caution": "NCCIH: no hay pruebas en humanos de que la uña de gato sea eficaz contra el cáncer. No debe sustituir ni retrasar el tratamiento oncológico."
+  },
+  "p_valeriana": {
+   "title": "Valeriana (Valeriana officinalis)",
+   "formula": "Raíz · sedante y espasmolítica · maceración, extracto",
+   "summary": "Planta del botiquín básico para insomnio y ansiedad."
+  },
+  "p_verbena": {
+   "title": "Verbena (Verbena officinalis)",
+   "formula": "Planta florida · digestiva, sedante y galactogoga · infusión, cataplasma",
+   "summary": "Para digestión nerviosa y como cataplasma analgésica."
+  },
+  "p_vinca": {
+   "title": "Vinca (Vinca minor)",
+   "formula": "Hojas · vasodilatador cerebral (vincamina) · preparados",
+   "summary": "Se propone en insuficiencia circulatoria cerebral."
+  },
+  "p_yohimbe": {
+   "title": "Yohimbe (Pausinystalia johimbe)",
+   "formula": "Corteza · afrodisíaco (yohimbina) · solo bajo control médico",
+   "summary": "El libro reconoce su toxicidad y sus interacciones."
+  },
+  "p_zarzamora": {
+   "title": "Zarzamora (Rubus fruticosus)",
+   "formula": "Hojas y frutos · astringente · gargarismos, decocción",
+   "summary": "Para diarreas, faringitis y llagas bucales."
+  },
+  "p_zarzaparrilla": {
+   "title": "Zarzaparrilla (Smilax spp.)",
+   "formula": "Raíz · depurativa y diurética · decocción",
+   "summary": "Para gota, ácido úrico y afecciones cutáneas."
+  },
+  "c_historia_fitoterapia": {
+   "title": "Historia de la fitoterapia",
+   "formula": "De los papiros egipcios a Dioscórides, Linneo y las expediciones botánicas · paso de lo mágico a lo científico",
+   "summary": "El autor recorre Mesopotamia, Egipto (papiro Ebers), Grecia y Roma (Dioscórides, Plinio), los herbarios renacentistas (Laguna, Mattioli, Fuchs), Linneo y las expediciones españolas a América, con mención especial a la quina y Mutis."
+  },
+  "c_metabolismo_secundario": {
+   "title": "Metabolismo secundario de las plantas",
+   "formula": "Metabolismo primario (crecer) frente a secundario (defensa y comunicación) · origen de los principios activos",
+   "summary": "El libro explica que la mayoría de los compuestos medicinales no existen para el ser humano, sino que cumplen funciones ecológicas de la planta."
+  },
+  "c_principios_activos": {
+   "title": "Principios activos",
+   "formula": "Grupos químicos: alcaloides, heterósidos, taninos, flavonoides, mucílagos, aceites esenciales · sinergia entre ellos",
+   "summary": "Se repasan los grupos químicos y sus acciones típicas, insistiendo en que la eficacia suele depender de la sinergia de varios componentes más que de uno solo."
+  },
+  "c_alcaloides": {
+   "title": "Alcaloides",
+   "formula": "Compuestos nitrogenados muy activos a dosis bajas · estimulantes, sedantes o venenos",
+   "summary": "El autor los clasifica por su efecto sobre el sistema nervioso (morfina, cafeína, atropina) y recuerda su estrecho margen tóxico."
+  },
+  "c_taninos": {
+   "title": "Taninos",
+   "formula": "Polifenoles astringentes · antidiarreicos, cicatrizantes y antioxidantes",
+   "summary": "Han pasado de considerarse antinutrientes a ser un grupo activo valorado; reducen la absorción de hierro y fármacos."
+  },
+  "c_biodisponibilidad": {
+   "title": "Biodisponibilidad",
+   "formula": "Solubilidad, disolvente y forma galénica determinan cuánto principio activo se absorbe",
+   "summary": "El libro explica por qué la elección del disolvente y de la forma de administración cambia la eficacia del remedio."
+  },
+  "c_fitoterapia_farmaceutica": {
+   "title": "Fitoterapia farmacéutica",
+   "formula": "Calidad, seguridad y eficacia · formas industriales: extractos, tinturas, cápsulas",
+   "summary": "Define la fitoterapia como obtención de salud mediante plantas y describe los preparados de farmacia y su formulación."
+  },
+  "t_recoleccion_secado": {
+   "title": "Cultivo, recolección y conservación",
+   "formula": "Recoger en el momento adecuado, secar a la sombra y guardar en recipientes opacos",
+   "summary": "El autor explica cómo degradan las enzimas y el oxígeno los principios activos y da pautas de cultivo urbano y conservación."
+  },
+  "c_formas_galenicas": {
+   "title": "Formas de administración",
+   "formula": "Formas sólidas (cápsulas, comprimidos) y líquidas (macerados, infusiones, tinturas, extractos, zumos)",
+   "summary": "Clasificación de las formas orales y valoración del jugo de planta fresca y de la alimentación como medicina."
+  },
+  "t_infusion": {
+   "title": "Infusión",
+   "formula": "Agua hirviendo sobre la planta, tapar y reposar · partes blandas (hojas, flores)",
+   "summary": "Forma básica de la mayoría de remedios del libro; pide agua poco mineralizada."
+  },
+  "t_decoccion": {
+   "title": "Decocción",
+   "formula": "Hervir la planta varios minutos · partes duras (raíces, cortezas, semillas)",
+   "summary": "Indicada para extraer principios de tejidos leñosos."
+  },
+  "t_maceracion": {
+   "title": "Maceración en frío",
+   "formula": "Planta en agua fría durante horas · mucílagos y principios termolábiles",
+   "summary": "Útil, por ejemplo, para malvavisco o valeriana."
+  },
+  "t_jarabe": {
+   "title": "Jarabes, gargarismos y cataplasmas",
+   "formula": "Azúcar o miel como conservante · gargarismos para garganta · cataplasmas calientes externas",
+   "summary": "El libro agrupa las preparaciones acuosas especiales: jarabes pectorales, gargarismos, compresas, cataplasmas, baños y vahos."
+  },
+  "t_tintura": {
+   "title": "Tinturas y alcoholaturos",
+   "formula": "Maceración en alcohol (planta seca o fresca) en vidrio oscuro",
+   "summary": "Permiten conservar largo tiempo el remedio y extraer principios poco solubles en agua."
+  },
+  "t_vinagres_licores": {
+   "title": "Vinagres aromáticos y licores medicinales",
+   "formula": "Maceración en vinagre, vino o licor",
+   "summary": "Ejemplo clásico: vinagre de estragón; licores digestivos con hierbas."
+  },
+  "t_aceites_vegetales": {
+   "title": "Aceites macerados, mantecas y aceites esenciales",
+   "formula": "Aceites fijos (lino, oliva, laurel) · macerados (hipérico, caléndula) · esencias destiladas solo externas",
+   "summary": "El autor describe aceites de prensado, macerados medicinales y aceites esenciales, que por vía interna considera irritantes."
+  },
+  "c_toxicidad": {
+   "title": "Toxicidad de las plantas medicinales",
+   "formula": "Depende de dosis, vía, parte usada y persona · lo natural no es inocuo",
+   "summary": "El libro desmonta la idea de que las plantas no son tóxicas y clasifica los grupos peligrosos: cianogenéticos, ranunculáceas, furocumarinas fotosensibilizantes, saponinas, antraquinonas, cardiotónicos y aceites esenciales neurotóxicos."
+  },
+  "c_alcaloides_pirrolizidinicos": {
+   "title": "Alcaloides pirrolizidínicos",
+   "formula": "Hepatotóxicos acumulativos (enfermedad venooclusiva) · consuelda, tusílago, borraja",
+   "summary": "El autor reconoce que las plantas que los contienen están proscritas por vía interna en tratamientos largos."
+  },
+  "c_botiquin_basico": {
+   "title": "Botiquín básico de plantas",
+   "formula": "17 plantas destacadas en verde: anís, caléndula, diente de león, equinácea, estragón, eucalipto, ginkgo, hipérico, malva, manzanilla, pasiflora, regaliz, romero, salvia, tilo, tomillo y valeriana",
+   "summary": "Selección del autor de las plantas imprescindibles, fáciles de conseguir y conservar; el libro también marca con una señal de alerta las plantas tóxicas."
+  },
+  "c_adaptogeno": {
+   "title": "Adaptógeno",
+   "formula": "Aumenta la resistencia inespecífica al estrés · ginseng, eleuterococo, rodiola, ashwagandha, maca",
+   "summary": "Término clave del diccionario de efectos aplicado a los tónicos de raíz."
+  },
+  "c_tonico_amargo": {
+   "title": "Tónico amargo y colagogo",
+   "formula": "Estimula apetito, jugos gástricos y bilis · genciana, ajenjo, alcachofa, boldo",
+   "summary": "Dos efectos muy usados en el apartado digestivo."
+  },
+  "c_emoliente_mucilago": {
+   "title": "Emoliente y demulcente (mucílagos)",
+   "formula": "Protegen y suavizan mucosas · malva, malvavisco, lino, llantén",
+   "summary": "Base de las tisanas pectorales y de las cataplasmas."
+  },
+  "c_carminativo": {
+   "title": "Carminativo",
+   "formula": "Reduce gases y cólicos · anís, hinojo, comino, menta",
+   "summary": "Efecto típico de las umbelíferas aromáticas."
+  }
+ },
+ "resources": [
+  {
+   "id": "A",
+   "title": "Índice por nombre común",
+   "page": 290,
+   "summary": "Nombres populares con todas las páginas donde se cita cada planta.",
+   "usedBy": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Índice por nombre científico",
+   "page": 298,
+   "summary": "Binomios latinos con la página de su ficha.",
+   "usedBy": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Créditos fotográficos y nota legal",
+   "page": 300,
+   "summary": "Créditos de las fotografías y aviso de que el libro no sustituye la consulta médica.",
+   "usedBy": [
+    "0.1"
+   ]
+  }
+ ],
+ "requires": {
+  "chapters": {
+   "2": [
+    1
+   ],
+   "3": [
+    2
+   ],
+   "4": [
+    1
+   ],
+   "5": [
+    3,
+    4
+   ],
+   "6": [
+    3,
+    4
+   ],
+   "7": [
+    3,
+    4
+   ],
+   "8": [
+    3,
+    4
+   ],
+   "9": [
+    3,
+    4
+   ],
+   "10": [
+    3,
+    4
+   ],
+   "11": [
+    3,
+    4
+   ],
+   "12": [
+    5,
+    13
+   ],
+   "13": [
+    1
+   ]
+  },
+  "sections": {
+   "1.3": [
+    "1.2"
+   ],
+   "2.3": [
+    "2.1"
+   ],
+   "3.1": [
+    "2.3"
+   ],
+   "3.2": [
+    "3.1"
+   ],
+   "3.4": [
+    "3.2"
+   ],
+   "4.1": [
+    "1.3"
+   ],
+   "4.2": [
+    "4.1"
+   ],
+   "12.1": [
+    "4.2"
+   ]
+  },
+  "items": {
+   "c_alcaloides": [
+    "c_principios_activos"
+   ],
+   "c_taninos": [
+    "c_principios_activos"
+   ],
+   "c_biodisponibilidad": [
+    "c_principios_activos"
+   ],
+   "c_principios_activos": [
+    "c_metabolismo_secundario"
+   ],
+   "c_alcaloides_pirrolizidinicos": [
+    "c_toxicidad",
+    "c_alcaloides"
+   ],
+   "t_decoccion": [
+    "t_infusion"
+   ],
+   "t_tintura": [
+    "c_biodisponibilidad"
+   ],
+   "p_consuelda": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_tusilago": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_borraja": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_aconito": [
+    "c_alcaloides",
+    "c_toxicidad"
+   ],
+   "p_belladona": [
+    "c_alcaloides"
+   ],
+   "p_cicuta": [
+    "c_alcaloides"
+   ],
+   "p_colquico": [
+    "c_alcaloides"
+   ],
+   "p_estramonio": [
+    "c_alcaloides"
+   ],
+   "p_nuez_vomica": [
+    "c_alcaloides"
+   ],
+   "p_adormidera": [
+    "c_alcaloides"
+   ],
+   "p_digital": [
+    "c_toxicidad"
+   ],
+   "p_hiperico": [
+    "t_aceites_vegetales"
+   ],
+   "p_calendula": [
+    "t_aceites_vegetales"
+   ],
+   "p_arbol_del_te": [
+    "t_aceites_vegetales"
+   ],
+   "p_genciana": [
+    "c_tonico_amargo"
+   ],
+   "p_ajenjo": [
+    "c_tonico_amargo"
+   ],
+   "p_alcachofa": [
+    "c_tonico_amargo"
+   ],
+   "p_boldo": [
+    "c_tonico_amargo"
+   ],
+   "p_malvavisco": [
+    "c_emoliente_mucilago",
+    "t_maceracion"
+   ],
+   "p_malva": [
+    "c_emoliente_mucilago"
+   ],
+   "p_lino": [
+    "c_emoliente_mucilago"
+   ],
+   "p_llanten": [
+    "c_emoliente_mucilago"
+   ],
+   "p_anis_verde": [
+    "c_carminativo"
+   ],
+   "p_hinojo": [
+    "c_carminativo"
+   ],
+   "p_ginseng": [
+    "c_adaptogeno"
+   ],
+   "p_eleuterococo": [
+    "c_adaptogeno",
+    "p_ginseng"
+   ],
+   "p_rodiola": [
+    "c_adaptogeno"
+   ],
+   "p_ashwagandha": [
+    "c_adaptogeno"
+   ],
+   "p_maca": [
+    "c_adaptogeno"
+   ],
+   "p_zarzamora": [
+    "c_taninos"
+   ],
+   "p_frangula": [
+    "p_cascara_sagrada"
+   ],
+   "p_cascara_sagrada": [
+    "c_toxicidad"
+   ],
+   "p_valeriana": [
+    "t_maceracion"
+   ],
+   "c_botiquin_basico": [
+    "c_toxicidad"
+   ],
+   "c_formas_galenicas": [
+    "c_fitoterapia_farmaceutica"
+   ]
+  }
+ }
+}

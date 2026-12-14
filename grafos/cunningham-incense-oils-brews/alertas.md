@@ -1,0 +1,28 @@
+# Alertas de seguridad — *The Complete Book of Incense, Oils and Brews* (Scott Cunningham, 1989)
+
+Verificadas con búsquedas web en diciembre de 2026. Las 20 alertas están en el campo `caution` de los ítems. El libro describe prácticas rituales (wicca); los usos mágicos no se presentan como hechos.
+
+| Ítem | Afirmación o uso en el libro | Veredicto | Fuente | Confianza |
+|---|---|---|---|---|
+| p_eucalipto | "Aceite sanador definitivo"; aplicarlo sin diluir sobre el cuerpo para resfriados | Tóxico por ingestión (2 mL graves en lactantes), irritante sin diluir; no usar en menores de 2 años | RCH Melbourne https://www.rch.org.au/clinicalguide/guideline_index/Eucalyptus_Oil_Poisoning/ ; Poison Control https://poison.org/articles/eucalyptus-oil | Alta |
+| p_alcanfor | Solo alcanfor "auténtico" (según el libro, el venenoso es el sintético); en sales de baño, inciensos y tinturas | El natural también causa convulsiones en niños por vía oral, cutánea o inhalada; la FDA lo limita al 11 % | PubMed 19403490 https://pubmed.ncbi.nlm.nih.gov/19403490/ ; Healio https://www.healio.com/news/pediatrics/20120325/camphor-use-entails-unique-safety-concerns | Alta |
+| t_incienso_no_combustible | Quemar incienso en el altar o en casa para purificar | El humo contiene partículas, HAP y benceno; su uso prolongado se asocia a carcinomas respiratorios | Friborg et al., Cancer 2008 https://pubmed.ncbi.nlm.nih.gov/18726993/ | Alta |
+| t_sales_bano | Base de sales con "sal de mesa (o bórax)" | El bórax está clasificado como Repr. 1B, H360FD (CLP) | ECHA https://echa.europa.eu/documents/10162/23668982/pc_clh_boric+acid+and+various+borates.pdf/70dd6111-27b6-2feb-603c-eb06137e6bc3 | Alta |
+| p_tabaco | Sustituto universal de cualquier planta venenosa ("una pizca no matará"); en el caldero de Cerridwen "no tóxico" | Nicotina tóxica que se absorbe por la piel; el humo es carcinógeno del grupo 1 de la IARC | CDC MMWR https://www.cdc.gov/mmwr/preview/mmwrhtml/00020119.htm ; OSHA https://www.osha.gov/green-tobacco-sickness | Alta |
+| p_artemisa | Té de sueños y brebaje de clarividencia (se beben); intercambiable con ajenjo | Emenagoga: evitar en el embarazo; alérgeno | NCCIH https://www.nccih.nih.gov/health/mugwort | Media-alta |
+| p_ajenjo | Marcado en los inciensos, pero propuesto como sustituto de la artemisa | Tuyona neurotóxica; menos de 6 mg/día; no en embarazo ni lactancia; solo adultos | EMA/HMPC https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-artemisia-absinthium-l-herba_en.pdf | Alta |
+| p_ruda | Brebajes externos, polvos y un lavado de hojas frescas que se añade al baño | Fitofotodermatitis por furanocumarinas | PubMed 17303046 https://pubmed.ncbi.nlm.nih.gov/17303046/ ; PubMed 6617186 https://pubmed.ncbi.nlm.nih.gov/6617186/ | Alta |
+| p_poleo | En el incienso de Saturno y en las tablas, sin advertencia en el texto | La pulegona causa necrosis hepática; hay muertes documentadas | LiverTox (NIH) https://www.ncbi.nlm.nih.gov/books/NBK548673/ | Alta |
+| p_sasafras | Brebaje de dinero; sustituto de la zarzaparrilla | Safrol carcinógeno; prohibido en alimentos (FDA, 1960) | 21 CFR 189.180 https://www.law.cornell.edu/cfr/text/21/189.180 ; MSKCC https://mskcc.org/cancer-care/integrative-medicine/herbs/sassafras | Alta |
+| p_calamo | Kyphi y brebaje de dinero; sustituto del vetiver | Beta-asarona; prohibido en alimentos (FDA, 1968) | 21 CFR 189.110 https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-189/subpart-C/section-189.110 | Alta |
+| p_tonka | Sachets y tintura (el libro ya avisa de que es venenosa); sustituto: lengua de ciervo | Cumarina; prohibida en alimentos (FDA, 1954); el sustituto también la contiene | 21 CFR 189.130 https://www.law.cornell.edu/cfr/text/21/189.130 | Alta |
+| p_nuez_moscada | Brebajes que se beben (Afrodisia, clarividencia); sustituto del cáñamo | La miristicina causa intoxicaciones con alucinaciones y taquicardia | Ehrenpreis et al., J Med Toxicol 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4057546 | Alta |
+| p_belladona | Incienso de atadura y ungüentos de vuelo (marcados) | Síndrome anticolinérgico; absorción por la piel | Nat Prod Bioprospect 2022 https://pmc.ncbi.nlm.nih.gov/articles/PMC9478010 | Alta |
+| p_beleno | Inciensos de lluvia, de Saturno y de espíritus; ungüento de vuelo | Intoxicación grave por alcaloides tropánicos | Toxins 2017 https://www.mdpi.com/2072-6651/9/9/284 | Alta |
+| p_mandragora | Inciensos de Saturno (marcados) | Síndrome anticolinérgico en series de casos | Cases Journal https://casesjournal.biomedcentral.com/articles/10.1186/1757-1626-2-9331 ; PubMed 21571482 https://www.pubmed.gov/21571482/ | Media-alta |
+| p_aconito | Incienso de atadura; ungüentos de vuelo y de brujas | La aconitina es cardiotóxica, se absorbe por la piel y no tiene antídoto | Chan, Clin Toxicol 2009 https://pubmed.ncbi.nlm.nih.gov/19514874/ | Alta |
+| p_cicuta | Inciensos de espíritus y ungüentos | La coniína causa parálisis respiratoria | INCHEM PIM https://inchem.org/documents/pims/plant/conium.htm | Alta |
+| p_eleboro | Caldero de Cerridwen (hervir y oler el vapor) y consagración de talismanes | Bufadienólidos cardiotóxicos | BfR https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/christmas-rose/ | Alta |
+| p_tejo | Sachet "cura de pesadillas" con bayas de tejo | Taxinas cardiotóxicas, letales y sin antídoto | PMC7047065 https://pmc.ncbi.nlm.nih.gov/articles/PMC7047065 | Alta |
+
+Riesgos que no se convirtieron en alerta porque el libro ya los advierte con claridad: semillas de ricino, cáñamo (legalidad), muérdago en brebajes que "no se beben", aceites de canela y clavo (irritantes), tinta de fitolaca y salitre (oxidante; como máximo un 10 %).

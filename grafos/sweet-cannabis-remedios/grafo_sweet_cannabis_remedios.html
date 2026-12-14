@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cannabis y remedios caseros como grafo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-wrap:anywhere;white-space:normal}
+.caution{font-size:.88rem;line-height:1.45;background:#FBF1DC;border-left:3px solid #B07A12;color:#4A3A12;padding:8px 10px;margin:0 0 12px;border-radius:0 3px 3px 0}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Cannabis y remedios caseros como grafo", "subtitle": "Tammi Sweet (Storey Publishing, 2023) · Beginner's Guide to Growing Cannabis and Making Your Own Healing Remedies — botánica, sistema endocannabinoide, química, tipos de preparado y riesgos, descritos sin instrucciones de cultivo, extracción ni dosis", "language": "es", "itemLabel": "Planta o concepto", "itemLabelPlural": "Plantas y conceptos", "resourceLabel": "Apéndice", "resourceLabelPlural": "Apéndices", "searchHint": "Buscar: CBD, tricomas, tintura…"}, "blocks": {"fund": {"name": "Fundamentos y enfoque", "color": "#A05A3C"}, "cult": {"name": "Botánica y ciclo de vida", "color": "#3C8D5A"}, "san": {"name": "Sanidad vegetal y cosecha", "color": "#C8892B"}, "quim": {"name": "Sistema endocannabinoide y química", "color": "#4F7CAC"}, "prep": {"name": "Tipos de preparado", "color": "#7A5BA6"}, "uso": {"name": "Uso, riesgos y abastecimiento", "color": "#B4424F"}}, "chapters": [{"num": 0, "title": "Bienvenida al mundo del cultivo de cannabis", "block": "fund", "summary": "La autora, herbolaria, presenta el cannabis como planta curativa con milenios de uso y defiende cultivar las propias plantas y elaborar los propios remedios para saber qué contienen. Opone la medicina de planta entera, basada en los tricomas de la flor femenina, a los aislados y destilados industriales.", "sections": [{"num": "0.1", "title": "El cannabis como planta curativa", "summary": "El libro describe el cannabis como planta nutritiva y adaptable, usada para la salud desde hace milenios, y lo propone para ansiedad, sueño y dolor (afirmaciones de la autora).", "items": ["p_cannabis", "c_historia_uso"]}, {"num": "0.2", "title": "Medicina de planta entera", "summary": "Según la autora, lo medicinal está en los tricomas, y los constituyentes actúan en conjunto; cita estudios según los cuales los extractos completos superan con mucho a los aislados.", "items": ["c_planta_entera", "c_efecto_sequito"]}, {"num": "0.3", "title": "Enfoque holístico frente a producción industrial", "summary": "Critica el secado rápido con calor y la producción de aislados y destilados, y defiende una visión holística que integra persona, afección, cultivar, entorno de cultivo y dosis.", "items": ["c_aislado_destilado", "c_enfoque_holistico"]}]}, {"num": 1, "title": "Cultivar cannabis en casa", "block": "cult", "summary": "Presenta el ciclo anual de la planta, la terminología (marihuana, cáñamo, cannabis), los cultivares y la distinción comercial sativa/índica, y orienta la elección de cultivar según el efecto buscado. El resto del capítulo trata, de forma práctica, la germinación, el cuidado de las plántulas, la poda temprana y el endurecimiento; aquí solo se resume a nivel descriptivo.", "sections": [{"num": "1.1", "title": "Panorama del ciclo de vida", "summary": "El cannabis es una planta anual: crece en verano, florece cuando se acortan los días y, si es fecundada, produce semillas que reinician el ciclo.", "items": ["c_ciclo_anual"]}, {"num": "1.2", "title": "El cannabis con todos sus nombres", "summary": "La autora rechaza el término «marihuana» por su carga racista y el de «cáñamo» por separar artificialmente los cultivares ricos en CBD de los ricos en THC; usa «cannabis» para todos.", "items": ["c_nomenclatura", "c_canamo"]}, {"num": "1.3", "title": "Cultivares, sativa e índica", "summary": "Explica qué es un cultivar y por qué la clasificación comercial sativa/índica por forma de hoja no predice si una planta será sedante o estimulante ni su contenido de THC o CBD.", "items": ["c_cultivar", "c_sativa_indica"]}, {"num": "1.4", "title": "Elegir cultivar según la medicina buscada", "summary": "Propone elegir por el efecto (energizante, ansiolítico, analgésico o para dormir) y el perfil de terpenos, no por el nombre de moda, y combinar plantas ricas en THC y en CBD.", "items": ["c_perfil_efecto", "c_mirceno", "c_limoneno", "c_cariofileno", "c_terpinoleno"]}, {"num": "1.5", "title": "Germinación y plántulas", "summary": "Describe en general cómo germina la semilla, el papel de los cotiledones y las primeras hojas verdaderas; la autora le añade un sentido de relación con la planta. (Se omiten los pasos prácticos.)", "items": ["c_germinacion"]}, {"num": "1.6", "title": "Raíces, riego y señales de la planta", "summary": "Destaca la relación de las raíces con la red de hongos y microbios del suelo y explica que el amarilleo de hojas o los tallos ahilados suelen indicar problemas de riego, nutrientes o luz.", "items": ["c_suelo_vivo"]}, {"num": "1.7", "title": "Poda temprana y endurecimiento", "summary": "Presenta la poda del meristemo apical para obtener varias puntas y el endurecimiento progresivo al sol y al viento antes de sacar las plantas al exterior.", "items": ["t_poda", "t_endurecimiento"]}]}, {"num": 2, "title": "Trasladar las plantas al exterior", "block": "cult", "summary": "Trata el suelo como base del cultivo: mezclas de tierra orgánica, enmiendas como humus de lombriz, compost y preparados de agricultura natural coreana, y la plantación en bancales o contenedores. Habla de sol, olor, espacio, acolchado, plantas acompañantes, riego y la fase vegetativa hasta las preflores. Se resume sin fórmulas de sustrato ni pautas de riego.", "sections": [{"num": "2.1", "title": "El suelo es la base", "summary": "Para la autora, un suelo vivo y rico en materia orgánica reduce la necesidad de fertilizantes; el libro incluye varias mezclas propias que aquí no se reproducen.", "items": ["c_suelo_vivo"]}, {"num": "2.2", "title": "Enmiendas del suelo", "summary": "Describe el humus de lombriz local, el compost biológicamente completo y los preparados de agricultura natural coreana como formas de alimentar la vida del suelo.", "items": ["c_enmiendas", "c_knf"]}, {"num": "2.3", "title": "Plantar en tierra: sol, olor y espacio", "summary": "La planta necesita pleno sol, desprende un olor intenso y requiere espacio; el acolchado y las plantas acompañantes protegen el suelo, y hay que protegerla de animales.", "items": ["c_acolchado"]}, {"num": "2.4", "title": "Contenedores y riego exterior", "summary": "Las macetas de tela favorecen la poda aérea de raíces; el riego debe ajustarse al tamaño de la planta y al tiempo, evitando tanto el exceso como el defecto.", "items": ["c_maceta_tela"]}, {"num": "2.5", "title": "Crecimiento vegetativo y preflores", "summary": "Los días largos impulsan el crecimiento vegetativo; las preflores en los nudos permiten empezar a distinguir el sexo de las plantas.", "items": ["c_fase_vegetativa", "c_preflores"]}]}, {"num": 3, "title": "Fase de floración", "block": "cult", "summary": "Explica cómo el acortamiento del día desencadena la floración, por qué se retiran las plantas macho para obtener flores sin semilla (sinsemilla), cómo progresan las flores masculinas y femeninas, el hermafroditismo por estrés, la producción de semillas propias y el papel central de los tricomas. Cierra con la poda para airear la planta.", "sections": [{"num": "3.1", "title": "La floración empieza cuando mengua la luz", "summary": "El cannabis es sensible al fotoperiodo: florece al acortarse los días, y la duración de la floración depende del cultivar.", "items": ["c_fotoperiodo"]}, {"num": "3.2", "title": "Identificar las plantas macho", "summary": "La mayoría de plantas son macho o hembra; los machos liberan enormes cantidades de polen y se retiran para que las hembras produzcan flores sin semilla, preferidas como medicina.", "items": ["c_planta_macho", "c_sinsemilla"]}, {"num": "3.3", "title": "Semillas propias y cultivares locales", "summary": "La autora anima a conservar polen y polinizar ramas concretas para crear cultivares adaptados a la propia región, presentándolo como un paso de autonomía.", "items": ["c_polinizacion"]}, {"num": "3.4", "title": "Progresión de la flor femenina", "summary": "Los pistilos de la flor femenina captan el polen; sin fecundar, la flor sigue creciendo y produciendo tricomas. Es normal cierto amarilleo de hojas al final.", "items": ["c_pistilos"]}, {"num": "3.5", "title": "Hermafroditas asombrosas", "summary": "Bajo estrés (sequía, encharcamiento, cambios bruscos de luz o temperatura) algunas hembras producen flores masculinas que pueden polinizar el cultivo.", "items": ["c_hermafrodita"]}, {"num": "3.6", "title": "Partes medicinales: los tricomas", "summary": "Los tricomas son glándulas resinosas de flores, hojas pequeñas y sépalos donde se fabrican cannabinoides y terpenos; todo el proceso busca preservarlos.", "items": ["c_tricomas"]}, {"num": "3.7", "title": "Poda en floración", "summary": "La poda de ramas bajas y hojas grandes mejora la aireación, reduce el riesgo de moho y concentra la energía en las flores mejor iluminadas.", "items": ["t_poda"]}]}, {"num": 4, "title": "Plagas, hongos y otros problemas", "block": "san", "summary": "Defiende un enfoque holístico y preventivo de las plagas: observar a diario, tolerar cierto daño, favorecer insectos beneficiosos y solo después recurrir a pulverizaciones orgánicas, biológicas o caseras. Describe tres enfermedades fúngicas importantes: septoriosis, oídio y botritis.", "sections": [{"num": "4.1", "title": "Un enfoque holístico de las plagas", "summary": "La prevención, la perspectiva (no todo insecto es dañino) y la observación diaria son el núcleo del manejo propuesto.", "items": ["c_manejo_holistico"]}, {"num": "4.2", "title": "Insectos beneficiosos", "summary": "Los depredadores naturales y la biodiversidad ayudan a mantener las plagas bajo control.", "items": ["c_insectos_beneficiosos"]}, {"num": "4.3", "title": "Pulverizaciones orgánicas y biológicas", "summary": "Repasa opciones como la cola de caballo, el neem, el spinosad y Bacillus thuringiensis, y advierte que algunas, como el aceite de neem, dañan a abejas e insectos útiles.", "items": ["p_cola_caballo", "p_neem", "c_bt_spinosad"]}, {"num": "4.4", "title": "Aerosoles caseros de hierbas", "summary": "Incluye aerosoles repelentes elaborados con ingredientes de cocina como ajo, cebolla y guindilla.", "items": ["r_spray_ajo"]}, {"num": "4.5", "title": "Septoriosis (mancha amarilla)", "summary": "Hongo que causa manchas amarillas en las hojas; se previene podando las ramas bajas y con microorganismos beneficiosos.", "items": ["c_septoria"]}, {"num": "4.6", "title": "Oídio", "summary": "Capa blanquecina como harina sobre las hojas, favorecida por la humedad y la poca ventilación.", "items": ["c_oidio"]}, {"num": "4.7", "title": "Botritis (podredumbre del cogollo)", "summary": "Moho gris que pudre las flores densas desde dentro y puede arruinar una planta entera; la autora relaciona su sensibilidad con el tipo de cultivar.", "items": ["c_botrytis"]}]}, {"num": 5, "title": "Cosecha, secado y almacenamiento", "block": "san", "summary": "Describe cómo reconocer el momento de cosecha (flores llenas, pistilos pardos y cambio de color de los tricomas), la logística de la cosecha y las condiciones de secado (limpieza, aire, humedad, temperatura). Termina con el almacenamiento y el curado. Se resume sin parámetros técnicos.", "sections": [{"num": "5.1", "title": "Cuándo cosechar", "summary": "La autora observa con lupa los tricomas, que pasan de transparentes a lechosos y dorados, junto con el color de los pistilos, para decidir el momento de la cosecha.", "items": ["c_madurez_tricomas"]}, {"num": "5.2", "title": "Cosecha y deshojado", "summary": "La cosecha exige mucho trabajo manual; se retiran las hojas grandes y se manipula la planta con cuidado para no perder tricomas.", "items": ["t_cosecha"]}, {"num": "5.3", "title": "El espacio de secado", "summary": "Un secado lento y limpio, con buena circulación de aire y humedad controlada, preserva los terpenos y evita el moho.", "items": ["t_secado"]}, {"num": "5.4", "title": "Separar flores y reposar", "summary": "Explica cómo separar las flores de los tallos y dejarlas reposar en recipientes para igualar la humedad antes de guardarlas.", "items": ["t_secado"]}, {"num": "5.5", "title": "Almacenamiento y curado", "summary": "Las flores secas se guardan en recipientes herméticos lejos de la luz; el curado y la manicura se reservan para flores destinadas a fumar.", "items": ["t_curado"]}]}, {"num": 6, "title": "El sistema endocannabinoide y la química del cannabis", "block": "quim", "summary": "Explica el sistema endocannabinoide como sistema fisiológico que, según la autora, marca el tono basal de bienestar y frena la inflamación, y cómo los compuestos del cannabis actúan sobre él. Clasifica los constituyentes en ácidos (THCA, CBDA), cannabinoides (THC, CBD, CBG, CBN) y terpenos (mirceno, cariofileno, limoneno, terpinoleno), con las propiedades que el libro les atribuye.", "sections": [{"num": "6.1", "title": "¿Qué es el sistema endocannabinoide?", "summary": "Sistema fisiológico, no anatómico: muchas células producen endocannabinoides o tienen receptores para ellos, y su funcionamiento se parece al del sistema endocrino.", "items": ["c_sec", "c_endocannabinoides"]}, {"num": "6.2", "title": "El sistema del bienestar", "summary": "Según el libro, un sistema endocannabinoide equilibrado da sensación de seguridad, buen descanso y curiosidad; se activa ante la lesión y el estrés. Propone apoyarlo con dieta, movimiento y manejo del estrés.", "items": ["c_sec", "c_habitos_sec"]}, {"num": "6.3", "title": "El cannabis y el SEC", "summary": "Los compuestos de la planta imitan o aumentan los endocannabinoides y se unen a los receptores CB1 y CB2, presentes en casi todos los tejidos.", "items": ["c_receptores_cb"]}, {"num": "6.4", "title": "Ácidos: THCA y CBDA", "summary": "En la planta fresca o seca los cannabinoides están en forma ácida; el libro atribuye al THCA y al CBDA acciones antiinflamatorias, analgésicas y antieméticas, y al CBDA una potente acción sobre el receptor de serotonina.", "items": ["c_thca", "c_cbda", "c_descarboxilacion"]}, {"num": "6.5", "title": "Cannabinoides: THC, CBD, CBG y CBN", "summary": "Describe el THC (euforizante, analgésico), el CBD (no intoxicante, ansiolítico, anticonvulsivo), el CBG (precursor) y el CBN (producto de oxidación del THC, sedante), según el libro.", "items": ["c_thc", "c_cbd", "c_cbg", "c_cbn"]}, {"num": "6.6", "title": "Terpenos", "summary": "Los terpenos son aceites esenciales que dan el olor y diferencian a los cultivares; la autora los considera claves en el efecto final y describe cuatro principales.", "items": ["c_terpenos", "c_mirceno", "c_cariofileno", "c_limoneno", "c_terpinoleno"]}]}, {"num": 7, "title": "Elabora tus propios remedios de cannabis", "block": "prep", "summary": "Presenta los preparados caseros que propone la autora: tinturas, aceites infusionados, ungüentos y comestibles, además de la miel con cannabis, y explica conceptos como la descarboxilación, el equipo dedicado, el etiquetado, los análisis de laboratorio y el cálculo de potencia. Este grafo los describe a nivel conceptual y omite temperaturas, tiempos, proporciones y recetas.", "sections": [{"num": "7.1", "title": "Equipo dedicado", "summary": "Recomienda utensilios exclusivos para el cannabis por lo pegajosa que es la resina, y etiquetar cada recipiente.", "items": ["c_equipo_dedicado"]}, {"num": "7.2", "title": "Preparar el material vegetal", "summary": "Triturar la flor aumenta la superficie expuesta al disolvente; el material seco conserva los cannabinoides en forma ácida.", "items": ["c_superficie"]}, {"num": "7.3", "title": "Descarboxilación (concepto)", "summary": "La conversión de las formas ácidas en cannabinoides neutros ocurre lentamente con el tiempo o con calor, a costa de perder terpenos; el libro también defiende preparados sin descarboxilar. (Se omite el procedimiento.)", "items": ["c_descarboxilacion", "c_thca", "c_cbda"]}, {"num": "7.4", "title": "Coherencia entre lotes", "summary": "La autora explica la idea de trabajar con una proporción fija de planta y disolvente, o el método tradicional «a ojo» de los herbolarios, para obtener preparados comparables.", "items": ["c_estandarizacion"]}, {"num": "7.5", "title": "Tinturas", "summary": "Extractos de la planta en alcohol de alta graduación, o en glicerina vegetal (menos eficaz) para quien evita el alcohol; el libro las considera el remedio principal.", "items": ["f_tintura", "c_glicerina"]}, {"num": "7.6", "title": "Aceites infusionados", "summary": "Extracción de cannabinoides en grasas como aceite de oliva, coco o mantequilla con ayuda de calor; base para ungüentos y comestibles.", "items": ["f_aceite_infusionado"]}, {"num": "7.7", "title": "Ungüentos", "summary": "Aceite infusionado espesado con cera de abejas para uso tópico; la autora parte de la fórmula básica de la herbolaria Rosemary Gladstar.", "items": ["f_unguento"]}, {"num": "7.8", "title": "Comestibles y miel con cannabis", "summary": "Los comestibles se hacen con aceite infusionado; el libro insiste en conocer la potencia e incluye unas bolitas energéticas. Explica que la miel no extrae cannabinoides porque estos son liposolubles.", "items": ["f_comestibles", "r_bolitas", "f_miel"]}, {"num": "7.9", "title": "Análisis y cálculo de potencia", "summary": "Recomienda analizar flores y preparados en laboratorio y estimar la concentración del producto final a partir de esos resultados.", "items": ["c_analisis_lab", "c_calculo_potencia"]}]}, {"num": 8, "title": "Usar los remedios de cannabis", "block": "uso", "summary": "Expone el principio de «empezar con poco e ir despacio», la dosis mínima eficaz y la farmacocinética oral (inicio lento y efecto prolongado), la preferencia de la autora por combinar THC y CBD, y su uso para ansiedad, dolor y sueño. Dedica una larga sección a contraindicaciones y efectos adversos, algunos de los cuales minimiza frente a la evidencia actual (ver alertas). Se omiten las pautas de dosis.", "sections": [{"num": "8.1", "title": "Dosificar con prudencia", "summary": "El cannabis es, según la autora, una planta de dosis baja; propone buscar la dosis mínima eficaz y advierte del retraso de los efectos por vía oral, que lleva a repetir tomas.", "items": ["c_dosis_minima", "c_via_oral"]}, {"num": "8.2", "title": "Proporción THC:CBD", "summary": "La autora prefiere combinar THC y CBD porque, según ella, el CBD atenúa la ansiedad y las palpitaciones del THC y ambos potencian su efecto analgésico.", "items": ["c_ratio_thc_cbd"]}, {"num": "8.3", "title": "Afecciones: ansiedad, dolor y sueño", "summary": "Describe cómo elegiría cultivares y preparados para la ansiedad (ricos en CBD), el dolor y el sueño, siempre con aumento gradual. (Las pautas concretas no se reproducen.)", "items": ["c_ansiedad", "c_dolor", "c_sueno"]}, {"num": "8.4", "title": "Contraindicaciones: adicción, alergias, ansiedad y cognición", "summary": "Reconoce el riesgo de adicción, alergias al polen o al contacto, ansiedad con dosis altas de THC y déficits cognitivos agudos, aunque resta importancia a los efectos en adolescentes.", "items": ["c_adiccion", "c_alergia", "c_cognicion", "c_adolescencia"]}, {"num": "8.5", "title": "Contraindicaciones: fármacos, hígado y corazón", "summary": "Recomienda vigilar el uso junto con medicamentos, informar al médico y tener en cuenta la taquicardia e hipotensión iniciales.", "items": ["c_interacciones", "c_cbd", "c_corazon"]}, {"num": "8.6", "title": "Contraindicaciones: sobredosis, embarazo y psicosis", "summary": "Afirma que no hay sobredosis mortal y sugiere remedios herbales para el exceso; desaconseja el uso en el embarazo sin supervisión y pide a las personas predispuestas a la psicosis evitar el THC alto.", "items": ["c_sobredosis", "p_calamo", "c_embarazo", "c_psicosis"]}, {"num": "8.7", "title": "Tolerancia y abstinencia", "summary": "La tolerancia aparece pronto; al suspender de golpe puede haber abstinencia (ansiedad, sueño alterado), por lo que la autora aconseja reducir gradualmente.", "items": ["c_tolerancia", "c_abstinencia"]}]}, {"num": 9, "title": "Apéndice: conseguir cannabis para hacer medicina", "block": "uso", "summary": "Para quien no cultiva, propone establecer una relación con un cultivador local y le sugiere qué preguntar: modelo de cultivo, número de plantas, calidad de la flor, pesticidas y certificado de análisis. También da criterios para comprar productos de CBD en un mercado que describe como poco regulado.", "sections": [{"num": "9.1", "title": "Relación con un cultivador", "summary": "Comprar a cultivadores locales con licencia, apoyar su cosecha y prepagar flores al estilo de la agricultura sostenida por la comunidad.", "items": ["c_relacion_cultivador", "c_marco_legal"]}, {"num": "9.2", "title": "Preguntas para el cultivador", "summary": "Preferir flores de calidad «fumable» frente a biomasa industrial, preguntar qué se pulveriza durante la floración y pedir el certificado de análisis.", "items": ["c_flor_calidad", "c_coa"]}, {"num": "9.3", "title": "Comprar productos de CBD", "summary": "La autora aconseja evitar extracciones con butano, productos con aislados añadidos o sin olor a cannabis, y exigir análisis de metales pesados, pesticidas y moho; menciona el límite legal de THC del cáñamo.", "items": ["c_productos_cbd", "c_aislado_destilado", "c_canamo", "c_marco_legal"]}]}], "items": {"p_cannabis": {"title": "Cannabis (Cannabis spp.)", "formula": "Flor femenina con tricomas · base de todos los remedios del libro · tinturas, aceites, ungüentos y comestibles", "summary": "Planta anual de sexos generalmente separados. La autora la llama simplemente «cannabis», sin distinguir cáñamo y marihuana, y sostiene que todos los cultivares actuales descienden de linajes de C. indica."}, "c_historia_uso": {"title": "Historia del uso medicinal", "formula": "Milenios de uso · alimento, fibra y medicina", "summary": "El libro menciona de pasada un uso para la salud de al menos varios milenios y el valor nutritivo de la planta, sin desarrollar la historia."}, "c_planta_entera": {"title": "Medicina de planta entera", "formula": "Todos los constituyentes de los tricomas · sinergia · frente a aislados", "summary": "Principio central del libro: usar todas las partes con tricomas para conservar cannabinoides, terpenos, grasas y clorofila, que según la autora actúan en conjunto.", "caution": "La afirmación de que los extractos completos son cientos de veces más eficaces que los aislados no está respaldada por ensayos clínicos; una revisión de 2023 concluye que el «efecto séquito» tiene poca evidencia como fenómeno estable y predecible (Simei et al., Cannabis Cannabinoid Res 2024)."}, "c_efecto_sequito": {"title": "Efecto séquito (sinergia)", "formula": "Cannabinoides + terpenos interactúan · hipótesis", "summary": "Idea de que los compuestos de la planta se potencian entre sí; la autora la usa como metáfora de una orquesta y la da por demostrada."}, "c_aislado_destilado": {"title": "Aislados y destilados", "formula": "Un solo cannabinoide purificado · producción industrial", "summary": "Productos industriales con un único compuesto (p. ej., CBD en polvo). La autora los rechaza y pide evitar productos a los que se les han añadido."}, "c_enfoque_holistico": {"title": "Enfoque holístico", "formula": "Persona + afección + cultivar + entorno + dosis", "summary": "La autora contrapone su visión herbolaria a la medicina occidental «por partes»: cada persona y cada cultivar son distintos."}, "c_ciclo_anual": {"title": "Ciclo anual de la planta", "formula": "Semilla · crecimiento vegetativo · floración · semilla", "summary": "El cannabis completa su ciclo en menos de un año; el libro sigue ese calendario (zona templada del noreste de EE. UU.) a lo largo de los capítulos."}, "c_nomenclatura": {"title": "Nomenclatura: marihuana, cáñamo, cannabis", "formula": "Crítica del lenguaje · «todo es cannabis»", "summary": "La autora evita «marihuana» por su uso histórico para estigmatizar a personas racializadas y «cáñamo» porque presenta el CBD como bueno y el THC como malo."}, "c_canamo": {"title": "Cáñamo y límite legal de THC", "formula": "Cultivares ricos en CBD · definidos por un límite de THC", "summary": "En EE. UU., «cáñamo» designa legalmente al cannabis con muy poco THC; el libro menciona el límite de THC y que los cultivadores legales deben analizar sus flores.", "caution": "El marco ha cambiado desde 2023: la ley de asignaciones de noviembre de 2025 redefine el cáñamo con el THC total (incluido el THCA) y prohíbe desde noviembre de 2026 los productos con más de 0,4 mg de THC por envase (Congressional Research Service IN12620, 2025). Muchos productos de cáñamo descritos en el libro pueden ser ahora ilegales."}, "c_cultivar": {"title": "Cultivar (variedad)", "formula": "Variedad seleccionada · perfil propio de cannabinoides y terpenos", "summary": "Sinónimo de variedad o cepa. Los nombres comerciales cambian con la moda; la autora pide fijarse en el perfil químico y el efecto."}, "c_sativa_indica": {"title": "Sativa e índica", "formula": "Clasificación comercial por porte y hoja · no predice el efecto", "summary": "La industria llama sativa a las plantas altas y estimulantes, e índica a las bajas y sedantes; la autora subraya que el aspecto no revela el efecto ni la química."}, "c_perfil_efecto": {"title": "Elección por efecto buscado", "formula": "Energizante · ansiolítico · analgésico · sueño → terpenos asociados", "summary": "El libro asocia cada efecto deseado con cultivares y terpenos típicos, y aconseja consultar a criadores de la propia región y pedir certificados de análisis."}, "c_germinacion": {"title": "Germinación", "formula": "Semilla + calor + humedad + aire → raíz y cotiledones", "summary": "Inicio del ciclo; la semilla contiene reservas suficientes para emitir la raíz y las primeras hojas. La autora le da un sentido ritual de relación con la planta."}, "c_suelo_vivo": {"title": "Suelo vivo y red micorrícica", "formula": "Raíces + hongos + microbios · intercambio de azúcares por nutrientes", "summary": "Las raíces intercambian azúcares por nutrientes con la red de hongos y bacterias del suelo; el libro lo convierte en el eje del cultivo orgánico."}, "t_poda": {"title": "Poda", "formula": "Despunte temprano + aclareo de ramas bajas · más puntas florales y más aire", "summary": "La poda multiplica las puntas florales (colas) y mejora la aireación, lo que reduce el moho; la autora insiste en dejar que la planta se recupere."}, "t_endurecimiento": {"title": "Endurecimiento", "formula": "Exposición gradual al sol y al viento", "summary": "Adaptación progresiva de las plántulas criadas en interior a las condiciones exteriores."}, "c_enmiendas": {"title": "Enmiendas: humus de lombriz y compost", "formula": "Materia orgánica viva · alimentar el suelo, no la planta", "summary": "El libro prefiere enriquecer el suelo con humus y compost biológicamente activos a usar fertilizantes comerciales."}, "c_knf": {"title": "Agricultura natural coreana (KNF)", "formula": "Preparados fermentados con microorganismos locales", "summary": "Sistema de preparados caseros fermentados que la autora menciona como enmienda biológica del suelo."}, "c_acolchado": {"title": "Acolchado y plantas acompañantes", "formula": "Mulch + cobertura viva · humedad y vida del suelo", "summary": "Cubrir el suelo con hojas, paja o plantas vivas conserva la humedad y protege la biología del suelo."}, "c_maceta_tela": {"title": "Macetas de tela", "formula": "Poda aérea de raíces · menos calor", "summary": "Contenedores transpirables que, según el libro, favorecen un sistema radicular más aprovechado que el plástico."}, "c_fase_vegetativa": {"title": "Fase vegetativa", "formula": "Días largos → crecimiento de hojas y tallos", "summary": "Etapa de crecimiento rápido en verano previa a la floración."}, "c_preflores": {"title": "Preflores", "formula": "Primeras estructuras sexuales en los nudos", "summary": "Permiten identificar de forma temprana el sexo de la planta."}, "c_fotoperiodo": {"title": "Fotoperiodo", "formula": "Acortamiento del día → floración", "summary": "La floración del cannabis depende de la duración del día; los cultivares de floración larga son arriesgados en latitudes con heladas tempranas."}, "c_planta_macho": {"title": "Plantas macho y polen", "formula": "Flores masculinas · polen arrastrado por el viento", "summary": "Los machos florecen antes y liberan polen en enorme cantidad que viaja lejos; se retiran salvo que se quieran semillas."}, "c_sinsemilla": {"title": "Sinsemilla", "formula": "Flor femenina sin fecundar · más tricomas", "summary": "Flores sin semilla, en las que la planta invierte su energía en tricomas; el libro las considera las mejores para medicina."}, "c_polinizacion": {"title": "Polinización dirigida y semillas propias", "formula": "Polen guardado + ramas marcadas · cultivares locales", "summary": "La autora propone producir semillas propias polinizando solo algunas ramas para crear cultivares adaptados a la región."}, "c_pistilos": {"title": "Pistilos", "formula": "Filamentos de la flor femenina · captan polen · cambian de color al madurar", "summary": "Estructuras receptoras del polen; su oscurecimiento es uno de los indicadores de madurez."}, "c_hermafrodita": {"title": "Hermafroditismo", "formula": "Estrés → flores masculinas en plantas hembra", "summary": "Respuesta al estrés o tendencia genética que puede polinizar el cultivo y llenar de semillas las flores."}, "c_tricomas": {"title": "Tricomas", "formula": "Glándulas resinosas · fábrica de cannabinoides y terpenos", "summary": "Las «joyas cristalinas» de flores y hojas pequeñas; son la parte medicinal según el libro y se protegen en todas las fases."}, "c_manejo_holistico": {"title": "Manejo holístico de plagas", "formula": "Prevención + observación diaria + tolerancia + intervención mínima", "summary": "La autora propone entender el ecosistema del huerto antes de intervenir y aceptar cierto nivel de daño."}, "c_insectos_beneficiosos": {"title": "Insectos beneficiosos", "formula": "Depredadores y parasitoides · control biológico", "summary": "Aliados frente a las plagas; el libro remite a proveedores de insectos útiles."}, "p_cola_caballo": {"title": "Cola de caballo (Equisetum hyemale, E. arvense)", "formula": "Planta rica en sílice · pulverización antifúngica", "summary": "El libro la propone contra hongos foliares como el oídio."}, "p_neem": {"title": "Neem (Azadirachta indica)", "formula": "Extractos y aceite · insecticida botánico", "summary": "Opción orgánica contra plagas; la autora advierte que el aceite de neem perjudica a abejas e insectos útiles y no debe usarse sobre flores."}, "c_bt_spinosad": {"title": "Bacillus thuringiensis y spinosad", "formula": "Insecticidas de origen microbiano", "summary": "Productos biológicos contra orugas y otros insectos que el libro presenta como alternativas a los químicos."}, "r_spray_ajo": {"title": "Aerosoles caseros de ajo, cebolla y guindilla", "formula": "Ingredientes de cocina + jabón · repelente", "summary": "Preparados domésticos para repeler insectos; se describen sin reproducir la receta."}, "c_septoria": {"title": "Septoriosis (mancha amarilla de la hoja)", "formula": "Hongo foliar · prevención con poda baja y microbios beneficiosos", "summary": "Enfermedad que produce manchas amarillas en las hojas, favorecida por salpicaduras del suelo."}, "c_oidio": {"title": "Oídio", "formula": "Polvo blanco en hojas · humedad + poca ventilación", "summary": "Hongo frecuente que se previene con aireación y con productos biológicos o fúngicos beneficiosos."}, "c_botrytis": {"title": "Botritis (podredumbre del cogollo)", "formula": "Moho gris · flores densas + humedad otoñal", "summary": "Puede destruir plantas enteras; la poda, la ventilación y la elección de cultivar son la prevención principal."}, "c_madurez_tricomas": {"title": "Madurez de los tricomas", "formula": "Transparente → lechoso → dorado · señal de cosecha", "summary": "Indicador visual con lupa del momento de cosecha, combinado con el aspecto de las flores y los pistilos."}, "t_cosecha": {"title": "Cosecha", "formula": "Trabajo intensivo · manipular sin perder tricomas", "summary": "La autora avisa de que es la fase más laboriosa y aconseja planificarla con ayuda."}, "t_secado": {"title": "Secado", "formula": "Lento + limpio + aire + humedad controlada · conserva terpenos", "summary": "Un buen secado evita el moho y preserva los compuestos volátiles; el secado industrial con calor, según el libro, los destruye."}, "t_curado": {"title": "Almacenamiento y curado", "formula": "Recipientes herméticos, oscuridad · curado para flor fumable", "summary": "Las flores secas se conservan protegidas de la luz; el curado es un paso adicional para mejorar el sabor de la flor fumable."}, "c_sec": {"title": "Sistema endocannabinoide (SEC)", "formula": "Endocannabinoides + receptores CB1/CB2 · regulación del equilibrio", "summary": "Sistema fisiológico distribuido por todo el cuerpo. La autora lo describe como el sistema que fija el tono de bienestar, apaga la inflamación y actúa por detrás del sistema nervioso."}, "c_endocannabinoides": {"title": "Endocannabinoides", "formula": "Mensajeros producidos por el propio cuerpo", "summary": "Moléculas que liberan las células ante la lesión o el estrés y que actúan sobre los mismos receptores que los compuestos del cannabis."}, "c_habitos_sec": {"title": "Hábitos que apoyan el SEC", "formula": "Omega-3 · menos azúcar · estrés manejado · ejercicio · masaje", "summary": "Recomendaciones de estilo de vida que el libro asocia a un sistema endocannabinoide sano."}, "c_receptores_cb": {"title": "Receptores CB1 y CB2", "formula": "Dianas de endocannabinoides y fitocannabinoides", "summary": "Receptores presentes en casi todos los tejidos; su activación explica los efectos del cannabis."}, "c_thca": {"title": "THCA (ácido tetrahidrocannabinólico)", "formula": "Forma ácida del THC · no euforizante · planta fresca o seca", "summary": "En la planta tiene función defensiva frente a insectos; el libro le atribuye acción antiinflamatoria, antiemética y analgésica."}, "c_cbda": {"title": "CBDA (ácido cannabidiólico)", "formula": "Forma ácida del CBD · receptor de serotonina", "summary": "La autora lo considera la mejor opción para náuseas, ansiedad y depresión por su afinidad con el receptor de serotonina; la evidencia es sobre todo preclínica."}, "c_thc": {"title": "THC (tetrahidrocannabinol)", "formula": "Cannabinoide euforizante · analgésico, antiemético, sedante o estimulante según dosis", "summary": "Responsable del efecto psicoactivo; el libro le atribuye alivio del dolor, relajación y regulación inmunitaria, y reconoce que en exceso causa ansiedad."}, "c_cbd": {"title": "CBD (cannabidiol)", "formula": "Cannabinoide no intoxicante · ansiolítico, anticonvulsivo, modulador del THC", "summary": "La autora lo presenta como relajante, antiinflamatorio y antipsicótico, y aclara que sí afecta a la mente aunque no intoxica.", "caution": "El CBD inhibe enzimas CYP450 (CYP3A4, CYP2C19) y eleva los niveles de fármacos como el clobazam; con valproato aumenta el riesgo de elevación de transaminasas. En los ensayos de Epidiolex se observó daño hepático dependiente de la dosis, y la ficha técnica exige analíticas hepáticas (FDA, ficha de Epidiolex; Brown y Winterstein, J Clin Med 2019)."}, "c_cbg": {"title": "CBG (cannabigerol)", "formula": "Precursor de THC y CBD · poco estudiado", "summary": "El libro le atribuye numerosas propiedades (antidepresivo, antiemético, antifúngico) aunque reconoce que la información científica es escasa."}, "c_cbn": {"title": "CBN (cannabinol)", "formula": "Producto de oxidación del THC · sedante según el libro", "summary": "Se forma al envejecer la flor o el preparado; la autora lo recomienda para dormir, aunque los ensayos en humanos son muy escasos."}, "c_terpenos": {"title": "Terpenos", "formula": "Aceites esenciales volátiles · aroma y diferencia entre cultivares", "summary": "Compuestos que la planta usa como defensa y comunicación; la autora los considera decisivos en el efecto y procura conservarlos evitando el calor."}, "c_mirceno": {"title": "Beta-mirceno", "formula": "Terpeno más abundante en la flor fresca · asociado a sedación", "summary": "Presente también en el lúpulo y el mango; la autora usa su proporción para clasificar cultivares en sedantes o energizantes."}, "c_cariofileno": {"title": "Beta-cariofileno", "formula": "Terpeno de la flor seca · aroma a pimienta y clavo", "summary": "El libro lo relaciona con efectos ansiolíticos y antiinflamatorios."}, "c_limoneno": {"title": "Limoneno", "formula": "Terpeno cítrico · estimulante del ánimo", "summary": "Común en los cítricos; el libro lo asocia a cultivares estimulantes y antiestrés."}, "c_terpinoleno": {"title": "Terpinoleno", "formula": "Terpeno de cultivares estimulantes", "summary": "La autora busca cultivares ricos en terpinoleno y pobres en mirceno para la depresión, y avisa de que con mucho THC puede favorecer la ansiedad."}, "c_equipo_dedicado": {"title": "Equipo dedicado y etiquetado", "formula": "Utensilios exclusivos · etiquetar cada recipiente", "summary": "Por lo pegajoso de la resina y para evitar confusiones; el libro insiste en anotar fecha, cultivar, disolvente y potencia."}, "c_superficie": {"title": "Superficie de extracción", "formula": "Material más fino → mejor extracción", "summary": "Principio general de extracción herbal que el libro aplica al cannabis."}, "c_descarboxilacion": {"title": "Descarboxilación", "formula": "Formas ácidas (THCA, CBDA) → neutras (THC, CBD) · pérdida de terpenos", "summary": "Transformación química que ocurre lentamente con el tiempo o rápidamente con calor; en exceso convierte el THC en CBN. Aquí se describe solo como concepto."}, "c_estandarizacion": {"title": "Estandarización casera", "formula": "Proporción fija planta/disolvente o método tradicional", "summary": "La autora busca preparados de potencia parecida entre lotes, ya sea pesando y midiendo o con el método tradicional de los herbolarios."}, "f_tintura": {"title": "Tintura de cannabis", "formula": "Extracción en alcohol de alta graduación (o glicerina) · uso oral", "summary": "Para la autora es el remedio más versátil, de absorción relativamente rápida; afirma que la extracción de cannabinoides es mucho más rápida de lo que suelen enseñar los herbolarios."}, "c_glicerina": {"title": "Glicerina vegetal", "formula": "Disolvente sin alcohol · menos eficaz", "summary": "Alternativa para quien evita el alcohol; según el libro extrae bastante peor que el etanol."}, "f_aceite_infusionado": {"title": "Aceite infusionado de cannabis", "formula": "Planta + grasa (oliva, coco, MCT, mantequilla) + calor", "summary": "Extracto graso que sirve de base para ungüentos y comestibles."}, "f_unguento": {"title": "Ungüento de cannabis", "formula": "Aceite infusionado + cera de abejas · uso tópico", "summary": "Preparado para la piel; la autora toma como base la fórmula de Rosemary Gladstar y admite variantes con manteca de karité y aceites esenciales."}, "f_comestibles": {"title": "Comestibles", "formula": "Aceite infusionado incorporado a alimentos · potencia calculada", "summary": "La autora pide conocer la concentración del aceite y repartirla por raciones, y recuerda que con THC el exceso es un riesgo real.", "caution": "Los comestibles causan la mayoría de las intoxicaciones infantiles por cannabis: en EE. UU. las exposiciones en menores de 6 años aumentaron más de diez veces entre 2017 y 2021, con ingresos en cuidados críticos (Tweet et al., Pediatrics 2023). Deben guardarse bajo llave y bien etiquetados."}, "r_bolitas": {"title": "Bolitas energéticas con cannabis", "formula": "Aceite de coco infusionado + avena, frutos secos, miel y chocolate", "summary": "Receta favorita de la autora, sin horno; se menciona sin reproducir ingredientes ni cantidades.", "caution": "Un dulce con cannabis no se distingue de una golosina corriente; tras legalizarse los comestibles en Canadá aumentaron las hospitalizaciones infantiles por intoxicación con cannabis (Myran et al., JAMA Health Forum 2023)."}, "f_miel": {"title": "Miel con cannabis", "formula": "La miel no extrae cannabinoides · solo como pasta con flor en polvo", "summary": "El libro aclara que los cannabinoides son liposolubles y que infusionar flores en miel no da un remedio potente."}, "c_analisis_lab": {"title": "Análisis de laboratorio", "formula": "Perfil de cannabinoides y terpenos de flores y preparados", "summary": "La autora los recomienda para conocer la potencia y comprobar la eficacia de la extracción, aunque admite que se puede trabajar sin ellos."}, "c_calculo_potencia": {"title": "Cálculo de potencia", "formula": "Potencia de la flor + peso + volumen final → concentración estimada", "summary": "Método aritmético para estimar la concentración de un preparado; aquí se menciona sin fórmula."}, "c_dosis_minima": {"title": "Dosis mínima eficaz", "formula": "«Empezar con poco e ir despacio»", "summary": "Principio que guía todo el capítulo de uso: buscar la menor cantidad que produce el efecto, porque cada persona responde distinto."}, "c_via_oral": {"title": "Farmacocinética oral", "formula": "Inicio lento · efecto prolongado · vida media larga", "summary": "Por vía oral los efectos tardan en aparecer y duran horas, lo que, según el libro, lleva a muchas personas a repetir la toma y pasarse."}, "c_ratio_thc_cbd": {"title": "Combinación THC:CBD", "formula": "THC + CBD · el CBD modula los efectos adversos del THC", "summary": "La autora considera la combinación equilibrada la medicina más eficaz para la mayoría de afecciones y recomienda empezar por cultivares ricos en CBD."}, "c_ansiedad": {"title": "Ansiedad", "formula": "Cultivares ricos en CBD + terpenos adecuados · THC con cautela", "summary": "Una de las indicaciones principales del libro; advierte de que el THC puede empeorar la ansiedad."}, "c_dolor": {"title": "Dolor", "formula": "Combinación THC:CBD · aumento gradual", "summary": "La autora afirma que la analgesia no mejora por encima de cierto nivel de dosis."}, "c_sueno": {"title": "Sueño", "formula": "Preparados con THC o combinados · CBD solo puede estimular", "summary": "Distingue entre dificultad para conciliar el sueño y despertares nocturnos, y desaconseja el CBD solo por la tarde."}, "c_adiccion": {"title": "Adicción", "formula": "Dopamina · riesgo mayor con inicio temprano y alta potencia", "summary": "El libro da una tasa de adicción baja y sostiene que el cannabis no reduce los receptores de dopamina.", "caution": "Un metaanálisis halló trastorno por consumo de cannabis en alrededor del 22 % de quienes lo usan, y dependencia en un tercio de los jóvenes con uso semanal o diario, más que la cifra del libro (Leung et al., Addict Behav 2020)."}, "c_alergia": {"title": "Alergia al cannabis", "formula": "Polen · contacto con la piel", "summary": "El libro reconoce alergias respiratorias por polen y reacciones cutáneas al manipular la planta."}, "c_cognicion": {"title": "Efectos cognitivos agudos", "formula": "Atención, memoria de trabajo, tiempo de reacción", "summary": "La autora admite déficits al inicio del consumo y afirma que los usuarios habituales desarrollan tolerancia y que se recuperan al dejarlo. No habla de conducir.", "caution": "La intoxicación aguda por cannabis aumenta el riesgo de accidente de tráfico (Rogeberg y Elvik, Addiction 2016); no se debe conducir ni manejar maquinaria bajo sus efectos, que por vía oral duran muchas horas."}, "c_adolescencia": {"title": "Cannabis en adolescentes", "formula": "Cerebro en maduración hasta los ~25 años", "summary": "El libro afirma que no hay diferencias de cociente intelectual entre adolescentes consumidores y no consumidores, aunque menciona dudas sobre la maduración cerebral en consumidores intensos.", "caution": "La cohorte de Dunedin encontró un descenso neuropsicológico en consumidores persistentes con inicio adolescente (Meier et al., PNAS 2012), y el inicio temprano con uso regular eleva el riesgo de dependencia (Leung et al. 2020). La evidencia desaconseja el uso en menores."}, "c_interacciones": {"title": "Interacciones con fármacos", "formula": "Metabolismo hepático compartido · efectos sumados", "summary": "La autora sugiere vigilar el uso junto con fármacos de acción parecida, considera que con un hígado sano no debería haber problema y pide informar al médico.", "caution": "THC y CBD se metabolizan por CYP3A4, CYP2C9 y CYP2C19 y los inhiben: pueden alterar anticoagulantes, antiepilépticos, sedantes y otros fármacos aunque el hígado esté sano. Conviene revisarlo con un profesional antes de combinarlos (Brown y Winterstein, J Clin Med 2019)."}, "c_corazon": {"title": "Efectos cardiovasculares", "formula": "Taquicardia e hipotensión iniciales · bradicardia con uso crónico", "summary": "El libro recomienda consultar al médico si hay antecedentes de taquicardia o tensión baja.", "caution": "El uso diario de cannabis se asoció a más infarto de miocardio e ictus, también en no fumadores de tabaco (Jeffers et al., J Am Heart Assoc 2024)."}, "c_sobredosis": {"title": "Sobredosis", "formula": "Sin depresión respiratoria · intoxicación aguda desagradable", "summary": "La autora afirma que no se puede morir por sobredosis porque el tronco encefálico carece de receptores cannabinoides, y recomienda reposar.", "caution": "Aunque la sobredosis mortal es rara, el uso intensivo puede causar síndrome de hiperémesis cannabinoide (Sorensen et al., J Med Toxicol 2017), y en niños la intoxicación puede requerir cuidados intensivos (Clin Toxicol 2023, ToxIC)."}, "p_calamo": {"title": "Cálamo (Acorus calamus)", "formula": "Raíz amarga · propuesta por el libro frente al exceso de THC", "summary": "La autora sugiere la raíz de cálamo (o la tintura de pipa fantasma) para contrarrestar haber tomado demasiado cannabis.", "caution": "El cálamo contiene beta-asarona, tóxica y cancerígena en animales; la FDA prohíbe añadir cálamo o sus extractos a los alimentos (21 CFR 189.110). No hay evidencia de que revierta la intoxicación por THC."}, "c_embarazo": {"title": "Embarazo y lactancia", "formula": "El SEC participa en el desarrollo neural fetal", "summary": "El libro desaconseja el uso en el embarazo sin supervisión, pero deja abierto un uso limitado para las náuseas o el dolor. No trata la lactancia.", "caution": "El ACOG (Opinión 722, 2017) y la Academia Americana de Pediatría (Ryan et al., Pediatrics 2018) recomiendan no usar cannabis antes del embarazo, durante el embarazo ni en la lactancia, incluido el uso medicinal para las náuseas, porque el THC pasa a la leche."}, "c_psicosis": {"title": "Psicosis", "formula": "THC alto · predisposición individual", "summary": "El libro afirma que la incidencia de psicosis no ha aumentado pese al mayor consumo y solo pide a las personas predispuestas evitar cultivares ricos en THC.", "caution": "El estudio EU-GEI asoció el consumo diario de cannabis de alta potencia a un riesgo de trastorno psicótico varias veces mayor y a diferencias en su incidencia entre ciudades europeas (Di Forti et al., Lancet Psychiatry 2019)."}, "c_tolerancia": {"title": "Tolerancia", "formula": "Pérdida de efecto con el uso continuado", "summary": "La autora señala que la tolerancia puede aparecer en pocas semanas incluso a dosis bajas."}, "c_abstinencia": {"title": "Abstinencia", "formula": "Ansiedad, irritabilidad, sueño alterado al suspender", "summary": "El libro recomienda reducir gradualmente para dar tiempo al sistema endocannabinoide a reequilibrarse."}, "c_relacion_cultivador": {"title": "Relación con el cultivador", "formula": "Compra local · prepago · ayuda en la cosecha", "summary": "Para la autora, la buena medicina empieza por la relación con quien cultiva la planta."}, "c_flor_calidad": {"title": "Flor de calidad frente a biomasa", "formula": "Cultivo hortícola cuidado vs. cultivo industrial masivo", "summary": "El libro recomienda evitar la biomasa de grandes granjas, secada con calor y molida para extracción industrial."}, "c_coa": {"title": "Certificado de análisis (COA)", "formula": "Contenido de cannabinoides, pesticidas, metales y moho", "summary": "Documento de laboratorio que la autora aconseja pedir siempre, tanto al comprar semillas o flores como productos."}, "c_productos_cbd": {"title": "Productos comerciales de CBD", "formula": "Mercado poco regulado · preguntas al fabricante", "summary": "El libro advierte de que el contenido real puede no coincidir con la etiqueta y da criterios: extracción con etanol o CO2, sin aislados añadidos y con olor a cannabis."}, "c_marco_legal": {"title": "Marco legal", "formula": "Legal en algunos estados · licencias · límites de THC y de plantas", "summary": "El libro da por supuesto un contexto en el que cultivar es legal (licencias estatales, límites de plantas) y pide conocer y respetar la ley local, sin desarrollar el tema.", "caution": "Cultivar, poseer o elaborar cannabis con THC sigue siendo delito en muchos países y estados. En EE. UU. solo el cannabis medicinal con licencia estatal y los fármacos aprobados pasaron a la Lista III en abril de 2026; el de uso adulto sigue en la Lista I federal (DEA/DOJ, 2026)."}}, "resources": [{"id": "A", "title": "Recursos: semillas, herramientas, control de plagas, laboratorios y suelo", "summary": "Lista de bancos de semillas ricos en CBD y THC, herramientas de poda, proveedores de insectos beneficiosos, un laboratorio de análisis y un proveedor de sustrato.", "usedBy": ["1.4", "4.2", "7.9"]}, {"id": "B", "title": "Lecturas recomendadas", "summary": "Manuales de cultivo, de plagas y enfermedades, sobre micorrizas y de cannabis clínico, entre ellos el libro anterior de la autora sobre el sistema endocannabinoide.", "usedBy": ["2.1", "4.1", "6.1"]}, {"id": "C", "title": "Conversiones métricas", "summary": "Tablas de conversión entre unidades estadounidenses y métricas.", "usedBy": ["7.4"]}, {"id": "D", "title": "Sobre la autora", "summary": "Tammi Sweet, herbolaria y profesora de fisiología, cofundadora del Heartstone Center for Earth Essentials, cerca de Ithaca (Nueva York).", "usedBy": ["0.3"]}], "requires": {"chapters": {"2": [1], "3": [2], "4": [3], "5": [3], "7": [5, 6], "8": [6, 7], "9": [6]}, "sections": {"1.4": ["1.3"], "1.7": ["1.5"], "2.2": ["2.1"], "2.5": ["2.3"], "3.2": ["3.1"], "3.3": ["3.2"], "3.5": ["3.2"], "3.6": ["3.4"], "3.7": ["1.7"], "4.5": ["4.1"], "4.6": ["4.1"], "4.7": ["4.1"], "5.1": ["3.6"], "5.3": ["5.2"], "5.5": ["5.3"], "6.3": ["6.1"], "6.4": ["6.3"], "6.5": ["6.3"], "6.6": ["6.5"], "7.3": ["6.4"], "7.5": ["7.2"], "7.6": ["7.3"], "7.7": ["7.6"], "7.8": ["7.6"], "7.9": ["7.5"], "8.2": ["6.5"], "8.3": ["8.1", "8.2"], "8.5": ["6.5"], "9.2": ["9.1"], "9.3": ["7.9"]}, "items": {"c_efecto_sequito": ["c_planta_entera"], "c_planta_entera": ["c_tricomas"], "c_perfil_efecto": ["c_cultivar", "c_terpenos"], "c_sativa_indica": ["c_cultivar"], "c_sinsemilla": ["c_planta_macho"], "c_hermafrodita": ["c_planta_macho"], "c_polinizacion": ["c_planta_macho", "c_pistilos"], "c_madurez_tricomas": ["c_tricomas"], "t_secado": ["t_cosecha"], "t_curado": ["t_secado"], "c_botrytis": ["t_poda"], "c_septoria": ["t_poda"], "c_receptores_cb": ["c_sec", "c_endocannabinoides"], "c_thc": ["c_receptores_cb"], "c_cbd": ["c_receptores_cb"], "c_thca": ["c_tricomas"], "c_cbda": ["c_tricomas"], "c_cbn": ["c_thc"], "c_cbg": ["c_thc", "c_cbd"], "c_mirceno": ["c_terpenos"], "c_cariofileno": ["c_terpenos"], "c_limoneno": ["c_terpenos"], "c_terpinoleno": ["c_terpenos"], "c_descarboxilacion": ["c_thca", "c_cbda"], "f_tintura": ["c_descarboxilacion", "c_superficie"], "f_aceite_infusionado": ["c_descarboxilacion"], "f_unguento": ["f_aceite_infusionado"], "f_comestibles": ["f_aceite_infusionado", "c_calculo_potencia"], "r_bolitas": ["f_comestibles"], "c_calculo_potencia": ["c_analisis_lab"], "c_ratio_thc_cbd": ["c_thc", "c_cbd"], "c_ansiedad": ["c_ratio_thc_cbd", "c_dosis_minima"], "c_dolor": ["c_ratio_thc_cbd"], "c_sueno": ["c_ratio_thc_cbd", "c_cbn"], "c_dosis_minima": ["c_via_oral"], "c_interacciones": ["c_cbd", "c_thc"], "c_psicosis": ["c_thc"], "c_adiccion": ["c_thc"], "c_abstinencia": ["c_tolerancia", "c_sec"], "c_sobredosis": ["c_thc"], "p_calamo": ["c_sobredosis"], "c_coa": ["c_analisis_lab"], "c_productos_cbd": ["c_aislado_destilado", "c_coa"], "c_canamo": ["c_nomenclatura"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,caution:it.caution,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const cap=Array.isArray(sub)?(set.length<4?1.3:1.6):2.2;
+  const k=Math.min(cap,.92*Math.min(w/Math.max(x1-x0,320),h/Math.max(y1-y0,240)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.caution) html+=`<p class="caution"><strong>Atención:</strong> ${esc(n.caution)}</p>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>
