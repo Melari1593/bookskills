@@ -1,0 +1,609 @@
+{
+  "meta": {
+    "title": "50 cosas que hay que saber sobre economía como grafo",
+    "subtitle": "Edmund Conway, trad. Luis Noriega (Planeta, 2014): 50 ideas, sus apartados y los conceptos y modelos clave",
+    "language": "es",
+    "itemLabel": "Concepto",
+    "itemLabelPlural": "Conceptos",
+    "chapterLabel": "Idea",
+    "resourceLabel": "Glosario",
+    "resourceLabelPlural": "Glosario",
+    "pageLabel": "Página (PDF)",
+    "searchHint": "Buscar: Laffer, inflación, Minsky…"
+  },
+  "blocks": {
+    "fund": {"name": "Fundamentos del mercado"},
+    "escuelas": {"name": "Sistemas y escuelas de pensamiento"},
+    "macro": {"name": "Macroeconomía y política económica"},
+    "fin": {"name": "Finanzas y mercados"},
+    "ciclos": {"name": "Ciclos, burbujas y crisis"},
+    "estado": {"name": "Ley, Estado y sociedad"},
+    "global": {"name": "Economía global, recursos y tecnología"},
+    "nuevas": {"name": "Nuevas fronteras"}
+  },
+  "chapters": [
+    {"num": 1, "title": "La mano invisible", "page": 8, "block": "fund",
+     "summary": "Adam Smith: cuando cada uno persigue su propio interés en un mercado libre y bajo la ley, el resultado agregado beneficia a todos; con límites como los bienes comunes.",
+     "sections": [
+       {"num": "1.1", "title": "La función del interés personal", "page": 8, "items": ["mano_invisible"]},
+       {"num": "1.2", "title": "Lecciones de la mano", "page": 9, "items": ["competencia"]},
+       {"num": "1.3", "title": "Límites a los mercados libres", "page": 10, "items": ["estado_derecho"]}
+     ]},
+    {"num": 2, "title": "La oferta y la demanda", "page": 12, "block": "fund",
+     "summary": "Cómo el encuentro entre lo que se ofrece y lo que se desea fija precios y cantidades, y por qué los precios funcionan como señales.",
+     "sections": [
+       {"num": "2.1", "title": "Las dos fuerzas del mercado", "page": 12, "items": ["oferta_demanda"]},
+       {"num": "2.2", "title": "¿El precio correcto?", "page": 13, "items": ["precio_equilibrio", "elasticidad"]}
+     ]},
+    {"num": 3, "title": "La trampa maltusiana", "page": 16, "block": "fund",
+     "summary": "Malthus temía que la población creciera más deprisa que los alimentos; la productividad lo desmintió, pero la idea reaparece con la escasez de recursos.",
+     "sections": [
+       {"num": "3.1", "title": "La tesis de Malthus", "page": 16, "items": ["trampa_maltusiana"]},
+       {"num": "3.2", "title": "Problemas de la teoría", "page": 17, "items": ["productividad"]},
+       {"num": "3.3", "title": "El apocalipsis, ¿dónde?", "page": 18}
+     ]},
+    {"num": 4, "title": "El coste de oportunidad", "page": 20, "block": "fund",
+     "summary": "Toda elección tiene como coste real la mejor alternativa a la que se renuncia, ya sea en casa o en el presupuesto público.",
+     "sections": [
+       {"num": "4.1", "title": "Elegir es renunciar", "page": 20, "items": ["coste_oportunidad"]},
+       {"num": "4.2", "title": "El coste de oportunidad en el hogar", "page": 22},
+       {"num": "4.3", "title": "El coste de oportunidad en el gobierno", "page": 22}
+     ]},
+    {"num": 5, "title": "Incentivos", "page": 24, "block": "fund",
+     "summary": "Las personas reaccionan a recompensas y castigos, monetarios o no; las políticas mal diseñadas generan efectos perversos.",
+     "sections": [
+       {"num": "5.1", "title": "Encontrar el motivo", "page": 24, "items": ["incentivos"]},
+       {"num": "5.2", "title": "El gobierno y los incentivos", "page": 26, "items": ["efectos_perversos"]}
+     ]},
+    {"num": 6, "title": "La división del trabajo", "page": 28, "block": "fund",
+     "summary": "Dividir la producción en tareas especializadas multiplica la productividad, aunque puede volver monótono el trabajo y crear dependencia.",
+     "sections": [
+       {"num": "6.1", "title": "Especialización y productividad", "page": 28, "items": ["division_trabajo"]},
+       {"num": "6.2", "title": "Atenerse a las fuerzas propias", "page": 30},
+       {"num": "6.3", "title": "Los peligros de la división", "page": 30}
+     ]},
+    {"num": 7, "title": "La ventaja comparativa", "page": 32, "block": "fund",
+     "summary": "Ricardo: incluso quien lo hace todo mejor gana especializándose en lo que hace relativamente mejor y comerciando.",
+     "sections": [
+       {"num": "7.1", "title": "Ventaja absoluta y comparativa", "page": 32, "items": ["ventaja_comparativa"]},
+       {"num": "7.2", "title": "Libertad de comercio, ¿siempre?", "page": 34, "items": ["libre_comercio"]}
+     ]},
+    {"num": 8, "title": "El capitalismo", "page": 36, "block": "escuelas",
+     "summary": "Sistema en que el capital es privado y los precios coordinan la economía; en la práctica es híbrido y ha evolucionado junto a la democracia.",
+     "sections": [
+       {"num": "8.1", "title": "Un sistema híbrido", "page": 36, "items": ["capitalismo", "economia_mixta"]},
+       {"num": "8.2", "title": "La evolución del capitalismo", "page": 37},
+       {"num": "8.3", "title": "Capitalismo y democracia", "page": 38}
+     ]},
+    {"num": 9, "title": "El keynesianismo", "page": 41, "block": "escuelas",
+     "summary": "Keynes: en recesión la demanda puede quedarse corta y el Estado debe gastar para sostenerla; sigue siendo una doctrina discutida.",
+     "sections": [
+       {"num": "9.1", "title": "Estimular la economía", "page": 41, "items": ["demanda_agregada", "politica_fiscal"]},
+       {"num": "9.2", "title": "Los seis principios fundamentales", "page": 42, "items": ["multiplicador"]},
+       {"num": "9.3", "title": "Una teoría polémica", "page": 43}
+     ]},
+    {"num": 10, "title": "El monetarismo", "page": 45, "block": "escuelas",
+     "summary": "Friedman: la inflación es un fenómeno monetario y basta controlar el crecimiento del dinero; tuvo su momento en los años setenta y ochenta y luego sus límites.",
+     "sections": [
+       {"num": "10.1", "title": "Combatir la inflación siempre", "page": 45, "items": ["teoria_cuantitativa"]},
+       {"num": "10.2", "title": "Una idea cuyo momento había llegado", "page": 46, "items": ["estanflacion"]},
+       {"num": "10.3", "title": "Inconvenientes del monetarismo", "page": 47},
+       {"num": "10.4", "title": "Monetarismo contra keynesianismo: el desenlace", "page": 47}
+     ]},
+    {"num": 11, "title": "El comunismo", "page": 49, "block": "escuelas",
+     "summary": "Marx vio la historia como lucha de clases y anunció el fin del capitalismo; la planificación central fracasó en innovar.",
+     "sections": [
+       {"num": "11.1", "title": "Una teoría famosa", "page": 49, "items": ["plusvalia"]},
+       {"num": "11.2", "title": "Lucha de clases", "page": 50},
+       {"num": "11.3", "title": "El comunismo en el mundo moderno", "page": 51, "items": ["planificacion_central"]}
+     ]},
+    {"num": 12, "title": "El individualismo", "page": 53, "block": "escuelas",
+     "summary": "La escuela austriaca pone las decisiones individuales en el centro y desconfía de los modelos agregados y de la planificación.",
+     "sections": [
+       {"num": "12.1", "title": "¿Arte o ciencia?", "page": 54, "items": ["escuela_austriaca"]},
+       {"num": "12.2", "title": "La trampa de la generalización", "page": 55, "items": ["conocimiento_disperso"]},
+       {"num": "12.3", "title": "¿La reivindicación del individualismo?", "page": 55}
+     ]},
+    {"num": 13, "title": "Economía de la oferta", "page": 57, "block": "escuelas",
+     "summary": "Bajar impuestos puede estimular la actividad e incluso aumentar la recaudación; idea popular en los ochenta y difícil de cuantificar.",
+     "sections": [
+       {"num": "13.1", "title": "La curva de Laffer", "page": 58, "items": ["curva_laffer"]},
+       {"num": "13.2", "title": "¿Cuánto es demasiado alto?", "page": 59},
+       {"num": "13.3", "title": "Los problemas de Laffer", "page": 59}
+     ]},
+    {"num": 14, "title": "La revolución marginalista", "page": 62, "block": "escuelas",
+     "summary": "El valor depende de la última unidad: así se resuelve la paradoja del agua y los diamantes y se explican muchas decisiones.",
+     "sections": [
+       {"num": "14.1", "title": "El margen", "page": 62, "items": ["paradoja_valor"]},
+       {"num": "14.2", "title": "La utilidad marginal", "page": 63, "items": ["utilidad_marginal"]},
+       {"num": "14.3", "title": "Pensar en el margen", "page": 64}
+     ]},
+    {"num": 15, "title": "El dinero", "page": 66, "block": "macro",
+     "summary": "El dinero sirve como medio de cambio, unidad de cuenta y depósito de valor; su forma ha pasado de la mercancía al dinero fiduciario basado en la confianza.",
+     "sections": [
+       {"num": "15.1", "title": "El dinero mueve el mundo", "page": 66, "items": ["funciones_dinero"]},
+       {"num": "15.2", "title": "Tipos de dinero: mercancía y fiduciario", "page": 67, "items": ["dinero_fiduciario"]}
+     ]},
+    {"num": 16, "title": "Micro y macro", "page": 71, "block": "macro",
+     "summary": "La microeconomía estudia hogares y empresas; la macroeconomía, los agregados de un país y la política económica.",
+     "sections": [
+       {"num": "16.1", "title": "Dos materias en una", "page": 71},
+       {"num": "16.2", "title": "¿Cuál es la diferencia?", "page": 71, "items": ["micro_macro"]},
+       {"num": "16.3", "title": "Una diferencia de enfoque", "page": 72}
+     ]},
+    {"num": 17, "title": "Producto interior bruto", "page": 75, "block": "macro",
+     "summary": "El PIB mide la producción y la renta de un país; es el indicador clave, con omisiones importantes (trabajo doméstico, bienestar).",
+     "sections": [
+       {"num": "17.1", "title": "¿Qué incluye y qué no el PIB?", "page": 75, "items": ["pib"]},
+       {"num": "17.2", "title": "¿Cómo se mide el PIB?", "page": 76, "items": ["pib_real"]},
+       {"num": "17.3", "title": "Medir el funcionamiento de la economía con el PIB", "page": 77, "items": ["recesion"]}
+     ]},
+    {"num": 18, "title": "Los bancos centrales y los tipos de interés", "page": 80, "block": "macro",
+     "summary": "El banco central fija el tipo de interés oficial para enfriar o animar la economía y mantener la inflación bajo control.",
+     "sections": [
+       {"num": "18.1", "title": "Cómo funcionan los bancos centrales", "page": 80, "items": ["banco_central"]},
+       {"num": "18.2", "title": "Cómo los tipos de interés determinan la economía", "page": 81, "items": ["tipo_interes"]}
+     ]},
+    {"num": 19, "title": "La inflación", "page": 84, "block": "macro",
+     "summary": "Subida general de precios: un poco es sano, mucha destruye ahorros y puede desbocarse en espiral o hiperinflación.",
+     "sections": [
+       {"num": "19.1", "title": "Niveles de inflación", "page": 84, "items": ["inflacion"]},
+       {"num": "19.2", "title": "Causas y efectos", "page": 85},
+       {"num": "19.3", "title": "¿Habrá inflación siempre?", "page": 86},
+       {"num": "19.4", "title": "Espirales inflacionarias", "page": 87, "items": ["hiperinflacion"]}
+     ]},
+    {"num": 20, "title": "Deuda y deflación", "page": 88, "block": "macro",
+     "summary": "La caída de precios encarece la deuda real y frena el gasto; combinada con mucho endeudamiento puede llevar a la depresión.",
+     "sections": [
+       {"num": "20.1", "title": "Deflación y depresión", "page": 88, "items": ["deflacion"]},
+       {"num": "20.2", "title": "Una espiral más dura", "page": 89, "items": ["deflacion_deuda"]},
+       {"num": "20.3", "title": "Diagnósticos y soluciones", "page": 90, "items": ["expansion_cuantitativa"]}
+     ]},
+    {"num": 21, "title": "Los impuestos", "page": 92, "block": "macro",
+     "summary": "Cómo recaudar con el menor daño posible: los principios de Smith y los límites a partir de los cuales subir impuestos es contraproducente.",
+     "sections": [
+       {"num": "21.1", "title": "El arte de la tributación", "page": 93},
+       {"num": "21.2", "title": "Las reglas de tributación de Smith", "page": 93, "items": ["canones_smith"]},
+       {"num": "21.3", "title": "Los límites de la tributación", "page": 95, "items": ["impuestos_progresivos"]}
+     ]},
+    {"num": 22, "title": "El desempleo", "page": 96, "block": "macro",
+     "summary": "Qué cuenta como paro, cómo se mide y por qué el pleno empleo absoluto es imposible; contraste entre mercados laborales rígidos y flexibles.",
+     "sections": [
+       {"num": "22.1", "title": "Historia de dos mercados laborales", "page": 96, "items": ["flexibilidad_laboral"]},
+       {"num": "22.2", "title": "Definición de desempleo", "page": 97, "items": ["desempleo_friccional"]},
+       {"num": "22.3", "title": "Medidas del paro", "page": 98}
+     ]},
+    {"num": 23, "title": "Divisas y tipos de cambio", "page": 101, "block": "macro",
+     "summary": "El valor de una moneda frente a otras refleja tipos de interés, confianza y comercio; regímenes fijos o flotantes y el sistema de Bretton Woods.",
+     "sections": [
+       {"num": "23.1", "title": "Los mercados de divisas", "page": 101, "items": ["tipo_cambio"]},
+       {"num": "23.2", "title": "Aumentos y caídas", "page": 102},
+       {"num": "23.3", "title": "¿Flotación o tipo de cambio fijo?", "page": 102, "items": ["regimen_cambiario"]},
+       {"num": "23.4", "title": "Bretton Woods", "page": 103, "items": ["bretton_woods"]}
+     ]},
+    {"num": 24, "title": "La balanza de pagos", "page": 105, "block": "macro",
+     "summary": "Registro de todas las transacciones de un país con el exterior; un déficit corriente se financia con entradas de capital y no siempre es grave.",
+     "sections": [
+       {"num": "24.1", "title": "Cuentas corriente y de capital", "page": 105, "items": ["balanza_pagos"]},
+       {"num": "24.2", "title": "Déficits inocuos", "page": 106},
+       {"num": "24.3", "title": "Vigilar los déficits", "page": 107, "items": ["desequilibrios_globales"]}
+     ]},
+    {"num": 25, "title": "La confianza y la ley", "page": 109, "block": "estado",
+     "summary": "Pesos y medidas comunes, derechos de propiedad y contratos fiables son la base invisible de cualquier economía de mercado.",
+     "sections": [
+       {"num": "25.1", "title": "El establecimiento de estándares", "page": 109},
+       {"num": "25.2", "title": "Derechos de propiedad intelectual y compartir archivos", "page": 110, "items": ["derechos_propiedad"]},
+       {"num": "25.3", "title": "La tragedia de los bienes comunes", "page": 111, "items": ["bienes_comunes"]}
+     ]},
+    {"num": 26, "title": "La energía y el petróleo", "page": 113, "block": "global",
+     "summary": "Las materias primas, sobre todo el petróleo, mueven la economía mundial; las crisis de la OPEP mostraron su capacidad de provocar inflación y recesión.",
+     "sections": [
+       {"num": "26.1", "title": "Las materias primas en la economía mundial", "page": 113},
+       {"num": "26.2", "title": "La OPEP y las dos primeras crisis del petróleo", "page": 114, "items": ["cartel_opep", "shock_oferta"]},
+       {"num": "26.3", "title": "¿Una tercera crisis del petróleo?", "page": 114}
+     ]},
+    {"num": 27, "title": "Los mercados de bonos", "page": 117, "block": "fin",
+     "summary": "Los bonos financian a Estados y empresas; su rendimiento disciplina a los gobiernos y la curva de tipos anticipa el ciclo.",
+     "sections": [
+       {"num": "27.1", "title": "Los intereses son la clave", "page": 117, "items": ["bono"]},
+       {"num": "27.2", "title": "Origen de los bonos", "page": 119},
+       {"num": "27.3", "title": "La curva de rendimiento", "page": 119, "items": ["curva_rendimiento"]}
+     ]},
+    {"num": 28, "title": "Los bancos", "page": 121, "block": "fin",
+     "summary": "Los bancos captan depósitos y prestan a largo plazo; esa transformación de plazos los hace rentables y vulnerables a los pánicos.",
+     "sections": [
+       {"num": "28.1", "title": "¿Cómo ganan dinero los bancos?", "page": 122, "items": ["reserva_fraccionaria"]},
+       {"num": "28.2", "title": "Pánicos bancarios", "page": 123, "items": ["panico_bancario"]}
+     ]},
+    {"num": 29, "title": "Acciones y valores", "page": 125, "block": "fin",
+     "summary": "Las sociedades por acciones permiten reunir capital y repartir propiedad; la bolsa fija su precio según las expectativas de beneficios.",
+     "sections": [
+       {"num": "29.1", "title": "Las corporaciones originales", "page": 125, "items": ["sociedad_anonima"]},
+       {"num": "29.2", "title": "El mercado de valores", "page": 127, "items": ["bolsa"]},
+       {"num": "29.3", "title": "Los grandes inversores", "page": 127}
+     ]},
+    {"num": 30, "title": "El riesgo", "page": 129, "block": "fin",
+     "summary": "Futuros y opciones trasladan el riesgo a quien está dispuesto a asumirlo; especulación y cobertura son dos caras del mismo mercado.",
+     "sections": [
+       {"num": "30.1", "title": "Redistribuir el riesgo", "page": 129, "items": ["derivados"]},
+       {"num": "30.2", "title": "Especulación e inversión", "page": 130, "items": ["cobertura"]},
+       {"num": "30.3", "title": "Una breve historia de los futuros", "page": 131},
+       {"num": "30.4", "title": "Un juego de suma cero", "page": 131}
+     ]},
+    {"num": 31, "title": "El ciclo económico", "page": 133, "block": "ciclos",
+     "summary": "Las economías oscilan alrededor de su tendencia de crecimiento; hay varias explicaciones del ciclo y predecirlo es crucial y difícil.",
+     "sections": [
+       {"num": "31.1", "title": "La tendencia de crecimiento", "page": 134, "items": ["crecimiento_tendencial"]},
+       {"num": "31.2", "title": "¿A qué se debe el ciclo?", "page": 134, "items": ["ciclo_economico"]},
+       {"num": "31.3", "title": "Predecir el rumbo", "page": 135}
+     ]},
+    {"num": 32, "title": "Las pensiones y el estado del bienestar", "page": 137, "block": "estado",
+     "summary": "El Estado de bienestar redujo la pobreza, pero el envejecimiento pone en duda la sostenibilidad de pensiones y prestaciones prometidas.",
+     "sections": [
+       {"num": "32.1", "title": "La evolución del estado del bienestar", "page": 137, "items": ["estado_bienestar"]},
+       {"num": "32.2", "title": "Los problemas", "page": 138, "items": ["envejecimiento"]},
+       {"num": "32.3", "title": "El futuro del bienestar", "page": 140}
+     ]},
+    {"num": 33, "title": "Los mercados monetarios", "page": 141, "block": "fin",
+     "summary": "Préstamos a corto plazo entre bancos e inversores que mantienen el sistema en marcha; la titulización los conectó con las hipotecas y en 2007 se congelaron.",
+     "sections": [
+       {"num": "33.1", "title": "El ascenso de la titulización", "page": 142, "items": ["titulizacion"]},
+       {"num": "33.2", "title": "El día que cambió el mundo", "page": 143, "items": ["mercado_interbancario"]}
+     ]},
+    {"num": 34, "title": "Las burbujas", "page": 145, "block": "ciclos",
+     "summary": "Precios de activos que se separan de su valor por euforia colectiva; difíciles de identificar a tiempo y costosos al estallar.",
+     "sections": [
+       {"num": "34.1", "title": "Identificar burbujas", "page": 145, "items": ["burbuja"]},
+       {"num": "34.2", "title": "Ir contracorriente", "page": 146},
+       {"num": "34.3", "title": "El daño hecho", "page": 147},
+       {"num": "34.4", "title": "Mitigar el ciclo", "page": 147, "items": ["politica_anticiclica"]}
+     ]},
+    {"num": 35, "title": "Las crisis crediticias", "page": 149, "block": "ciclos",
+     "summary": "Del exceso de confianza en modelos de riesgo (Black-Scholes) a la euforia y el pánico: cuando el crédito se seca, la economía se detiene.",
+     "sections": [
+       {"num": "35.1", "title": "Las etapas del auge a la crisis", "page": 150, "items": ["black_scholes", "etapas_crisis"]},
+       {"num": "35.2", "title": "El momento de Minsky", "page": 152, "items": ["momento_minsky"]}
+     ]},
+    {"num": 36, "title": "La destrucción creativa", "page": 153, "block": "ciclos",
+     "summary": "Schumpeter: la innovación sustituye a empresas y sectores viejos; las recesiones pueden ser parte de esa renovación.",
+     "sections": [
+       {"num": "36.1", "title": "La ley de la selva económica", "page": 153, "items": ["destruccion_creativa"]},
+       {"num": "36.2", "title": "Renacer a través de la recesión", "page": 154},
+       {"num": "36.3", "title": "La supervivencia del más apto", "page": 155}
+     ]},
+    {"num": 37, "title": "La casa propia y los precios de la vivienda", "page": 157, "block": "ciclos",
+     "summary": "La vivienda es a la vez consumo e inversión apalancada; sus precios también caen, y sus ciclos arrastran a la economía.",
+     "sections": [
+       {"num": "37.1", "title": "Un activo nada normal y corriente", "page": 157, "items": ["vivienda_activo"]},
+       {"num": "37.2", "title": "Burbujas y crisis", "page": 158, "items": ["patrimonio_negativo"]},
+       {"num": "37.3", "title": "El aumento de la vivienda en propiedad", "page": 158}
+     ]},
+    {"num": 38, "title": "El déficit público", "page": 162, "block": "estado",
+     "summary": "Diferencia entre déficit y deuda, por qué los gobiernos tienden a endeudarse y qué ocurre cuando la deuda se vuelve excesiva.",
+     "sections": [
+       {"num": "38.1", "title": "Déficits en constante crecimiento", "page": 164, "items": ["deficit_deuda"]},
+       {"num": "38.2", "title": "Consecuencias de un elevado endeudamiento", "page": 164},
+       {"num": "38.3", "title": "Romper la regla de oro", "page": 165, "items": ["regla_oro_fiscal"]}
+     ]},
+    {"num": 39, "title": "La desigualdad", "page": 167, "block": "estado",
+     "summary": "El capitalismo genera brechas de riqueza; la redistribución las modera y la tecnología y la globalización las amplían, con efectos dudosos sobre la estabilidad.",
+     "sections": [
+       {"num": "39.1", "title": "Brechas de riqueza", "page": 167, "items": ["coeficiente_gini"]},
+       {"num": "39.2", "title": "El dividendo de la redistribución", "page": 168, "items": ["redistribucion"]},
+       {"num": "39.3", "title": "Un motor de la diferencia", "page": 169},
+       {"num": "39.4", "title": "Las consecuencias de la desigualdad", "page": 169}
+     ]},
+    {"num": 40, "title": "La globalización", "page": 171, "block": "global",
+     "summary": "Integración de mercados de bienes, capital y trabajo impulsada por transporte, tecnología y apertura; muchos beneficios y críticas serias.",
+     "sections": [
+       {"num": "40.1", "title": "¿Tan vieja como las montañas?", "page": 171},
+       {"num": "40.2", "title": "Factores clave para la globalización", "page": 172, "items": ["globalizacion"]},
+       {"num": "40.3", "title": "Beneficios de la globalización", "page": 173},
+       {"num": "40.4", "title": "Críticas a la globalización", "page": 173},
+       {"num": "40.5", "title": "¿Una era de paz y democracia?", "page": 174}
+     ]},
+    {"num": 41, "title": "El multilateralismo", "page": 175, "block": "global",
+     "summary": "FMI, Banco Mundial y foros como el G20 coordinan a los países; su legitimidad depende de incluir a las economías emergentes.",
+     "sections": [
+       {"num": "41.1", "title": "Los hijos de Bretton Woods", "page": 176, "items": ["fmi_bm"]},
+       {"num": "41.2", "title": "Sin consenso", "page": 177, "items": ["consenso_washington"]},
+       {"num": "41.3", "title": "Del G7 al G20", "page": 177}
+     ]},
+    {"num": 42, "title": "El proteccionismo", "page": 179, "block": "global",
+     "summary": "Aranceles y barreras protegen a unos pocos a costa de todos; la historia de los años treinta muestra su peligro.",
+     "sections": [
+       {"num": "42.1", "title": "Pros y contras", "page": 179, "items": ["arancel"]},
+       {"num": "42.2", "title": "Las lecciones de la historia", "page": 181, "items": ["guerra_comercial"]},
+       {"num": "42.3", "title": "¿Proteger los empleos?", "page": 182}
+     ]},
+    {"num": 43, "title": "Las revoluciones tecnológicas", "page": 184, "block": "global",
+     "summary": "Vapor, electricidad y ordenadores elevaron la productividad por oleadas; la tecnología es el combustible del crecimiento a largo plazo.",
+     "sections": [
+       {"num": "43.1", "title": "La primera revolución industrial", "page": 184, "items": ["revolucion_industrial"]},
+       {"num": "43.2", "title": "La segunda revolución industrial", "page": 185},
+       {"num": "43.3", "title": "La tercera revolución industrial: los ordenadores", "page": 186, "items": ["paradoja_productividad"]},
+       {"num": "43.4", "title": "Revoluciones futuras", "page": 186}
+     ]},
+    {"num": 44, "title": "La economía del desarrollo", "page": 188, "block": "global",
+     "summary": "Por qué unos países se enriquecen y otros no; las trampas de la pobreza descritas por Collier y qué puede hacer la ayuda.",
+     "sections": [
+       {"num": "44.1", "title": "Un nuevo mundo", "page": 188},
+       {"num": "44.2", "title": "¿Qué hace rico a un país?", "page": 189, "items": ["instituciones_desarrollo"]},
+       {"num": "44.3", "title": "Las trampas", "page": 190, "items": ["trampas_pobreza"]},
+       {"num": "44.4", "title": "¿Qué hay que hacer?", "page": 190}
+     ]},
+    {"num": 45, "title": "La economía medioambiental", "page": 192, "block": "global",
+     "summary": "El cambio climático como la mayor externalidad: sin precio para la contaminación, el mercado produce demasiada; impuestos o comercio de emisiones.",
+     "sections": [
+       {"num": "45.1", "title": "El dilema medioambiental", "page": 193},
+       {"num": "45.2", "title": "La mayor externalidad de todas", "page": 193, "items": ["externalidad"]},
+       {"num": "45.3", "title": "El desafío", "page": 194, "items": ["precio_carbono"]}
+     ]},
+    {"num": 46, "title": "La economía del comportamiento", "page": 196, "block": "nuevas",
+     "summary": "Las personas se desvían de forma predecible de la racionalidad; conocer esos sesgos permite diseñar «empujones».",
+     "sections": [
+       {"num": "46.1", "title": "Los orígenes", "page": 196, "items": ["racionalidad_limitada"]},
+       {"num": "46.2", "title": "Las pruebas", "page": 197, "items": ["sesgos"]},
+       {"num": "46.3", "title": "La economía del empujón", "page": 198, "items": ["nudge"]}
+     ]},
+    {"num": 47, "title": "La teoría de juegos", "page": 200, "block": "nuevas",
+     "summary": "Análisis de decisiones estratégicas en que el resultado depende de lo que hagan los demás; del dilema del prisionero a la guerra fría.",
+     "sections": [
+       {"num": "47.1", "title": "El dilema del prisionero", "page": 200, "items": ["dilema_prisionero"]},
+       {"num": "47.2", "title": "El arte de predecir los movimientos del adversario", "page": 201, "items": ["equilibrio_nash"]},
+       {"num": "47.3", "title": "Juegos de guerra", "page": 202}
+     ]},
+    {"num": 48, "title": "La economía de la vida cotidiana", "page": 204, "block": "nuevas",
+     "summary": "Siguiendo a Gary Becker, el análisis de costes y beneficios se aplica al crimen, la familia o la discriminación.",
+     "sections": [
+       {"num": "48.1", "title": "La economía fuera de la sala de juntas", "page": 204},
+       {"num": "48.2", "title": "Salirse con la suya", "page": 205, "items": ["economia_crimen"]},
+       {"num": "48.3", "title": "Aplicaciones sociales", "page": 206, "items": ["capital_humano"]}
+     ]},
+    {"num": 49, "title": "La economía de la felicidad", "page": 208, "block": "nuevas",
+     "summary": "Más renta no garantiza más felicidad; medir el bienestar subjetivo plantea alternativas al PIB como objetivo.",
+     "sections": [
+       {"num": "49.1", "title": "La búsqueda de la felicidad", "page": 208},
+       {"num": "49.2", "title": "Medir la felicidad", "page": 209, "items": ["bienestar_subjetivo"]},
+       {"num": "49.3", "title": "El dinero no lo es todo", "page": 210, "items": ["paradoja_easterlin"]}
+     ]},
+    {"num": 50, "title": "La economía del siglo XXI", "page": 212, "block": "nuevas",
+     "summary": "Tras la crisis, la disciplina revisa sus dogmas y apuesta por combinar escuelas e intervenir cuando la gente no actúa racionalmente.",
+     "sections": [
+       {"num": "50.1", "title": "Las dudas sobre los cimientos", "page": 212},
+       {"num": "50.2", "title": "Un enfoque ecléctico", "page": 213, "items": ["eclecticismo"]}
+     ]}
+  ],
+  "items": {
+    "mano_invisible": {"title": "Mano invisible", "summary": "El afán de cada cual por su beneficio, canalizado por el mercado, acaba sirviendo al interés general sin que nadie lo planee."},
+    "competencia": {"title": "Competencia", "summary": "La rivalidad entre productores baja precios y mejora productos; castiga a quien ofrece lo que nadie quiere."},
+    "estado_derecho": {"title": "Mercado con Estado de derecho", "summary": "Interés propio no es codicia sin freno: el mercado necesita leyes de propiedad, patentes y protección del consumidor."},
+    "oferta_demanda": {"title": "Ley de la oferta y la demanda", "formula": "más precio → más oferta y menos demanda", "summary": "Las dos fuerzas que, al ajustarse, determinan precios y cantidades intercambiadas."},
+    "precio_equilibrio": {"title": "Precio de equilibrio", "formula": "oferta = demanda", "summary": "Punto en que lo que se quiere vender coincide con lo que se quiere comprar; los precios señalan escasez o exceso."},
+    "elasticidad": {"title": "Elasticidad", "summary": "Sensibilidad de la cantidad demandada u ofrecida ante un cambio de precio."},
+    "trampa_maltusiana": {"title": "Trampa maltusiana", "formula": "población crece geométricamente; alimentos, aritméticamente", "summary": "Malthus predijo que el crecimiento de la población condenaría a la mayoría a la subsistencia."},
+    "productividad": {"title": "Productividad", "formula": "producción ÷ insumos", "summary": "Producir más con lo mismo; los avances técnicos en la agricultura desmintieron a Malthus."},
+    "coste_oportunidad": {"title": "Coste de oportunidad", "summary": "El valor de la mejor alternativa que se sacrifica al elegir; el tiempo también tiene precio."},
+    "incentivos": {"title": "Incentivos", "summary": "Recompensas o castigos, monetarios o sociales, que orientan las decisiones de las personas."},
+    "efectos_perversos": {"title": "Incentivos perversos", "summary": "Medidas bienintencionadas que inducen conductas contrarias a su objetivo."},
+    "division_trabajo": {"title": "División del trabajo", "summary": "Repartir un proceso en tareas especializadas multiplica la producción por trabajador."},
+    "ventaja_comparativa": {"title": "Ventaja comparativa", "formula": "especializarse donde el coste de oportunidad es menor", "summary": "Ricardo: el comercio beneficia a ambas partes aunque una sea más eficiente en todo."},
+    "libre_comercio": {"title": "Libre comercio", "summary": "Intercambio sin barreras; aumenta la riqueza total aunque genere perdedores concretos."},
+    "capitalismo": {"title": "Capitalismo", "summary": "Sistema con propiedad privada del capital y precios de mercado que coordinan la producción."},
+    "economia_mixta": {"title": "Economía mixta", "summary": "Las economías reales combinan mercado e intervención estatal en distinta proporción."},
+    "demanda_agregada": {"title": "Demanda agregada", "formula": "C + I + G + (X − M)", "summary": "Gasto total de una economía; si cae, la producción y el empleo caen con ella."},
+    "politica_fiscal": {"title": "Política fiscal", "summary": "Uso del gasto público y los impuestos para estabilizar la economía."},
+    "multiplicador": {"title": "Multiplicador del gasto", "summary": "Un aumento del gasto se convierte en renta de otros y genera un efecto total mayor que el inicial."},
+    "teoria_cuantitativa": {"title": "Teoría cuantitativa del dinero", "formula": "M·V = P·Y", "summary": "Si el dinero crece más que la producción, los precios suben: base del monetarismo."},
+    "estanflacion": {"title": "Estanflación", "summary": "Inflación alta con estancamiento; desacreditó el keynesianismo de posguerra en los setenta."},
+    "plusvalia": {"title": "Explotación y plusvalía", "summary": "Para Marx, el capitalista se apropia de parte del valor creado por el trabajo."},
+    "planificacion_central": {"title": "Planificación central", "summary": "El Estado decide qué y cuánto producir; sin precios libres, la economía pierde información e innovación."},
+    "escuela_austriaca": {"title": "Escuela austriaca", "summary": "Menger, Mises, Hayek: la economía se explica desde las decisiones subjetivas de individuos."},
+    "conocimiento_disperso": {"title": "Conocimiento disperso", "summary": "Hayek: ningún planificador reúne la información que los precios transmiten de millones de personas."},
+    "curva_laffer": {"title": "Curva de Laffer", "formula": "recaudación máxima con un tipo entre 0 % y 100 %", "summary": "Pasado cierto punto, subir el tipo impositivo reduce la recaudación al desincentivar la actividad."},
+    "paradoja_valor": {"title": "Paradoja del agua y los diamantes", "summary": "Lo imprescindible puede valer poco y lo superfluo mucho: el valor depende de la escasez en el margen."},
+    "utilidad_marginal": {"title": "Utilidad marginal decreciente", "summary": "Cada unidad adicional de un bien aporta menos satisfacción que la anterior."},
+    "funciones_dinero": {"title": "Funciones del dinero", "formula": "medio de cambio · unidad de cuenta · depósito de valor", "summary": "Lo que hace útil al dinero frente al trueque."},
+    "dinero_fiduciario": {"title": "Dinero mercancía y dinero fiduciario", "summary": "El primero vale por sí mismo (oro); el segundo, solo por la confianza en quien lo emite."},
+    "micro_macro": {"title": "Microeconomía y macroeconomía", "summary": "Decisiones de agentes concretos frente a comportamiento agregado de la economía nacional."},
+    "pib": {"title": "Producto interior bruto", "summary": "Valor de lo producido en un país en un periodo; deja fuera el trabajo no remunerado y el bienestar."},
+    "pib_real": {"title": "PIB real y nominal", "summary": "Para comparar en el tiempo hay que descontar la subida de precios."},
+    "recesion": {"title": "Recesión", "formula": "dos trimestres seguidos de caída del PIB", "summary": "Definición práctica habitual de una contracción económica."},
+    "banco_central": {"title": "Banco central", "summary": "Autoridad monetaria que emite moneda, presta en última instancia y vela por la estabilidad de precios."},
+    "tipo_interes": {"title": "Tipo de interés oficial", "summary": "Precio del dinero que fija el banco central; al subirlo enfría la demanda y al bajarlo la estimula."},
+    "inflacion": {"title": "Inflación", "summary": "Aumento sostenido del nivel general de precios; los bancos centrales suelen buscar una tasa baja y estable."},
+    "hiperinflacion": {"title": "Hiperinflación", "summary": "Inflación desbocada que destruye la moneda, como en Weimar o Zimbabue."},
+    "deflacion": {"title": "Deflación", "summary": "Caída generalizada de precios; anima a aplazar compras y frena la economía."},
+    "deflacion_deuda": {"title": "Deflación por deuda", "summary": "Fisher: al caer los precios, el peso real de las deudas aumenta y fuerza ventas que hunden más los precios."},
+    "expansion_cuantitativa": {"title": "Expansión cuantitativa", "summary": "El banco central crea dinero para comprar activos cuando los tipos ya están cerca de cero."},
+    "canones_smith": {"title": "Reglas de tributación de Smith", "formula": "equidad · certeza · comodidad · economía", "summary": "Criterios clásicos de un buen impuesto."},
+    "impuestos_progresivos": {"title": "Impuestos directos, indirectos y progresivos", "summary": "Gravar renta o consumo y en qué proporción según la capacidad de pago."},
+    "flexibilidad_laboral": {"title": "Flexibilidad del mercado laboral", "summary": "Mercados rígidos protegen al empleado pero pueden sostener un paro más alto y duradero."},
+    "desempleo_friccional": {"title": "Tipos de desempleo", "summary": "Siempre hay paro friccional (cambio de empleo) y estructural, por eso el pleno empleo absoluto no existe."},
+    "tipo_cambio": {"title": "Tipo de cambio", "summary": "Precio de una moneda en otra; depende de tipos de interés, comercio, inflación y confianza."},
+    "regimen_cambiario": {"title": "Cambio fijo o flotante", "summary": "Fijar la moneda da estabilidad pero limita la política propia; flotar da autonomía con volatilidad."},
+    "bretton_woods": {"title": "Sistema de Bretton Woods", "summary": "Orden de posguerra con monedas ancladas al dólar y este al oro, vigente hasta los setenta."},
+    "balanza_pagos": {"title": "Balanza de pagos", "formula": "cuenta corriente + cuenta de capital ≈ 0", "summary": "Contabilidad de todas las transacciones de un país con el resto del mundo."},
+    "desequilibrios_globales": {"title": "Desequilibrios globales", "summary": "Grandes déficits de unos países financiados por superávits de otros pueden acabar en ajustes bruscos."},
+    "derechos_propiedad": {"title": "Derechos de propiedad", "summary": "Sin propiedad y contratos fiables, incluida la intelectual, no hay incentivo para invertir ni crear."},
+    "bienes_comunes": {"title": "Tragedia de los bienes comunes", "summary": "Un recurso sin dueño tiende a sobreexplotarse porque cada usuario ignora el coste que impone a los demás."},
+    "cartel_opep": {"title": "Cártel (OPEP)", "summary": "Productores que se coordinan para restringir oferta y elevar precios."},
+    "shock_oferta": {"title": "Choque de oferta", "summary": "Encarecimiento brusco de un insumo clave que provoca a la vez inflación y caída de la actividad."},
+    "bono": {"title": "Bono", "summary": "Título de deuda con interés; su rendimiento sube cuando los inversores desconfían del emisor."},
+    "curva_rendimiento": {"title": "Curva de rendimiento", "summary": "Relación entre plazo y rendimiento de los bonos; si se invierte suele anticipar recesión."},
+    "reserva_fraccionaria": {"title": "Banca de reserva fraccionaria", "summary": "El banco presta la mayor parte de los depósitos y gana con la diferencia de intereses."},
+    "panico_bancario": {"title": "Pánico bancario", "summary": "Retirada masiva de depósitos por miedo, que puede hundir a un banco solvente; de ahí garantías y prestamista de última instancia."},
+    "sociedad_anonima": {"title": "Sociedad por acciones", "summary": "Empresa cuya propiedad se divide en acciones y cuyos socios tienen responsabilidad limitada."},
+    "bolsa": {"title": "Mercado de valores", "summary": "Donde se compran y venden acciones; los precios reflejan expectativas de beneficios futuros."},
+    "derivados": {"title": "Futuros y opciones", "summary": "Contratos sobre precios futuros que permiten fijar hoy el precio de mañana o apostar sobre él."},
+    "cobertura": {"title": "Cobertura frente a especulación", "summary": "Unos usan derivados para reducir su riesgo; otros asumen ese riesgo buscando beneficio."},
+    "crecimiento_tendencial": {"title": "Crecimiento tendencial", "summary": "Ritmo al que puede crecer una economía a largo plazo sin generar inflación."},
+    "ciclo_economico": {"title": "Ciclo económico", "summary": "Alternancia de auges y recesiones alrededor de la tendencia; con causas monetarias, reales o psicológicas."},
+    "estado_bienestar": {"title": "Estado de bienestar", "summary": "Pensiones, sanidad y prestaciones públicas que protegen frente a riesgos de la vida."},
+    "envejecimiento": {"title": "Envejecimiento y pensiones", "summary": "Menos trabajadores por pensionista amenazan los sistemas financiados con cotizaciones corrientes."},
+    "titulizacion": {"title": "Titulización", "summary": "Agrupar préstamos (como hipotecas) y venderlos como valores, dispersando y ocultando el riesgo."},
+    "mercado_interbancario": {"title": "Mercado interbancario", "summary": "Préstamos de muy corto plazo entre bancos; su congelación en 2007 inició la crisis crediticia."},
+    "burbuja": {"title": "Burbuja especulativa", "summary": "Subida de precios de un activo alimentada por la expectativa de que seguirán subiendo."},
+    "politica_anticiclica": {"title": "Pinchar o limpiar la burbuja", "summary": "Debate sobre si los bancos centrales deben actuar contra burbujas o solo mitigar los daños tras el estallido."},
+    "black_scholes": {"title": "Fórmula de Black-Scholes", "summary": "Modelo para valorar opciones; la fe excesiva en este tipo de modelos subestimó riesgos extremos."},
+    "etapas_crisis": {"title": "Etapas de auge y crisis", "formula": "desplazamiento → auge → euforia → pánico", "summary": "Secuencia típica de las manías financieras descrita por Minsky y Kindleberger."},
+    "momento_minsky": {"title": "Momento de Minsky", "summary": "Punto en que los activos valen menos que la deuda usada para comprarlos y las ventas forzadas alimentan la caída."},
+    "destruccion_creativa": {"title": "Destrucción creativa", "summary": "Schumpeter: la innovación destruye empresas y empleos viejos a la vez que crea otros nuevos."},
+    "vivienda_activo": {"title": "La vivienda como activo", "summary": "Bien de consumo e inversión apalancada a la vez, con oferta lenta en ajustarse."},
+    "patrimonio_negativo": {"title": "Patrimonio neto negativo", "summary": "Cuando la hipoteca supera el valor de la casa tras una caída de precios."},
+    "deficit_deuda": {"title": "Déficit frente a deuda", "summary": "El déficit es el desfase anual; la deuda, la acumulación de todos los déficits."},
+    "regla_oro_fiscal": {"title": "Regla de oro fiscal", "summary": "Endeudarse solo para invertir y no para gasto corriente a lo largo del ciclo."},
+    "coeficiente_gini": {"title": "Coeficiente de Gini", "formula": "0 = igualdad total; 1 = desigualdad máxima", "summary": "Indicador habitual para comparar la distribución de la renta."},
+    "redistribucion": {"title": "Redistribución", "summary": "Impuestos y transferencias que reducen la brecha entre ricos y pobres."},
+    "globalizacion": {"title": "Globalización", "summary": "Integración de mercados de bienes, capitales, información y trabajo a escala mundial."},
+    "fmi_bm": {"title": "FMI y Banco Mundial", "summary": "Instituciones nacidas en Bretton Woods para la estabilidad financiera y el desarrollo."},
+    "consenso_washington": {"title": "Consenso de Washington", "summary": "Recetas de liberalización y austeridad impuestas en los noventa y muy criticadas después."},
+    "arancel": {"title": "Arancel", "summary": "Impuesto a las importaciones que protege a productores locales y encarece lo que pagan los consumidores."},
+    "guerra_comercial": {"title": "Espiral proteccionista", "summary": "Represalias arancelarias como las de los años treinta, que hundieron el comercio mundial."},
+    "revolucion_industrial": {"title": "Revoluciones industriales", "summary": "Saltos de productividad por vapor, electricidad y química, y después la informática."},
+    "paradoja_productividad": {"title": "Paradoja de la productividad", "summary": "Las nuevas tecnologías tardan años en reflejarse en las cifras de productividad."},
+    "instituciones_desarrollo": {"title": "Factores del desarrollo", "summary": "Instituciones, geografía, comercio y buen gobierno como explicaciones de por qué unos países prosperan."},
+    "trampas_pobreza": {"title": "Trampas de la pobreza (Collier)", "formula": "conflicto · recursos naturales · encierro geográfico · mal gobierno", "summary": "Cuatro trampas que retienen a los países más pobres."},
+    "externalidad": {"title": "Externalidad", "summary": "Coste o beneficio que una actividad causa a terceros sin pasar por el precio; el clima es el caso extremo."},
+    "precio_carbono": {"title": "Poner precio al carbono", "summary": "Impuestos o mercados de derechos de emisión para que el contaminador pague el daño."},
+    "racionalidad_limitada": {"title": "Racionalidad limitada", "summary": "Las personas no calculan como el homo economicus: usan atajos y se equivocan de forma sistemática."},
+    "sesgos": {"title": "Sesgos cognitivos", "summary": "Aversión a la pérdida, anclaje o exceso de confianza, demostrados en experimentos."},
+    "nudge": {"title": "Empujón (nudge)", "summary": "Diseñar las opciones por defecto para orientar decisiones sin prohibir alternativas."},
+    "dilema_prisionero": {"title": "Dilema del prisionero", "summary": "Dos jugadores que actúan en su interés acaban peor que si hubieran cooperado."},
+    "equilibrio_nash": {"title": "Equilibrio de Nash", "summary": "Situación en que nadie gana cambiando solo su estrategia, dado lo que hacen los demás."},
+    "economia_crimen": {"title": "Economía del crimen", "summary": "Becker: el delito responde a costes y beneficios esperados como cualquier otra decisión."},
+    "capital_humano": {"title": "Capital humano", "summary": "Educación y habilidades como inversión que eleva la productividad y los ingresos."},
+    "bienestar_subjetivo": {"title": "Bienestar subjetivo", "summary": "Medir la felicidad declarada como alternativa o complemento al PIB, a la manera de Bután."},
+    "paradoja_easterlin": {"title": "Paradoja de Easterlin", "summary": "Por encima de cierto nivel, más renta media apenas eleva la felicidad de un país."},
+    "eclecticismo": {"title": "Economía ecléctica", "summary": "Combinar mercados con intervención allí donde las personas no actúan de forma racional."}
+  },
+  "resources": [
+    {"id": "glosario", "title": "Glosario", "page": 214, "usedBy": ["16.2", "17.1", "19.1", "28.2", "29.2"]}
+  ],
+  "requires": {
+    "chapters": {
+      "2": [1], "3": [2], "5": [1], "6": [1], "7": [6, 4], "8": [1], "9": [8], "10": [9],
+      "11": [8], "12": [1], "13": [10], "14": [12], "15": [2], "16": [2, 9], "17": [16],
+      "18": [15, 17], "19": [18], "20": [19], "21": [13], "22": [17], "23": [15], "24": [23],
+      "25": [1], "26": [2, 19], "27": [18], "28": [15], "29": [8], "30": [29], "31": [17],
+      "32": [22, 21], "33": [27, 28], "34": [31, 29], "35": [34, 33], "36": [31], "37": [34],
+      "38": [9, 27], "39": [8], "40": [7], "41": [24, 23], "42": [7], "43": [6], "44": [41, 3],
+      "45": [25], "46": [1, 5], "47": [5], "48": [5, 4], "49": [17, 46], "50": [46, 35]
+    },
+    "sections": {
+      "2.2": ["2.1"],
+      "3.2": ["3.1"],
+      "7.1": ["6.1", "4.1"],
+      "9.2": ["9.1"],
+      "10.4": ["9.2", "10.3"],
+      "12.2": ["12.1"],
+      "13.1": ["9.1"],
+      "14.2": ["14.1"],
+      "17.3": ["17.2"],
+      "18.2": ["18.1"],
+      "19.2": ["18.2"],
+      "20.2": ["20.1"],
+      "20.3": ["18.2"],
+      "21.3": ["13.1"],
+      "23.3": ["23.1"],
+      "24.3": ["24.1"],
+      "25.3": ["1.3"],
+      "26.2": ["2.2", "19.2"],
+      "27.3": ["18.2"],
+      "28.2": ["28.1"],
+      "30.4": ["30.2"],
+      "33.1": ["28.1", "27.1"],
+      "34.4": ["18.2", "34.1"],
+      "35.1": ["30.1", "34.1"],
+      "35.2": ["35.1", "20.2"],
+      "36.2": ["31.2"],
+      "37.2": ["34.1"],
+      "38.3": ["38.1"],
+      "39.2": ["21.3"],
+      "41.1": ["23.4"],
+      "42.1": ["7.2"],
+      "44.3": ["44.2"],
+      "45.2": ["25.3"],
+      "46.3": ["46.2"],
+      "47.2": ["47.1"],
+      "49.3": ["17.1"],
+      "50.2": ["46.3", "35.2"]
+    },
+    "items": {
+      "competencia": ["mano_invisible"],
+      "estado_derecho": ["mano_invisible"],
+      "precio_equilibrio": ["oferta_demanda"],
+      "elasticidad": ["oferta_demanda"],
+      "oferta_demanda": ["mano_invisible"],
+      "productividad": ["trampa_maltusiana"],
+      "efectos_perversos": ["incentivos"],
+      "ventaja_comparativa": ["coste_oportunidad", "division_trabajo"],
+      "libre_comercio": ["ventaja_comparativa"],
+      "capitalismo": ["mano_invisible"],
+      "economia_mixta": ["capitalismo"],
+      "politica_fiscal": ["demanda_agregada"],
+      "multiplicador": ["demanda_agregada"],
+      "estanflacion": ["politica_fiscal"],
+      "plusvalia": ["capitalismo"],
+      "planificacion_central": ["plusvalia"],
+      "conocimiento_disperso": ["escuela_austriaca", "planificacion_central"],
+      "curva_laffer": ["incentivos"],
+      "paradoja_valor": ["precio_equilibrio"],
+      "utilidad_marginal": ["paradoja_valor"],
+      "dinero_fiduciario": ["funciones_dinero"],
+      "pib_real": ["pib"],
+      "recesion": ["pib_real"],
+      "tipo_interes": ["banco_central"],
+      "inflacion": ["teoria_cuantitativa"],
+      "hiperinflacion": ["inflacion"],
+      "deflacion": ["inflacion"],
+      "deflacion_deuda": ["deflacion"],
+      "expansion_cuantitativa": ["tipo_interes", "deflacion"],
+      "impuestos_progresivos": ["canones_smith", "curva_laffer"],
+      "desempleo_friccional": ["flexibilidad_laboral"],
+      "tipo_cambio": ["tipo_interes"],
+      "regimen_cambiario": ["tipo_cambio"],
+      "bretton_woods": ["regimen_cambiario"],
+      "balanza_pagos": ["tipo_cambio"],
+      "desequilibrios_globales": ["balanza_pagos"],
+      "bienes_comunes": ["derechos_propiedad", "estado_derecho"],
+      "shock_oferta": ["cartel_opep", "inflacion"],
+      "curva_rendimiento": ["bono", "tipo_interes"],
+      "panico_bancario": ["reserva_fraccionaria"],
+      "bolsa": ["sociedad_anonima"],
+      "derivados": ["bolsa"],
+      "cobertura": ["derivados"],
+      "ciclo_economico": ["crecimiento_tendencial", "recesion"],
+      "envejecimiento": ["estado_bienestar"],
+      "titulizacion": ["reserva_fraccionaria", "bono"],
+      "mercado_interbancario": ["titulizacion"],
+      "burbuja": ["bolsa"],
+      "politica_anticiclica": ["burbuja", "tipo_interes"],
+      "black_scholes": ["derivados"],
+      "etapas_crisis": ["burbuja"],
+      "momento_minsky": ["etapas_crisis", "deflacion_deuda"],
+      "destruccion_creativa": ["ciclo_economico"],
+      "patrimonio_negativo": ["vivienda_activo", "burbuja"],
+      "deficit_deuda": ["politica_fiscal", "bono"],
+      "regla_oro_fiscal": ["deficit_deuda"],
+      "redistribucion": ["coeficiente_gini", "impuestos_progresivos"],
+      "globalizacion": ["libre_comercio"],
+      "fmi_bm": ["bretton_woods"],
+      "consenso_washington": ["fmi_bm"],
+      "arancel": ["libre_comercio"],
+      "guerra_comercial": ["arancel"],
+      "paradoja_productividad": ["revolucion_industrial", "productividad"],
+      "trampas_pobreza": ["instituciones_desarrollo"],
+      "externalidad": ["bienes_comunes"],
+      "precio_carbono": ["externalidad"],
+      "sesgos": ["racionalidad_limitada"],
+      "nudge": ["sesgos", "incentivos"],
+      "equilibrio_nash": ["dilema_prisionero"],
+      "economia_crimen": ["incentivos", "coste_oportunidad"],
+      "capital_humano": ["coste_oportunidad"],
+      "bienestar_subjetivo": ["pib"],
+      "paradoja_easterlin": ["bienestar_subjetivo"],
+      "eclecticismo": ["nudge", "momento_minsky"]
+    }
+  }
+}

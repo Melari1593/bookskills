@@ -1,0 +1,1425 @@
+{
+ "meta": {
+  "title": "The Startup Checklist como grafo",
+  "subtitle": "David S. Rose (Wiley, 2016): los 25 pasos de una startup escalable, sus secciones, herramientas y apéndices",
+  "language": "es",
+  "itemLabel": "Herramienta o concepto",
+  "itemLabelPlural": "Herramientas y conceptos",
+  "resourceLabel": "Apéndice",
+  "resourceLabelPlural": "Apéndices",
+  "chapterLabel": "Paso",
+  "searchHint": "Buscar: MVP, Delaware, term sheet, Berkus…"
+ },
+ "blocks": {
+  "idea": {
+   "name": "Idea, plan y validación"
+  },
+  "fundadores": {
+   "name": "Fundadores, marca y red"
+  },
+  "estructura": {
+   "name": "Estructura legal y gobierno"
+  },
+  "operar": {
+   "name": "Finanzas, crédito y herramientas"
+  },
+  "equipo": {
+   "name": "Equipo y opciones sobre acciones"
+  },
+  "capital": {
+   "name": "Financiación e inversores"
+  },
+  "salida": {
+   "name": "Valoración y salida"
+  }
+ },
+ "chapters": [
+  {
+   "num": 0,
+   "title": "Prefacio e introducción: 25 pasos (más uno)",
+   "block": "idea",
+   "summary": "Explica por qué el libro es una lista práctica y resume en pocas líneas cada uno de los pasos, de la idea a la salida, para que sirva de mapa aunque no se lea nada más.",
+   "sections": [
+    {
+     "num": "0.1",
+     "title": "Prefacio: por qué todo emprendedor necesita este libro"
+    },
+    {
+     "num": "0.2",
+     "title": "Introducción: los 25 pasos clave",
+     "items": [
+      "checklist25"
+     ]
+    },
+    {
+     "num": "0.3",
+     "title": "Paso cero: fórmate antes de empezar",
+     "items": [
+      "paso_cero"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 1,
+   "title": "Convierte tu idea en un modelo de negocio convincente",
+   "block": "idea",
+   "summary": "Distingue el concepto de producto del concepto de negocio y usa el lienzo de modelo de negocio para describir cómo se crea, entrega y captura valor, con la escalabilidad como criterio.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Elementos del modelo de negocio",
+     "items": [
+      "modelo_negocio",
+      "canvas"
+     ]
+    },
+    {
+     "num": "1.2",
+     "title": "Por qué importa entender tu modelo de negocio",
+     "items": [
+      "prefeedback"
+     ]
+    },
+    {
+     "num": "1.3",
+     "title": "Desarrollar una startup escalable",
+     "items": [
+      "escalabilidad"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Redacta un plan de negocio lean como hoja de ruta",
+   "block": "idea",
+   "summary": "En lugar de un documento largo, un plan ligero que fija estrategia, tácticas, hitos y números clave, y se revisa con regularidad.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Principios de la planificación lean",
+     "items": [
+      "plan_lean"
+     ]
+    },
+    {
+     "num": "2.2",
+     "title": "Cómo hacer un plan de negocio lean",
+     "items": [
+      "revision_plan"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Encuentra y conoce a tus competidores",
+   "block": "idea",
+   "summary": "Siempre hay alguien trabajando en lo mismo; el capítulo enseña a identificarlo, evaluar su modelo y comparar la oferta propia de forma visual.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Identificar a los competidores",
+     "items": [
+      "competencia_existe"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "Evaluar a la competencia"
+    },
+    {
+     "num": "3.3",
+     "title": "Construir una visualización de la competencia",
+     "items": [
+      "mapa_competencia"
+     ]
+    },
+    {
+     "num": "3.4",
+     "title": "Servicios profesionales y herramientas en línea de análisis competitivo"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Forma tu equipo soñado",
+   "block": "fundadores",
+   "summary": "Qué talentos necesita una empresa nueva, cuáles aporta cada fundador y cómo alinear expectativas antes de empezar juntos.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Los talentos imprescindibles para lanzar una empresa",
+     "items": [
+      "talentos_complementarios"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "¿Qué piezas tienes y cuáles te faltan?",
+     "items": [
+      "el_emprendedor"
+     ]
+    },
+    {
+     "num": "4.3",
+     "title": "Fijar expectativas entre los fundadores",
+     "items": [
+      "acuerdo_fundadores"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Reparte el capital de tu startup",
+   "block": "fundadores",
+   "summary": "Por qué repartir a partes iguales suele ser un error, cómo valorar lo que aporta cada fundador y qué control conserva quien funda.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Repartir el capital",
+     "items": [
+      "no_partes_iguales",
+      "vesting"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "Control del capital y derechos del fundador",
+     "items": [
+      "control_fundador"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Construye un producto mínimo viable y valida el plan con clientes",
+   "block": "idea",
+   "summary": "Aplica el método lean startup: experimentos de mercado con un MVP y, para productos físicos, campañas de crowdfunding de recompensas como prueba de demanda.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Hacer experimentos en el mercado",
+     "items": [
+      "mvp",
+      "pivote"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "La sabiduría de la multitud",
+     "items": [
+      "crowdfunding_recompensas"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "title": "Establece tu marca con perfiles públicos en línea",
+   "block": "fundadores",
+   "summary": "Web propia, posicionamiento en buscadores y perfiles en directorios de empresas para que clientes, socios e inversores te encuentren.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Sí, necesitas una web",
+     "items": [
+      "web_propia"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "Ayuda a que encuentren tu web",
+     "items": [
+      "seo"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "Ayuda a que encuentren tu empresa",
+     "items": [
+      "perfiles_empresa"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "title": "Muévete con eficacia en el ecosistema emprendedor",
+   "block": "fundadores",
+   "summary": "Recorrido por los espacios donde se aprende y se conecta: meetups, concursos de planes de negocio, conferencias, aceleradoras, grupos de inversores ángel, SCORE y grupos de pares.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Meetups"
+    },
+    {
+     "num": "8.2",
+     "title": "Concursos de planes de negocio"
+    },
+    {
+     "num": "8.3",
+     "title": "Conferencias y eventos de lanzamiento"
+    },
+    {
+     "num": "8.4",
+     "title": "Aceleradoras y demo days",
+     "items": [
+      "aceleradora"
+     ]
+    },
+    {
+     "num": "8.5",
+     "title": "Grupos de inversores ángel",
+     "items": [
+      "grupo_angel"
+     ]
+    },
+    {
+     "num": "8.6",
+     "title": "SCORE",
+     "items": [
+      "score"
+     ]
+    },
+    {
+     "num": "8.7",
+     "title": "Programas entre pares para emprendedores"
+    }
+   ]
+  },
+  {
+   "num": 9,
+   "title": "Constituye tu empresa para protegerte y poder invertir",
+   "block": "estructura",
+   "summary": "Ventajas de constituir una sociedad, por qué el autor recomienda una C corporation de Delaware para startups que buscarán inversión, cómo hacerlo y cómo elegir nombre.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Ventajas de constituir una sociedad",
+     "items": [
+      "responsabilidad_limitada"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "¿Delaware? ¡Pero si no vivo en Delaware!",
+     "items": [
+      "c_corp_delaware"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "Y entonces, ¿cómo se constituye una empresa?"
+    },
+    {
+     "num": "9.4",
+     "title": "Poner nombre al negocio"
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "title": "Consigue un buen abogado",
+   "block": "estructura",
+   "summary": "Cómo elegir un abogado especializado en startups, para qué asuntos hará falta, cuánto presupuestar y cuándo cambiar de despacho.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Cómo elegir un abogado de startups",
+     "items": [
+      "abogado_startups"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "Grandes asuntos legales que necesitarán abogado",
+     "items": [
+      "areas_legales"
+     ]
+    },
+    {
+     "num": "10.3",
+     "title": "Presupuestar los gastos legales"
+    },
+    {
+     "num": "10.4",
+     "title": "Cuándo y cómo cambiar de despacho"
+    }
+   ]
+  },
+  {
+   "num": 11,
+   "title": "Recluta tu consejo de administración y tus asesores",
+   "block": "estructura",
+   "summary": "Composición y funciones del consejo, el papel de su presidente, cómo formar un buen consejo, el consejo asesor y los mentores.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Cómo se compone el consejo",
+     "items": [
+      "consejo"
+     ]
+    },
+    {
+     "num": "11.2",
+     "title": "El papel de la presidencia del consejo"
+    },
+    {
+     "num": "11.3",
+     "title": "Claves para reunir un gran consejo",
+     "items": [
+      "riqueza_trabajo_sabiduria"
+     ]
+    },
+    {
+     "num": "11.4",
+     "title": "Sacar el máximo partido al consejo"
+    },
+    {
+     "num": "11.5",
+     "title": "El papel de un consejo asesor",
+     "items": [
+      "consejo_asesor"
+     ]
+    },
+    {
+     "num": "11.6",
+     "title": "Mentores para el viaje emprendedor"
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "title": "Elige contable y sistema de contabilidad",
+   "block": "operar",
+   "summary": "Curso exprés de finanzas de empresa, cuándo y por qué contratar a un buen contable y qué herramientas contables en la nube conviene usar.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Finanzas de empresa básicas",
+     "items": [
+      "estados_financieros"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "Cómo (y por qué) contratar a un buen contable"
+    },
+    {
+     "num": "12.3",
+     "title": "Elegir y usar herramientas contables en línea",
+     "items": [
+      "contabilidad_nube"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 13,
+   "title": "Crea y gestiona tu perfil de crédito",
+   "block": "operar",
+   "summary": "Separar el crédito personal del de la empresa, obtener los identificadores que construyen el historial y vigilar el informe de crédito.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "Fundamentos del crédito empresarial",
+     "items": [
+      "credito_separado"
+     ]
+    },
+    {
+     "num": "13.2",
+     "title": "Empezar el perfil con un número D-U-N-S",
+     "items": [
+      "duns"
+     ]
+    },
+    {
+     "num": "13.3",
+     "title": "Construir y mantener un buen perfil de crédito"
+    },
+    {
+     "num": "13.4",
+     "title": "Por qué y cómo vigilar tu informe de crédito"
+    }
+   ]
+  },
+  {
+   "num": 14,
+   "title": "Abre cuentas bancarias, de tarjeta y de comercio",
+   "block": "operar",
+   "summary": "Cómo trabajar con el banco, qué tipos de crédito bancario existen y cómo usarlos con prudencia, y cómo cobrar con tarjeta y pagos móviles.",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "Trabajar con tu banco"
+    },
+    {
+     "num": "14.2",
+     "title": "Tipos de crédito financiero y cómo usarlos con prudencia",
+     "items": [
+      "tipos_credito"
+     ]
+    },
+    {
+     "num": "14.3",
+     "title": "Recibir pagos con tarjeta",
+     "items": [
+      "cobro_tarjeta"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 15,
+   "title": "Elige tus tecnologías, plataformas y proveedores clave",
+   "block": "operar",
+   "summary": "Decisiones de plataforma ordenadas por coste de cambio: equipos, paquete ofimático, alojamiento en la nube y el resto de servicios en línea.",
+   "sections": [
+    {
+     "num": "15.1",
+     "title": "Hardware"
+    },
+    {
+     "num": "15.2",
+     "title": "Paquete ofimático"
+    },
+    {
+     "num": "15.3",
+     "title": "Alojamiento en la nube",
+     "items": [
+      "coste_cambio"
+     ]
+    },
+    {
+     "num": "15.4",
+     "title": "Otras plataformas"
+    }
+   ]
+  },
+  {
+   "num": 16,
+   "title": "Mide tu negocio con analítica de datos",
+   "block": "operar",
+   "summary": "Usar el MVP para fijar métricas de partida, elegir métricas que signifiquen algo, conocer las herramientas y experimentar con precio, diseño y canales para crecer.",
+   "sections": [
+    {
+     "num": "16.1",
+     "title": "Usar el MVP para fijar métricas base y experimentar",
+     "items": [
+      "metricas_base"
+     ]
+    },
+    {
+     "num": "16.2",
+     "title": "Cómo asegurar que las métricas tienen sentido",
+     "items": [
+      "metricas_utiles"
+     ]
+    },
+    {
+     "num": "16.3",
+     "title": "Herramientas de analítica"
+    },
+    {
+     "num": "16.4",
+     "title": "Asuntos de crecimiento que estudiar con analítica lean",
+     "items": [
+      "prueba_ab"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 17,
+   "title": "Completa el equipo con empleados y freelancers",
+   "block": "equipo",
+   "summary": "Contratar bien con un tablero de fichajes, firmar contratos laborales, cuidar una cultura auténtica y valorar la externalización.",
+   "sections": [
+    {
+     "num": "17.1",
+     "title": "Reclutar y contratar empleados"
+    },
+    {
+     "num": "17.2",
+     "title": "El tablero de fichajes (New Hire Draft Board)",
+     "items": [
+      "draft_board"
+     ]
+    },
+    {
+     "num": "17.3",
+     "title": "Usar contratos laborales",
+     "items": [
+      "contrato_empleo"
+     ]
+    },
+    {
+     "num": "17.4",
+     "title": "Una cultura auténtica, universal y coherente",
+     "items": [
+      "cultura"
+     ]
+    },
+    {
+     "num": "17.5",
+     "title": "Equilibrio entre vida y trabajo y cultura de apoyo"
+    },
+    {
+     "num": "17.6",
+     "title": "La alternativa de externalizar",
+     "items": [
+      "externalizar"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 18,
+   "title": "Crea un plan de opciones sobre acciones para incentivar al equipo",
+   "block": "equipo",
+   "summary": "Por qué no basta con prometer acciones: hay que crear un plan de opciones, llevar la tabla de capitalización y fijar el precio con una valoración 409(a).",
+   "sections": [
+    {
+     "num": "18.1",
+     "title": "Gestionar el plan de opciones y la tabla de capitalización",
+     "items": [
+      "plan_opciones",
+      "cap_table"
+     ]
+    },
+    {
+     "num": "18.2",
+     "title": "Valoraciones 409(a) y el significado de «valor razonable»",
+     "items": [
+      "valoracion_409a"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 19,
+   "title": "Entiende el proceso de financiación y lo que quieren ver los inversores",
+   "block": "capital",
+   "summary": "Cuánto se puede captar y de quién, cómo funcionan las rondas, qué miran los inversores y qué fuentes de dinero no dilutivo existen.",
+   "sections": [
+    {
+     "num": "19.1",
+     "title": "¿Cuánto dinero puedo captar y de quién?",
+     "items": [
+      "escalera_inversores"
+     ]
+    },
+    {
+     "num": "19.2",
+     "title": "El proceso de inversión y la ronda de financiación",
+     "items": [
+      "ronda"
+     ]
+    },
+    {
+     "num": "19.3",
+     "title": "¿Qué buscan los inversores?",
+     "items": [
+      "criterios_inversor"
+     ]
+    },
+    {
+     "num": "19.4",
+     "title": "Sí, puede que exista dinero gratis",
+     "items": [
+      "dinero_no_dilutivo"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 20,
+   "title": "Cultiva tu cartera de inversores",
+   "block": "capital",
+   "summary": "Cuándo y cómo acercarse a inversores, cuándo rechazar dinero y qué materiales preparar para presentar.",
+   "sections": [
+    {
+     "num": "20.1",
+     "title": "Cuándo contactar con inversores",
+     "items": [
+      "relacion_previa"
+     ]
+    },
+    {
+     "num": "20.2",
+     "title": "Cómo contactar con inversores",
+     "items": [
+      "introduccion_calida"
+     ]
+    },
+    {
+     "num": "20.3",
+     "title": "Cuándo decir «gracias, pero no» a un inversor"
+    },
+    {
+     "num": "20.4",
+     "title": "Los materiales para presentar a un inversor",
+     "items": [
+      "materiales_pitch"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 21,
+   "title": "Crowdfunding y plataformas en línea",
+   "block": "capital",
+   "summary": "Cómo la ley JOBS de 2012 abrió la captación pública en línea y qué cambia para las startups que buscan inversores fuera del círculo tradicional.",
+   "sections": [
+    {
+     "num": "21.1",
+     "title": "La ley JOBS",
+     "items": [
+      "jobs_act",
+      "crowdfunding_capital"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 22,
+   "title": "Sobrevive a la negociación del term sheet y a la due diligence",
+   "block": "capital",
+   "summary": "Tipos de inversión en capital, financiación con notas convertibles, cómo han cambiado las estructuras, qué contiene un term sheet y cómo prepararse para la revisión de los inversores.",
+   "sections": [
+    {
+     "num": "22.1",
+     "title": "Los distintos tipos de inversión en capital",
+     "items": [
+      "preferentes_convertibles"
+     ]
+    },
+    {
+     "num": "22.2",
+     "title": "Financiación mediante notas",
+     "items": [
+      "nota_convertible"
+     ]
+    },
+    {
+     "num": "22.3",
+     "title": "La evolución de las formas de financiación"
+    },
+    {
+     "num": "22.4",
+     "title": "Term sheets y cierres",
+     "items": [
+      "term_sheet"
+     ]
+    },
+    {
+     "num": "22.5",
+     "title": "La investigación de due diligence",
+     "items": [
+      "due_diligence"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 23,
+   "title": "Saca el máximo de tus inversores, ahora y en el futuro",
+   "block": "capital",
+   "summary": "El inversor es socio hasta la salida: buenas prácticas de comunicación, qué hacer con un inversor demasiado exigente, cómo plantear rondas de seguimiento y qué ocurre cuando todo va mal.",
+   "sections": [
+    {
+     "num": "23.1",
+     "title": "Buenas prácticas con los inversores",
+     "items": [
+      "inversor_lider"
+     ]
+    },
+    {
+     "num": "23.2",
+     "title": "Cuando un inversor se vuelve excesivamente exigente"
+    },
+    {
+     "num": "23.3",
+     "title": "Buscar una ronda de seguimiento",
+     "items": [
+      "ronda_seguimiento"
+     ]
+    },
+    {
+     "num": "23.4",
+     "title": "Cuando las cosas van muy mal",
+     "items": [
+      "down_round"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 24,
+   "title": "Entiende la valoración de tu empresa",
+   "block": "salida",
+   "summary": "Métodos que usan los inversores ángel para valorar empresas sin ingresos y los daños de valorar demasiado alto o demasiado bajo.",
+   "sections": [
+    {
+     "num": "24.1",
+     "title": "Métodos de valoración para invertir",
+     "items": [
+      "metodos_valoracion"
+     ]
+    },
+    {
+     "num": "24.2",
+     "title": "Los peligros de una mala valoración",
+     "items": [
+      "sobrevaloracion"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 25,
+   "title": "No pierdas de vista la salida y recoge los frutos",
+   "block": "salida",
+   "summary": "Las salidas posibles: salir a bolsa, ser adquirida (la más habitual) y cómo se reparte el dinero en una liquidación según el orden de preferencia.",
+   "sections": [
+    {
+     "num": "25.1",
+     "title": "Salir a bolsa",
+     "items": [
+      "ipo"
+     ]
+    },
+    {
+     "num": "25.2",
+     "title": "Adquisición",
+     "items": [
+      "adquisicion"
+     ]
+    },
+    {
+     "num": "25.3",
+     "title": "Quién se lleva qué: la cascada de liquidación",
+     "items": [
+      "cascada_liquidacion"
+     ]
+    }
+   ]
+  }
+ ],
+ "items": {
+  "checklist25": {
+   "title": "La lista de 25 pasos",
+   "summary": "Secuencia de la idea a la salida en tres fases: preparar el lanzamiento, lanzar y construir, y financiar y salir."
+  },
+  "paso_cero": {
+   "title": "Formarse antes de empezar",
+   "summary": "Leer algunos clásicos del emprendimiento antes de lanzarse ahorra errores evitables; el apéndice A propone lecturas."
+  },
+  "modelo_negocio": {
+   "title": "Modelo de negocio",
+   "summary": "Cómo la empresa crea valor para el cliente, lo entrega y retiene una parte para sus dueños."
+  },
+  "canvas": {
+   "title": "Lienzo de modelo de negocio",
+   "summary": "Plantilla de una página que ordena segmentos, propuesta de valor, canales, ingresos, costes y recursos clave."
+  },
+  "prefeedback": {
+   "title": "Contraste temprano con expertos",
+   "summary": "Enseñar la idea a gente del sector antes de invertir en ella; no te la robarán y te darán una comprobación de realidad."
+  },
+  "escalabilidad": {
+   "title": "Escalabilidad",
+   "summary": "Capacidad de crecer mucho sin que los costes crezcan al mismo ritmo; distingue a una startup de alto crecimiento de un buen negocio local."
+  },
+  "plan_lean": {
+   "title": "Plan de negocio lean",
+   "summary": "Plan breve con estrategia, tácticas, hitos y números esenciales; se usa como hoja de ruta interna, no como documento para lucir."
+  },
+  "revision_plan": {
+   "title": "Revisión periódica del plan",
+   "summary": "El plan se compara cada mes con los resultados reales y se corrige; planificar es un proceso, no un documento."
+  },
+  "competencia_existe": {
+   "title": "Siempre hay competencia",
+   "summary": "Casi ninguna idea es única; un mercado sin competidores suele ser más difícil que uno ya abierto por otros."
+  },
+  "mapa_competencia": {
+   "title": "Visualización de la competencia",
+   "summary": "Tabla o gráfico que compara de un vistazo tu oferta con la de los competidores en los atributos que importan."
+  },
+  "talentos_complementarios": {
+   "title": "Talentos complementarios",
+   "summary": "Toda empresa necesita a la vez a quien crea el producto y a quien sabe venderlo y gestionarlo."
+  },
+  "el_emprendedor": {
+   "title": "¿Eres «el emprendedor»?",
+   "summary": "Identificar quién lidera de verdad la aventura y qué piezas faltan en el equipo fundador."
+  },
+  "acuerdo_fundadores": {
+   "title": "Acuerdo entre fundadores",
+   "summary": "Hablar antes de empezar de compromiso, funciones, dinero y salida, y dejarlo por escrito (modelo en el apéndice F)."
+  },
+  "no_partes_iguales": {
+   "title": "Repartir a partes iguales suele ser un error",
+   "summary": "El capital debe reflejar el valor relativo de lo que aporta cada fundador: idea, experiencia, trabajo, dinero."
+  },
+  "vesting": {
+   "title": "Consolidación progresiva (vesting)",
+   "summary": "Las acciones de los fundadores se ganan con el tiempo, para que quien se marche pronto no se lleve una parte desproporcionada."
+  },
+  "control_fundador": {
+   "title": "Control del fundador",
+   "summary": "Retener control tiene un coste en crecimiento y financiación; el fundador debe decidir qué le importa más."
+  },
+  "mvp": {
+   "title": "Producto mínimo viable",
+   "summary": "Versión justo lo bastante real para probarla con clientes de verdad y aprender si pagarían por ella."
+  },
+  "pivote": {
+   "title": "Pivotar",
+   "summary": "Si los experimentos indican que el rumbo es erróneo, reformular el concepto o el modelo y volver a probar."
+  },
+  "crowdfunding_recompensas": {
+   "title": "Crowdfunding de recompensas",
+   "summary": "Plataformas como Kickstarter permiten validar la demanda de un producto físico y financiar la primera tirada."
+  },
+  "web_propia": {
+   "title": "Web propia",
+   "summary": "Toda empresa necesita una web como base de su identidad pública, aunque su negocio no sea digital."
+  },
+  "seo": {
+   "title": "Visibilidad en buscadores",
+   "summary": "Registrar la web en los buscadores y optimizarla para que la encuentren quienes buscan lo que ofreces."
+  },
+  "perfiles_empresa": {
+   "title": "Perfiles públicos de la empresa",
+   "summary": "Perfiles en directorios y plataformas de startups donde inversores, socios y empleados buscan información sobre compañías."
+  },
+  "aceleradora": {
+   "title": "Aceleradoras y demo days",
+   "summary": "Programas intensivos con espacio, mentoría y acceso a inversores que culminan en una presentación pública."
+  },
+  "grupo_angel": {
+   "title": "Grupos de inversores ángel",
+   "summary": "Redes de inversores particulares que, además de invertir, suelen ofrecer formación y contactos a emprendedores."
+  },
+  "score": {
+   "title": "SCORE",
+   "summary": "Asociación sin ánimo de lucro de mentores voluntarios que asesora gratuitamente a pequeñas empresas."
+  },
+  "responsabilidad_limitada": {
+   "title": "Responsabilidad limitada",
+   "summary": "La sociedad es una entidad separada: sus deudas no alcanzan, en principio, el patrimonio personal del fundador."
+  },
+  "c_corp_delaware": {
+   "title": "C corporation de Delaware",
+   "summary": "Forma que el autor recomienda si habrá opciones para empleados o inversión profesional, por su derecho societario y su familiaridad para los inversores."
+  },
+  "abogado_startups": {
+   "title": "Abogado especializado en startups",
+   "summary": "Ahorrar en la constitución sale caro después; un abogado con experiencia en startups prepara bien estatutos, pactos y planes de opciones."
+  },
+  "areas_legales": {
+   "title": "Tres frentes legales",
+   "summary": "Derecho societario, propiedad intelectual y asuntos laborales suelen requerir especialistas distintos."
+  },
+  "consejo": {
+   "title": "Consejo de administración",
+   "summary": "Órgano elegido por los accionistas que supervisa al equipo directivo; al principio lo forman los fundadores."
+  },
+  "riqueza_trabajo_sabiduria": {
+   "title": "Riqueza, trabajo o sabiduría",
+   "summary": "Cada consejero debería aportar al menos una de estas tres cosas."
+  },
+  "consejo_asesor": {
+   "title": "Consejo asesor",
+   "summary": "Personas valiosas por su consejo o contactos que no forman parte del consejo formal ni tienen sus obligaciones."
+  },
+  "estados_financieros": {
+   "title": "Estados financieros básicos",
+   "summary": "Balance, cuenta de resultados y flujo de caja: el vocabulario mínimo para entender cómo entra y sale el dinero."
+  },
+  "contabilidad_nube": {
+   "title": "Contabilidad en la nube",
+   "summary": "Herramientas en línea que automatizan la contabilidad y conectan banco, facturación y contable."
+  },
+  "credito_separado": {
+   "title": "Separar crédito personal y de la empresa",
+   "summary": "Muchos fundadores financian la empresa con crédito personal; construir un perfil propio de la empresa reduce ese riesgo."
+  },
+  "duns": {
+   "title": "Número D-U-N-S",
+   "summary": "Identificador de Dun & Bradstreet que abre el historial crediticio de la empresa y que exigen algunas grandes compañías."
+  },
+  "tipos_credito": {
+   "title": "Tipos de crédito bancario",
+   "summary": "Líneas de crédito, préstamos y tarjetas tienen usos distintos; conviene emplear cada uno para lo que sirve."
+  },
+  "cobro_tarjeta": {
+   "title": "Cuenta de comercio y pasarelas de pago",
+   "summary": "Elegir cómo cobrar con tarjeta y móvil comparando comisiones y funciones."
+  },
+  "coste_cambio": {
+   "title": "Coste de cambiar de plataforma",
+   "summary": "Las elecciones de hardware, ofimática y nube son las más difíciles de revertir; se deciden con cuidado."
+  },
+  "metricas_base": {
+   "title": "Métricas de partida",
+   "summary": "El MVP sirve para medir el punto de partida sobre el que se comparan los experimentos posteriores."
+  },
+  "metricas_utiles": {
+   "title": "Métricas con significado",
+   "summary": "Elegir indicadores que reflejen el negocio, como clientes, ingresos o retención, y no cifras que solo halagan."
+  },
+  "prueba_ab": {
+   "title": "Experimentos de crecimiento",
+   "summary": "Pruebas divididas de precio, diseño, marketing y venta para descubrir qué acelera el crecimiento."
+  },
+  "draft_board": {
+   "title": "Tablero de fichajes",
+   "summary": "Herramienta inspirada en el deporte para decidir a quién contratar, a quién no y qué valor aporta cada perfil."
+  },
+  "contrato_empleo": {
+   "title": "Contrato laboral desde el primer día",
+   "summary": "Todos, fundadores incluidos, firman un acuerdo que asigna a la empresa la propiedad intelectual y fija condiciones."
+  },
+  "cultura": {
+   "title": "Cultura auténtica y coherente",
+   "summary": "Mantener el espíritu de los primeros días cuando el equipo crece exige valores explícitos y prácticas coherentes."
+  },
+  "externalizar": {
+   "title": "Externalizar con freelancers",
+   "summary": "Alternativa flexible a contratar, aunque el valor duradero exige internalizar con el tiempo las funciones clave."
+  },
+  "plan_opciones": {
+   "title": "Plan de opciones sobre acciones",
+   "summary": "Mecanismo formal para dar al equipo derecho a comprar acciones; no basta con prometer participación."
+  },
+  "cap_table": {
+   "title": "Tabla de capitalización",
+   "summary": "Registro de quién posee qué parte de la empresa, que se complica con cada emisión y ronda."
+  },
+  "valoracion_409a": {
+   "title": "Valoración 409(a)",
+   "summary": "Valoración independiente del valor razonable de las acciones comunes para fijar el precio de ejercicio de las opciones."
+  },
+  "escalera_inversores": {
+   "title": "De amigos y familia a capital riesgo",
+   "summary": "Cada tipo de inversor aporta importes distintos; muy pocas empresas llegan a recibir capital riesgo."
+  },
+  "ronda": {
+   "title": "Ronda de financiación",
+   "summary": "Conjunto de inversiones aceptadas en condiciones similares durante un periodo, que marcan las etapas de la empresa."
+  },
+  "criterios_inversor": {
+   "title": "Lo que miran los inversores",
+   "summary": "Equipo, mercado, producto, tracción y potencial de salida; conviene examinar la propia empresa con esos ojos."
+  },
+  "dinero_no_dilutivo": {
+   "title": "Financiación no dilutiva",
+   "summary": "Subvenciones y programas públicos que aportan fondos sin ceder capital."
+  },
+  "relacion_previa": {
+   "title": "Relacionarse antes de pedir",
+   "summary": "Conviene que los inversores conozcan la empresa antes de que abra la ronda."
+  },
+  "introduccion_calida": {
+   "title": "Presentación por un contacto común",
+   "summary": "La vía más eficaz para llegar a un inversor es que te presente alguien en quien confía."
+  },
+  "materiales_pitch": {
+   "title": "Materiales para presentar",
+   "summary": "Pitch breve, presentación de unos 20 minutos, resumen ejecutivo y perfil en plataformas de inversión."
+  },
+  "jobs_act": {
+   "title": "Ley JOBS de 2012",
+   "summary": "Ley estadounidense que flexibilizó la captación de capital, incluida la oferta de acciones en línea a no acreditados."
+  },
+  "crowdfunding_capital": {
+   "title": "Crowdfunding de capital",
+   "summary": "Captar inversión a cambio de acciones a través de plataformas reguladas, más allá de los inversores acreditados."
+  },
+  "preferentes_convertibles": {
+   "title": "Acciones preferentes convertibles",
+   "summary": "Acciones de inversores con derechos especiales que pueden convertirse en comunes; contrastan con las acciones de fundador."
+  },
+  "nota_convertible": {
+   "title": "Nota convertible",
+   "summary": "Préstamo que se convierte en acciones en una ronda futura, normalmente con descuento o con tope de valoración."
+  },
+  "term_sheet": {
+   "title": "Term sheet",
+   "summary": "Documento que fija las condiciones principales de la inversión antes de redactar los contratos definitivos (anotado en el apéndice D)."
+  },
+  "due_diligence": {
+   "title": "Due diligence",
+   "summary": "Revisión exhaustiva de la empresa por el inversor; tener los registros en orden ahorra mucho tiempo y coste (apéndice B)."
+  },
+  "inversor_lider": {
+   "title": "Inversor líder y comunicación regular",
+   "summary": "Mantener una buena relación con el inversor principal e informar con regularidad a todos los demás."
+  },
+  "ronda_seguimiento": {
+   "title": "Ronda de seguimiento",
+   "summary": "La disposición de los inversores actuales a reinvertir depende de la marcha de la empresa y de cómo se les ha tratado."
+  },
+  "down_round": {
+   "title": "Ronda a la baja",
+   "summary": "Captación a una valoración inferior a la anterior cuando no se han cumplido expectativas, a veces con condiciones de pagar para seguir participando."
+  },
+  "metodos_valoracion": {
+   "title": "Métodos de valoración de startups",
+   "summary": "Enfoques de inversores ángel como el método Berkus o la suma de factores de riesgo para empresas sin ingresos."
+  },
+  "sobrevaloracion": {
+   "title": "Los peligros de valorar mal",
+   "summary": "Una valoración inicial demasiado alta complica las rondas siguientes; una demasiado baja diluye en exceso a los fundadores."
+  },
+  "ipo": {
+   "title": "Salida a bolsa",
+   "summary": "La salida soñada pero poco frecuente: las acciones pasan a cotizar y pueden venderse en el mercado."
+  },
+  "adquisicion": {
+   "title": "Adquisición",
+   "summary": "La salida positiva más común: una empresa mayor compra la startup."
+  },
+  "cascada_liquidacion": {
+   "title": "Cascada de liquidación",
+   "summary": "Orden en que se reparte el dinero en una venta o cierre: los últimos inversores suelen cobrar primero."
+  }
+ },
+ "resources": [
+  {
+   "id": "A",
+   "title": "Apéndice A: lista de lecturas para startups",
+   "usedBy": [
+    "0.3"
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Apéndice B: modelo de solicitud de due diligence",
+   "usedBy": [
+    "22.5"
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Apéndice C: constituir una sociedad en EE. UU. desde otro país",
+   "usedBy": [
+    "9.3"
+   ]
+  },
+  {
+   "id": "D",
+   "title": "Apéndice D: term sheet de acciones preferentes convertibles (anotado)",
+   "usedBy": [
+    "22.1",
+    "22.4"
+   ]
+  },
+  {
+   "id": "E",
+   "title": "Apéndice E: term sheet de nota convertible",
+   "usedBy": [
+    "22.2"
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Apéndice F: modelo de acuerdo entre fundadores",
+   "usedBy": [
+    "4.3"
+   ]
+  }
+ ],
+ "requires": {
+  "chapters": {
+   "1": [
+    0
+   ],
+   "2": [
+    1
+   ],
+   "3": [
+    1
+   ],
+   "4": [
+    1
+   ],
+   "5": [
+    4
+   ],
+   "6": [
+    2
+   ],
+   "7": [
+    1
+   ],
+   "10": [
+    9
+   ],
+   "11": [
+    9
+   ],
+   "12": [
+    9
+   ],
+   "13": [
+    12
+   ],
+   "14": [
+    13
+   ],
+   "16": [
+    6
+   ],
+   "17": [
+    4
+   ],
+   "18": [
+    5,
+    9
+   ],
+   "19": [
+    6,
+    3
+   ],
+   "20": [
+    19
+   ],
+   "21": [
+    19
+   ],
+   "22": [
+    19,
+    18
+   ],
+   "23": [
+    22
+   ],
+   "24": [
+    19
+   ],
+   "25": [
+    22,
+    24
+   ]
+  },
+  "sections": {
+   "1.2": [
+    "1.1"
+   ],
+   "2.2": [
+    "1.1"
+   ],
+   "3.3": [
+    "3.2"
+   ],
+   "4.3": [
+    "4.2"
+   ],
+   "5.1": [
+    "4.3"
+   ],
+   "6.1": [
+    "2.2"
+   ],
+   "6.2": [
+    "6.1"
+   ],
+   "9.2": [
+    "9.1"
+   ],
+   "9.3": [
+    "9.2"
+   ],
+   "10.2": [
+    "9.3"
+   ],
+   "11.1": [
+    "9.2"
+   ],
+   "13.2": [
+    "13.1"
+   ],
+   "14.2": [
+    "13.3"
+   ],
+   "16.1": [
+    "6.1"
+   ],
+   "16.4": [
+    "16.2"
+   ],
+   "17.6": [
+    "17.1"
+   ],
+   "18.1": [
+    "5.1",
+    "9.2"
+   ],
+   "18.2": [
+    "18.1"
+   ],
+   "19.3": [
+    "3.3",
+    "6.1"
+   ],
+   "20.4": [
+    "19.3"
+   ],
+   "21.1": [
+    "6.2",
+    "19.1"
+   ],
+   "22.1": [
+    "9.2"
+   ],
+   "22.2": [
+    "22.1"
+   ],
+   "22.4": [
+    "22.1"
+   ],
+   "22.5": [
+    "22.4"
+   ],
+   "23.3": [
+    "23.1"
+   ],
+   "23.4": [
+    "23.3"
+   ],
+   "24.1": [
+    "19.3"
+   ],
+   "25.3": [
+    "22.1"
+   ]
+  },
+  "items": {
+   "canvas": [
+    "modelo_negocio"
+   ],
+   "prefeedback": [
+    "modelo_negocio"
+   ],
+   "plan_lean": [
+    "canvas"
+   ],
+   "revision_plan": [
+    "plan_lean"
+   ],
+   "mapa_competencia": [
+    "competencia_existe"
+   ],
+   "el_emprendedor": [
+    "talentos_complementarios"
+   ],
+   "acuerdo_fundadores": [
+    "el_emprendedor"
+   ],
+   "no_partes_iguales": [
+    "talentos_complementarios"
+   ],
+   "vesting": [
+    "no_partes_iguales"
+   ],
+   "mvp": [
+    "plan_lean"
+   ],
+   "pivote": [
+    "mvp"
+   ],
+   "crowdfunding_recompensas": [
+    "mvp"
+   ],
+   "seo": [
+    "web_propia"
+   ],
+   "c_corp_delaware": [
+    "responsabilidad_limitada"
+   ],
+   "abogado_startups": [
+    "c_corp_delaware"
+   ],
+   "duns": [
+    "credito_separado"
+   ],
+   "tipos_credito": [
+    "credito_separado"
+   ],
+   "metricas_base": [
+    "mvp"
+   ],
+   "metricas_utiles": [
+    "metricas_base"
+   ],
+   "prueba_ab": [
+    "metricas_utiles"
+   ],
+   "plan_opciones": [
+    "c_corp_delaware",
+    "vesting"
+   ],
+   "cap_table": [
+    "plan_opciones"
+   ],
+   "valoracion_409a": [
+    "plan_opciones"
+   ],
+   "ronda": [
+    "escalera_inversores"
+   ],
+   "criterios_inversor": [
+    "ronda"
+   ],
+   "materiales_pitch": [
+    "criterios_inversor"
+   ],
+   "jobs_act": [
+    "escalera_inversores"
+   ],
+   "crowdfunding_capital": [
+    "jobs_act",
+    "crowdfunding_recompensas"
+   ],
+   "preferentes_convertibles": [
+    "c_corp_delaware"
+   ],
+   "nota_convertible": [
+    "preferentes_convertibles"
+   ],
+   "term_sheet": [
+    "preferentes_convertibles"
+   ],
+   "due_diligence": [
+    "term_sheet"
+   ],
+   "ronda_seguimiento": [
+    "inversor_lider"
+   ],
+   "down_round": [
+    "ronda_seguimiento"
+   ],
+   "metodos_valoracion": [
+    "criterios_inversor"
+   ],
+   "sobrevaloracion": [
+    "metodos_valoracion"
+   ],
+   "cascada_liquidacion": [
+    "preferentes_convertibles"
+   ],
+   "adquisicion": [
+    "cap_table"
+   ]
+  }
+ }
+}
