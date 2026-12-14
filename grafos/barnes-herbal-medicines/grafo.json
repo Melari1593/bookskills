@@ -1,0 +1,1784 @@
+{
+ "meta": {
+  "title": "Herbal Medicines como grafo",
+  "subtitle": "Joanne Barnes, Linda A. Anderson y J. David Phillipson (2007, 3.ª ed., Pharmaceutical Press) · Herbal Medicines: guía basada en la evidencia de 152 plantas medicinales: regulación, calidad, seguridad e interacciones",
+  "language": "es",
+  "itemLabel": "Planta o concepto",
+  "itemLabelPlural": "Plantas y conceptos",
+  "resourceLabel": "Apéndice",
+  "resourceLabelPlural": "Apéndices",
+  "searchHint": "Buscar: hipérico, alcaloides pirrolizidínicos, cimicífuga…"
+ },
+ "blocks": {
+  "marco": {
+   "name": "Marco general, regulación y calidad",
+   "color": "#A05A3C"
+  },
+  "seguridad": {
+   "name": "Seguridad y evidencia",
+   "color": "#B23A48"
+  },
+  "quimica": {
+   "name": "Química de plantas",
+   "color": "#4A6FA5"
+  },
+  "snc": {
+   "name": "Monografías: sistema nervioso",
+   "color": "#6B4C9A"
+  },
+  "sistemas": {
+   "name": "Monografías: cardiovascular, digestivo y respiratorio",
+   "color": "#3E8E41"
+  },
+  "mujerpiel": {
+   "name": "Monografías: genitourinario, mujer, locomotor y piel",
+   "color": "#D35D90"
+  },
+  "tox": {
+   "name": "Monografías: tóxicas o desaconsejadas",
+   "color": "#444444"
+  }
+ },
+ "chapters": [
+  {
+   "num": 0,
+   "title": "Prefacio y cómo usar el libro",
+   "block": "marco",
+   "page": 1,
+   "summary": "Prefacio de la tercera edición (2007) y guía de uso: el libro es una obra de referencia para profesionales sanitarios, no de automedicación, con 152 monografías en formato de ficha técnica.",
+   "sections": [
+    {
+     "num": "0.1",
+     "title": "Prefacio a la tercera edición",
+     "summary": "Novedades: nuevas monografías (kava, celidonia, petasites, rodiola), revisión de la cimicífuga, estructuras químicas, fotografías, productos de más de 35 países y tarjetas amarillas incluidas.",
+     "items": [
+      "c_fitoterapia",
+      "c_farmacovigilancia"
+     ]
+    },
+    {
+     "num": "0.2",
+     "title": "Cómo usar las monografías",
+     "page": 1,
+     "summary": "Explica cada apartado de la ficha: resumen y comentario farmacéutico, especie, partes usadas, constituyentes, calidad, uso alimentario, uso herbario, dosis, farmacología, efectos adversos, contraindicaciones, embarazo y preparados.",
+     "items": [
+      "c_eficacia_evidencia"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 1,
+   "title": "Introducción: uso y regulación de los medicamentos herbarios",
+   "block": "marco",
+   "page": 3,
+   "summary": "Datos de uso de terapias complementarias y del mercado, y panorama regulatorio europeo, británico y mundial antes y después de la directiva de 2004.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Plantas medicinales y fitoterapia",
+     "page": 3,
+     "summary": "Crecimiento del uso, mercado europeo y estadounidense y problemas de salud pública (Aristolochia, hipérico, kava, metales pesados) que justifican la necesidad de información fiable.",
+     "items": [
+      "c_fitoterapia"
+     ]
+    },
+    {
+     "num": "1.2",
+     "title": "Regulación en Europa",
+     "page": 4,
+     "summary": "Diferencias entre estados miembros, papel de ESCOP y la Comisión E, la directiva de medicamentos tradicionales y el comité HMPC.",
+     "items": [
+      "c_thmpd",
+      "c_hmpc"
+     ]
+    },
+    {
+     "num": "1.3",
+     "title": "Situación en el Reino Unido",
+     "page": 5,
+     "summary": "Productos con licencia, revisión de los antiguos permisos, remedios exentos, control de ingredientes peligrosos y propuesta de registro de herbolarios.",
+     "items": [
+      "c_regulacion_uk"
+     ]
+    },
+    {
+     "num": "1.4",
+     "title": "Regulación en el resto del mundo",
+     "page": 7,
+     "summary": "Encuesta de la OMS y sistemas de Australia, Canadá y Estados Unidos.",
+     "items": [
+      "c_regulacion_mundial"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "Calidad de los medicamentos herbarios",
+   "block": "marco",
+   "page": 7,
+   "summary": "Problemas de los productos no regulados y requisitos de calidad de los regulados, desde la autenticación de la planta hasta los contaminantes.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Productos no regulados: sustitución, adulteración y contaminación",
+     "page": 8,
+     "summary": "Aristolochia, Podophyllum, Clematis, acónito, anís estrellado japonés, fármacos sintéticos y metales pesados en productos étnicos; alertas de la MHRA.",
+     "items": [
+      "c_adulteracion",
+      "c_aristolochia",
+      "c_anis_estrellado_japones"
+     ]
+    },
+    {
+     "num": "2.2",
+     "title": "Calidad de los productos regulados",
+     "page": 9,
+     "summary": "Guías europeas, Farmacopea Europea, factores de variación de la droga (especie, ambiente, cosecha, almacenamiento), valoración y límites de contaminantes.",
+     "items": [
+      "c_control_calidad"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "title": "Seguridad de los medicamentos herbarios",
+   "block": "seguridad",
+   "page": 11,
+   "summary": "Por qué lo natural no es sinónimo de seguro: constituyentes tóxicos, tablas de efectos adversos, grupos de riesgo, interacciones y farmacovigilancia.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Constituyentes intrínsecamente tóxicos",
+     "page": 11,
+     "summary": "Hierbas culinarias con alquenilbencenos, ácidos aristolóquicos, pirrolizidínicos, benzofenantridinas, lectinas, viscotoxinas, cianogénicos y furanocumarinas.",
+     "items": [
+      "c_toxicos_intrinsecos",
+      "c_alcaloides_pirrolizidinicos",
+      "c_alquenilbencenos",
+      "c_furanocumarinas"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "Efectos adversos de las plantas de las monografías",
+     "page": 13,
+     "summary": "Tablas por tipo de efecto y por planta, ejemplos de hepatotoxicidad, ingesta excesiva (ginseng, regaliz, perejil), hipersensibilidad y fototoxicidad.",
+     "items": [
+      "c_hepatotoxicidad",
+      "c_lactonas_sesquiterpenicas"
+     ]
+    },
+    {
+     "num": "3.3",
+     "title": "Precauciones en grupos específicos",
+     "page": 16,
+     "summary": "Embarazo y lactancia (con tabla de plantas a evitar), niños, mayores, cardiopatías, cáncer, cirugía y menopausia.",
+     "items": [
+      "c_grupos_riesgo",
+      "p_frambuesa"
+     ]
+    },
+    {
+     "num": "3.4",
+     "title": "Interacciones planta-fármaco",
+     "page": 21,
+     "summary": "Mecanismos farmacocinéticos y farmacodinámicos, ejemplos clínicos y advertencias del Committee on Safety of Medicines.",
+     "items": [
+      "c_interacciones",
+      "p_hiperico"
+     ]
+    },
+    {
+     "num": "3.5",
+     "title": "Notificación de reacciones adversas",
+     "page": 22,
+     "summary": "Tarjeta amarilla, infranotificación y datos del Centro de Monitorización de Uppsala.",
+     "items": [
+      "c_farmacovigilancia"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Eficacia y conclusión",
+   "block": "seguridad",
+   "page": 23,
+   "summary": "Valoración de la evidencia clínica de los productos herbarios y conclusiones generales de la introducción.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Eficacia y medicina basada en la evidencia",
+     "page": 23,
+     "summary": "Revisiones sistemáticas, dificultades propias de los ensayos con plantas y no extrapolabilidad entre extractos; ejemplo del hipérico.",
+     "items": [
+      "c_eficacia_evidencia"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "Conclusión",
+     "page": 25,
+     "summary": "Los productos herbarios pueden ser alternativa en trastornos no graves si su calidad y seguridad son adecuadas y los profesionales conocen sus riesgos.",
+     "items": [
+      "c_fitoterapia"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "title": "Constituyentes químicos de las plantas medicinales",
+   "block": "quimica",
+   "page": 29,
+   "summary": "Capítulo nuevo que resume los grandes grupos de metabolitos secundarios con ejemplos sacados de las monografías.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Metabolitos secundarios y alcaloides",
+     "page": 29,
+     "summary": "Definiciones y clasificación de alcaloides por su esqueleto.",
+     "items": [
+      "c_metabolitos_secundarios",
+      "c_alcaloides"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "Glicósidos y fenoles",
+     "page": 29,
+     "summary": "Tipos de glicósidos según el aglicón y fenoles simples.",
+     "items": [
+      "c_glicosidos",
+      "c_antraquinonas"
+     ]
+    },
+    {
+     "num": "5.3",
+     "title": "Terpenos",
+     "page": 30,
+     "summary": "Monoterpenos, sesquiterpenos y sus lactonas, diterpenos y triterpenos.",
+     "items": [
+      "c_terpenos",
+      "c_lactonas_sesquiterpenicas"
+     ]
+    },
+    {
+     "num": "5.4",
+     "title": "Flavonoides y taninos",
+     "page": 31,
+     "summary": "Tipos de flavonoides y de taninos hidrolizables y condensados.",
+     "items": [
+      "c_flavonoides_taninos"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "title": "Monografías: sistema nervioso, ánimo y energía",
+   "block": "snc",
+   "page": 288,
+   "summary": "Agrupación temática propia de las monografías sobre ansiedad, depresión, sueño, estimulantes y cognición.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Ansiedad y depresión",
+     "page": 389,
+     "summary": "Hipérico, kava y pasiflora: las monografías más extensas en eficacia e interacciones.",
+     "items": [
+      "p_hiperico",
+      "p_kava",
+      "p_pasiflora"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "Sedantes e hipnóticos",
+     "page": 580,
+     "summary": "Plantas tradicionales del sueño y la tensión nerviosa, la mayoría con poca evidencia clínica.",
+     "items": [
+      "p_valeriana",
+      "p_lupulo",
+      "p_melisa",
+      "p_escutelaria",
+      "p_tilo",
+      "p_lechuga_silvestre",
+      "p_zapatilla_dama",
+      "p_cornejo_jamaica",
+      "p_primavera",
+      "p_verbena"
+     ]
+    },
+    {
+     "num": "6.3",
+     "title": "Estimulantes y adaptógenos",
+     "page": 325,
+     "summary": "Ginsengs, rodiola, plantas con cafeína, efedra y damiana.",
+     "items": [
+      "c_adaptogeno",
+      "p_ginseng",
+      "p_eleuterococo",
+      "p_rodiola",
+      "p_cola",
+      "p_mate",
+      "p_efedra",
+      "p_damiana"
+     ]
+    },
+    {
+     "num": "6.4",
+     "title": "Cognición y circulación cerebral",
+     "page": 299,
+     "summary": "Ginkgo y sus extractos estandarizados.",
+     "items": [
+      "p_ginkgo"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "title": "Monografías: corazón, circulación y metabolismo",
+   "block": "sistemas",
+   "page": 346,
+   "summary": "Plantas cardioactivas, venotónicas e hipolipemiantes.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Plantas cardioactivas",
+     "page": 346,
+     "summary": "Espino blanco y plantas con glucósidos o alcaloides cardiacos no aptos para automedicación.",
+     "items": [
+      "p_espino",
+      "p_retama",
+      "p_cereus",
+      "p_escila",
+      "p_agripalma",
+      "p_asclepias"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "Venas y capilares",
+     "page": 363,
+     "summary": "Venotónicos y astringentes vasculares.",
+     "items": [
+      "p_castano_indias",
+      "p_arandano_negro",
+      "p_hamamelis",
+      "p_centella"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "Lípidos, glucosa y tiroides",
+     "page": 279,
+     "summary": "Ajo, alcachofa, fenogreco, fucus y alfalfa.",
+     "items": [
+      "p_ajo",
+      "p_alcachofa",
+      "p_fenogreco",
+      "p_fucus",
+      "p_alfalfa"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 8,
+   "title": "Monografías: aparato digestivo e hígado",
+   "block": "sistemas",
+   "page": 290,
+   "summary": "Amargos, carminativos, plantas hepatobiliares, laxantes y demulcentes.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Amargos y carminativos",
+     "page": 290,
+     "summary": "Plantas amargas y especias aromáticas para la dispepsia.",
+     "items": [
+      "p_genciana",
+      "p_centaura",
+      "p_cardo_santo",
+      "p_manzanilla_alemana",
+      "p_manzanilla_romana",
+      "p_jengibre",
+      "p_anis",
+      "p_canela",
+      "p_cassia",
+      "p_clavo",
+      "p_angelica",
+      "p_cuasia",
+      "p_trebol_agua",
+      "p_asafetida",
+      "p_romero",
+      "p_milenrama"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "Hígado y vesícula biliar",
+     "page": 429,
+     "summary": "Hepatoprotectores y coleréticos, incluida la celidonia hepatotóxica.",
+     "items": [
+      "p_cardo_mariano",
+      "p_boldo",
+      "p_celidonia",
+      "p_diente_leon",
+      "p_alcachofa"
+     ]
+    },
+    {
+     "num": "8.3",
+     "title": "Laxantes",
+     "page": 537,
+     "summary": "Antraquinónicos estimulantes y laxantes de volumen.",
+     "items": [
+      "c_antraquinonas",
+      "p_sen",
+      "p_cascara",
+      "p_frangula",
+      "p_aloes",
+      "p_ruibarbo",
+      "p_romaza",
+      "p_ispagula"
+     ]
+    },
+    {
+     "num": "8.4",
+     "title": "Demulcentes, astringentes y antiulcerosos",
+     "page": 418,
+     "summary": "Mucílagos, taninos y regaliz.",
+     "items": [
+      "p_malvavisco",
+      "p_olmo",
+      "p_agrimonia",
+      "p_regaliz",
+      "p_ulmaria"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 9,
+   "title": "Monografías: aparato respiratorio, inmunidad y alergia",
+   "block": "sistemas",
+   "page": 574,
+   "summary": "Expectorantes y antitusivos, inmunomoduladores y plantas para migraña y rinitis.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Expectorantes y antitusivos",
+     "page": 574,
+     "summary": "Plantas con aceites, saponinas o mucílagos para tos y catarro.",
+     "items": [
+      "p_tomillo",
+      "p_marrubio",
+      "p_marrubio_negro",
+      "p_senega",
+      "p_eucalipto",
+      "p_lobelia",
+      "p_drosera",
+      "p_tusilago",
+      "p_enula",
+      "p_sauco",
+      "p_hiedra_terrestre",
+      "p_llanten"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "Inmunomoduladores y uso en cáncer",
+     "page": 217,
+     "summary": "Equinácea, uña de gato, muérdago y eupatorio.",
+     "items": [
+      "p_equinacea",
+      "p_una_gato",
+      "p_muerdago",
+      "p_eupatorio",
+      "p_hidrastis"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "Migraña y alergia",
+     "page": 107,
+     "summary": "Petasites y matricaria, con sus problemas de seguridad.",
+     "items": [
+      "p_petasites",
+      "p_matricaria"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 10,
+   "title": "Monografías: aparato genitourinario y salud de la mujer",
+   "block": "mujerpiel",
+   "page": 197,
+   "summary": "Antisépticos y diuréticos urinarios, plantas para la próstata y para trastornos ginecológicos y menopáusicos.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Vías urinarias",
+     "page": 197,
+     "summary": "Arándano rojo, gayuba y diuréticos tradicionales.",
+     "items": [
+      "p_arandano_rojo",
+      "p_gayuba",
+      "p_buchu",
+      "p_enebro",
+      "p_barbas_maiz",
+      "p_grama",
+      "p_te_java",
+      "p_perejil"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "Próstata",
+     "page": 521,
+     "summary": "Palmito salvaje y raíz de ortiga en hiperplasia benigna.",
+     "items": [
+      "p_saw_palmetto",
+      "p_ortiga"
+     ]
+    },
+    {
+     "num": "10.3",
+     "title": "Salud femenina y menopausia",
+     "page": 168,
+     "summary": "Plantas hormonales o uterotónicas, muchas a evitar en el embarazo.",
+     "items": [
+      "p_sauzgatillo",
+      "p_cimicifuga",
+      "p_cohosh_azul",
+      "p_trebol_rojo",
+      "p_frambuesa",
+      "p_onagra",
+      "p_falso_unicornio"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 11,
+   "title": "Monografías: aparato locomotor y piel",
+   "block": "mujerpiel",
+   "page": 207,
+   "summary": "Antiinflamatorios y antirreumáticos (muchos con salicilatos) y plantas de uso tópico.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Antiinflamatorios y antirreumáticos",
+     "page": 207,
+     "summary": "Harpagofito, plantas salicílicas y antirreumáticos tradicionales.",
+     "items": [
+      "p_harpagofito",
+      "p_sauce",
+      "p_ulmaria",
+      "p_alamo",
+      "p_yuca",
+      "p_apio",
+      "p_bardana",
+      "p_guayaco"
+     ]
+    },
+    {
+     "num": "11.2",
+     "title": "Uso tópico en piel y traumatismos",
+     "page": 64,
+     "summary": "Árnica, caléndula, consuelda, capsicum, aloe vera y hamamelis.",
+     "items": [
+      "p_arnica",
+      "p_calendula",
+      "p_consuelda",
+      "p_capsicum",
+      "p_aloe_vera",
+      "p_hamamelis"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 12,
+   "title": "Monografías: plantas tóxicas o desaconsejadas",
+   "block": "tox",
+   "page": 96,
+   "summary": "Agrupación propia de las plantas que los autores consideran inadecuadas para uso interno o con toxicidad relevante.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Plantas con alcaloides pirrolizidínicos",
+     "page": 188,
+     "summary": "Consuelda, tusílago, borraja, Senecio, raíz de grava y petasites sin procesar.",
+     "items": [
+      "c_alcaloides_pirrolizidinicos",
+      "p_consuelda",
+      "p_tusilago",
+      "p_borraja",
+      "p_liferoot",
+      "p_gravel_root",
+      "p_petasites"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "Aceites volátiles tóxicos",
+     "page": 470,
+     "summary": "Pulegona, tuyona, safrol, β-asarona y apiol.",
+     "items": [
+      "c_alquenilbencenos",
+      "p_poleo",
+      "p_tanaceto",
+      "p_sasafras",
+      "p_calamo",
+      "p_salvia",
+      "p_perejil"
+     ]
+    },
+    {
+     "num": "12.3",
+     "title": "Otras plantas tóxicas o sin datos",
+     "page": 159,
+     "summary": "Chaparral, semilla de albaricoque, fitolaca, sanguinaria, stillingia, lirio azul, pulsatila y escutelaria adulterada.",
+     "items": [
+      "p_chaparral",
+      "p_albaricoque",
+      "p_fitolaca",
+      "p_sanguinaria",
+      "p_queens_delight",
+      "p_iris",
+      "p_pulsatilla",
+      "p_escutelaria",
+      "p_kava",
+      "p_celidonia"
+     ]
+    }
+   ]
+  }
+ ],
+ "items": {
+  "c_fitoterapia": {
+   "title": "Fitoterapia y medicina complementaria (CAM)",
+   "summary": "Según los autores, el consumo de productos herbarios crece en los países desarrollados, a menudo por autoselección y sin informar al médico; por eso el farmacéutico necesita información fiable sobre calidad, seguridad y eficacia.",
+   "formula": "Uso creciente · automedicación · papel del farmacéutico"
+  },
+  "c_thmpd": {
+   "title": "Directiva europea de medicamentos tradicionales a base de plantas (2004/24/CE)",
+   "summary": "El libro explica el registro simplificado basado en al menos 30 años de uso tradicional (15 de ellos en la UE), que exime de demostrar eficacia en ensayos pero exige calidad y seguridad, con un periodo transitorio hasta 2011.",
+   "formula": "Uso tradicional documentado · registro simplificado · calidad y seguridad obligatorias"
+  },
+  "c_hmpc": {
+   "title": "Comité de Medicamentos a base de Plantas (HMPC) de la EMA",
+   "summary": "Comité europeo creado por la directiva para redactar monografías comunitarias y la lista comunitaria de sustancias vegetales; los autores lo presentan como motor de armonización junto con ESCOP y la Comisión E alemana.",
+   "formula": "Monografías comunitarias · lista comunitaria · armonización"
+  },
+  "c_regulacion_uk": {
+   "title": "Situación legal en el Reino Unido (licencias y exenciones)",
+   "summary": "El libro describe los productos con licencia completa, los antiguos permisos de 1971, la exención de la sección 12 para remedios preparados por herbolarios y las restricciones a ciertas plantas (Aconitum, Ephedra, Aristolochia, kava).",
+   "formula": "Licencia de producto · exención de licencia · listas de plantas restringidas"
+  },
+  "c_regulacion_mundial": {
+   "title": "Regulación de plantas medicinales en el mundo",
+   "summary": "Resumen de la encuesta de la OMS y de los marcos de Australia (TGA), Canadá (productos naturales de salud) y EE. UU. (suplementos dietéticos bajo DSHEA), que regulan de forma muy distinta las mismas plantas.",
+   "formula": "OMS · Australia · Canadá · EE. UU."
+  },
+  "c_adulteracion": {
+   "title": "Sustitución, adulteración y contaminación",
+   "summary": "Los autores documentan productos no regulados con plantas sustituidas, metales pesados o fármacos sintéticos no declarados, sobre todo en preparados tradicionales chinos y ayurvédicos.",
+   "formula": "Especies confundidas · metales pesados · fármacos ocultos"
+  },
+  "c_aristolochia": {
+   "title": "Aristolochia y nefropatía por ácidos aristolóquicos",
+   "summary": "Caso emblemático del libro: la sustitución de Stephania por Aristolochia fangchi en productos adelgazantes causó insuficiencia renal y cáncer urotelial; desde entonces su uso está prohibido en el Reino Unido.",
+   "formula": "Ácidos aristolóquicos · nefrotoxicidad y carcinogenicidad · prohibición"
+  },
+  "c_anis_estrellado_japones": {
+   "title": "Confusión de anís estrellado chino y japonés",
+   "summary": "Ejemplo de sustitución peligrosa: el anís estrellado japonés (Illicium anisatum), neurotóxico, contaminó infusiones de anís estrellado y provocó convulsiones en lactantes en varios países europeos.",
+   "formula": "Illicium anisatum · neurotoxicidad · infusiones para bebés"
+  },
+  "c_control_calidad": {
+   "title": "Control de calidad de sustancias y productos vegetales",
+   "summary": "El libro repasa autenticación botánica, variación entre especies y quimiotipos, cosecha y poscosecha, valoración de marcadores, contaminantes (cenizas, microbios, plaguicidas, fumigantes, metales) y buenas prácticas agrícolas (GACP).",
+   "formula": "Farmacopea Europea · marcadores químicos · contaminantes · GACP"
+  },
+  "c_toxicos_intrinsecos": {
+   "title": "Constituyentes intrínsecamente tóxicos",
+   "summary": "Grupos que el libro destaca por su toxicidad: alcaloides pirrolizidínicos, ácidos aristolóquicos, alquenilbencenos (safrol, estragol, metileugenol, apiol), alcaloides benzofenantridínicos, lectinas, viscotoxinas, glucósidos cianogénicos y furanocumarinas.",
+   "formula": "Toxicidad crónica (genotóxica, hepática) · difícil de detectar con el uso tradicional"
+  },
+  "c_alcaloides_pirrolizidinicos": {
+   "title": "Alcaloides pirrolizidínicos insaturados",
+   "summary": "Presentes en consuelda, tusílago, borraja, Senecio y petasites; según el libro causan enfermedad venooclusiva hepática y son genotóxicos y carcinógenos en animales, por lo que no deben ingerirse.",
+   "formula": "Boraginaceae y Asteraceae · hepatotoxicidad venooclusiva · genotoxicidad"
+  },
+  "c_alquenilbencenos": {
+   "title": "Safrol, estragol, metileugenol y apiol",
+   "summary": "Componentes de aceites esenciales (sasafrás, anís, hinojo, albahaca, perejil) estructuralmente relacionados; el libro recoge su hepatocarcinogenicidad en roedores y las recomendaciones de la EMA de limitar la exposición.",
+   "formula": "Aceites volátiles · hepatocarcinógenos en roedores · límites de exposición"
+  },
+  "c_furanocumarinas": {
+   "title": "Furanocumarinas y fototoxicidad",
+   "summary": "Constituyentes de Apiaceae y Rutaceae (angélica, apio, perejil, zanahoria silvestre) que, según el libro, provocan dermatitis fototóxica tras exposición solar.",
+   "formula": "Bergapteno, psoraleno · fotosensibilización · Apiaceae"
+  },
+  "c_lactonas_sesquiterpenicas": {
+   "title": "Lactonas sesquiterpénicas y alergia por Compuestas",
+   "summary": "Responsables de dermatitis de contacto y reacciones cruzadas en personas alérgicas a Asteraceae (manzanilla, árnica, matricaria, milenrama, diente de león); el libro cita la advertencia propuesta por la EMA para la manzanilla.",
+   "formula": "Asteraceae · hipersensibilidad cruzada · dermatitis de contacto"
+  },
+  "c_hepatotoxicidad": {
+   "title": "Hepatotoxicidad por plantas medicinales",
+   "summary": "El libro reúne casos asociados a kava, cimicífuga, celidonia, chaparral, consuelda, efedra, Teucrium (adulterante de escutelaria) y medicinas chinas, y subraya que la toxicidad crónica pasa desapercibida en el uso tradicional.",
+   "formula": "Daño hepático idiosincrásico o tóxico · notificación de sospechas"
+  },
+  "c_grupos_riesgo": {
+   "title": "Precauciones en embarazo, lactancia, niños, mayores y cirugía",
+   "summary": "Los autores tabulan las plantas a evitar en el embarazo (abortivas, uterotónicas, hormonales, irritantes), advierten de la falta de datos en lactancia y niños, y recomiendan suspender ciertas plantas antes de cirugía.",
+   "formula": "Tabla de embarazo · galactogogos · uso perioperatorio · pacientes con cáncer"
+  },
+  "c_interacciones": {
+   "title": "Interacciones planta-fármaco",
+   "summary": "El libro explica interacciones farmacocinéticas (inducción o inhibición de CYP450 y glicoproteína P) y farmacodinámicas (efectos aditivos u opuestos), con el hipérico como paradigma y fármacos de margen estrecho como los más afectados.",
+   "formula": "CYP3A4, glicoproteína P · warfarina, ciclosporina, digoxina, anticonceptivos · aditividad"
+  },
+  "c_farmacovigilancia": {
+   "title": "Farmacovigilancia y notificación (tarjeta amarilla)",
+   "summary": "Los autores insisten en notificar sospechas de reacciones adversas a plantas a la MHRA (tarjeta amarilla) y describen el papel del Centro de Monitorización de Uppsala de la OMS.",
+   "formula": "Tarjeta amarilla · Uppsala · infranotificación"
+  },
+  "c_eficacia_evidencia": {
+   "title": "Evaluación de la eficacia y ensayos clínicos",
+   "summary": "El libro sostiene que pocos productos herbarios tienen eficacia demostrada, que los resultados de un extracto no son extrapolables a otro y que las revisiones sistemáticas son la mejor fuente de evidencia.",
+   "formula": "Ensayos aleatorizados · revisiones sistemáticas · equivalencia de extractos"
+  },
+  "c_metabolitos_secundarios": {
+   "title": "Metabolitos primarios y secundarios",
+   "summary": "Capítulo químico: los metabolitos secundarios, de distribución restringida, explican la actividad y toxicidad de las plantas y derivan de rutas comunes como la del ácido shikímico.",
+   "formula": "Ruta del shikimato · unidad C6–C3 · defensa vegetal"
+  },
+  "c_alcaloides": {
+   "title": "Alcaloides",
+   "summary": "Compuestos nitrogenados básicos clasificados por su esqueleto (pirrolizidina, quinolizidina, isoquinolina, indol, tropano, xantina, etc.), con ejemplos tomados de las monografías.",
+   "formula": "Esparteína, boldina, harmano, cafeína, efedrina"
+  },
+  "c_glicosidos": {
+   "title": "Glicósidos (cumarínicos, flavonoides, antracénicos, cianogénicos, glucosinolatos)",
+   "summary": "Un aglicón unido a un azúcar; el libro diferencia los tipos según el aglicón y relaciona los hidroxiantracénicos con los laxantes estimulantes y los cianogénicos con la toxicidad del hueso de albaricoque.",
+   "formula": "O- y C-glicósidos · amigdalina · sinigrina · cascarósidos"
+  },
+  "c_antraquinonas": {
+   "title": "Hidroxiantracenos (laxantes antraquinónicos)",
+   "summary": "Principios activos de sen, cáscara, frángula, áloe, ruibarbo y romaza; el libro desaconseja preparados no estandarizados y advierte de la hipopotasemia por abuso y de su interacción con digitálicos.",
+   "formula": "Senósidos, cascarósidos, aloína · laxante estimulante · hipopotasemia"
+  },
+  "c_terpenos": {
+   "title": "Terpenos: monoterpenos, sesquiterpenos, diterpenos y triterpenos",
+   "summary": "Construidos a partir de unidades de isopentano; incluyen componentes de aceites volátiles, lactonas sesquiterpénicas, ginkgólidos, saponinas y cardenólidos.",
+   "formula": "C10 aceites · C15 lactonas · C20 ginkgólidos · C30 saponinas"
+  },
+  "c_flavonoides_taninos": {
+   "title": "Flavonoides y taninos",
+   "summary": "Fenoles muy extendidos: flavonas, flavonoles, antocianos; taninos hidrolizables (galotaninos, elagitaninos) y condensados (proantocianidinas), estos últimos responsables de la acción astringente.",
+   "formula": "Quercetina, rutina, apigenina · astringencia · proantocianidinas"
+  },
+  "c_adaptogeno": {
+   "title": "Concepto de adaptógeno",
+   "summary": "El libro recoge la definición soviética de adaptógeno (inocuo, inespecífico, normalizador) aplicada al ginseng y al eleuterococo, y señala que la evidencia clínica que la respalda es limitada.",
+   "formula": "Resistencia inespecífica al estrés · ginsenósidos · eleuterósidos"
+  },
+  "p_hiperico": {
+   "title": "Hipérico (Hypericum perforatum)",
+   "formula": "Hiperforina, hipericina, flavonoides · depresión leve-moderada según ensayos · induce CYP3A4 y glicoproteína P: reduce ciclosporina, digoxina, anticonceptivos, antirretrovirales; riesgo serotoninérgico con ISRS",
+   "summary": "Monografía extensa: el libro atribuye el efecto antidepresivo sobre todo a la hiperforina, resume más de cuarenta ensayos con resultados heterogéneos y dedica gran espacio a las interacciones descritas desde 2000 y a la fotosensibilidad.",
+   "caution": "Cochrane 2008 (Linde et al., CD000448) concluyó que los extractos superan al placebo en depresión mayor y se parecen a los antidepresivos estándar, una valoración más favorable que la del libro; las interacciones por inducción de CYP3A4/P-gp siguen plenamente vigentes (EMA/HMPC, monografía de Hyperici herba)."
+  },
+  "p_kava": {
+   "title": "Kava (Piper methysticum)",
+   "formula": "Kavalactonas (kavaína, metisticina, yangonina) · ansiedad (ensayos con un extracto estandarizado) · inhibe enzimas CYP; potencia depresores del SNC y benzodiazepinas",
+   "summary": "Nueva monografía de esta edición: los autores reconocen beneficio ansiolítico en ensayos con un extracto concreto, pero detallan los casos de hepatotoxicidad que llevaron a su prohibición en el Reino Unido en 2003.",
+   "caution": "LiverTox (NIH) la clasifica como causa bien conocida de daño hepático clínicamente aparente (categoría A). Tras la edición, tribunales alemanes anularon en 2014-2015 la retirada decretada por el BfArM, pero la recomendación de evitarla ante enfermedad hepática o con alcohol se mantiene."
+  },
+  "p_pasiflora": {
+   "title": "Pasiflora (Passiflora incarnata)",
+   "formula": "Flavonoides (vitexina, isovitexina), trazas de alcaloides harmanos · insomnio y nerviosismo · posible aditividad con sedantes",
+   "summary": "El libro encuentra apoyo preclínico para efectos ansiolíticos y sedantes, pero considera insuficientes los ensayos clínicos; recomienda evitarla en embarazo por la actividad uterina descrita para los harmanos."
+  },
+  "p_valeriana": {
+   "title": "Valeriana (Valeriana officinalis)",
+   "formula": "Aceite volátil (ácido valerénico), valepotriatos inestables · insomnio leve y nerviosismo · aditividad con sedantes; datos de interacción limitados",
+   "summary": "Según los autores, los ensayos son heterogéneos y la evidencia hipnótica es poco concluyente; los valepotriatos se degradan en el producto final, y la tolerancia parece buena frente a benzodiazepinas."
+  },
+  "p_lupulo": {
+   "title": "Lúpulo (Humulus lupulus)",
+   "formula": "Ácidos amargos (humulona, lupulona), 8-prenilnaringenina · inquietud e insomnio, a menudo con valeriana · posible efecto estrogénico y sedante aditivo",
+   "summary": "Monografía breve: la actividad sedante tiene cierto respaldo farmacológico, pero pocos ensayos; el libro señala dudas sobre la actividad estrogénica del flavonoide prenilado."
+  },
+  "p_melisa": {
+   "title": "Melisa (Melissa officinalis)",
+   "formula": "Aceite volátil (citral, citronelal), ácido rosmarínico · herpes labial tópico; trastornos leves del sueño en combinación · teórica interacción con hormonas tiroideas",
+   "summary": "El libro resume ensayos con crema de melisa en herpes simple y estudios de combinaciones con valeriana para el sueño, pidiendo más investigación con el extracto solo."
+  },
+  "p_escutelaria": {
+   "title": "Escutelaria (Scutellaria lateriflora)",
+   "formula": "Flavonoides (baicalina, escutelarina) · sedante y anticonvulsivante tradicional · sin datos; riesgo por adulteración",
+   "summary": "Los autores no hallan pruebas científicas de sus usos tradicionales y advierten que el producto comercial suele estar adulterado con Teucrium (germander), asociado a hepatitis."
+  },
+  "p_tilo": {
+   "title": "Tilo (Tilia spp.)",
+   "formula": "Flavonoides, mucílago, aceite volátil · resfriados febriles, tensión nerviosa, hipertensión leve tradicional · posible aditividad con hipotensores",
+   "summary": "Monografía corta: química bien conocida pero escasa información científica que justifique sus usos; evitar uso excesivo y en embarazo."
+  },
+  "p_lechuga_silvestre": {
+   "title": "Lechuga silvestre (Lactuca virosa)",
+   "formula": "Látex con lactonas sesquiterpénicas (lactucina) · sedante e hipnótico tradicional · sin interacciones documentadas",
+   "summary": "El libro descarta la presencia de hiosciamina citada antiguamente y no encuentra estudios que respalden su uso sedante; advierte de alergenicidad."
+  },
+  "p_zapatilla_dama": {
+   "title": "Zapatilla de dama (Cypripedium parviflorum)",
+   "formula": "Química apenas estudiada · ansiedad e insomnio tradicional · sin datos",
+   "summary": "Ejemplo de planta sin datos fitoquímicos ni farmacológicos que justifiquen su uso; los autores aconsejan prudencia."
+  },
+  "p_cornejo_jamaica": {
+   "title": "Cornejo de Jamaica (Piscidia piscipula)",
+   "formula": "Isoflavonas (rotenona, ictiona) · dolor neurálgico e insomnio tradicional · aditividad con sedantes",
+   "summary": "Planta con acción sedante y antiespasmódica en animales, descrita además como tóxica para humanos; el libro desaconseja su uso excesivo y en embarazo."
+  },
+  "p_primavera": {
+   "title": "Primavera (Primula veris)",
+   "formula": "Saponinas triterpénicas (sobre todo en raíz), flavonoides · sedante y expectorante tradicional · posible efecto sobre la presión arterial",
+   "summary": "Química de la flor poco documentada; el libro recomienda evitar el uso excesivo por falta de datos de toxicidad."
+  },
+  "p_verbena": {
+   "title": "Verbena (Verbena officinalis)",
+   "formula": "Iridoides (verbenalina), flavonoides · depresión y nerviosismo tradicional · sin datos",
+   "summary": "Datos escasos que no justifican sus usos; reputada como abortiva y oxitócica, por lo que el libro la contraindica en el embarazo."
+  },
+  "p_ginseng": {
+   "title": "Ginseng (Panax ginseng)",
+   "formula": "Ginsenósidos (Rb1, Rg1), polisacáridos · adaptógeno, fatiga, rendimiento · posible reducción del efecto de warfarina; aditividad con hipoglucemiantes y estimulantes",
+   "summary": "El libro explica que ginsenósidos distintos tienen efectos opuestos, base de su fama adaptógena; los ensayos clínicos son limitados y la calidad de los productos comerciales muy variable."
+  },
+  "p_eleuterococo": {
+   "title": "Eleuterococo (Eleutherococcus senticosus)",
+   "formula": "'Eleuterósidos' (mezcla de lignanos, cumarinas, fenilpropanoides) · adaptógeno; uso soviético en estrés y rendimiento · posible interferencia con digoxina en analíticas",
+   "summary": "Los autores subrayan que no hay un constituyente característico y que gran parte de los estudios rusos tienen limitaciones metodológicas."
+  },
+  "p_rodiola": {
+   "title": "Rodiola (Rhodiola rosea)",
+   "formula": "Salidrósido, tirosol, rosavinas · fatiga y estrés mental · potencial teórico, sin datos",
+   "summary": "Nueva monografía: el libro describe actividad adaptógena en estudios preclínicos y pocos ensayos pequeños; recomienda evitarla en embarazo y lactancia por falta de información."
+  },
+  "p_cola": {
+   "title": "Cola (Cola nitida)",
+   "formula": "Cafeína, teobromina, taninos · estimulante en fatiga y depresión tradicional · las propias de la cafeína",
+   "summary": "Su acción se explica por la cafeína y se aplican las precauciones de las bebidas con xantinas."
+  },
+  "p_mate": {
+   "title": "Mate (Ilex paraguariensis)",
+   "formula": "Cafeína y otras xantinas · estimulante, fatiga y cefalea tradicional · las propias de la cafeína",
+   "summary": "El libro trata el mate como una bebida con cafeína y aplica las mismas advertencias que al té o al café."
+  },
+  "p_efedra": {
+   "title": "Efedra o ma huang (Ephedra sinica)",
+   "formula": "Alcaloides (efedrina, pseudoefedrina) · asma y catarro tradicional; abuso para adelgazar y rendimiento · IMAO, simpaticomiméticos, antihipertensivos",
+   "summary": "Según el libro, sus efectos son los de la efedrina y los productos para adelgazar con cafeína acumularon eventos adversos graves; advierte que puede aparecer en suplementos bajo el nombre ma huang.",
+   "caution": "El libro solo menciona las restricciones propuestas por la FDA en 1997; en realidad la FDA prohibió en abril de 2004 todos los suplementos dietéticos con alcaloides de efedrina por riesgo cardiovascular y cerebrovascular inaceptable (Federal Register 69:6787, 2004)."
+  },
+  "p_damiana": {
+   "title": "Damiana (Turnera diffusa)",
+   "formula": "Aceite volátil, arbutina, glucósido cianogénico · afrodisíaco y antidepresivo tradicional · posible efecto hipoglucemiante",
+   "summary": "El libro considera no probada su reputación afrodisíaca y aconseja evitar el uso excesivo."
+  },
+  "p_ginkgo": {
+   "title": "Ginkgo (Ginkgo biloba)",
+   "formula": "Flavonoides glicósidos, ginkgólidos, bilobalida · demencia, claudicación intermitente · precaución con anticoagulantes y antiagregantes; posible efecto sobre CYP2C9",
+   "summary": "Una de las plantas más ensayadas: el libro describe beneficios modestos en demencia, resultados contradictorios en sanos y falta de efecto en acúfenos, junto con casos de hemorragia.",
+   "caution": "El ensayo GEM (DeKosky et al., JAMA 2008; 3.069 mayores, 6 años) no mostró que el extracto estandarizado prevenga la demencia ni la enfermedad de Alzheimer, por lo que no debe recomendarse con ese fin (NCCIH)."
+  },
+  "p_espino": {
+   "title": "Espino blanco (Crataegus spp.)",
+   "formula": "Flavonoides, procianidinas oligoméricas · insuficiencia cardiaca leve (NYHA I-II) · aditividad con antihipertensivos, inotrópicos y digoxina",
+   "summary": "Los autores consideran que la evidencia clínica favorable se limita a extractos de hoja con flor y que la insuficiencia cardiaca requiere supervisión médica."
+  },
+  "p_retama": {
+   "title": "Retama negra (Cytisus scoparius)",
+   "formula": "Esparteína y otros alcaloides quinolizidínicos · palpitaciones y edema cardiaco tradicional · fármacos cardiacos y antiarrítmicos",
+   "summary": "La esparteína es depresora cardiaca y oxitócica; el libro la considera inadecuada para automedicación y la contraindica en el embarazo."
+  },
+  "p_cereus": {
+   "title": "Cereus (Selenicereus grandiflorus)",
+   "formula": "Tiramina y otras aminas · estimulante cardiaco tradicional · IMAO (por la tiramina)",
+   "summary": "Datos escasos; los autores recuerdan que los problemas cardiacos no son aptos para la automedicación."
+  },
+  "p_escila": {
+   "title": "Escila (Drimia maritima)",
+   "formula": "Bufadienólidos cardioactivos (escilareno) · expectorante en bronquitis crónica · las de la digoxina",
+   "summary": "Sus acciones dependen de glucósidos cardiacos; el libro aconseja evitar su uso excesivo y en embarazo. La escila roja se usa como raticida."
+  },
+  "p_agripalma": {
+   "title": "Agripalma (Leonurus cardiaca)",
+   "formula": "Iridoides, diterpenos, alcaloides (estaquidrina; leonurina discutida) · palpitaciones nerviosas tradicional · teórica con fármacos cardiacos",
+   "summary": "Cardioactividad in vitro de relevancia clínica incierta y actividad uterina; el libro desaconseja su uso en embarazo."
+  },
+  "p_asclepias": {
+   "title": "Raíz de pleuresía (Asclepias tuberosa)",
+   "formula": "Cardenólidos · pleuresía y bronquitis tradicional · glucósidos cardiacos",
+   "summary": "Química poco estudiada pero con glucósidos cardiacos en especies afines; el libro aconseja evitarla."
+  },
+  "p_castano_indias": {
+   "title": "Castaño de Indias (Aesculus hippocastanum)",
+   "formula": "Escina (saponinas), cumarinas, flavonoides · insuficiencia venosa crónica · posible aditividad con anticoagulantes; nefrotoxicidad de la escina a dosis altas",
+   "summary": "El libro cita ensayos aleatorizados que respaldan extractos estandarizados en insuficiencia venosa y advierte que la semilla cruda es tóxica."
+  },
+  "p_arandano_negro": {
+   "title": "Arándano negro (Vaccinium myrtillus)",
+   "formula": "Antocianósidos, taninos · fragilidad capilar, retinopatía, diarrea · posible inhibición de la agregación plaquetaria",
+   "summary": "Química bien documentada y estudios clínicos pequeños y metodológicamente débiles; los autores piden ensayos rigurosos."
+  },
+  "p_hamamelis": {
+   "title": "Hamamelis (Hamamelis virginiana)",
+   "formula": "Taninos (hamamelitanino), proantocianidinas · hemorroides y lesiones cutáneas tópicas · sin interacciones relevantes",
+   "summary": "La acción astringente justifica los usos; el libro encuentra evidencia limitada en hemorroides y discutible en eccema."
+  },
+  "p_centella": {
+   "title": "Centella o hidrocotile (Centella asiatica)",
+   "formula": "Triterpenos (asiaticósido, ácido madecásico) · cicatrización y úlceras cutáneas · posible aditividad sedante",
+   "summary": "Estudios preclínicos apoyan su uso dermatológico, sin ensayos robustos; reputada abortiva."
+  },
+  "p_ajo": {
+   "title": "Ajo (Allium sativum)",
+   "formula": "Aliína → alicina y derivados azufrados (ajoeno) · colesterol, aterosclerosis, antimicrobiano · potencia anticoagulantes; reduce saquinavir",
+   "summary": "El libro resume una literatura enorme: beneficios en lípidos insuficientes para recomendarlo como tratamiento rutinario y dificultad para comparar preparados por su contenido en alicina."
+  },
+  "p_alcachofa": {
+   "title": "Alcachofa (Cynara scolymus)",
+   "formula": "Ácidos cafeoilquínicos (cinarina, clorogénico), flavonoides · dispepsia e hiperlipidemia · posible aditividad hipolipemiante",
+   "summary": "Ensayos en hiperlipidemia generalmente positivos y efecto colerético; se requieren estudios mayores según los autores."
+  },
+  "p_fenogreco": {
+   "title": "Fenogreco (Trigonella foenum-graecum)",
+   "formula": "Mucílago, saponinas esteroideas, trigonelina · diabetes e hipercolesterolemia; demulcente · hipoglucemiantes, anticoagulantes; retrasa absorción de fármacos",
+   "summary": "Efectos hipoglucemiantes e hipocolesterolemiantes en animales y humanos atribuidos a la fibra mucilaginosa."
+  },
+  "p_fucus": {
+   "title": "Fucus o kelp (Fucus vesiculosus)",
+   "formula": "Ácido algínico, fucoidano, yodo · obesidad y bocio tradicional · tratamientos tiroideos",
+   "summary": "Por su yodo puede alterar la función tiroidea y puede contener metales tóxicos; el libro desaconseja su uso en embarazo."
+  },
+  "p_alfalfa": {
+   "title": "Alfalfa (Medicago sativa)",
+   "formula": "Canavanina, isoflavonas, saponinas, vitaminas · nutritivo, colesterol · terapias hormonales; posible lupus inducido",
+   "summary": "Buena fuente nutricional, pero el libro advierte que la ingesta excesiva (sobre todo de semillas) se ha asociado a un síndrome tipo lupus."
+  },
+  "p_genciana": {
+   "title": "Genciana (Gentiana lutea)",
+   "formula": "Secoiridoides amargos (amarogentina, genciopicrina) · anorexia y dispepsia · sin interacciones relevantes",
+   "summary": "Prototipo de amargo: los principios amargos justifican su uso como estimulante del apetito."
+  },
+  "p_centaura": {
+   "title": "Centaura menor (Centaurium erythraea)",
+   "formula": "Secoiridoides amargos · anorexia y dispepsia · sin datos",
+   "summary": "Amargo menos activo que la genciana; poca información específica."
+  },
+  "p_cardo_santo": {
+   "title": "Cardo santo (Cnicus benedictus)",
+   "formula": "Cnicina (lactona sesquiterpénica), lignanos · amargo, dispepsia · alergia cruzada con Compuestas",
+   "summary": "Datos farmacológicos que respaldan la mayoría de usos, pero sin investigación clínica."
+  },
+  "p_manzanilla_alemana": {
+   "title": "Manzanilla alemana (Matricaria recutita)",
+   "formula": "Aceite volátil (camazuleno, α-bisabolol), apigenina · dispepsia, espasmos, inflamación cutánea y mucosa · posible aditividad con anticoagulantes y sedantes",
+   "summary": "Acciones antiinflamatoria y antiespasmódica bien documentadas en laboratorio; faltan ensayos. El libro destaca la alergia cruzada con Asteraceae."
+  },
+  "p_manzanilla_romana": {
+   "title": "Manzanilla romana (Chamaemelum nobile)",
+   "formula": "Ésteres del aceite volátil, flavonoides · dispepsia, náuseas · como la alemana",
+   "summary": "Se le extrapolan las acciones de la manzanilla alemana por su química parecida; reputada abortiva en exceso."
+  },
+  "p_jengibre": {
+   "title": "Jengibre (Zingiber officinale)",
+   "formula": "Gingeroles, shogaoles, aceite volátil · náuseas, mareo cinético, dispepsia · posible aditividad con anticoagulantes",
+   "summary": "El libro considera discutido su efecto en el mareo cinético y probable una acción local digestiva; cita su uso en náuseas del embarazo con cautela."
+  },
+  "p_anis": {
+   "title": "Anís verde (Pimpinella anisum)",
+   "formula": "Anetol, estragol · carminativo y expectorante · terapias hormonales",
+   "summary": "Muy usado como especia y en farmacia; el libro considera que, a dosis alimentarias, el estragol y el anetol no suponen riesgo."
+  },
+  "p_canela": {
+   "title": "Canela (Cinnamomum zeylanicum)",
+   "formula": "Cinamaldehído, eugenol, taninos · carminativo, diarrea · sin interacciones relevantes",
+   "summary": "Usos atribuidos al aceite volátil; no superar las cantidades alimentarias. Sensibilizante cutáneo."
+  },
+  "p_cassia": {
+   "title": "Casia (Cinnamomum cassia)",
+   "formula": "Cinamaldehído, cumarina · carminativo, antidiarreico · sin interacciones relevantes",
+   "summary": "Similar a la canela; el aceite es irritante y sensibilizante y no debe aplicarse sobre la piel."
+  },
+  "p_clavo": {
+   "title": "Clavo (Syzygium aromaticum)",
+   "formula": "Eugenol (aceite volátil) · dolor dental tópico, carminativo · precaución con anticoagulantes y antiagregantes",
+   "summary": "El eugenol tiene acción anestésica local; el libro pide no superar dosis alimentarias."
+  },
+  "p_angelica": {
+   "title": "Angélica (Angelica archangelica)",
+   "formula": "Furanocumarinas (bergapteno), aceite volátil · dispepsia flatulenta, catarro · posible aditividad anticoagulante",
+   "summary": "Poca farmacología para la especie europea frente a la china (dong quai); el libro advierte de fotosensibilización."
+  },
+  "p_cuasia": {
+   "title": "Cuasia (Picrasma excelsa / Quassia amara)",
+   "formula": "Cuasinoides amargos, alcaloides β-carbolínicos · anorexia; antiparasitario tradicional · posible actividad cardiaca",
+   "summary": "Amargo con actividades citotóxicas documentadas; evitar dosis altas y embarazo."
+  },
+  "p_trebol_agua": {
+   "title": "Trébol de agua (Menyanthes trifoliata)",
+   "formula": "Secoiridoides amargos · reumatismo y amargo tradicional · sin datos",
+   "summary": "Química estudiada pero sin farmacología que justifique sus usos; purgante a dosis altas."
+  },
+  "p_asafetida": {
+   "title": "Asafétida (Ferula spp.)",
+   "formula": "Oleorresina gomosa con compuestos azufrados y cumarinas · carminativo · posible aditividad anticoagulante",
+   "summary": "Común en cocina; escasa evidencia para sus usos medicinales."
+  },
+  "p_romero": {
+   "title": "Romero (Rosmarinus officinalis)",
+   "formula": "Aceite volátil (1,8-cineol), ácido rosmarínico, carnosol · dispepsia, uso tópico reumático · posible efecto hiperglucemiante",
+   "summary": "Acciones antibacterianas y espasmolíticas atribuidas al aceite; el libro desaconseja ingerirlo en el embarazo en cantidades medicinales."
+  },
+  "p_cardo_mariano": {
+   "title": "Cardo mariano (Silybum marianum)",
+   "formula": "Silimarina (silibinina) · hepatopatías tóxicas y crónicas · posible efecto sobre CYP",
+   "summary": "Buena evidencia preclínica hepatoprotectora y ensayos clínicos no concluyentes; el libro aclara que las infusiones apenas extraen silimarina."
+  },
+  "p_boldo": {
+   "title": "Boldo (Peumus boldus)",
+   "formula": "Boldina (alcaloide aporfínico), aceite volátil con ascaridol · dispepsia y cálculos biliares · posible aditividad con anticoagulantes",
+   "summary": "Efecto colerético con estudios débiles; el aceite irritante y tóxico lleva al libro a desaconsejar su uso prolongado."
+  },
+  "p_celidonia": {
+   "title": "Celidonia mayor (Chelidonium majus)",
+   "formula": "Alcaloides isoquinolínicos (quelidonina, sanguinarina, berberina) · dispepsia y espasmo biliar · sin datos",
+   "summary": "Nueva monografía: pocos ensayos pequeños con combinaciones y una serie de casos de hepatitis, por lo que los autores piden cautela.",
+   "caution": "La EMA/HMPC (2011) concluyó que la relación beneficio-riesgo del uso oral es negativa por hepatotoxicidad y falta de eficacia demostrada, y no elaboró monografía comunitaria; LiverTox la reconoce como causa de hepatitis aguda."
+  },
+  "p_diente_leon": {
+   "title": "Diente de león (Taraxacum officinale)",
+   "formula": "Lactonas sesquiterpénicas, inulina, potasio · diurético y colagogo tradicional · posible aditividad diurética e hipoglucemiante",
+   "summary": "El libro señala que el efecto diurético puede deberse a su alto contenido en potasio; baja toxicidad."
+  },
+  "p_sen": {
+   "title": "Sen (Senna alexandrina)",
+   "formula": "Senósidos A y B (hidroxiantracenos) · estreñimiento · digitálicos, diuréticos y corticoides vía hipopotasemia",
+   "summary": "Laxante de referencia con productos estandarizados en senósidos; el libro concentra aquí las advertencias generales de los antraquinónicos."
+  },
+  "p_cascara": {
+   "title": "Cáscara sagrada (Rhamnus purshiana)",
+   "formula": "Cascarósidos · estreñimiento · como el sen",
+   "summary": "Laxante estimulante clásico; desaconseja productos no estandarizados y combinaciones de antraquinónicos."
+  },
+  "p_frangula": {
+   "title": "Frángula (Frangula alnus)",
+   "formula": "Glucofrangulinas · estreñimiento · como el sen",
+   "summary": "Mismas consideraciones que los demás laxantes antraquinónicos; cita la monografía comunitaria de la EMA."
+  },
+  "p_aloes": {
+   "title": "Áloe (acíbar, jugo seco de la hoja de Aloe spp.)",
+   "formula": "Aloínas A y B, aloe-emodina · estreñimiento (purgante potente) · digitálicos, antiarrítmicos, diuréticos y corticoides",
+   "summary": "El libro lo distingue del gel de aloe y lo considera un purgante superado por sen y cáscara; contraindicado en embarazo.",
+   "caution": "Tras la edición, el Reglamento (UE) 2021/468 prohibió en alimentos y complementos la aloe-emodina, la emodina y los preparados de hoja de Aloe con hidroxiantracenos, por genotoxicidad señalada por la EFSA."
+  },
+  "p_ruibarbo": {
+   "title": "Ruibarbo (Rheum palmatum / R. officinale)",
+   "formula": "Senósidos y otros antraquinónicos, taninos · laxante y, a dosis bajas, antidiarreico · como el sen",
+   "summary": "El libro remite a la monografía del sen para efectos adversos e interacciones."
+  },
+  "p_romaza": {
+   "title": "Romaza rizada (Rumex crispus)",
+   "formula": "Antraquinonas · estreñimiento y piel tradicional · como el sen",
+   "summary": "Purgante supuestamente suave; desaconseja preparados no estandarizados y el embarazo."
+  },
+  "p_ispagula": {
+   "title": "Ispágula (Plantago ovata)",
+   "formula": "Mucílago de la cáscara (arabinoxilanos) · estreñimiento, colon irritable, hipercolesterolemia · retrasa la absorción de otros fármacos; ajustar insulina",
+   "summary": "Laxante de volumen con evidencia hipocolesterolemiante; el libro advierte de obstrucción esofágica si se toma con poco líquido."
+  },
+  "p_malvavisco": {
+   "title": "Malvavisco (Althaea officinalis)",
+   "formula": "Mucílago (polisacáridos) · tos seca, irritación de mucosas · puede retrasar la absorción de fármacos",
+   "summary": "Demulcente cuyo mucílago justifica los usos tradicionales; considerado seguro en cantidades alimentarias."
+  },
+  "p_olmo": {
+   "title": "Olmo americano (Ulmus rubra)",
+   "formula": "Mucílago · demulcente gástrico y tópico · sin datos",
+   "summary": "Mucílago poco tóxico, pero otros constituyentes no están documentados; el libro desaconseja la corteza entera en embarazo por su uso abortivo histórico."
+  },
+  "p_agrimonia": {
+   "title": "Agrimonia (Agrimonia eupatoria)",
+   "formula": "Taninos (agrimoniína) · diarrea, gárgaras astringentes · sin datos",
+   "summary": "Información limitada; los taninos explican la astringencia."
+  },
+  "p_regaliz": {
+   "title": "Regaliz (Glycyrrhiza glabra)",
+   "formula": "Glicirricina (ácido glicirrético), flavonoides · úlcera, tos, inflamación · potencia la hipopotasemia de diuréticos y laxantes y la toxicidad digitálica; antagoniza antihipertensivos",
+   "summary": "El libro describe con detalle el pseudohiperaldosteronismo por ingesta excesiva (hipertensión, edema, hipopotasemia) y aconseja evitarlo en cardiopatías.",
+   "caution": "La FDA (2017) advirtió que unos 57 g diarios de regaliz negro durante dos semanas pueden causar arritmias en mayores de 40 años; NEJM (2020) publicó una muerte por parada cardiaca hipopotasémica atribuida a su consumo crónico."
+  },
+  "p_tomillo": {
+   "title": "Tomillo (Thymus vulgaris)",
+   "formula": "Timol y carvacrol (aceite volátil), flavonoides · tos, bronquitis, dispepsia · sin interacciones relevantes",
+   "summary": "Acciones antiespasmódicas y antimicrobianas; el libro advierte que el aceite es tóxico por vía oral."
+  },
+  "p_marrubio": {
+   "title": "Marrubio blanco (Marrubium vulgare)",
+   "formula": "Marrubiína (diterpeno lactónico) · bronquitis y tos · posible actividad cardiaca e hipoglucemiante",
+   "summary": "Propiedades expectorantes descritas; reputado abortivo."
+  },
+  "p_marrubio_negro": {
+   "title": "Ballota o marrubio negro (Ballota nigra)",
+   "formula": "Diterpenos, fenilpropanoides · náuseas y vómitos de origen central · sin datos",
+   "summary": "Poca investigación; el libro cuestiona la conveniencia de su uso medicinal."
+  },
+  "p_senega": {
+   "title": "Polígala o senega (Polygala senega)",
+   "formula": "Saponinas triterpénicas (senegina) · bronquitis crónica · posible hipoglucemia",
+   "summary": "Las saponinas expectorantes respaldan el uso; dudas sobre la ingesta crónica de saponinas hemolíticas."
+  },
+  "p_eucalipto": {
+   "title": "Eucalipto (Eucalyptus globulus)",
+   "formula": "1,8-cineol (eucaliptol) · catarro y antiséptico · posible inducción enzimática",
+   "summary": "El aceite sin diluir es tóxico por vía oral y no debe ingerirse en embarazo."
+  },
+  "p_lobelia": {
+   "title": "Lobelia (Lobelia inflata)",
+   "formula": "Lobelina (alcaloide piperidínico) · asma y deshabituación tabáquica tradicional · similar a la nicotina",
+   "summary": "Alcaloide potente con efectos nicotínicos; contraindicada en embarazo y lactancia."
+  },
+  "p_drosera": {
+   "title": "Drosera (Drosera rotundifolia)",
+   "formula": "Naftoquinonas (plumbagina), flavonoides · tos espasmódica y tos ferina · sin datos",
+   "summary": "Estudios animales apoyan algunos usos; faltan datos de toxicidad."
+  },
+  "p_tusilago": {
+   "title": "Tusílago o fárfara (Tussilago farfara)",
+   "formula": "Mucílago; alcaloides pirrolizidínicos (senkirkina) · tos y bronquitis · potencial teórico",
+   "summary": "El mucílago explica la acción antitusiva, pero el libro desaconseja el consumo regular por los alcaloides pirrolizidínicos.",
+   "caution": "La EMA/HMPC (declaración pública 2016, confirmada en 2021) fija en 1 µg diario la exposición oral máxima a alcaloides pirrolizidínicos en adultos; las infusiones de tusílago de origen no controlado pueden superarla con facilidad."
+  },
+  "p_enula": {
+   "title": "Énula campana (Inula helenium)",
+   "formula": "Alantolactona e isoalantolactona, inulina · tos y catarro · posible alergia cruzada",
+   "summary": "Las lactonas sesquiterpénicas explican la actividad; alergénica."
+  },
+  "p_sauco": {
+   "title": "Saúco (Sambucus nigra)",
+   "formula": "Flavonoides (rutina), triterpenos · resfriado y gripe (flor) · posible aditividad diurética",
+   "summary": "La flor es apta como remedio; corteza y hojas contienen lectinas y glucósidos cianogénicos."
+  },
+  "p_hiedra_terrestre": {
+   "title": "Hiedra terrestre (Glechoma hederacea)",
+   "formula": "Aceite volátil con pulegona, ácido ursólico · catarro y tos · sin datos",
+   "summary": "Química estudiada; el libro evita su uso excesivo por el aceite irritante."
+  },
+  "p_llanten": {
+   "title": "Llantén mayor (Plantago major)",
+   "formula": "Aucubina, mucílago, taninos · hemorroides sangrantes, cistitis · sin datos",
+   "summary": "Baja toxicidad; actividad broncoespástica descrita en estudios preliminares."
+  },
+  "p_equinacea": {
+   "title": "Equinácea (Echinacea purpurea, E. angustifolia, E. pallida)",
+   "formula": "Alquilamidas, ácido chicórico, polisacáridos · prevención y tratamiento del resfriado · inmunosupresores; posible efecto sobre CYP3A4",
+   "summary": "Monografía muy revisada: el libro muestra que las tres especies difieren en química, que muchos productos están mal etiquetados y que los ensayos con resfriado son contradictorios.",
+   "caution": "Cochrane 2014 (Karsch-Völk et al., CD000530) juzgó débil la evidencia de beneficio clínico; la MHRA (2012) desaconsejó los productos orales en menores de 12 años por riesgo de reacciones alérgicas."
+  },
+  "p_una_gato": {
+   "title": "Uña de gato (Uncaria tomentosa)",
+   "formula": "Alcaloides oxindólicos pentacíclicos y tetracíclicos, glucósidos del ácido quinóvico · inmunoestimulante, artritis · inmunosupresores, anticoagulantes, posible CYP3A4",
+   "summary": "El libro advierte de la confusión entre especies y quimiotipos de efectos opuestos, y la desaconseja en menores de 3 años y en embarazo."
+  },
+  "p_muerdago": {
+   "title": "Muérdago (Viscum album)",
+   "formula": "Lectinas (viscumina), viscotoxinas · hipertensión tradicional; complemento en cáncer · cardiacos, inmunosupresores, hipotensores",
+   "summary": "Los ensayos oncológicos con extractos inyectables muestran resultados inconsistentes según el libro; la planta es tóxica y contraindicada en embarazo."
+  },
+  "p_eupatorio": {
+   "title": "Eupatorio (Eupatorium perfoliatum)",
+   "formula": "Lactonas sesquiterpénicas, polisacáridos · gripe y fiebre · sin datos",
+   "summary": "Actividad inmunoestimulante in vitro, sin ensayos rigurosos."
+  },
+  "p_petasites": {
+   "title": "Petasites (Petasites hybridus)",
+   "formula": "Petasina e isopetasina; alcaloides pirrolizidínicos en la planta cruda · migraña y rinitis alérgica · posible aditividad hipotensora",
+   "summary": "Nueva monografía: algunos ensayos con extractos libres de pirrolizidínicos en migraña y rinitis; el libro ya menciona casos de hepatotoxicidad en Alemania.",
+   "caution": "En 2012 la MHRA retiró del mercado británico los productos de petasites sin licencia tras unos 40 casos de daño hepático, algunos con extractos supuestamente libres de alcaloides pirrolizidínicos y dos con trasplante."
+  },
+  "p_matricaria": {
+   "title": "Matricaria o santa maría (Tanacetum parthenium)",
+   "formula": "Partenolida (lactona sesquiterpénica) · profilaxis de migraña · antiagregantes y anticoagulantes",
+   "summary": "Algunos ensayos sugieren utilidad preventiva; úlceras bucales y síndrome de abstinencia descritos; contraindicada en embarazo."
+  },
+  "p_arandano_rojo": {
+   "title": "Arándano rojo (Vaccinium macrocarpon)",
+   "formula": "Proantocianidinas tipo A · prevención de infecciones urinarias · notificaciones de aumento del INR con warfarina",
+   "summary": "El libro describe la inhibición de la adherencia bacteriana y la evidencia limitada de Cochrane, y detalla las notificaciones de interacción con warfarina."
+  },
+  "p_gayuba": {
+   "title": "Gayuba (Arctostaphylos uva-ursi)",
+   "formula": "Arbutina (hidroquinona) · antiséptico urinario · fármacos que acidifican la orina",
+   "summary": "La arbutina se transforma en hidroquinona; el libro limita el uso a periodos cortos y lo desaconseja en embarazo."
+  },
+  "p_buchu": {
+   "title": "Buchu (Agathosma betulina)",
+   "formula": "Aceite volátil con pulegona y diosfenol · cistitis tradicional · sin datos",
+   "summary": "Sin pruebas para sus usos y aceite irritante; evitar uso excesivo."
+  },
+  "p_enebro": {
+   "title": "Enebro (Juniperus communis)",
+   "formula": "Aceite volátil (α-pineno, terpinen-4-ol) · dispepsia y diurético · diuréticos e hipoglucemiantes",
+   "summary": "El libro lo contraindica en embarazo por actividad abortiva y aconseja no superar las dosis alimentarias."
+  },
+  "p_barbas_maiz": {
+   "title": "Barbas de maíz (Zea mays)",
+   "formula": "Flavonoides, saponinas, potasio · cistitis y diurético · posible hipoglucemia e hipotensión",
+   "summary": "Efecto diurético descrito en humanos y animales; datos escasos."
+  },
+  "p_grama": {
+   "title": "Grama (Elymus repens)",
+   "formula": "Polisacáridos (triticina), aceite volátil · cistitis y litiasis · sin datos",
+   "summary": "Poca evidencia; el principio agropireno es discutido."
+  },
+  "p_te_java": {
+   "title": "Té de Java (Orthosiphon aristatus)",
+   "formula": "Flavonas lipofílicas, diterpenos, potasio · diurético, litiasis, hipertensión tradicional · posible aditividad diurética",
+   "summary": "Apoyo preclínico y falta de ensayos; el libro advierte de adulteraciones."
+  },
+  "p_perejil": {
+   "title": "Perejil (Petroselinum crispum)",
+   "formula": "Apiol y miristicina (aceite), furanocumarinas · diurético y carminativo · posible aditividad diurética",
+   "summary": "Alimento seguro, pero el libro recuerda intoxicaciones mortales por apiol y fototoxicidad con ingesta excesiva."
+  },
+  "p_saw_palmetto": {
+   "title": "Palmito salvaje (Serenoa repens)",
+   "formula": "Ácidos grasos libres, fitosteroles (β-sitosterol) · hiperplasia benigna de próstata · terapias hormonales; posible aditividad anticoagulante",
+   "summary": "Con los datos disponibles en 2007, el libro concluye que mejora síntomas y flujo urinario de forma parecida a la finasterida y que se tolera bien.",
+   "caution": "Afirmación superada: el ensayo CAMUS (Barry et al., JAMA 2011) no halló mejoría frente a placebo ni con dosis dobles o triples, y Cochrane 2012 (Tacklind et al.) concluyó que no mejora los síntomas urinarios ni el flujo frente a placebo."
+  },
+  "p_ortiga": {
+   "title": "Ortiga (Urtica dioica)",
+   "formula": "Raíz: lectinas, esteroles; hoja: flavonoides, aminas · próstata (raíz), rinitis y artrosis (hoja) · posible aditividad hipoglucemiante, hipotensora y diurética",
+   "summary": "El libro encuentra evidencia clínica para extractos de raíz en hiperplasia prostática y pruebas débiles para los demás usos."
+  },
+  "p_sauzgatillo": {
+   "title": "Sauzgatillo (Vitex agnus-castus)",
+   "formula": "Diterpenos labdánicos (rotundifurano), casticina, agnúsido · síndrome premenstrual, mastalgia, hiperprolactinemia · agonistas y antagonistas dopaminérgicos",
+   "summary": "Actividad dopaminérgica preclínica; ensayos limitados y con productos distintos; evitar en embarazo y lactancia."
+  },
+  "p_cimicifuga": {
+   "title": "Cimicífuga o cohosh negro (Actaea racemosa)",
+   "formula": "Glucósidos triterpénicos (acteína, 23-epi-26-desoxiacteína), ácidos fenólicos · síntomas de la menopausia · posible efecto sobre CYP2D6 (débil)",
+   "summary": "Monografía totalmente revisada: el libro duda de su eficacia, concluye que probablemente no es estrogénica y recopila los casos de hepatitis notificados.",
+   "caution": "Cochrane 2012 (Leach y Moore, CD007244; 16 ensayos, 2.027 mujeres) no halló diferencias frente a placebo en sofocos ni puntuaciones menopáusicas. La EMEA/HMPC (2006) pidió advertir del riesgo hepático y suspenderla ante signos de hepatopatía."
+  },
+  "p_cohosh_azul": {
+   "title": "Cohosh azul (Caulophyllum thalictroides)",
+   "formula": "Alcaloides (N-metilcitisina), saponinas · inducción del parto y dismenorrea tradicional · posible aditividad con fármacos cardiacos",
+   "summary": "El libro advierte de toxicidad cardiovascular neonatal tras su uso para inducir el parto y lo desaconseja en embarazo."
+  },
+  "p_trebol_rojo": {
+   "title": "Trébol rojo (Trifolium pratense)",
+   "formula": "Isoflavonas (biochanina A, formononetina), cumarinas · piel y tos tradicional; menopausia moderna · terapias hormonales, anticoagulantes",
+   "summary": "Efectos estrogénicos en ganado; escasa evidencia clínica según la edición."
+  },
+  "p_frambuesa": {
+   "title": "Hoja de frambueso (Rubus idaeus)",
+   "formula": "Taninos, flavonoides · preparación al parto · sin datos",
+   "summary": "Muy usada en la gestación, pero el único ensayo no mostró beneficio; el libro aconseja no usarla sin supervisión."
+  },
+  "p_onagra": {
+   "title": "Onagra (Oenothera biennis, aceite de semilla)",
+   "formula": "Ácido γ-linolénico (GLA), ácido linoleico · eccema atópico, mastalgia, síndrome premenstrual · fenotiazinas (posible descenso del umbral convulsivo)",
+   "summary": "El libro revisa una literatura extensa con resultados contradictorios en eccema y mastalgia.",
+   "caution": "Cochrane 2013 (Bamford et al., CD004416; 27 estudios) concluyó que el aceite de onagra oral no es eficaz en el eccema."
+  },
+  "p_falso_unicornio": {
+   "title": "Falso unicornio (Chamaelirium luteum)",
+   "formula": "Saponinas esteroideas (química pobre) · trastornos menstruales tradicional · sin datos",
+   "summary": "Sin pruebas para sus usos; el libro aconseja evitarlo."
+  },
+  "p_harpagofito": {
+   "title": "Harpagofito o garra del diablo (Harpagophytum procumbens)",
+   "formula": "Iridoides (harpagósido) · lumbalgia y artrosis · posible interferencia con tratamientos cardiacos y anticoagulantes",
+   "summary": "Varios ensayos con extractos estandarizados en harpagósido mostraron superioridad sobre placebo en dolor lumbar; el mecanismo sigue sin aclarar."
+  },
+  "p_sauce": {
+   "title": "Sauce (Salix spp.)",
+   "formula": "Salicina y otros glucósidos salicílicos, flavonoides · dolor reumático, fiebre · anticoagulantes, metotrexato, otros salicilatos",
+   "summary": "Se aplican las precauciones de los salicilatos; el libro recomienda estandarizar en salicina."
+  },
+  "p_ulmaria": {
+   "title": "Ulmaria (Filipendula ulmaria)",
+   "formula": "Salicilatos, flavonoides, taninos · dispepsia ácida, reumatismo · como los salicilatos",
+   "summary": "Apoyo preclínico a sus usos antisépticos y antirreumáticos; evitar en embarazo."
+  },
+  "p_alamo": {
+   "title": "Álamo temblón (Populus tremuloides)",
+   "formula": "Glucósidos fenólicos (salicina, populina) · reumatismo · como los salicilatos",
+   "summary": "Precauciones de los salicilatos; sin ensayos clínicos."
+  },
+  "p_yuca": {
+   "title": "Yuca (Yucca spp.)",
+   "formula": "Saponinas esteroideas · artritis · sin datos",
+   "summary": "Evidencia clínica limitada en síntomas de artritis."
+  },
+  "p_apio": {
+   "title": "Apio, fruto (Apium graveolens)",
+   "formula": "Furanocumarinas, ftálidos, aceite volátil · reumatismo y gota tradicional · posible aditividad diurética",
+   "summary": "Escasa evidencia; el libro advierte de fototoxicidad y alergias."
+  },
+  "p_bardana": {
+   "title": "Bardana (Arctium lappa)",
+   "formula": "Lignanos (arctiína), poliacetilenos, inulina · eccema y psoriasis tradicional · posible hipoglucemia",
+   "summary": "Actividades en animales que no respaldan sus usos; el libro aconseja evitar el exceso."
+  },
+  "p_guayaco": {
+   "title": "Guayaco (Guaiacum officinale)",
+   "formula": "Resina con lignanos (ácido guayarético) · reumatismo tradicional · sin datos",
+   "summary": "Sin información científica para justificar su uso antirreumático."
+  },
+  "p_arnica": {
+   "title": "Árnica (Arnica montana)",
+   "formula": "Lactonas sesquiterpénicas (helenalina) · contusiones y esguinces tópicos · sin datos",
+   "summary": "Antiinflamatoria tópica; el libro advierte que no es apta para uso interno y que causa dermatitis alérgica."
+  },
+  "p_calendula": {
+   "title": "Caléndula (Calendula officinalis)",
+   "formula": "Triterpenoides (ésteres de faradiol), flavonoides, polisacáridos · heridas e inflamación cutánea · sin datos relevantes",
+   "summary": "Estudios animales respaldan cicatrización y efecto antiinflamatorio, atribuidos a los triterpenoides."
+  },
+  "p_consuelda": {
+   "title": "Consuelda (Symphytum officinale)",
+   "formula": "Alantoína, mucílago; alcaloides pirrolizidínicos (simfitina, equimidina) · heridas, contusiones y fracturas tópicas · sin datos",
+   "summary": "El libro documenta casos de enfermedad venooclusiva hepática y limita su uso a piel intacta.",
+   "caution": "La EMA/HMPC (2016, confirmada en 2021) fijó en 1 µg/día la ingesta oral máxima de alcaloides pirrolizidínicos, por lo que la consuelda no debe tomarse por vía oral."
+  },
+  "p_capsicum": {
+   "title": "Guindilla o capsicum (Capsicum spp.)",
+   "formula": "Capsaicinoides (capsaicina) · neuralgia postherpética y artrosis tópicas; digestivo · posible aumento de liberación de catecolaminas",
+   "summary": "La capsaicina tópica está autorizada en el Reino Unido; el libro la presenta como herramienta neurofarmacológica."
+  },
+  "p_aloe_vera": {
+   "title": "Aloe vera (gel de Aloe vera)",
+   "formula": "Polisacáridos (acemanano), sin antraquinonas en el gel puro · quemaduras, heridas, psoriasis · posible hipoglucemia",
+   "summary": "El libro insiste en distinguir el gel del acíbar laxante y encuentra resultados mixtos en cicatrización.",
+   "caution": "El NTP (2013) halló clara evidencia de cáncer intestinal en ratas con extracto de hoja entera no decolorado de aloe vera, y la IARC (monografía 108) lo clasificó como posible carcinógeno (2B); el gel decolorado no se ha relacionado con ese riesgo."
+  },
+  "p_hidrastis": {
+   "title": "Hidrastis o sello de oro (Hydrastis canadensis)",
+   "formula": "Alcaloides isoquinolínicos (hidrastina, berberina) · dispepsia, catarro, infecciones tradicional · posible inhibición de CYP3A4 y CYP2D6; fármacos con efectos similares u opuestos",
+   "summary": "Los alcaloides explican varios usos tradicionales, pero faltan ensayos; el libro aconseja evitar el uso excesivo y el embarazo por la actividad uterotónica de la berberina."
+  },
+  "p_milenrama": {
+   "title": "Milenrama (Achillea millefolium)",
+   "formula": "Aceite volátil (camazuleno), lactonas sesquiterpénicas, flavonoides · fiebre, resfriado, heridas y dispepsia tradicional · posible aditividad anticoagulante e hipotensora",
+   "summary": "Acciones animales que respaldan usos tradicionales y alergias en personas sensibles a Compuestas; el aceite está contraindicado en el embarazo."
+  },
+  "p_borraja": {
+   "title": "Borraja (Borago officinalis)",
+   "formula": "Mucílago; alcaloides pirrolizidínicos (licopsamina); aceite de semilla con GLA · demulcente; aceite en eccema · sin datos",
+   "summary": "Contiene alcaloides pirrolizidínicos en menor cantidad que la consuelda; el libro duda de si el aceite comercial los contiene.",
+   "caution": "Además del límite de 1 µg/día de pirrolizidínicos fijado por la EMA/HMPC (2016, confirmado en 2021), Cochrane 2013 (Bamford et al.) concluyó que el aceite de borraja oral no mejora el eccema."
+  },
+  "p_liferoot": {
+   "title": "Senecio dorado (Senecio aureus)",
+   "formula": "Alcaloides pirrolizidínicos · amenorrea y trastornos menopáusicos tradicional · sin datos",
+   "summary": "El libro lo declara inadecuado como medicamento por los alcaloides hepatotóxicos del género Senecio."
+  },
+  "p_gravel_root": {
+   "title": "Raíz de grava (Eupatorium purpureum)",
+   "formula": "Química poco estudiada; posibles pirrolizidínicos · litiasis urinaria tradicional · sin datos",
+   "summary": "Sin evidencia científica; el libro la incluye en la tabla de pirrolizidínicos."
+  },
+  "p_poleo": {
+   "title": "Poleo (Mentha pulegium)",
+   "formula": "Pulegona (aceite volátil) · abortivo y repelente tradicional · sin datos",
+   "summary": "El aceite es hepatotóxico y nefrotóxico y ha causado muertes cuando se usó como abortivo; el libro lo considera inadecuado para cualquier uso."
+  },
+  "p_tanaceto": {
+   "title": "Tanaceto (Tanacetum vulgare)",
+   "formula": "Tuyona (aceite volátil) · antihelmíntico tradicional · sin datos",
+   "summary": "Aceite extremadamente tóxico; el libro no considera justificado su uso."
+  },
+  "p_sasafras": {
+   "title": "Sasafrás (Sassafras albidum)",
+   "formula": "Safrol (aceite volátil) · reumatismo y piel tradicional · sin datos",
+   "summary": "El safrol es hepatocarcinógeno en animales; prohibido en alimentos y medicamentos con licencia."
+  },
+  "p_calamo": {
+   "title": "Cálamo (Acorus calamus)",
+   "formula": "β-asarona (según el citotipo) · dispepsia y carminativo · posible aditividad sedante",
+   "summary": "El libro recomienda usar solo raíz sin β-asarona y desaconseja el aceite por carcinogenicidad."
+  },
+  "p_salvia": {
+   "title": "Salvia (Salvia officinalis)",
+   "formula": "Tuyona (aceite), taninos, ácido carnósico · faringitis y sudoración · anticonvulsivantes, hipoglucemiantes",
+   "summary": "Segura como condimento; el aceite rico en tuyona no debe ingerirse y está contraindicada en embarazo."
+  },
+  "p_chaparral": {
+   "title": "Chaparral (Larrea tridentata)",
+   "formula": "Ácido nordihidroguayarético (NDGA) · artritis y cáncer tradicional · IMAO (aminas)",
+   "summary": "Los autores no lo recomiendan por su hepatotoxicidad documentada."
+  },
+  "p_albaricoque": {
+   "title": "Albaricoque, semilla (Prunus armeniaca)",
+   "formula": "Amigdalina (glucósido cianogénico) · laetril como supuesto anticanceroso · sin datos",
+   "summary": "El libro refuta la fama anticancerosa del laetril y recuerda intoxicaciones mortales por cianuro con las semillas."
+  },
+  "p_fitolaca": {
+   "title": "Fitolaca (Phytolacca americana)",
+   "formula": "Lectinas mitogénicas, saponinas · reumatismo y catarro tradicional · sin datos",
+   "summary": "Planta tóxica: irritación digestiva grave y alteraciones hematológicas; el libro desaconseja su uso."
+  },
+  "p_sanguinaria": {
+   "title": "Sanguinaria (Sanguinaria canadensis)",
+   "formula": "Sanguinarina (alcaloide benzofenantridínico) · expectorante; enjuagues bucales · sin datos",
+   "summary": "El libro revisa su uso en higiene oral y los alcaloides citotóxicos; la planta es escarótica."
+  },
+  "p_queens_delight": {
+   "title": "Stillingia (Stillingia sylvatica)",
+   "formula": "Ésteres diterpénicos irritantes · dermatológico tradicional · sin datos",
+   "summary": "Sin evidencia; los ésteres diterpénicos de Euphorbiaceae son irritantes y cocarcinógenos."
+  },
+  "p_iris": {
+   "title": "Lirio azul (Iris versicolor)",
+   "formula": "Furfural, ácido isoftálico (poco estudiado) · cutáneo y colagogo tradicional · sin datos",
+   "summary": "Se desconoce casi todo de su química y toxicidad; el libro no lo recomienda."
+  },
+  "p_pulsatilla": {
+   "title": "Pulsatila (Pulsatilla vulgaris)",
+   "formula": "Protoanemonina (planta fresca) · dismenorrea y tensión tradicional · posible aditividad sedante",
+   "summary": "La planta fresca es irritante y tóxica; la seca no se considera tóxica pero produce alergias."
+  }
+ },
+ "resources": [
+  {
+   "id": "A",
+   "title": "Apéndice 1: Interacciones potenciales planta-fármaco",
+   "page": 612,
+   "summary": "Tabla por grupo terapéutico de fármacos con las plantas que podrían potenciarlos o antagonizarlos.",
+   "usedBy": [
+    "3.4",
+    "8.3",
+    "6.1"
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Apéndice 2: Actividades farmacológicas y constituyentes",
+   "page": 616,
+   "summary": "Veintiuna tablas que agrupan plantas por actividad (laxante, cardioactiva, diurética, hipotensora…) y por tipo de constituyente.",
+   "usedBy": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "3.4"
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Apéndice 3: Categorías del Consejo de Europa para aromatizantes naturales",
+   "page": 622,
+   "summary": "Clasificación de la idoneidad de las plantas como aromatizantes alimentarios.",
+   "usedBy": [
+    "8.1"
+   ]
+  },
+  {
+   "id": "D",
+   "title": "Apéndice 4: Directorio de preparados",
+   "page": 623,
+   "summary": "Listado alfabético de productos comerciales con ingredientes herbarios en diversos países.",
+   "usedBy": [
+    "0.2"
+   ]
+  },
+  {
+   "id": "E",
+   "title": "Apéndice 5: Directorio de proveedores",
+   "page": 660,
+   "summary": "Datos de contacto de los fabricantes de los preparados.",
+   "usedBy": [
+    "0.2"
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Referencias generales G1–G88",
+   "page": 34,
+   "summary": "Farmacopeas, monografías de la Comisión E, ESCOP, BHP, OMS y obras de referencia citadas en todas las monografías.",
+   "usedBy": [
+    "0.2",
+    "4.1"
+   ]
+  }
+ ],
+ "requires": {
+  "chapters": {
+   "2": [
+    1
+   ],
+   "3": [
+    1,
+    2
+   ],
+   "4": [
+    3
+   ],
+   "6": [
+    3,
+    5
+   ],
+   "7": [
+    3,
+    5
+   ],
+   "8": [
+    3,
+    5
+   ],
+   "9": [
+    3,
+    5
+   ],
+   "10": [
+    3,
+    5
+   ],
+   "11": [
+    3,
+    5
+   ],
+   "12": [
+    3,
+    5
+   ]
+  },
+  "sections": {
+   "1.2": [
+    "1.1"
+   ],
+   "1.3": [
+    "1.2"
+   ],
+   "2.1": [
+    "1.1"
+   ],
+   "3.1": [
+    "5.1",
+    "5.2"
+   ],
+   "3.4": [
+    "3.2"
+   ],
+   "8.3": [
+    "5.2"
+   ],
+   "12.1": [
+    "3.1"
+   ],
+   "12.2": [
+    "3.1"
+   ],
+   "6.1": [
+    "3.4"
+   ],
+   "9.3": [
+    "12.1"
+   ],
+   "10.3": [
+    "3.3"
+   ],
+   "4.1": [
+    "0.2"
+   ]
+  },
+  "items": {
+   "c_alcaloides_pirrolizidinicos": [
+    "c_alcaloides"
+   ],
+   "c_antraquinonas": [
+    "c_glicosidos"
+   ],
+   "c_alcaloides": [
+    "c_metabolitos_secundarios"
+   ],
+   "c_glicosidos": [
+    "c_metabolitos_secundarios"
+   ],
+   "c_terpenos": [
+    "c_metabolitos_secundarios"
+   ],
+   "c_flavonoides_taninos": [
+    "c_metabolitos_secundarios"
+   ],
+   "c_lactonas_sesquiterpenicas": [
+    "c_terpenos"
+   ],
+   "c_aristolochia": [
+    "c_adulteracion"
+   ],
+   "c_anis_estrellado_japones": [
+    "c_adulteracion"
+   ],
+   "c_thmpd": [
+    "c_hmpc"
+   ],
+   "c_toxicos_intrinsecos": [
+    "c_metabolitos_secundarios"
+   ],
+   "c_alquenilbencenos": [
+    "c_toxicos_intrinsecos"
+   ],
+   "c_furanocumarinas": [
+    "c_toxicos_intrinsecos"
+   ],
+   "p_hiperico": [
+    "c_interacciones"
+   ],
+   "p_kava": [
+    "c_hepatotoxicidad"
+   ],
+   "p_cimicifuga": [
+    "c_hepatotoxicidad"
+   ],
+   "p_celidonia": [
+    "c_hepatotoxicidad"
+   ],
+   "p_chaparral": [
+    "c_hepatotoxicidad"
+   ],
+   "p_escutelaria": [
+    "c_hepatotoxicidad"
+   ],
+   "p_consuelda": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_tusilago": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_borraja": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_liferoot": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_gravel_root": [
+    "c_alcaloides_pirrolizidinicos"
+   ],
+   "p_petasites": [
+    "c_alcaloides_pirrolizidinicos",
+    "c_hepatotoxicidad"
+   ],
+   "p_cascara": [
+    "p_sen"
+   ],
+   "p_frangula": [
+    "p_sen"
+   ],
+   "p_ruibarbo": [
+    "p_sen"
+   ],
+   "p_romaza": [
+    "p_sen"
+   ],
+   "p_aloes": [
+    "c_antraquinonas"
+   ],
+   "p_sen": [
+    "c_antraquinonas"
+   ],
+   "p_aloe_vera": [
+    "p_aloes"
+   ],
+   "p_manzanilla_romana": [
+    "p_manzanilla_alemana"
+   ],
+   "p_manzanilla_alemana": [
+    "c_lactonas_sesquiterpenicas"
+   ],
+   "p_arnica": [
+    "c_lactonas_sesquiterpenicas"
+   ],
+   "p_milenrama": [
+    "c_lactonas_sesquiterpenicas"
+   ],
+   "p_hidrastis": [
+    "c_alcaloides"
+   ],
+   "p_matricaria": [
+    "c_lactonas_sesquiterpenicas"
+   ],
+   "p_angelica": [
+    "c_furanocumarinas"
+   ],
+   "p_apio": [
+    "c_furanocumarinas"
+   ],
+   "p_perejil": [
+    "c_furanocumarinas",
+    "c_alquenilbencenos"
+   ],
+   "p_sasafras": [
+    "c_alquenilbencenos"
+   ],
+   "p_anis": [
+    "c_alquenilbencenos"
+   ],
+   "p_ginseng": [
+    "c_adaptogeno"
+   ],
+   "p_eleuterococo": [
+    "c_adaptogeno"
+   ],
+   "p_rodiola": [
+    "c_adaptogeno"
+   ],
+   "p_mate": [
+    "p_cola"
+   ],
+   "p_alamo": [
+    "p_sauce"
+   ],
+   "p_ulmaria": [
+    "p_sauce"
+   ],
+   "p_escila": [
+    "c_glicosidos"
+   ],
+   "p_regaliz": [
+    "c_interacciones"
+   ],
+   "p_ginkgo": [
+    "c_interacciones"
+   ],
+   "p_arandano_rojo": [
+    "c_interacciones"
+   ],
+   "p_hamamelis": [
+    "c_flavonoides_taninos"
+   ],
+   "p_agrimonia": [
+    "c_flavonoides_taninos"
+   ],
+   "p_albaricoque": [
+    "c_glicosidos"
+   ]
+  }
+ }
+}

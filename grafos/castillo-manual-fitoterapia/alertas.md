@@ -1,0 +1,22 @@
+# Alertas de seguridad verificadas — *Manual de fitoterapia* (Castillo García y Martínez Solís, 2.ª ed., Elsevier 2016)
+
+| Ítem | Afirmación del libro | Veredicto | Fuente | Confianza |
+|---|---|---|---|---|
+| p_te_verde | Cap. 28: el té en infusión o en cualquier forma comercial no presenta toxicidad | Contradicha (y contradice el cap. 7 del propio libro) | EFSA 2018, catequinas del té verde: https://www.efsa.europa.eu/en/efsajournal/pub/5239 | Alta |
+| p_garcinia | Sin efectos secundarios | Contradicha | LiverTox (NIH), Garcinia cambogia: https://www.ncbi.nlm.nih.gov/books/NBK548087/ | Alta |
+| p_levadura_roja | Solo se contraindica en embarazo y lactancia | Incompleta | EFSA 2018 (monacolinas) y Reglamento (UE) 2022/860: https://eur-lex.europa.eu/eli/reg/2022/860/oj | Alta |
+| p_poleo | La hepatotoxicidad de la infusión tiene poco fundamento | Minimiza el riesgo | EMA/HMPC, declaración pública sobre pulegona y mentofurano, rev. 1 (2016): https://www.ema.europa.eu/en/use-herbal-medicinal-products-containing-pulegone-menthofuran-scientific-guideline | Media-alta |
+| p_tusilago | Sin riesgo a dosis terapéuticas; límites antiguos de 10 µg/1 µg | Superada | EMA/HMPC, alcaloides pirrolizidínicos, EMA/HMPC/893108/2011 Rev. 1 (2021): https://www.ema.europa.eu/en/public-statement-use-herbal-medicinal-products-containing-toxic-unsaturated-pyrrolizidine-alkaloids-pas-including-recommendations-regarding-contamination-herbal-medicinal-products-pas | Alta |
+| c_alcaloides_pirrolizidinicos | Hepatotóxicos (correcto) | Confirmada; se añade el límite actual | Misma fuente EMA/HMPC 2021 | Alta |
+| p_boldo | La hoja carece de toxicidad a dosis terapéuticas | Minimiza el riesgo | EMA/HMPC, evaluación de Peumus boldus (ascaridol, casos hepáticos): https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-peumus-boldus-molina-folium_en.pdf | Media-alta |
+| p_hinojo | El fruto en infusión es seguro | Incompleta (estragol; niños y embarazo) | EMA/HMPC, declaración pública sobre el estragol: https://www.ema.europa.eu/en/documents/public-statement/public-statement-use-herbal-medicinal-products-containing-estragole_en.pdf | Alta |
+| p_anis_estrellado | Advierte sobre la badiana japonesa | Confirmada; se añade el riesgo en lactantes | Ize-Ludlow et al., Pediatrics 2004 (PMID 15492355): https://pubmed.ncbi.nlm.nih.gov/15492355/ ; aviso de la FDA (PMID 14983806) | Alta |
+| p_petasites | Usar extractos sin alcaloides pirrolizidínicos | Incompleta | MHRA 2012, retirada de productos no autorizados (resumen de Medsafe): https://medsafe.govt.nz/profs/PUArticles/ButterburAndLiverToxicityJune2012.htm | Alta |
+| p_kava | Retirada en España por hepatotoxicidad | Confirmada | LiverTox (NIH), kava: https://www.ncbi.nlm.nih.gov/books/NBK548637/ ; OMS 2007 | Alta |
+| p_cimicifuga | Alerta española por lesiones hepáticas | Confirmada | EMEA/HMPC, declaración pública de 2006: https://www.ema.europa.eu/en/news/emea-public-statement-herbal-medicinal-products-containing-cimicifugae-racemosae-rhizoma-serious-hepatic-reactions | Alta |
+| p_hiperico | Inductor de CYP3A4 y glucoproteína P; numerosas interacciones | Confirmada | Monografía EMA/HMPC de Hypericum perforatum: https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-hypericum-perforatum-l-herba-revision-1_en.pdf | Alta |
+| p_regaliz | Hiperaldosteronismo por abuso | Confirmada; se añaden el límite de 4 semanas y las contraindicaciones | Monografía EMA/HMPC de Glycyrrhiza, rev. 1: https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-glycyrrhiza-glabra-l-glycyrrhiza-inflata-bat-glycyrrhiza-uralensis-fisch-radix-revision-1_en.pdf | Alta |
+| p_ginkgo | No asociar a anticoagulantes | Confirmada con matices (evidencia mixta) | NCCIH: https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science ; Bone 2008, Planta Med (PMID 18214851) | Media |
+| p_ajo | Interacción con anticoagulantes | Confirmada; se añade la interacción con saquinavir | NCCIH, ajo (archivo): https://webarchive.library.unt.edu/web/20201218015825/https://www.nccih.nih.gov/health/garlic | Alta |
+| p_sen | Uso corto, desaconsejado en niños | Confirmada; se añade la restricción regulatoria | Reglamento (UE) 2021/468: https://eur-lex.europa.eu/eli/reg/2021/468/oj/eng ; monografía EMA/HMPC de Sennae folium | Alta |
+| c_antraquinonas | Riesgo de colon catártico por abuso | Incompleta (genotoxicidad) | Reglamento (UE) 2021/468 (aloe-emodina, emodina, hoja de Aloe) | Alta |
