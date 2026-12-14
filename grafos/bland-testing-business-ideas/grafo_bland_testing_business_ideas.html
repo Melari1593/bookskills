@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Testing Business Ideas como grafo", "subtitle": "David J. Bland y Alexander Osterwalder (Wiley, 2020): el proceso de prueba, la biblioteca de 44 experimentos (descubrimiento y validación) y la mentalidad para experimentar", "language": "es", "itemLabel": "Experimento o herramienta", "itemLabelPlural": "Experimentos y herramientas", "resourceLabel": "Recurso", "resourceLabelPlural": "Recursos", "chapterLabel": "Capítulo", "searchHint": "Buscar: Concierge, Test Card, landing page, evidencia…"}, "blocks": {"dis": {"name": "Diseñar: equipo e idea"}, "test": {"name": "Probar: el ciclo de aprendizaje"}, "sel": {"name": "Elegir experimentos"}, "desc": {"name": "Experimentos de descubrimiento"}, "val": {"name": "Experimentos de validación"}, "ment": {"name": "Mentalidad y organización"}}, "chapters": [{"num": 1, "title": "Diseñar el equipo", "page": 3, "block": "dis", "summary": "Qué equipo hace falta para probar ideas de negocio: habilidades cruzadas, conductas que predicen el éxito, el entorno que la empresa debe darle y cómo alinear a sus miembros.", "sections": [{"num": "1.1", "title": "Diseño del equipo", "page": 6, "items": ["c_equipo_multi"], "summary": "Habilidades habituales para probar ideas, herramientas que suplen las que faltan, experiencia emprendedora y diversidad."}, {"num": "1.2", "title": "Conducta del equipo", "page": 8, "items": ["c_seis_conductas"]}, {"num": "1.3", "title": "Entorno del equipo", "page": 10, "items": ["c_entorno"], "summary": "Lo que el equipo necesita ser (dedicado, financiado, autónomo) y lo que la organización debe darle (apoyo, acceso a clientes, dirección)."}, {"num": "1.4", "title": "Alineación del equipo", "page": 12, "items": ["c_team_alignment"]}]}, {"num": 2, "title": "Dar forma a la idea", "page": 15, "block": "dis", "summary": "El bucle de diseño convierte intuiciones en propuestas de valor y modelos de negocio concretos usando dos lienzos de Strategyzer, antes de pasar a probarlos.", "sections": [{"num": "2.1", "title": "El bucle de diseño: idear, prototipar, evaluar", "page": 18, "items": ["c_bucle_diseno"]}, {"num": "2.2", "title": "Business Model Canvas", "page": 20, "items": ["c_bmc"]}, {"num": "2.3", "title": "Value Proposition Canvas", "page": 22, "items": ["c_vpc"]}]}, {"num": 3, "title": "Formular hipótesis", "page": 27, "block": "test", "summary": "Descomponer la idea en hipótesis comprobables, clasificarlas según el tipo de riesgo y priorizar las más importantes y con menos evidencia.", "sections": [{"num": "3.1", "title": "Identificar y priorizar hipótesis", "page": 29}, {"num": "3.2", "title": "Cómo escribir una buena hipótesis", "page": 30, "items": ["c_hipotesis"]}, {"num": "3.3", "title": "Deseabilidad, factibilidad y viabilidad", "page": 32, "items": ["c_dfv"], "summary": "Dónde se esconde cada tipo de riesgo en los lienzos: de mercado, de infraestructura y financiero."}, {"num": "3.4", "title": "Mapeo de supuestos", "page": 36, "items": ["c_assumptions_map"]}]}, {"num": 4, "title": "Experimentar", "page": 41, "block": "test", "summary": "Diseñar experimentos precisos con la Test Card y encadenar varios para la misma hipótesis, de modo que la incertidumbre baje antes de invertir mucho.", "sections": [{"num": "4.1", "title": "La Test Card", "page": 43, "items": ["c_test_card"]}, {"num": "4.2", "title": "Qué es un buen experimento", "page": 45, "items": ["c_buen_experimento"]}, {"num": "4.3", "title": "Varios experimentos por hipótesis", "page": 46, "summary": "Una sola prueba rara vez basta; se planifica una serie de fidelidad creciente."}, {"num": "4.4", "title": "Los experimentos reducen el riesgo", "page": 47, "summary": "Cuanto más avanza la serie, más sube la fidelidad y más baja la incertidumbre."}]}, {"num": 5, "title": "Aprender", "page": 49, "block": "test", "summary": "Analizar la evidencia, juzgar su fuerza, extraer aprendizajes y estimar cuánta confianza hay en apoyar o refutar cada hipótesis.", "sections": [{"num": "5.1", "title": "La Learning Card", "page": 51, "items": ["c_learning_card"]}, {"num": "5.2", "title": "Fuerza de la evidencia", "page": 52, "items": ["c_fuerza_evidencia"], "summary": "Distintos experimentos producen distintos tipos de evidencia para la misma hipótesis."}, {"num": "5.3", "title": "Insights (aprendizajes)", "page": 54, "items": ["c_insight"]}, {"num": "5.4", "title": "Nivel de confianza", "page": 56, "items": ["c_confianza"]}]}, {"num": 6, "title": "Decidir", "page": 59, "block": "test", "summary": "Convertir lo aprendido en acción antes de que caduque: seguir, pivotar o abandonar la idea según la evidencia.", "sections": [{"num": "6.1", "title": "Perseverar, pivotar o abandonar", "page": 61, "items": ["c_decision"]}, {"num": "6.2", "title": "De los aprendizajes a la acción", "page": 62, "summary": "Cadena hipótesis → evidencia → insights → acción, y qué hacer según la evidencia apoye o refute."}]}, {"num": 7, "title": "Gestionar", "page": 65, "block": "test", "summary": "Rutinas para sostener la experimentación: ceremonias periódicas, flujo de experimentos tipo kanban, ética con los clientes y una guía para comunicar cada prueba.", "sections": [{"num": "7.1", "title": "Ceremonias de experimentación", "page": 67, "items": ["c_ceremonias"], "summary": "Planificación semanal, reunión diaria, aprendizaje semanal, retrospectiva quincenal y revisión mensual con interesados."}, {"num": "7.2", "title": "Equipos presenciales o distribuidos y tiempo dedicado", "page": 70, "summary": "Las ceremonias funcionan en ambos casos y ocupan una fracción modesta de la semana."}, {"num": "7.3", "title": "Revisión mensual con interesados", "page": 80, "summary": "Rendir cuentas de lo aprendido y de la decisión tomada ante quienes financian."}, {"num": "7.4", "title": "Principios del flujo de experimentos", "page": 82, "items": ["c_flujo"]}, {"num": "7.5", "title": "Ética en la experimentación", "page": 86, "items": ["c_etica"]}, {"num": "7.6", "title": "Guía del experimento", "page": 87, "summary": "Plantilla para explicar a la organización quién participa, cuánto dura, qué datos se recogen y cómo se protege la marca."}]}, {"num": 8, "title": "Seleccionar un experimento", "page": 91, "block": "sel", "summary": "Cómo leer las fichas de la biblioteca (coste, tiempo, fuerza de la evidencia, tipo de riesgo y capacidades) y elegir según hipótesis, evidencia previa y urgencia.", "sections": [{"num": "8.1", "title": "Las tres preguntas de selección", "page": 92, "items": ["c_seleccion"]}, {"num": "8.2", "title": "Reglas prácticas", "page": 93, "items": ["c_reglas"]}, {"num": "8.3", "title": "Mapas de experimentos por coste y evidencia", "page": 94, "summary": "Los experimentos de descubrimiento y de validación situados según coste, tiempo medio y fuerza de evidencia."}, {"num": "8.4", "title": "Secuencias de experimentos", "page": 98, "items": ["c_secuencias"]}, {"num": "8.5", "title": "Descubrimiento frente a validación", "page": 103, "items": ["c_desc_val"]}]}, {"num": 9, "title": "Descubrimiento: exploración", "page": 104, "block": "desc", "summary": "Conversaciones y observación directa para conocer trabajos, frustraciones y alegrías del cliente, y también la viabilidad con socios e interesados internos.", "sections": [{"num": "9.1", "title": "Entrevista con clientes", "page": 106, "items": ["e_entrevista"]}, {"num": "9.2", "title": "Entrevistas con socios y proveedores", "page": 114, "items": ["e_socios"]}, {"num": "9.3", "title": "Entrevistas con interesados expertos", "page": 115, "items": ["e_expertos"]}, {"num": "9.4", "title": "Un día en la vida", "page": 116, "items": ["e_dia_vida"]}, {"num": "9.5", "title": "Encuesta de descubrimiento", "page": 122, "items": ["e_encuesta_desc"]}]}, {"num": 10, "title": "Descubrimiento: análisis de datos", "page": 126, "block": "desc", "summary": "Aprovechar datos que ya existen (búsquedas, tráfico web, foros, ventas, soporte) para detectar necesidades no cubiertas sin construir nada.", "sections": [{"num": "10.1", "title": "Análisis de tendencias de búsqueda", "page": 126, "items": ["e_busquedas"]}, {"num": "10.2", "title": "Análisis del tráfico web", "page": 130, "items": ["e_trafico"]}, {"num": "10.3", "title": "Foros de discusión", "page": 134, "items": ["e_foros"]}, {"num": "10.4", "title": "Comentarios del equipo de ventas", "page": 138, "items": ["e_ventas"]}, {"num": "10.5", "title": "Análisis del servicio de atención al cliente", "page": 142, "items": ["e_soporte"]}]}, {"num": 11, "title": "Descubrimiento: interés", "page": 146, "block": "desc", "summary": "Pruebas que miden si la gente hace clic, se apunta o recomienda: primera señal de comportamiento, no solo de opinión.", "sections": [{"num": "11.1", "title": "Anuncio en línea", "page": 146, "items": ["e_anuncio"]}, {"num": "11.2", "title": "Seguimiento de enlaces", "page": 152, "items": ["e_enlaces"]}, {"num": "11.3", "title": "Feature Stub (función esbozada)", "page": 156, "items": ["e_feature_stub"]}, {"num": "11.4", "title": "Prueba 404", "page": 160, "items": ["e_404"]}, {"num": "11.5", "title": "Campaña de correo electrónico", "page": 162, "items": ["e_email"]}, {"num": "11.6", "title": "Campaña en redes sociales", "page": 168, "items": ["e_redes"]}, {"num": "11.7", "title": "Programa de referidos", "page": 172, "items": ["e_referidos"]}]}, {"num": 12, "title": "Descubrimiento: prototipos para conversar", "page": 176, "block": "desc", "summary": "Representaciones baratas de la solución (objetos impresos, bocetos, folletos, vídeos) que sirven para hablar con clientes y socios antes de construir.", "sections": [{"num": "12.1", "title": "Impresión 3D", "page": 176, "items": ["e_3d"]}, {"num": "12.2", "title": "Prototipo en papel", "page": 182, "items": ["e_papel"]}, {"num": "12.3", "title": "Storyboard", "page": 186, "items": ["e_storyboard"]}, {"num": "12.4", "title": "Hoja de especificaciones", "page": 190, "items": ["e_data_sheet"]}, {"num": "12.5", "title": "Folleto", "page": 194, "items": ["e_folleto"]}, {"num": "12.6", "title": "Vídeo explicativo", "page": 200, "items": ["e_video"]}, {"num": "12.7", "title": "Boomerang", "page": 204, "items": ["e_boomerang"]}, {"num": "12.8", "title": "Fingir que lo tienes", "page": 208, "items": ["e_pretend"]}]}, {"num": 13, "title": "Descubrimiento: preferencia y priorización", "page": 214, "block": "desc", "summary": "Dinámicas lúdicas con clientes para ordenar beneficios, obstáculos y funciones y saber qué construir primero.", "sections": [{"num": "13.1", "title": "Caja del producto", "page": 214, "items": ["e_product_box"]}, {"num": "13.2", "title": "Lancha rápida", "page": 218, "items": ["e_speed_boat"]}, {"num": "13.3", "title": "Clasificación de tarjetas", "page": 222, "items": ["e_card_sorting"]}, {"num": "13.4", "title": "Compra una función", "page": 226, "items": ["e_buy_feature"]}]}, {"num": 14, "title": "Validación: prototipos de interacción", "page": 236, "block": "val", "summary": "Versiones con las que el cliente interactúa de verdad, desde una maqueta navegable hasta un servicio entregado a mano, para confirmar que la solución resuelve su trabajo.", "sections": [{"num": "14.1", "title": "Prototipo navegable", "page": 236, "items": ["e_clickable"]}, {"num": "14.2", "title": "MVP de una sola función", "page": 240, "items": ["e_mvp_unico"]}, {"num": "14.3", "title": "Mash-up", "page": 244, "items": ["e_mashup"]}, {"num": "14.4", "title": "Concierge", "page": 248, "items": ["e_concierge"]}, {"num": "14.5", "title": "Prototipo a tamaño real", "page": 254, "items": ["e_tamano_real"]}]}, {"num": 15, "title": "Validación: llamada a la acción", "page": 260, "block": "val", "summary": "Pedir al cliente un paso costoso para él (registrarse, pagar por adelantado, financiar) para obtener evidencia fuerte de demanda y precio.", "sections": [{"num": "15.1", "title": "Página de aterrizaje sencilla", "page": 260, "items": ["e_landing"]}, {"num": "15.2", "title": "Micromecenazgo", "page": 266, "items": ["e_crowdfunding"]}, {"num": "15.3", "title": "Prueba A/B", "page": 270, "items": ["e_split"]}, {"num": "15.4", "title": "Preventa", "page": 274, "items": ["e_preventa"]}, {"num": "15.5", "title": "Encuesta de validación", "page": 278, "items": ["e_encuesta_val"]}]}, {"num": 16, "title": "Validación: simulación", "page": 284, "block": "val", "summary": "Simular la experiencia completa, la venta o el acuerdo sin tener aún el producto o la capacidad técnica definitiva.", "sections": [{"num": "16.1", "title": "Mago de Oz", "page": 284, "items": ["e_mago_oz"]}, {"num": "16.2", "title": "Venta simulada", "page": 288, "items": ["e_mock_sale"]}, {"num": "16.3", "title": "Carta de intención", "page": 294, "items": ["e_loi"]}, {"num": "16.4", "title": "Tienda temporal (pop-up)", "page": 300, "items": ["e_popup"]}, {"num": "16.5", "title": "Spike de Extreme Programming", "page": 306, "items": ["e_spike"]}]}, {"num": 17, "title": "Evitar las trampas de la experimentación", "page": 313, "block": "ment", "summary": "Errores que arruinan los experimentos: poco tiempo, análisis eterno, datos no comparables, sesgos, pocas pruebas, no aprender y delegar el aprendizaje.", "sections": [{"num": "17.1", "title": "Trampas de tiempo, análisis y comparación", "page": 314, "items": ["c_trampas"]}, {"num": "17.2", "title": "Trampas de evidencia y aprendizaje", "page": 315, "items": ["c_sesgo_confirmacion"]}]}, {"num": 18, "title": "Liderar a través de la experimentación", "page": 317, "block": "ment", "summary": "Qué cambia en el papel del líder: lenguaje y facilitación, crear un entorno que permita probar, dejar que la evidencia decida y admitir lo que no se sabe.", "sections": [{"num": "18.1", "title": "Lenguaje y facilitación al mejorar modelos existentes", "page": 318}, {"num": "18.2", "title": "Inventar modelos: opiniones fuertes, sostenidas con flexibilidad", "page": 319, "items": ["c_opiniones"]}, {"num": "18.3", "title": "Entorno habilitante y evidencia sobre opinión", "page": 320, "items": ["c_evidencia_opinion"]}, {"num": "18.4", "title": "Medio paso por delante y decir «no lo sé»", "page": 321}]}, {"num": 19, "title": "Organizar para experimentar", "page": 323, "block": "ment", "summary": "Estructuras que favorecen la prueba de ideas: equipos multifuncionales en lugar de silos y financiación por etapas al estilo del capital riesgo, con comités de inversión.", "sections": [{"num": "19.1", "title": "Silos frente a equipos multifuncionales", "page": 324}, {"num": "19.2", "title": "Pensar como un capitalista de riesgo", "page": 325, "items": ["c_financiacion_vc"]}, {"num": "19.3", "title": "Comités de inversión", "page": 327, "items": ["c_comite"]}]}], "items": {"c_equipo_multi": {"title": "Equipo multifuncional", "summary": "Reunir en un mismo equipo las capacidades de diseño, producto, tecnología, ventas, datos, etc. necesarias para lanzar y aprender sin depender de otros departamentos."}, "c_seis_conductas": {"title": "Seis conductas de los equipos exitosos", "summary": "Guiarse por datos, experimentar, centrarse en el cliente, actuar con urgencia emprendedora, iterar y cuestionar supuestos."}, "c_entorno": {"title": "Entorno del equipo", "summary": "Un equipo dedicado, con presupuesto y autonomía, respaldado por liderazgo, acceso a clientes y una estrategia clara."}, "c_team_alignment": {"title": "Team Alignment Map", "summary": "Lienzo para acordar misión, objetivos, compromisos, recursos y riesgos comunes antes de empezar a trabajar juntos."}, "c_bucle_diseno": {"title": "Bucle de diseño", "summary": "Ciclo de idear alternativas, prototipar el negocio y evaluarlo, que alimenta y es alimentado por el ciclo de prueba."}, "c_bmc": {"title": "Business Model Canvas", "summary": "Lienzo de nueve bloques que describe cómo un negocio crea, entrega y captura valor; base para localizar hipótesis."}, "c_vpc": {"title": "Value Proposition Canvas", "summary": "Lienzo que contrasta el perfil del cliente (trabajos, frustraciones, alegrías) con el mapa de valor de la oferta para buscar encaje."}, "c_hipotesis": {"title": "Hipótesis de negocio", "formula": "«Creemos que…»; comprobable, precisa y discreta", "summary": "Afirmación explícita sobre algo que debe ser cierto para que la idea funcione, redactada para poder confirmarla o refutarla."}, "c_dfv": {"title": "Deseabilidad, factibilidad y viabilidad", "formula": "¿Lo quieren? · ¿Podemos hacerlo? · ¿Debemos hacerlo?", "summary": "Los tres tipos de riesgo de una idea: de mercado, de infraestructura y financiero; el libro recomienda explorar en ese orden."}, "c_assumptions_map": {"title": "Mapeo de supuestos", "formula": "ejes: importancia × evidencia", "summary": "Ejercicio de equipo que sitúa cada hipótesis según lo crítica que es y cuánta evidencia la respalda; se prueba primero el cuadrante importante y sin evidencia."}, "c_test_card": {"title": "Test Card", "formula": "Creemos que… / Para verificarlo… / Mediremos… / Acertamos si…", "summary": "Ficha para diseñar un experimento: hipótesis, prueba, métrica y criterio de éxito, más su coste, fiabilidad y duración."}, "c_buen_experimento": {"title": "Qué hace bueno a un experimento", "summary": "Define con precisión a quién se prueba, en qué contexto y con qué elementos, para que sea replicable y los datos sean comparables."}, "c_learning_card": {"title": "Learning Card", "formula": "Creíamos que… / Observamos… / Aprendimos… / Por tanto…", "summary": "Ficha que cierra el experimento registrando la observación, el aprendizaje y la acción decidida."}, "c_fuerza_evidencia": {"title": "Fuerza de la evidencia", "summary": "La evidencia es más fuerte si se basa en hechos y no en opiniones, en lo que la gente hace y no en lo que dice, en contextos reales y en compromisos costosos."}, "c_insight": {"title": "Insight", "summary": "Aprendizaje clave extraído del análisis de la evidencia, que permite apoyar o refutar una hipótesis y orientar la siguiente acción."}, "c_confianza": {"title": "Nivel de confianza en la hipótesis", "summary": "Depende del tipo y fuerza de la evidencia, del número de datos y del número de experimentos; máxima con varias pruebas, al menos una de llamada a la acción."}, "c_decision": {"title": "Perseverar, pivotar o abandonar", "summary": "Las tres decisiones posibles tras aprender: seguir probando con más fidelidad, cambiar de forma significativa parte de la idea, o dejarla."}, "c_ceremonias": {"title": "Ceremonias de experimentación", "summary": "Reuniones periódicas (planificación, diaria, aprendizaje, retrospectiva, revisión con interesados) que dan cadencia y transparencia al trabajo de prueba."}, "c_flujo": {"title": "Flujo de experimentos", "formula": "visualizar · limitar en curso · experimentar de forma continua", "summary": "Tres principios tomados de lean y kanban para que las pruebas avancen sin atascos ni multitarea."}, "c_etica": {"title": "Ética al experimentar", "summary": "Experimentar con los clientes y no a costa de ellos: nada de engaños que les hagan pagar por algo inexistente sin aviso ni protección de sus datos."}, "c_seleccion": {"title": "Tres preguntas para elegir experimento", "summary": "Qué tipo de hipótesis se prueba, cuánta evidencia hay ya y cuánto tiempo queda hasta la próxima decisión o hasta quedarse sin dinero."}, "c_reglas": {"title": "Reglas prácticas de selección", "summary": "Empezar barato y rápido, reforzar la evidencia con varias pruebas, elegir la prueba más fuerte que permitan las restricciones y reducir incertidumbre antes de construir."}, "c_secuencias": {"title": "Secuencias de experimentos por tipo de negocio", "summary": "Combinaciones típicas para negocios B2B, B2C, B2B2C y sectores regulados que encadenan pruebas de evidencia creciente."}, "c_desc_val": {"title": "Descubrimiento frente a validación", "summary": "Primero se comprueba si la dirección general es correcta con evidencia ligera; después se confirma con evidencia fuerte que la idea probablemente funcionará."}, "e_entrevista": {"title": "Entrevista con clientes (Customer Interview)", "summary": "Conversación para explorar trabajos, frustraciones, alegrías y disposición a pagar; da intuiciones cualitativas, no predice conducta."}, "e_socios": {"title": "Entrevistas con socios y proveedores", "summary": "Variante de la entrevista centrada en la factibilidad: averiguar si terceros pueden aportar actividades o recursos clave."}, "e_expertos": {"title": "Entrevistas con interesados expertos", "summary": "Variante orientada a obtener apoyo y criterio de actores internos clave antes de avanzar."}, "e_dia_vida": {"title": "Un día en la vida (A Day in the Life)", "summary": "Observación etnográfica del cliente en su entorno para ver cómo realiza su trabajo y dónde sufre."}, "e_encuesta_desc": {"title": "Encuesta de descubrimiento", "summary": "Cuestionario de preguntas abiertas a una muestra de clientes para descubrir necesidades; refleja lo que dicen, no lo que harán."}, "e_busquedas": {"title": "Análisis de tendencias de búsqueda", "summary": "Usar datos de buscadores para estimar interés y demanda, como investigación de mercado propia."}, "e_trafico": {"title": "Análisis del tráfico web", "summary": "Estudiar los datos de uso de un sitio para detectar patrones de comportamiento de los visitantes."}, "e_foros": {"title": "Foros de discusión", "summary": "Revisar foros de clientes, propios o de la competencia, para encontrar necesidades no resueltas."}, "e_ventas": {"title": "Comentarios del equipo de ventas", "summary": "Recoger lo que escuchan los vendedores para descubrir trabajos y frustraciones no atendidos."}, "e_soporte": {"title": "Análisis de atención al cliente", "summary": "Analizar las consultas y quejas de soporte para identificar huecos en la oferta; útil con una base amplia de clientes."}, "e_anuncio": {"title": "Anuncio en línea", "summary": "Anuncio dirigido a un segmento con una propuesta de valor y una llamada a la acción para medir interés a escala."}, "e_enlaces": {"title": "Seguimiento de enlaces", "summary": "Enlace único y rastreable que revela qué acciones concretas realizan los clientes con la propuesta."}, "e_feature_stub": {"title": "Feature Stub", "summary": "Mostrar solo el inicio de una función futura, a menudo un botón, para medir cuántos la buscan en un producto existente."}, "e_404": {"title": "Prueba 404", "summary": "Variante más rápida y arriesgada del Feature Stub: el botón no lleva a nada y se cuentan los errores generados."}, "e_email": {"title": "Campaña de correo electrónico", "summary": "Serie de correos durante un periodo para probar la propuesta de valor con un segmento y medir aperturas y clics."}, "e_redes": {"title": "Campaña en redes sociales", "summary": "Mensajes en redes durante un periodo para captar clientes y medir respuesta a la propuesta."}, "e_referidos": {"title": "Programa de referidos", "summary": "Promoción mediante recomendaciones o códigos para comprobar si el negocio puede crecer de forma orgánica."}, "e_3d": {"title": "Impresión 3D", "summary": "Fabricar rápidamente versiones físicas de la solución para iterar su forma con clientes."}, "e_papel": {"title": "Prototipo en papel", "summary": "Interfaz dibujada a mano que otra persona va cambiando según las acciones del cliente; prueba el concepto, no la usabilidad."}, "e_storyboard": {"title": "Storyboard", "summary": "Viñetas en secuencia que muestran la experiencia propuesta para discutir escenarios y soluciones con clientes."}, "e_data_sheet": {"title": "Hoja de especificaciones (Data Sheet)", "summary": "Una página con las especificaciones de la propuesta para contrastarla con clientes y socios clave."}, "e_folleto": {"title": "Folleto", "summary": "Folleto físico simulado de la oferta imaginada, útil con clientes difíciles de encontrar en línea."}, "e_video": {"title": "Vídeo explicativo", "summary": "Vídeo corto que explica la idea de forma atractiva y se difunde para medir interés a escala."}, "e_boomerang": {"title": "Boomerang", "summary": "Probar con clientes el producto de un competidor para descubrir necesidades insatisfechas sin construir nada."}, "e_pretend": {"title": "Fingir que lo tienes (Pretend to Own)", "summary": "Llevar un objeto no funcional que represente la solución para ver si encaja en el día a día; también llamado experimento Pinocho."}, "e_product_box": {"title": "Caja del producto (Product Box)", "summary": "Los clientes diseñan la caja de un producto imaginario, lo que obliga a destacar beneficios y funciones clave."}, "e_speed_boat": {"title": "Lancha rápida (Speed Boat)", "summary": "Juego visual en el que los clientes dibujan como anclas lo que frena su avance."}, "e_card_sorting": {"title": "Clasificación de tarjetas", "summary": "Los clientes agrupan y ordenan tarjetas con trabajos, frustraciones o beneficios para revelar su modelo mental."}, "e_buy_feature": {"title": "Compra una función (Buy a Feature)", "summary": "Los participantes reparten dinero ficticio entre funciones posibles para priorizarlas."}, "e_clickable": {"title": "Prototipo navegable", "summary": "Representación digital con zonas clicables que simula las respuestas del software, con más fidelidad que el papel."}, "e_mvp_unico": {"title": "MVP de una sola función", "summary": "Producto mínimo funcional con la única función necesaria para comprobar si la promesa central convence."}, "e_mashup": {"title": "Mash-up", "summary": "MVP funcional construido combinando servicios existentes en lugar de desarrollar desde cero."}, "e_concierge": {"title": "Concierge", "summary": "Entregar el valor a mano, con personas visibles para el cliente, para aprender cada paso antes de automatizar."}, "e_tamano_real": {"title": "Prototipo a tamaño real", "summary": "Réplica física o de servicio a escala real para probar soluciones de alta fidelidad con pocos clientes."}, "e_landing": {"title": "Página de aterrizaje sencilla", "summary": "Página web que presenta la propuesta de valor con una llamada a la acción y mide la conversión."}, "e_crowdfunding": {"title": "Micromecenazgo (Crowdfunding)", "summary": "Financiar el proyecto con aportaciones pequeñas de muchas personas; prueba deseabilidad y viabilidad, no factibilidad."}, "e_split": {"title": "Prueba A/B (Split Test)", "summary": "Comparar una versión de control con una variante para ver qué propuesta, precio o función funciona mejor."}, "e_preventa": {"title": "Preventa", "summary": "Vender antes de que el producto exista, cobrando de verdad al enviar; mide demanda a pequeña escala."}, "e_encuesta_val": {"title": "Encuesta de validación", "summary": "Cuestionario cerrado para saber, por ejemplo, si los clientes lamentarían perder el producto o lo recomendarían."}, "e_mago_oz": {"title": "Mago de Oz", "summary": "Entregar el valor manualmente simulando una solución automatizada; a diferencia del Concierge, las personas no se ven."}, "e_mock_sale": {"title": "Venta simulada (Mock Sale)", "summary": "Presentar una oferta de compra sin procesar ningún pago, útil para probar distintos precios."}, "e_loi": {"title": "Carta de intención", "summary": "Documento breve y no vinculante en el que un socio o cliente B2B expresa su intención de comprar o colaborar."}, "e_popup": {"title": "Tienda temporal (Pop-Up Store)", "summary": "Tienda abierta por poco tiempo para comprobar cara a cara si la gente compra de verdad."}, "e_spike": {"title": "Spike de Extreme Programming", "summary": "Programa sencillo y desechable para comprobar rápidamente si una solución técnica es factible."}, "c_trampas": {"title": "Trampas de experimentación", "summary": "No dedicar tiempo suficiente, sobreanalizar en lugar de probar y generar datos desordenados que no se pueden comparar."}, "c_sesgo_confirmacion": {"title": "Evidencia débil y sesgo de confirmación", "summary": "Medir solo lo que la gente dice, creer únicamente lo que confirma la hipótesis, hacer un solo experimento, no aprender y externalizar las pruebas."}, "c_opiniones": {"title": "Opiniones fuertes, sostenidas con flexibilidad", "summary": "Dejar que la intuición proponga una conclusión y luego intentar refutarla; los líderes preguntan por metas de aprendizaje y obstáculos."}, "c_evidencia_opinion": {"title": "La evidencia por encima de la opinión", "summary": "Los líderes crean procesos, métricas y cultura para probar ideas y deciden con evidencia en lugar de con su experiencia previa."}, "c_financiacion_vc": {"title": "Financiación incremental tipo capital riesgo", "formula": "semilla → lanzamiento → crecimiento", "summary": "Sustituir el presupuesto anual por pequeñas apuestas sucesivas que se amplían cuando la evidencia lo justifica."}, "c_comite": {"title": "Comité de inversión", "summary": "Pequeño grupo directivo con autoridad presupuestaria que decide en las revisiones si cada equipo pasa de etapa."}}, "resources": [{"id": "R1", "title": "Ficha tipo de cada experimento (coste, tiempo, evidencia, capacidades)", "page": 92, "usedBy": ["8.1", "9.1", "14.1"]}, {"id": "R2", "title": "Glosario", "page": 330, "usedBy": ["3.2", "5.2"]}, {"id": "R3", "title": "Índice analítico", "page": 340, "usedBy": []}], "requires": {"chapters": {"3": [2], "4": [3], "5": [4], "6": [5], "7": [1, 6], "8": [3, 5], "9": [8], "10": [8], "11": [8], "12": [8], "13": [8], "14": [9, 12], "15": [11], "16": [14], "17": [6], "18": [6], "19": [1, 7]}, "sections": {"1.4": ["1.1"], "3.1": ["2.2", "2.3"], "3.3": ["3.2", "2.2"], "3.4": ["3.3"], "4.1": ["3.4"], "5.1": ["4.1"], "5.4": ["5.2", "5.3"], "6.1": ["5.4"], "7.1": ["6.1"], "7.3": ["6.1"], "8.1": ["3.3", "5.2"], "8.4": ["8.1"], "8.5": ["5.4"], "9.1": ["2.3", "8.5"], "13.1": ["9.1"], "14.4": ["9.1"], "15.1": ["11.1"], "16.1": ["14.4"], "17.2": ["5.2"], "18.3": ["6.1"], "19.2": ["7.3"]}, "items": {"c_team_alignment": ["c_equipo_multi"], "c_bmc": ["c_bucle_diseno"], "c_vpc": ["c_bmc"], "c_hipotesis": ["c_bmc", "c_vpc"], "c_dfv": ["c_hipotesis"], "c_assumptions_map": ["c_dfv"], "c_test_card": ["c_assumptions_map"], "c_buen_experimento": ["c_test_card"], "c_learning_card": ["c_test_card"], "c_insight": ["c_fuerza_evidencia"], "c_confianza": ["c_fuerza_evidencia", "c_insight"], "c_decision": ["c_confianza", "c_learning_card"], "c_ceremonias": ["c_decision"], "c_flujo": ["c_buen_experimento"], "c_seleccion": ["c_dfv", "c_fuerza_evidencia"], "c_reglas": ["c_seleccion"], "c_secuencias": ["c_reglas"], "c_desc_val": ["c_confianza"], "e_entrevista": ["c_vpc", "c_desc_val"], "e_socios": ["e_entrevista"], "e_expertos": ["e_entrevista"], "e_dia_vida": ["e_entrevista"], "e_encuesta_desc": ["e_entrevista"], "e_anuncio": ["e_busquedas"], "e_feature_stub": ["e_trafico"], "e_404": ["e_feature_stub"], "e_enlaces": ["e_email"], "e_referidos": ["e_email"], "e_papel": ["e_entrevista"], "e_boomerang": ["e_foros"], "e_product_box": ["e_entrevista"], "e_speed_boat": ["e_entrevista"], "e_card_sorting": ["e_entrevista"], "e_buy_feature": ["e_ventas", "e_soporte"], "e_clickable": ["e_papel"], "e_mvp_unico": ["e_clickable"], "e_mashup": ["e_mvp_unico"], "e_concierge": ["e_entrevista"], "e_tamano_real": ["e_3d", "e_storyboard"], "e_landing": ["e_anuncio"], "e_crowdfunding": ["e_video"], "e_split": ["e_landing"], "e_preventa": ["e_landing"], "e_encuesta_val": ["e_encuesta_desc"], "e_mago_oz": ["e_concierge"], "e_mock_sale": ["e_landing"], "e_loi": ["e_socios"], "e_popup": ["e_folleto"], "e_spike": ["e_data_sheet"], "c_sesgo_confirmacion": ["c_fuerza_evidencia"], "c_evidencia_opinion": ["c_decision"], "c_financiacion_vc": ["c_decision"], "c_comite": ["c_financiacion_vc"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

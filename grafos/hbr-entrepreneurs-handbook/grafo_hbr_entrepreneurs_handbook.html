@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "HBR Entrepreneur's Handbook como grafo", "subtitle": "Harvard Business Review Press (2018): 13 capítulos, secciones, herramientas y conceptos, y 4 apéndices", "language": "es", "itemLabel": "Herramienta o concepto", "itemLabelPlural": "Herramientas y conceptos", "resourceLabel": "Apéndice", "resourceLabelPlural": "Apéndices y glosario", "pageLabel": "pág.", "searchHint": "Buscar: business angels, IPO, flujo de caja descontado…"}, "blocks": {"prep": {"name": "Preparar el viaje"}, "definir": {"name": "Definir la empresa"}, "financiar": {"name": "Financiar el negocio"}, "escalar": {"name": "Escalar"}, "futuro": {"name": "Mirar al futuro: la salida"}}, "chapters": [{"num": 0, "title": "Introducción", "page": 1, "block": "prep", "summary": "Qué se entiende por emprendedor, qué papel juega en la economía y cómo se organiza el manual, que sigue el ciclo de vida de una empresa desde la idea hasta la salida.", "sections": [{"num": "0.1", "title": "El papel de los emprendedores", "page": 3, "items": ["rol_emprendedor"]}, {"num": "0.2", "title": "Lo que viene", "page": 4, "summary": "Mapa de las cinco partes del libro y del caso de ejemplo que reaparece en varios capítulos."}]}, {"num": 1, "title": "¿Es para ti crear una empresa?", "page": 11, "block": "prep", "summary": "Autoevaluación de rasgos y antecedentes habituales en emprendedores: ideas, habilidades con las personas, estilo de trabajo, soltura financiera y entorno.", "sections": [{"num": "1.1", "title": "Ideas e impulso", "page": 12, "items": ["rasgos_emprendedores"]}, {"num": "1.2", "title": "Habilidades con las personas", "page": 12, "items": ["pasion_matizada"], "summary": "Persuadir, liderar y construir red, y aprovechar la retroalimentación que llega al vender la idea."}, {"num": "1.3", "title": "Estilo de trabajo", "page": 16, "items": ["tolerancia_incertidumbre"]}, {"num": "1.4", "title": "Soltura financiera", "page": 18, "summary": "Sentirse cómodo con presupuestos, estados financieros y gobierno económico de la empresa."}, {"num": "1.5", "title": "Antecedentes emprendedores", "page": 19, "summary": "Haber visto emprender a familiares o haber trabajado en una startup aumenta las probabilidades de dar el paso."}]}, {"num": 2, "title": "Dar forma a una oportunidad", "page": 23, "block": "definir", "summary": "Cómo pasar de un problema detectado a una oportunidad evaluada: hipótesis, experimentos, rentabilidad esperada, encaje con el equipo, durabilidad, competencia y financiabilidad.", "sections": [{"num": "2.1", "title": "Identificar un problema que resolver", "page": 24, "items": ["problema_cliente"], "summary": "Introduce el caso de un mecánico que ve una oportunidad en el mantenimiento de coches eléctricos."}, {"num": "2.2", "title": "Experimentar para probar hipótesis", "page": 28, "items": ["hipotesis_experimento"]}, {"num": "2.3", "title": "Evaluar la oportunidad", "page": 28, "items": ["lean_startup", "business_model_canvas"]}, {"num": "2.4", "title": "¿Dará un beneficio significativo?", "page": 32, "items": ["riesgo_rentabilidad"]}, {"num": "2.5", "title": "¿Encaja contigo y con tu equipo?", "page": 35, "summary": "Comprobar que el equipo tiene la experiencia, los contactos y la motivación que exige esa oportunidad concreta."}, {"num": "2.6", "title": "¿Durará?", "page": 37, "items": ["ventaja_sostenible"]}, {"num": "2.7", "title": "¿Cuál es la competencia?", "page": 38, "summary": "Identificar rivales directos y sustitutos, y prever su reacción."}, {"num": "2.8", "title": "¿Es financiable la idea?", "page": 39, "summary": "No toda idea prometedora atrae capital; conviene saber qué buscan los financiadores antes de pedir."}, {"num": "2.9", "title": "Dos preguntas para hacerte", "page": 39, "summary": "Cierre personal del análisis: si de verdad quieres esta oportunidad y si puedes asumir su coste."}]}, {"num": 3, "title": "Construir el modelo de negocio y la estrategia", "page": 41, "block": "definir", "summary": "Separa modelo de negocio (a quién se sirve y cómo se gana dinero) de estrategia (cómo superar a la competencia), y propone probarlos antes de comprometer recursos.", "sections": [{"num": "3.1", "title": "Definir el modelo de negocio", "page": 42, "items": ["modelo_vs_estrategia"]}, {"num": "3.2", "title": "El poder del modelo de negocio", "page": 42, "summary": "Un modelo nuevo puede ser en sí la innovación, aunque el producto no lo sea."}, {"num": "3.3", "title": "Plantear tu modelo de negocio", "page": 43, "items": ["analogias_modelo"]}, {"num": "3.4", "title": "Probar el modelo de negocio", "page": 46, "summary": "Validar supuestos con clientes reales y pequeñas pruebas antes de escalar."}, {"num": "3.5", "title": "Incubadoras y aceleradoras", "page": 47, "summary": "Programas que ofrecen apoyo, mentoría y a veces capital para probar y ajustar el modelo."}, {"num": "3.6", "title": "Un plan para descubrir", "page": 48, "items": ["plan_descubrimiento"]}, {"num": "3.7", "title": "Definir la estrategia", "page": 49, "summary": "Posicionamiento y elección de dónde y cómo competir, con ejemplos de cadenas minoristas y de restauración."}, {"num": "3.8", "title": "Pasos para formular la estrategia", "page": 52, "items": ["pasos_estrategia"]}, {"num": "3.9", "title": "Estrategia para plataformas", "page": 55, "items": ["efectos_red"]}, {"num": "3.10", "title": "Prepararse para el cambio", "page": 57, "summary": "La estrategia se revisa cuando cambian clientes, tecnología o mercado."}, {"num": "3.11", "title": "Prepararse para la competencia", "page": 58, "summary": "El éxito atrae imitadores; conviene prever cómo responder."}]}, {"num": 4, "title": "Organizar la empresa", "page": 63, "block": "definir", "summary": "Formas jurídicas en Estados Unidos (empresario individual, sociedades colectivas y comanditarias, corporaciones C y S, LLC) con sus ventajas e inconvenientes en responsabilidad, impuestos y capacidad de captar capital.", "sections": [{"num": "4.1", "title": "Empresario individual", "page": 63, "items": ["resp_ilimitada"]}, {"num": "4.2", "title": "Sociedad colectiva", "page": 67, "summary": "Dos o más socios comparten gestión, beneficios y responsabilidad ilimitada."}, {"num": "4.3", "title": "Sociedad comanditaria", "page": 69, "summary": "Combina socios gestores con responsabilidad plena y socios inversores con responsabilidad limitada."}, {"num": "4.4", "title": "Corporación C", "page": 70, "items": ["doble_imposicion"]}, {"num": "4.5", "title": "Corporación S", "page": 72, "summary": "Responsabilidad limitada con tributación por transparencia, sujeta a límites en número y tipo de accionistas."}, {"num": "4.6", "title": "Sociedad de responsabilidad limitada (LLC)", "page": 73, "items": ["llc"]}, {"num": "4.7", "title": "¿Qué forma te conviene?", "page": 74, "items": ["eleccion_forma_juridica"]}]}, {"num": 5, "title": "Redactar el plan de negocio", "page": 77, "block": "definir", "summary": "Para qué sirve un plan de negocio, cómo está cambiando su uso y qué apartados debe tener, ilustrado con el plan de una empresa ficticia de alimentos bajos en azúcar; cierra con consejos de estilo.", "sections": [{"num": "5.1", "title": "Beneficios de un plan de negocio", "page": 78, "summary": "Ordena el pensamiento del fundador y comunica la propuesta a inversores y socios."}, {"num": "5.2", "title": "Cómo están cambiando los planes", "page": 79, "summary": "Documentos más breves y presentaciones en diapositivas sustituyen a menudo al plan extenso."}, {"num": "5.3", "title": "Elementos clave", "page": 80, "items": ["estructura_plan"]}, {"num": "5.4", "title": "Índice y resumen ejecutivo", "page": 81, "items": ["resumen_ejecutivo"]}, {"num": "5.5", "title": "La oportunidad", "page": 82}, {"num": "5.6", "title": "La empresa, su oferta y su estrategia", "page": 83}, {"num": "5.7", "title": "Objetivos", "page": 84}, {"num": "5.8", "title": "Modelo de negocio y estrategia", "page": 85}, {"num": "5.9", "title": "Propiedad", "page": 86}, {"num": "5.10", "title": "El equipo", "page": 86, "summary": "Presentar experiencia relevante del equipo y del consejo; los inversores apuestan por personas."}, {"num": "5.11", "title": "Plan de marketing", "page": 89}, {"num": "5.12", "title": "Plan de operaciones", "page": 90}, {"num": "5.13", "title": "Plan financiero", "page": 91, "items": ["plan_financiero"]}, {"num": "5.14", "title": "Estilo", "page": 92, "items": ["estilo_plan"]}]}, {"num": 6, "title": "Financiación en la etapa inicial", "page": 103, "block": "financiar", "summary": "Tipos de empresa y fases de su ciclo de vida, y las fuentes de dinero habituales al arrancar: ahorros propios, entorno cercano, crédito de proveedores, bancos, micromecenazgo y aceleradoras.", "sections": [{"num": "6.1", "title": "Tipos de empresa y sus ciclos de vida", "page": 103, "items": ["ciclo_vida_empresa"]}, {"num": "6.2", "title": "Financiación en la fase de arranque", "page": 105, "items": ["fondos_propios_cercanos"]}, {"num": "6.3", "title": "Crédito comercial", "page": 109, "items": ["credito_comercial"]}, {"num": "6.4", "title": "Préstamos bancarios", "page": 110, "summary": "Los bancos rara vez prestan a una empresa sin historial sin garantías personales del fundador."}, {"num": "6.5", "title": "Micromecenazgo (crowdfunding)", "page": 110, "items": ["crowdfunding"]}, {"num": "6.6", "title": "Aceleradoras", "page": 111, "summary": "Comparación de incubadoras, aceleradoras y fórmulas híbridas que apoyan a startups."}]}, {"num": 7, "title": "Financiación en la etapa de crecimiento", "page": 115, "block": "financiar", "summary": "Deuda y capital para financiar el crecimiento: ratios que miran los prestamistas, cuánto endeudarse, prestamistas en línea, financiación en la madurez y el principio de casar activos con fuentes de financiación.", "sections": [{"num": "7.1", "title": "Deuda", "page": 115, "items": ["ratios_liquidez"]}, {"num": "7.2", "title": "Prestamistas en línea", "page": 118, "summary": "Plataformas que prestan con rapidez a pequeñas empresas, a menudo con costes más altos; mención a préstamos con aval público."}, {"num": "7.3", "title": "La cantidad adecuada de deuda", "page": 119, "items": ["ratios_endeudamiento"]}, {"num": "7.4", "title": "Capital y más allá", "page": 120, "summary": "Cuándo conviene vender participación en lugar de endeudarse, y fuentes de capital para crecer."}, {"num": "7.5", "title": "Financiación en la fase de madurez", "page": 122, "summary": "Beneficios retenidos y acceso a mercados de capitales cuando la empresa ya es estable."}, {"num": "7.6", "title": "Cómo financió eBay su crecimiento", "page": 123, "summary": "Caso de una empresa que creció apoyada en su propia caja y en su salida a bolsa."}, {"num": "7.7", "title": "Otras formas de financiación externa", "page": 127, "items": ["acciones_preferentes"]}, {"num": "7.8", "title": "Casar activos y financiación", "page": 128, "items": ["casar_plazos"]}]}, {"num": 8, "title": "Business angels y capital riesgo", "page": 131, "block": "financiar", "summary": "Quiénes son los inversores ángel y los fondos de capital riesgo, cómo contactarlos, qué esperan, cómo es el proceso de inversión y qué costes tiene aceptar su dinero.", "sections": [{"num": "8.1", "title": "Inversores ángel", "page": 132, "items": ["business_angel"]}, {"num": "8.2", "title": "Contactar con ángeles", "page": 134, "summary": "Llegar a través de la red personal, asesores y presentaciones de terceros de confianza."}, {"num": "8.3", "title": "Grupos y redes de ángeles", "page": 135, "summary": "Inversores que se agrupan para evaluar y cofinanciar operaciones."}, {"num": "8.4", "title": "Conseguir financiación ángel", "page": 135, "summary": "Qué examinan: equipo, mercado, tracción y condiciones de la participación."}, {"num": "8.5", "title": "Capital riesgo", "page": 136, "items": ["capital_riesgo"]}, {"num": "8.6", "title": "El proceso del capital riesgo", "page": 139, "items": ["flujo_capital_riesgo"]}, {"num": "8.7", "title": "Contactar con fondos de capital riesgo", "page": 141, "summary": "Elegir fondos especializados en tu sector y fase, y llegar con una recomendación."}, {"num": "8.8", "title": "Hacer la presentación", "page": 144, "items": ["pitch_inversores"]}, {"num": "8.9", "title": "Inconvenientes del capital riesgo", "page": 145, "items": ["dilucion_control"]}]}, {"num": 9, "title": "Salir a bolsa", "page": 149, "block": "financiar", "summary": "Pros y contras de una oferta pública inicial, qué hace atractiva a una candidata, cómo prepararse, cómo funciona el proceso con el banco de inversión y qué alternativas existen.", "sections": [{"num": "9.1", "title": "Sopesar la decisión de salir a bolsa", "page": 150, "items": ["pros_contras_ipo"]}, {"num": "9.2", "title": "Cómo se hace una candidata a OPV", "page": 152, "summary": "Historial de crecimiento, sector atractivo, equipo directivo sólido y cuentas auditadas."}, {"num": "9.3", "title": "Prepararse para una OPV", "page": 154, "summary": "Incluye el testimonio de un consejero delegado sobre esperar el momento adecuado."}, {"num": "9.4", "title": "El proceso de la OPV en resumen", "page": 154, "items": ["proceso_opv"]}, {"num": "9.5", "title": "El papel del banco de inversión", "page": 161, "items": ["banco_inversion"]}, {"num": "9.6", "title": "Alternativas a una OPV", "page": 166, "summary": "Opciones como colocaciones privadas o la venta a otra empresa en lugar de cotizar."}]}, {"num": 10, "title": "Mantener el crecimiento emprendedor", "page": 171, "block": "escalar", "summary": "El crecimiento rápido exige capital, personas y procesos; el capítulo trata cómo planificarlo, cómo entrar en nuevos mercados y cómo hacer crecer la organización.", "sections": [{"num": "10.1", "title": "El impacto del crecimiento", "page": 172, "items": ["blitzscaling"]}, {"num": "10.2", "title": "Estrategia de crecimiento", "page": 174, "summary": "Prever qué necesitará cada función (ventas, personal, finanzas) a medida que crece la demanda."}, {"num": "10.3", "title": "Expandirse a nuevos mercados", "page": 176, "items": ["nuevos_mercados"]}, {"num": "10.4", "title": "Escalar la organización", "page": 177, "items": ["externalizar"]}]}, {"num": 11, "title": "Liderazgo para una empresa en crecimiento", "page": 181, "block": "escalar", "summary": "El estilo de liderazgo debe cambiar con el tamaño: del control del contenido a la gestión del contexto; también cuándo buscar ayuda y cuándo ceder el mando.", "sections": [{"num": "11.1", "title": "El enfoque adecuado para tu tamaño", "page": 182, "items": ["cuatro_enfoques"]}, {"num": "11.2", "title": "Gestionar el contenido", "page": 182}, {"num": "11.3", "title": "Gestionar las conductas", "page": 183}, {"num": "11.4", "title": "Gestionar los resultados", "page": 184}, {"num": "11.5", "title": "Gestionar el contexto", "page": 184}, {"num": "11.6", "title": "¿Es hora de cambiar la guardia?", "page": 186, "summary": "Señales de que el fundador ya no es la persona adecuada para dirigir la siguiente etapa."}, {"num": "11.7", "title": "Conseguir ayuda", "page": 187, "items": ["consejo_asesor"]}, {"num": "11.8", "title": "Hacerse a un lado", "page": 189, "items": ["relevo_fundador"]}]}, {"num": 12, "title": "Mantener vivo el espíritu emprendedor", "page": 195, "block": "escalar", "summary": "Por qué las empresas pierden capacidad de innovar al crecer y qué palancas tiene el liderazgo para conservarla: cultura, espacio, riesgo, incentivos, visión, cartera de proyectos, contratación y organización ambidiestra.", "sections": [{"num": "12.1", "title": "Los retos", "page": 196, "items": ["trampas_crecimiento"]}, {"num": "12.2", "title": "Preservar una cultura favorable a innovar", "page": 198, "items": ["cultura_innovacion"]}, {"num": "12.3", "title": "Enriquecer el entorno físico", "page": 199}, {"num": "12.4", "title": "Fomentar el riesgo y el aprendizaje", "page": 200, "summary": "Tolerar fracasos baratos como parte del proceso."}, {"num": "12.5", "title": "Establecer un sistema de recompensas", "page": 201}, {"num": "12.6", "title": "Fijar visión y dirección estratégica", "page": 202}, {"num": "12.7", "title": "Implicarse en la innovación", "page": 203, "summary": "Los fundadores deben diseñar y mejorar el proceso de innovación, no delegarlo por completo."}, {"num": "12.8", "title": "Pensar en cartera", "page": 205, "items": ["cartera_innovacion"]}, {"num": "12.9", "title": "Contratar personas con actitud emprendedora", "page": 208}, {"num": "12.10", "title": "Crear una organización ambidiestra", "page": 209, "items": ["ambidiestra"]}]}, {"num": 13, "title": "Tiempo de cosecha", "page": 213, "block": "futuro", "summary": "Por qué y cómo un emprendedor recoge el valor creado: mecanismos de salida, momento adecuado y métodos para estimar cuánto vale la empresa.", "sections": [{"num": "13.1", "title": "Por qué los emprendedores venden", "page": 213, "items": ["cosecha"]}, {"num": "13.2", "title": "Salida a bolsa como mecanismo de cosecha", "page": 214}, {"num": "13.3", "title": "Fusiones y adquisiciones", "page": 215, "summary": "Vender a una empresa mayor, a cambio de efectivo, acciones o una combinación."}, {"num": "13.4", "title": "Plan de propiedad para empleados (ESOP)", "page": 216, "items": ["esop"]}, {"num": "13.5", "title": "Venta a la dirección", "page": 217, "items": ["mbo"]}, {"num": "13.6", "title": "Venta a un nuevo propietario", "page": 218, "summary": "Incluye la diferencia entre ir retirando beneficios y vender la empresa entera."}, {"num": "13.7", "title": "El momento importa", "page": 220}, {"num": "13.8", "title": "¿Cuánto vale?", "page": 220, "summary": "Cómo se fija el valor en una OPV y por qué hacen falta métodos más rigurosos."}, {"num": "13.9", "title": "Métodos de valoración más rigurosos", "page": 221, "items": ["dcf"]}]}], "items": {"rol_emprendedor": {"title": "Emprendedor", "summary": "Persona que detecta una oportunidad y moviliza recursos para crear una organización que la aproveche."}, "rasgos_emprendedores": {"title": "Rasgos emprendedores comunes", "summary": "Tabla de cinco grupos de rasgos (ideas, personas, estilo de trabajo, finanzas, antecedentes) para autoevaluarse."}, "pasion_matizada": {"title": "La pasión no basta", "summary": "Según la investigación citada, la pasión no predice el éxito a largo plazo y tiende a apagarse; importan más la preparación y la capacidad de conectar."}, "tolerancia_incertidumbre": {"title": "Tolerancia a la incertidumbre", "summary": "Capacidad de empezar con poco, experimentar, aprender de fracasos y perseverar."}, "problema_cliente": {"title": "Partir de un problema", "summary": "Toda oportunidad empieza por un problema real de un grupo concreto de clientes."}, "hipotesis_experimento": {"title": "Hipótesis y experimentos", "summary": "Formular supuestos explícitos sobre cliente y solución, y diseñar pruebas baratas para confirmarlos o descartarlos."}, "lean_startup": {"title": "Lean startup", "summary": "Construir, medir y aprender en ciclos cortos con productos mínimos para validar antes de invertir mucho."}, "business_model_canvas": {"title": "Lienzo del modelo de negocio", "summary": "Plantilla de nueve bloques para describir cómo una empresa crea, entrega y captura valor."}, "riesgo_rentabilidad": {"title": "Relación riesgo–rentabilidad", "summary": "A mayor riesgo, mayor retorno exigido; la oportunidad debe compensar el riesgo que asumen fundadores e inversores."}, "ventaja_sostenible": {"title": "Ventaja competitiva sostenible", "summary": "Precio, posicionamiento, servicio, distribución o producto que los rivales no puedan copiar fácilmente."}, "modelo_vs_estrategia": {"title": "Modelo de negocio frente a estrategia", "summary": "El modelo dice a quién sirves y cómo ganas dinero; la estrategia, cómo vas a hacerlo mejor que la competencia."}, "analogias_modelo": {"title": "Analogías de modelo de negocio", "summary": "Describir el propio modelo comparándolo con uno conocido (por ejemplo, 'el Airbnb de…') para aclarar cómo genera ingresos."}, "plan_descubrimiento": {"title": "Planificación orientada al descubrimiento", "summary": "Plan que trata las cifras como supuestos a verificar y fija hitos para aprender antes de gastar más."}, "pasos_estrategia": {"title": "Pasos para formular la estrategia", "summary": "Analizar el entorno externo (amenazas y oportunidades) y las capacidades internas, y elegir cómo diferenciarse."}, "efectos_red": {"title": "Efectos de red", "summary": "En las plataformas, cada nuevo usuario aumenta el valor para los demás; la estrategia busca alcanzar masa crítica."}, "resp_ilimitada": {"title": "Responsabilidad ilimitada", "summary": "En la empresa individual el dueño responde de las deudas con su patrimonio personal; a cambio, es la forma más sencilla."}, "doble_imposicion": {"title": "Doble imposición", "summary": "En la corporación C los beneficios tributan en la sociedad y de nuevo al repartirse como dividendos."}, "llc": {"title": "LLC", "summary": "Forma estadounidense que combina responsabilidad limitada con tributación por transparencia y flexibilidad de gestión."}, "eleccion_forma_juridica": {"title": "Elegir la forma jurídica", "summary": "Comparar responsabilidad, impuestos, coste y facilidad para captar inversión; conviene asesoría legal."}, "estructura_plan": {"title": "Estructura del plan de negocio", "summary": "Formato tipo: resumen, oportunidad, empresa y estrategia, objetivos, modelo, propiedad, equipo, marketing, operaciones y finanzas."}, "resumen_ejecutivo": {"title": "Resumen ejecutivo", "summary": "La parte que más se lee: debe contar en poco espacio la oportunidad, la propuesta y lo que se pide."}, "plan_financiero": {"title": "Plan financiero", "summary": "Previsiones de ingresos, gastos, flujo de caja y necesidades de capital con supuestos explícitos."}, "estilo_plan": {"title": "Estilo del plan y del pitch deck", "summary": "Pocas palabras, frases simples, encabezados y gráficos que cuenten parte de la historia, pensando en el lector."}, "ciclo_vida_empresa": {"title": "Ciclo de vida y tipo de empresa", "summary": "Negocios locales, empresas de alto crecimiento y otras tienen necesidades de financiación distintas en cada fase."}, "fondos_propios_cercanos": {"title": "Ahorros, amigos y familia", "summary": "La mayoría de startups arranca con dinero del fundador y de su entorno antes que con inversores profesionales."}, "credito_comercial": {"title": "Crédito de proveedores", "summary": "Pagar a proveedores a plazo financia el circulante sin acudir al banco."}, "crowdfunding": {"title": "Micromecenazgo", "summary": "Captar pequeñas aportaciones de muchas personas por internet, como recompensa, preventa o participación."}, "ratios_liquidez": {"title": "Ratios de liquidez", "formula": "Ratio corriente = activo corriente ÷ pasivo corriente; prueba ácida = activo rápido ÷ pasivo corriente", "summary": "Indicadores que miran los prestamistas para saber si la empresa puede pagar sus deudas a corto plazo."}, "ratios_endeudamiento": {"title": "Ratios de endeudamiento", "formula": "Deuda total ÷ activo total; pasivo total ÷ fondos propios", "summary": "Más deuda eleva el retorno potencial de los dueños y también el riesgo; los acreedores suelen poner límites."}, "acciones_preferentes": {"title": "Acciones preferentes", "summary": "Capital con dividendo fijo y comportamiento parecido a un bono, usado como financiación externa."}, "casar_plazos": {"title": "Casar activos y financiación", "summary": "Financiar activos a largo plazo con fuentes a largo plazo y necesidades temporales con financiación a corto."}, "business_angel": {"title": "Business angel", "summary": "Particular con patrimonio que invierte su propio dinero en fases tempranas y a menudo aporta experiencia."}, "capital_riesgo": {"title": "Capital riesgo", "summary": "Fondos profesionales que invierten dinero de terceros en empresas de alto potencial a cambio de participación y control."}, "flujo_capital_riesgo": {"title": "Flujo del capital riesgo", "summary": "De los partícipes del fondo a las empresas y de vuelta mediante salidas; tras invertir, el fondo supervisa, asesora y prepara la salida."}, "pitch_inversores": {"title": "Presentación a inversores", "summary": "Exposición breve y clara de problema, solución, mercado, modelo, equipo y cifras."}, "dilucion_control": {"title": "Dilución y pérdida de control", "summary": "Aceptar capital riesgo reduce la participación del fundador y le impone objetivos y plazos de salida."}, "pros_contras_ipo": {"title": "Pros y contras de salir a bolsa", "summary": "Capital, liquidez y prestigio frente a coste, transparencia obligada, presión trimestral y pérdida de control."}, "proceso_opv": {"title": "Proceso de una OPV", "summary": "Elegir bancos, preparar el folleto de registro ante el regulador, hacer la gira con inversores, fijar el precio y empezar a cotizar."}, "banco_inversion": {"title": "Banco de inversión colocador", "summary": "Asesora, prepara la documentación, fija el precio y coloca las acciones entre inversores."}, "blitzscaling": {"title": "Blitzscaling", "summary": "Término de Reid Hoffman para crecer a máxima velocidad priorizando escala sobre eficiencia; el libro advierte de sus costes."}, "nuevos_mercados": {"title": "Expansión a nuevos mercados", "summary": "Buscar nuevos usos del mismo producto, nuevos segmentos o nuevas zonas geográficas."}, "externalizar": {"title": "Externalización", "summary": "Contratar fuera funciones no esenciales para crecer sin ampliar tanto la plantilla."}, "cuatro_enfoques": {"title": "Cuatro enfoques de liderazgo", "summary": "Gestionar contenido, conductas, resultados o contexto según el tamaño: el líder se aleja del detalle a medida que crece la empresa."}, "consejo_asesor": {"title": "Consejo asesor y coach", "summary": "Inversores, un consejo asesor o un coach ejecutivo ayudan al fundador a cubrir sus carencias."}, "relevo_fundador": {"title": "Relevo del fundador", "summary": "Ceder la dirección a un gestor profesional cuando la empresa necesita capacidades distintas."}, "trampas_crecimiento": {"title": "Problemas que frenan la innovación", "summary": "El tamaño, la atención exclusiva a los clientes actuales y la complacencia reducen la capacidad de innovar."}, "cultura_innovacion": {"title": "Cultura que favorece la innovación", "summary": "Espacio, tolerancia al error, incentivos y visión que animan a proponer y probar ideas."}, "cartera_innovacion": {"title": "Cartera de innovación", "summary": "Repartir proyectos según novedad de mercado y de tecnología para equilibrar riesgo y potencial."}, "ambidiestra": {"title": "Organización ambidiestra", "summary": "Separar las unidades que explotan el negocio actual de las que exploran el futuro, coordinadas desde la dirección."}, "cosecha": {"title": "Cosecha (harvest)", "summary": "Momento en que el fundador convierte en dinero el valor creado, por diversificar, cansancio o límite del negocio."}, "esop": {"title": "ESOP", "summary": "Plan por el que los empleados van comprando acciones del fundador, que así sale poco a poco; exige una tasación independiente cada año."}, "mbo": {"title": "Compra por la dirección", "summary": "Los directivos adquieren la empresa, normalmente con financiación externa."}, "dcf": {"title": "Flujo de caja descontado", "summary": "Valorar la empresa por el valor actual de sus flujos de caja futuros, junto a los métodos basados en beneficios."}}, "resources": [{"id": "A", "title": "Apéndice A: Entender los estados financieros", "page": 225, "usedBy": ["5.13", "7.1", "7.3"]}, {"id": "B", "title": "Apéndice B: Análisis del punto muerto", "page": 241, "usedBy": ["2.4", "5.13"]}, {"id": "C", "title": "Apéndice C: Valoración, ¿cuánto vale tu empresa?", "page": 245, "usedBy": ["8.4", "13.8", "13.9"]}, {"id": "D", "title": "Apéndice D: Venta de valores restringidos y de control (Regla 144 de la SEC)", "page": 257, "usedBy": ["9.4", "13.2"]}, {"id": "G", "title": "Glosario", "page": 263, "usedBy": []}], "requires": {"chapters": {"1": [0], "2": [1], "3": [2], "4": [2], "5": [3, 4], "6": [5], "7": [6], "8": [6], "9": [8], "10": [7], "11": [10], "12": [11], "13": [9]}, "sections": {"2.3": ["2.2"], "2.8": ["2.4"], "3.4": ["2.2"], "3.6": ["3.4", "2.2"], "3.11": ["2.7"], "4.7": ["4.1", "4.4", "4.5", "4.6"], "5.8": ["3.1", "3.8"], "5.9": ["4.7"], "5.13": ["2.4"], "6.2": ["6.1"], "6.6": ["3.5"], "7.3": ["7.1"], "7.8": ["7.3", "7.4"], "8.4": ["5.4"], "8.6": ["8.5"], "8.8": ["5.14"], "9.4": ["9.1"], "9.5": ["9.4"], "10.1": ["7.4"], "11.6": ["11.1"], "11.8": ["11.6"], "12.8": ["12.1"], "12.10": ["12.8"], "13.2": ["9.4"], "13.8": ["13.1"], "13.9": ["13.8"]}, "items": {"hipotesis_experimento": ["problema_cliente"], "lean_startup": ["hipotesis_experimento"], "business_model_canvas": ["problema_cliente"], "modelo_vs_estrategia": ["business_model_canvas", "ventaja_sostenible"], "analogias_modelo": ["modelo_vs_estrategia"], "plan_descubrimiento": ["lean_startup"], "pasos_estrategia": ["modelo_vs_estrategia"], "efectos_red": ["pasos_estrategia"], "eleccion_forma_juridica": ["resp_ilimitada", "doble_imposicion", "llc"], "estructura_plan": ["modelo_vs_estrategia"], "resumen_ejecutivo": ["estructura_plan"], "plan_financiero": ["riesgo_rentabilidad"], "fondos_propios_cercanos": ["ciclo_vida_empresa"], "ratios_endeudamiento": ["ratios_liquidez"], "casar_plazos": ["ratios_endeudamiento"], "capital_riesgo": ["business_angel", "riesgo_rentabilidad"], "flujo_capital_riesgo": ["capital_riesgo"], "pitch_inversores": ["resumen_ejecutivo", "estilo_plan"], "dilucion_control": ["capital_riesgo"], "proceso_opv": ["pros_contras_ipo"], "banco_inversion": ["proceso_opv"], "blitzscaling": ["dilucion_control"], "relevo_fundador": ["cuatro_enfoques"], "cultura_innovacion": ["trampas_crecimiento"], "cartera_innovacion": ["cultura_innovacion"], "ambidiestra": ["cartera_innovacion"], "cosecha": ["flujo_capital_riesgo"], "dcf": ["cosecha", "plan_financiero"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

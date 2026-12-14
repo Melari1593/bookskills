@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Event Manager's Bible como grafo", "subtitle": "Des Conway, 2.ª ed. (How To Books, 2006): 35 capítulos, secciones, herramientas y conceptos de gestión de eventos", "language": "es", "itemLabel": "Herramienta", "itemLabelPlural": "Herramientas", "resourceLabel": "Anexo", "resourceLabelPlural": "Anexos", "searchHint": "Buscar: evaluación de riesgos, aparcamiento, evacuación…"}, "blocks": {"base": {"name": "Fundamentos y planificación"}, "seg": {"name": "Salud, seguridad y riesgo"}, "conc": {"name": "Concepto, público y oferta"}, "log": {"name": "Recinto y logística"}, "pers": {"name": "Personal y comunicaciones"}, "gest": {"name": "Aprobación, dinero y documentación"}, "fin": {"name": "Montaje, operación y cierre"}}, "chapters": [{"num": 1, "title": "Introducción", "block": "base", "summary": "Presenta el libro como método común para cualquier evento con público: qué ofrece (guía, estructura, listas y organismos), cuánto tiempo exige y cómo leerlo dos veces, primero entero y luego trabajando capítulo a capítulo.", "sections": [{"num": "1.1", "title": "¿Qué es un evento? Qué ofrece este libro", "page": 1, "summary": "Todos los eventos comparten responsable, objetivo, público y atracciones, sea cual sea su tamaño."}, {"num": "1.2", "title": "Qué necesitas y cuánto tarda", "page": 2, "items": ["plazos"]}, {"num": "1.3", "title": "Cómo usar el libro: primera y segunda lectura", "page": 4, "items": ["progreso"]}, {"num": "1.4", "title": "Visión general del proceso", "page": 8}, {"num": "1.5", "title": "Gestión de proyectos: un enfoque sencillo", "page": 10, "items": ["pm_simple"]}], "page": 1}, {"num": 2, "title": "El responsable del evento", "block": "base", "summary": "Defiende que una sola persona tenga la responsabilidad y la autoridad finales, y analiza qué puede delegar y qué riesgos conlleva hacerlo.", "sections": [{"num": "2.1", "title": "¿Qué es un responsable del evento?", "page": 11, "items": ["resp_unico"]}, {"num": "2.2", "title": "Delegación: beneficios y riesgos", "page": 11, "items": ["delegacion"]}], "page": 11}, {"num": 3, "title": "El objetivo del evento", "block": "base", "summary": "Cómo formular un objetivo claro y único que sirva de criterio para todas las decisiones posteriores, junto con la seguridad de todos.", "sections": [{"num": "3.1", "title": "Cómo definir un objetivo", "page": 13, "items": ["objetivo"]}, {"num": "3.2", "title": "Objetivos posibles", "page": 14}, {"num": "3.3", "title": "El objetivo como filtro de decisiones", "page": 15, "items": ["filtro_obj"]}], "page": 13}, {"num": 4, "title": "Planificar el evento", "block": "base", "summary": "La planificación como investigación detallada: registrar contactos con organismos y proveedores, dejar que el plan evolucione y congelarlo cuando llegue el momento.", "sections": [{"num": "4.1", "title": "Contactos con otras personas", "page": 16}, {"num": "4.2", "title": "Datos de contacto e historial de contactos", "page": 17, "items": ["registro_contactos"]}, {"num": "4.3", "title": "Evolución del plan", "page": 18}, {"num": "4.4", "title": "Plan congelado y retoques", "page": 18, "items": ["plan_congelado"]}], "page": 16}, {"num": 5, "title": "Salud y seguridad", "block": "seg", "summary": "Obligación moral y legal (marco británico de 1974) de organizar un evento seguro. Desarrolla el método de evaluación de riesgos por puntuación y las medidas de control, el comportamiento de multitudes y el registro de accidentes.", "sections": [{"num": "5.1", "title": "Ley de Salud y Seguridad de 1974 y legislación nueva", "page": 20}, {"num": "5.2", "title": "Seguridad y responsabilidades de gestión", "page": 21}, {"num": "5.3", "title": "Evaluación de riesgos: peligro y riesgo", "page": 23, "items": ["peligro_riesgo"]}, {"num": "5.4", "title": "Probabilidad, impacto y cuándo evaluar", "page": 25}, {"num": "5.5", "title": "Cómo evaluar: lluvia de ideas y tabla de puntuación", "page": 27, "items": ["matriz_riesgo", "tabla_peligros"]}, {"num": "5.6", "title": "Tabla de aceptabilidad y medidas de control", "page": 30, "items": ["aceptabilidad", "medidas_control"]}, {"num": "5.7", "title": "Plano del recinto y comportamiento de la multitud", "page": 33, "summary": "Información que invita a cumplir, multitud frente a turba y puntos peligrosos."}, {"num": "5.8", "title": "Registro de accidentes y consulta con expertos", "page": 36}, {"num": "5.9", "title": "Política de salud y seguridad del evento", "page": 38, "items": ["politica_hs"]}], "page": 20}, {"num": 6, "title": "Tipo de evento", "block": "conc", "summary": "Cómo elegir un tipo de evento que puedas organizar con éxito, revisando las categorías posibles frente a las limitaciones propias.", "sections": [{"num": "6.1", "title": "Cómo decidir y registrar la investigación", "page": 41}, {"num": "6.2", "title": "Tipos de evento posibles", "page": 43, "items": ["tipos_evento"]}, {"num": "6.3", "title": "Cómo elegir: limitaciones y restricciones", "page": 44, "items": ["limitaciones"]}], "page": 40}, {"num": 7, "title": "Cuándo celebrar el evento", "block": "conc", "summary": "Factores que fijan la fecha y la hora: temporada, clima, coincidencias con otros eventos, tipo de evento y público.", "sections": [{"num": "7.1", "title": "Factores cruciales: fecha, temporada y clima", "page": 48, "items": ["factores_fecha"]}, {"num": "7.2", "title": "Coincidencias con otros eventos", "page": 49, "items": ["choques"]}, {"num": "7.3", "title": "Hora, tipo de evento y público", "page": 49}], "page": 48}, {"num": 8, "title": "Definir el público objetivo", "block": "conc", "summary": "Por qué definir quién asistirá condiciona casi todas las demás decisiones, y qué ocurre al ampliar el público.", "sections": [{"num": "8.1", "title": "¿Quién asistirá?", "page": 52, "items": ["publico"]}, {"num": "8.2", "title": "Club, escuela, empresa e intereses especiales", "page": 53}, {"num": "8.3", "title": "Efectos de diversificar", "page": 54, "items": ["diversificar"]}], "page": 52}, {"num": 9, "title": "Tamaño del público", "block": "conc", "summary": "Cómo proyectar la asistencia con varias fuentes, qué pasa si te equivocas por arriba o por abajo y qué circunstancias externas la alteran.", "sections": [{"num": "9.1", "title": "Estimar el número de asistentes", "page": 56, "items": ["estimacion"]}, {"num": "9.2", "title": "Subestimar y sobrestimar", "page": 57, "items": ["error_estim"]}, {"num": "9.3", "title": "Fuentes: años anteriores, eventos similares, inscripciones y aforo", "page": 57}, {"num": "9.4", "title": "Efecto de las circunstancias: economía, clima, transporte, terrorismo, modas", "page": 60, "items": ["factores_ext"]}, {"num": "9.5", "title": "Empezar pequeño: ¿cuántos puedes atender?", "page": 62, "items": ["empezar_pequeno"]}], "page": 56}, {"num": 10, "title": "Publicidad", "block": "conc", "summary": "Cómo anunciar el evento al menor coste con el mayor efecto, desde la prensa y la cobertura gratuita hasta carteles, y cómo vender espacio publicitario.", "sections": [{"num": "10.1", "title": "¿Debo anunciarme?", "page": 65}, {"num": "10.2", "title": "Formas de publicidad", "page": 66, "items": ["medios", "cobertura_gratis"]}, {"num": "10.3", "title": "Vender espacio publicitario y retirar carteles", "page": 70, "items": ["vender_publi"]}], "page": 65}, {"num": 11, "title": "Atracciones del evento", "block": "conc", "summary": "Selección de las atracciones a partir de lo investigado: si el público manda o las atracciones atraen al público, variedad, fuentes, responsabilidad y patrocinio.", "sections": [{"num": "11.1", "title": "Seleccionar atracciones", "page": 72}, {"num": "11.2", "title": "Público que guía frente a atracciones que guían", "page": 73, "items": ["guia_publico"]}, {"num": "11.3", "title": "Patrones de asistencia y variedad", "page": 73}, {"num": "11.4", "title": "Fuentes: tu grupo, otros grupos y proveedores comerciales", "page": 74, "items": ["fuentes_atr"]}, {"num": "11.5", "title": "Definir atracciones, responsabilidad y patrocinio", "page": 75, "items": ["patrocinio"]}, {"num": "11.6", "title": "Revisar el tamaño del recinto", "page": 77}], "page": 72}, {"num": 12, "title": "Requisitos del evento", "block": "log", "summary": "Hacer la lista completa de lo que hace falta, desde bolsas de caja hasta postes y señales, ordenarla y refinarla antes de comprometer nada.", "sections": [{"num": "12.1", "title": "Lluvia de ideas de requisitos y sentido común", "page": 79, "items": ["brainstorm_req"]}, {"num": "12.2", "title": "Cotejar y ordenar", "page": 81, "items": ["categorias_req"]}, {"num": "12.3", "title": "Revisar, rehacer y añadir", "page": 82}, {"num": "12.4", "title": "Confirmar el tipo de evento: ¡no reserves todavía!", "page": 84, "items": ["no_reservar"]}], "page": 79}, {"num": 13, "title": "Alojamiento y servicios", "block": "log", "summary": "Instalaciones y servicios comunes a todo evento: oficinas, megafonía, electricidad, agua, teléfono, puestos, aseos y residuos.", "sections": [{"num": "13.1", "title": "Oficina del responsable y oficina de caja", "page": 86}, {"num": "13.2", "title": "Megafonía y mensajes de emergencia", "page": 87, "items": ["megafonia"]}, {"num": "13.3", "title": "Electricidad, agua y teléfonos", "page": 89}, {"num": "13.4", "title": "Puestos: seguridad y tamaño", "page": 90}, {"num": "13.5", "title": "Aseos: alquiler, número, ubicación y colas", "page": 91, "items": ["aseos"]}, {"num": "13.6", "title": "Eliminación de residuos", "page": 93}], "page": 86}, {"num": 14, "title": "El recinto", "block": "log", "summary": "Criterios de un recinto ideal y cómo juzgar uno conocido: seguridad, superficie para aparcamiento, accesos, perímetro, carpas y distribución interior.", "sections": [{"num": "14.1", "title": "Seguridad y tamaño del recinto", "page": 95}, {"num": "14.2", "title": "Espacio de aparcamiento: el sistema del supermercado", "page": 97, "items": ["supermercado"]}, {"num": "14.3", "title": "Patrones de tráfico y elección de campos", "page": 101}, {"num": "14.4", "title": "Ubicación: acceso por carretera, tren y autobús", "page": 102}, {"num": "14.5", "title": "Perímetro seguro y negociaciones", "page": 103}, {"num": "14.6", "title": "El sitio ideal; carpas y normas contra incendios", "page": 105, "items": ["sitio_ideal"]}, {"num": "14.7", "title": "Distribución: puestos, accesos de emergencia, oficinas y zona sin vehículos", "page": 109, "items": ["plano_recinto"]}], "page": 95}, {"num": 15, "title": "Gestión del tráfico", "block": "log", "summary": "Organizar la llegada y salida seguras y puntuales de muchos vehículos a un mismo sitio, con planes de contingencia y una ruta de emergencia siempre libre.", "sections": [{"num": "15.1", "title": "Responsable de tráfico y número de asistentes", "page": 116}, {"num": "15.2", "title": "Planes de contingencia y ruta de emergencia", "page": 117, "items": ["ruta_emerg"]}, {"num": "15.3", "title": "Rutas de llegada y señales hacia los aparcamientos", "page": 118}, {"num": "15.4", "title": "Rutas de salida y llegadas tardías", "page": 120}, {"num": "15.5", "title": "Pases de vehículos y plan de tráfico", "page": 122, "items": ["pases", "plan_trafico"]}], "page": 116}, {"num": 16, "title": "Señalización", "block": "log", "summary": "Restricciones legales a la señalización y su papel en todo el evento: calendario de señales, seguridad al colocarlas y tipos de señales necesarias.", "sections": [{"num": "16.1", "title": "La ley y la conversación con la autoridad local", "page": 125}, {"num": "16.2", "title": "Calendario de señales y ubicaciones", "page": 128, "items": ["calendario_senales"]}, {"num": "16.3", "title": "Seguridad al señalizar: vehículo, personal y seguro", "page": 129, "items": ["seg_senalizar"]}, {"num": "16.4", "title": "Señales del recinto y señales direccionales", "page": 132}, {"num": "16.5", "title": "Señales requeridas: promoción, dirección, recordatorio y aviso previo", "page": 135, "items": ["tipos_senales"]}], "page": 125}, {"num": 17, "title": "Permisos", "block": "gest", "summary": "Investigar y obtener a tiempo todas las autorizaciones de organismos y autoridades: licencias, electricidad, cortes de vía, alimentos y alcohol, bomberos, policía, propietario y vecinos.", "sections": [{"num": "17.1", "title": "Autoridad local, licencias y restricciones", "page": 141, "items": ["mapa_permisos"]}, {"num": "17.2", "title": "Instalaciones eléctricas y cortes de carretera", "page": 143}, {"num": "17.3", "title": "Comida y bebida, incluido el alcohol", "page": 144, "items": ["permiso_alimentos"]}, {"num": "17.4", "title": "Bomberos, deportes y otras autorizaciones; límites jurisdiccionales", "page": 145}, {"num": "17.5", "title": "Aprobación policial y propietario del terreno", "page": 147}, {"num": "17.6", "title": "Accesos de vehículos, salidas del aparcamiento y vecinos", "page": 148, "items": ["vecinos"]}], "page": 141}, {"num": 18, "title": "Aparcamiento", "block": "log", "summary": "El efecto potencialmente desastroso de un aparcamiento mal planificado: señalización temporal, personal, cobros, desbordamiento e incidencias con coches.", "sections": [{"num": "18.1", "title": "El aparcamiento: señales temporales y conos", "page": 152}, {"num": "18.2", "title": "Peligros ocultos y supervisor itinerante", "page": 154, "items": ["supervisor"]}, {"num": "18.3", "title": "Personal del aparcamiento: seguridad, ropa y descansos", "page": 155}, {"num": "18.4", "title": "Comunicaciones y aparcamientos de desbordamiento", "page": 159, "items": ["desbordamiento"]}, {"num": "18.5", "title": "Tarifas y cobro", "page": 160}, {"num": "18.6", "title": "Averías, barro, coches perdidos y abandonados", "page": 161, "items": ["incid_coches"]}, {"num": "18.7", "title": "Patrullas de seguridad y consejos", "page": 163}], "page": 152}, {"num": 19, "title": "Radiocomunicaciones", "block": "pers", "summary": "Ventajas de la radio en eventos grandes y reglas para usarla bien: disciplina, alfabeto fonético, entrega de equipos, formación y mensajes de emergencia.", "sections": [{"num": "19.1", "title": "Disciplina de radio y alfabeto fonético", "page": 167, "items": ["disciplina_radio"]}, {"num": "19.2", "title": "Entrega de equipos y formación", "page": 169}, {"num": "19.3", "title": "Mensajes de emergencia y consejos", "page": 170, "items": ["msg_emerg"]}], "page": 167}, {"num": 20, "title": "Personal", "block": "pers", "summary": "Qué puestos hay que cubrir y cómo organizar, formar y dirigir a personal pagado y voluntario, incluida la relación con la policía.", "sections": [{"num": "20.1", "title": "Las personas adecuadas: qué personal se requiere", "page": 172}, {"num": "20.2", "title": "Número, roles y tareas habituales", "page": 173}, {"num": "20.3", "title": "Perfil, descripción de puesto, formación y equipo", "page": 177, "items": ["desc_puesto"]}, {"num": "20.4", "title": "Legislación laboral y voluntarios", "page": 180, "items": ["voluntarios"]}, {"num": "20.5", "title": "Reclutamiento, fiabilidad y jefes de equipo", "page": 181}, {"num": "20.6", "title": "Briefing y comunicación", "page": 184, "items": ["briefing"]}, {"num": "20.7", "title": "Fuentes de personal y delegación", "page": 186}, {"num": "20.8", "title": "Presencia policial y oficial de enlace", "page": 188, "items": ["enlace_policial"]}, {"num": "20.9", "title": "Seguimiento del personal y turnos", "page": 190, "items": ["turnos"]}], "page": 172}, {"num": 21, "title": "Primeros auxilios", "block": "seg", "summary": "Cómo varía la cobertura médica según tipo, tamaño y lugar del evento; organizaciones, equipos, atención a víctimas y registro de lesiones.", "sections": [{"num": "21.1", "title": "Requisitos y personal de primeros auxilios", "page": 193, "items": ["escala_medica"]}, {"num": "21.2", "title": "Organizaciones, radios y equipo", "page": 194}, {"num": "21.3", "title": "Víctimas y registro: el formulario de accidentes", "page": 195, "items": ["form_accidente"]}, {"num": "21.4", "title": "Confidencialidad y helipuerto de emergencia", "page": 199}], "page": 193}, {"num": 22, "title": "Seguridad y delincuencia", "block": "seg", "summary": "Panorama de la seguridad del evento: papel de la policía, cobertura pagada y voluntaria, seguridad privada y problemas típicos.", "sections": [{"num": "22.1", "title": "La policía: tráfico, seguridad y cobertura pagada", "page": 201}, {"num": "22.2", "title": "Policía especial y seguridad privada", "page": 203, "items": ["seg_privada"]}, {"num": "22.3", "title": "Problemas: robos, incendios, daños, disputas, billetes falsos, animales y personas en coches", "page": 203, "items": ["delitos"]}], "page": 201}, {"num": 23, "title": "Seguros", "block": "seg", "summary": "Tipos de seguro disponibles y exigibles: responsabilidad civil frente al público y empleados, contratistas y lluvia, con sus condiciones.", "sections": [{"num": "23.1", "title": "Responsabilidad civil pública y de empleados", "page": 208, "items": ["rc"]}, {"num": "23.2", "title": "Seguro de contratistas, atracciones y lluvia", "page": 209, "items": ["seguro_lluvia"]}, {"num": "23.3", "title": "Restricciones y requisitos", "page": 210}], "page": 208}, {"num": 24, "title": "Procedimientos normales y de emergencia", "block": "seg", "summary": "Escribir procedimientos para que el personal sepa qué hacer en cualquier circunstancia: revisión de escritorio, supuestos, registro por radio, evacuación, niños y objetos perdidos.", "sections": [{"num": "24.1", "title": "Definir procedimientos: revisión de escritorio y supuestos", "page": 211, "items": ["desktop", "que_si"]}, {"num": "24.2", "title": "Qué deben cubrir y cómo registrarlos", "page": 213, "items": ["procedimiento"]}, {"num": "24.3", "title": "Uso de la radio y registro de incidentes", "page": 216}, {"num": "24.4", "title": "Emergencias: incendio, fallos eléctricos, rutas y personal de reserva", "page": 218}, {"num": "24.5", "title": "Evacuación: puntos, puestos y punto de control alternativo", "page": 220, "items": ["evacuacion"]}, {"num": "24.6", "title": "Niños perdidos, objetos perdidos y animales", "page": 222, "items": ["ninos_perdidos"]}], "page": 211}, {"num": 25, "title": "Presentación formal", "block": "gest", "summary": "Antes de seguir, decidir si el evento es viable y presentar los planes a las autoridades para obtener licencia o aprobación por escrito.", "sections": [{"num": "25.1", "title": "¿Quieres continuar?", "page": 227, "items": ["go_nogo"]}, {"num": "25.2", "title": "Confianza en tus planes", "page": 228}, {"num": "25.3", "title": "Presentación formal y comités conjuntos", "page": 229, "items": ["presentacion"]}, {"num": "25.4", "title": "Rechazo o aceptación de la propuesta", "page": 231}], "page": 227}, {"num": 26, "title": "El manual del responsable", "block": "gest", "summary": "Los documentos que deben estar disponibles durante el evento para el responsable, el personal y las autoridades, y cuántas copias hacer.", "sections": [{"num": "26.1", "title": "Contenido y formato", "page": 234, "items": ["manual"]}, {"num": "26.2", "title": "Copias del manual completo", "page": 235, "items": ["copias_manual"]}, {"num": "26.3", "title": "Material: organigrama, mapas, horario, formularios y procedimientos", "page": 236}], "page": 234}, {"num": 27, "title": "Dinero", "block": "gest", "summary": "Problemas de manejar efectivo: precio de entrada, cobradores, fondo de caja, oficina de caja, seguridad, billetes falsos y otros ingresos.", "sections": [{"num": "27.1", "title": "Taquilla: qué cobrar, cobradores y descuentos", "page": 239, "items": ["precio"]}, {"num": "27.2", "title": "Fondo de caja: cantidad y desglose", "page": 242, "items": ["fondo_caja"]}, {"num": "27.3", "title": "Manejo de efectivo, tarjetas y oficina de caja", "page": 243}, {"num": "27.4", "title": "Seguridad del efectivo y billetes falsos", "page": 246, "items": ["seg_efectivo"]}, {"num": "27.5", "title": "Donaciones, aparcamiento y otros ingresos", "page": 247}], "page": 239}, {"num": 28, "title": "Contabilidad", "block": "gest", "summary": "Llevar el control de ingresos y gastos y tener en cuenta la posible obligación fiscal.", "sections": [{"num": "28.1", "title": "Control de ingresos y gastos", "page": 250, "items": ["control_cuentas"]}, {"num": "28.2", "title": "Obligación fiscal", "page": 251, "items": ["impuestos"]}], "page": 250}, {"num": 29, "title": "Videodiario y evidencias", "block": "gest", "summary": "Usos de grabar en vídeo la preparación y el evento: prueba ante accidentes y material para formar, anunciar, reclutar y vender.", "sections": [{"num": "29.1", "title": "Evidencia de accidentes e incidentes", "page": 253, "items": ["video_evid"]}, {"num": "29.2", "title": "Videodiario: formación, publicidad, reclutamiento y ventas", "page": 253, "items": ["video_diario"]}], "page": 253}, {"num": 30, "title": "Montaje", "block": "fin", "summary": "Un método estructurado para montar el recinto y las atracciones con una cuenta atrás desde la inspección inicial hasta la apertura.", "sections": [{"num": "30.1", "title": "Pasos de cuenta atrás: inspección y marcaje", "page": 256, "items": ["cuenta_atras"]}, {"num": "30.2", "title": "Una semana y un día antes de la apertura", "page": 257}, {"num": "30.3", "title": "Día de apertura: abrir puertas", "page": 260, "items": ["apertura"]}], "page": 256}, {"num": 31, "title": "Mantenimiento del recinto", "block": "fin", "summary": "Revisión y mantenimiento continuos durante el evento: aseos, carpas, papeleras, contenedores, superficies, vallas e incidentes.", "sections": [{"num": "31.1", "title": "Tareas: aseos, carpas, papeleras y contenedores", "page": 262, "items": ["rondas"]}, {"num": "31.2", "title": "Superficies, vallas e incidentes", "page": 263, "items": ["revision_continua"]}], "page": 262}, {"num": 32, "title": "Desmontaje y limpieza", "block": "fin", "summary": "Cómo organizar la retirada ordenada y la limpieza del recinto, la devolución de equipos y la comprobación final.", "sections": [{"num": "32.1", "title": "Desmontaje y calendario", "page": 266, "items": ["orden_desmontaje"]}, {"num": "32.2", "title": "Puestos, animales, atracciones, carpas y casetas", "page": 267}, {"num": "32.3", "title": "Limpieza: basura, vidrio, estiércol y alimentos", "page": 269}, {"num": "32.4", "title": "Devolución de equipos, reparaciones, recuento y recorrido final", "page": 271, "items": ["recuento"]}], "page": 266}, {"num": 33, "title": "Debriefing final", "block": "fin", "summary": "Formato, método y objetivos de una reunión final para aprender del evento, agradecer y actuar sobre lo aprendido.", "sections": [{"num": "33.1", "title": "¿Hace falta? A quién y cuándo", "page": 275, "items": ["debrief"]}, {"num": "33.2", "title": "Agradecer y actuar", "page": 276}, {"num": "33.3", "title": "Anotar a los mejores y a los que fallaron", "page": 277, "items": ["registro_personas"]}], "page": 275}, {"num": 34, "title": "Informe final", "block": "fin", "summary": "Un informe estandarizado que conserva la información útil para el próximo evento y resume la valoración del responsable.", "sections": [{"num": "34.1", "title": "Resumen de información útil y contenido", "page": 279, "items": ["informe_final"]}, {"num": "34.2", "title": "Resumen del responsable", "page": 281, "items": ["resumen_resp"]}], "page": 279}, {"num": 35, "title": "Conclusión", "block": "fin", "summary": "Cierre del método y siguientes pasos para quien quiera repetir o crecer.", "sections": [{"num": "35.1", "title": "¿Y ahora qué?", "page": 283, "items": ["reutilizar"]}, {"num": "35.2", "title": "Buena suerte, y que no cunda el pánico", "page": 284}], "page": 283}], "items": {"plazos": {"title": "Plazos de organización", "summary": "El autor calcula al menos cuatro meses para un evento pequeño y de 12 a 18 meses para el primero de más de mil personas."}, "progreso": {"title": "Progreso y producto completado", "summary": "Cada capítulo cierra con lo que deberías saber y el producto tangible que deberías tener hecho."}, "pm_simple": {"title": "Gestión de proyectos simplificada", "summary": "Dividir el evento en productos, tareas y etapas, con revisión al final de cada etapa (desarrollado en el anexo A)."}, "resp_unico": {"title": "Responsable único", "summary": "Una sola persona con responsabilidad y autoridad finales sobre la entrega del evento."}, "delegacion": {"title": "Delegación con control", "summary": "Delegar tareas libera al responsable, pero la responsabilidad final no se delega y hay que supervisar."}, "objetivo": {"title": "Objetivo del evento", "summary": "Declaración clara de lo que se quiere lograr, por ejemplo recaudar fondos o captar miembros."}, "filtro_obj": {"title": "Regla del objetivo", "summary": "Todo lo que se haga debe apoyar el objetivo o la salud y seguridad; lo demás se descarta."}, "registro_contactos": {"title": "Registro de contactos", "summary": "Tabla de personas y organismos con datos y el historial de cada conversación."}, "plan_congelado": {"title": "Plan congelado", "summary": "Llega un punto en que el plan se fija y solo admite ajustes menores controlados."}, "peligro_riesgo": {"title": "Peligro frente a riesgo", "summary": "Peligro es lo que puede causar daño; riesgo combina la probabilidad de que ocurra y la gravedad del daño."}, "matriz_riesgo": {"title": "Matriz de puntuación de riesgo", "summary": "Puntuar probabilidad e impacto en escalas crecientes y multiplicarlas.", "formula": "riesgo = probabilidad × impacto"}, "tabla_peligros": {"title": "Tabla de peligros", "summary": "Registro único de cada peligro con un código por área, sus puntuaciones y el valor de riesgo."}, "aceptabilidad": {"title": "Tabla de aceptabilidad", "summary": "Traduce el valor de riesgo en una acción: de no hacer nada a eliminar el peligro."}, "medidas_control": {"title": "Medidas de control", "summary": "Acciones que eliminan el peligro o reducen su probabilidad o impacto, como reparar, aislar o vallar."}, "politica_hs": {"title": "Política de salud y seguridad del evento", "summary": "Documento que recoge el compromiso y la organización de la seguridad del evento."}, "tipos_evento": {"title": "Tipos de evento", "summary": "Competición deportiva, especializado o comercial, formativo, benéfico, de encuentro, de relaciones públicas o de lucro."}, "limitaciones": {"title": "Limitaciones para elegir el tipo", "summary": "Objetivo, experiencia, circunstancias, dinero y tiempo, temporada, normas del club y público acotan la elección."}, "factores_fecha": {"title": "Factores de fecha y hora", "summary": "Temporada, clima, tipo de evento y hábitos del público determinan cuándo celebrarlo."}, "choques": {"title": "Coincidencia con otros eventos", "summary": "Comprobar el calendario local y nacional para no competir por el mismo público ni por los mismos recursos."}, "publico": {"title": "Público objetivo", "summary": "Quién se espera que asista; condiciona publicidad, atracciones, recinto y servicios."}, "diversificar": {"title": "Efectos de diversificar el público", "summary": "Ampliar el público trae más asistentes pero también más exigencias y conflictos de intereses."}, "estimacion": {"title": "Estimación de asistencia", "summary": "Proyección del número de asistentes combinando varias fuentes."}, "error_estim": {"title": "Riesgos del error de estimación", "summary": "Quedarse corto satura servicios y seguridad; pasarse genera gastos inútiles y pérdidas."}, "factores_ext": {"title": "Circunstancias externas", "summary": "Economía, clima, transporte, terrorismo, emergencias o modas pueden cambiar la asistencia de golpe."}, "empezar_pequeno": {"title": "Empezar pequeño", "summary": "Limitar el primer evento a lo que realmente puedes atender y crecer después."}, "medios": {"title": "Medios publicitarios", "summary": "Prensa, radio, socios, octavillas, transporte público, internet y carteles, elegidos por coste y alcance."}, "cobertura_gratis": {"title": "Cobertura gratuita", "summary": "Conseguir que los medios hablen del evento sin pagar anuncios."}, "vender_publi": {"title": "Venta de espacio publicitario", "summary": "Ingreso adicional vendiendo anuncios en programas o en el recinto; los carteles propios deben retirarse después."}, "guia_publico": {"title": "Público guía o atracción guía", "summary": "O eliges atracciones para un público definido o las atracciones definen qué público vendrá."}, "fuentes_atr": {"title": "Fuentes de atracciones", "summary": "Tu propio grupo, otros grupos y proveedores comerciales, cada uno con costes y riesgos distintos."}, "patrocinio": {"title": "Patrocinio", "summary": "Apoyo de empresas a cambio de visibilidad; conviene definir bien qué se ofrece."}, "brainstorm_req": {"title": "Lluvia de ideas de requisitos", "summary": "Listar sin filtro todo lo que el evento necesita y depurar luego con sentido común."}, "categorias_req": {"title": "Clasificación de requisitos", "summary": "Agrupar la lista por áreas para asignar responsables y detectar huecos."}, "no_reservar": {"title": "No reservar todavía", "summary": "No comprometer gastos hasta confirmar viabilidad, permisos y tipo de evento."}, "megafonia": {"title": "Megafonía y mensajes de emergencia", "summary": "Sistema de avisos al público con mensajes de emergencia preparados de antemano."}, "aseos": {"title": "Planificación de aseos", "summary": "Alquiler, cantidad según asistencia, ubicación, entrega, recogida y colas."}, "supermercado": {"title": "Sistema del supermercado", "summary": "Medir un aparcamiento marcado conocido y escalar a la superficie del campo, descontando un 25 % por estar sin marcar.", "formula": "plazas ≈ (área del campo ÷ área de referencia) × plazas de referencia × 0,75"}, "sitio_ideal": {"title": "Criterios del sitio ideal", "summary": "Lista de condiciones deseadas para comparar recintos reales, que casi nunca las cumplen todas."}, "plano_recinto": {"title": "Plano de distribución del recinto", "summary": "Ubicación de puestos, atracciones, oficinas, helipuerto, policía, accesos de emergencia y zona sin vehículos."}, "ruta_emerg": {"title": "Ruta de emergencia", "summary": "Acceso reservado y siempre despejado para servicios de emergencia."}, "pases": {"title": "Pases y permisos de vehículos", "summary": "Identificar qué vehículos pueden entrar a qué zonas."}, "plan_trafico": {"title": "Plan de tráfico", "summary": "Documento con rutas de llegada y salida, señales, aparcamientos y contingencias."}, "calendario_senales": {"title": "Calendario de señales", "summary": "Lista de cada señal, su texto, ubicación, fecha de colocación y retirada."}, "seg_senalizar": {"title": "Seguridad al señalizar", "summary": "Vehículo visible, ayudantes, seguro y precauciones para quien coloca señales en carretera."}, "tipos_senales": {"title": "Tipos de señales", "summary": "Promocionales, direccionales fuera y dentro del recinto, de recordatorio, de aviso previo y de agradecimiento."}, "mapa_permisos": {"title": "Mapa de permisos", "summary": "Inventario de organismos que deben autorizar o ser informados y en qué plazos."}, "permiso_alimentos": {"title": "Permisos de alimentos y alcohol", "summary": "Venta y almacenamiento de comida y bebida, residuos y licencia de alcohol."}, "vecinos": {"title": "Relación con vecinos", "summary": "Informar y tener en cuenta a los vecinos afectados por tráfico, ruido y accesos."}, "supervisor": {"title": "Supervisor itinerante del aparcamiento", "summary": "Persona que recorre los aparcamientos detectando problemas y peligros ocultos."}, "desbordamiento": {"title": "Aparcamiento de desbordamiento", "summary": "Superficie de reserva prevista para cuando se llena el principal."}, "incid_coches": {"title": "Incidencias con vehículos", "summary": "Averías, atascos en barro, arranques, coches perdidos y abandonados: hay que prever cómo resolverlos."}, "disciplina_radio": {"title": "Disciplina de radio", "summary": "Mensajes breves, identificación de llamada y alfabeto fonético para evitar confusiones."}, "msg_emerg": {"title": "Mensajes de emergencia por radio", "summary": "Prioridad y formato para que una urgencia corte el tráfico normal."}, "desc_puesto": {"title": "Descripción de puesto completa", "summary": "Perfil de la persona, funciones, formación y equipo para cada rol."}, "voluntarios": {"title": "Uso de voluntarios", "summary": "Ventajas y obligaciones legales al trabajar con voluntarios; su fiabilidad es un riesgo."}, "briefing": {"title": "Briefing del personal", "summary": "Reunión previa para que cada persona sepa su función, sus contactos y los procedimientos."}, "enlace_policial": {"title": "Oficial de enlace policial", "summary": "Persona de contacto con la policía para tráfico y seguridad."}, "turnos": {"title": "Seguimiento y turnos", "summary": "Cuadrante de quién está dónde y cuándo, con relevos."}, "escala_medica": {"title": "Escala de la cobertura médica", "summary": "El dispositivo sanitario crece con el tipo, el tamaño y el lugar del evento."}, "form_accidente": {"title": "Formulario de accidentes", "summary": "Registro estandarizado de cada víctima, testigos, circunstancias y comunicación al seguro."}, "seg_privada": {"title": "Seguridad privada", "summary": "Personal contratado para proteger el recinto cuando la policía no lo cubre."}, "delitos": {"title": "Problemas habituales de seguridad", "summary": "Robos de equipos y dinero, carteristas, incendios, daños, borrachos, billetes falsos y personas o animales en coches."}, "rc": {"title": "Responsabilidad civil", "summary": "Seguro frente a daños al público y a empleados; suele exigirse para obtener permisos."}, "seguro_lluvia": {"title": "Seguro de lluvia y de contratistas", "summary": "Cobertura frente a mal tiempo y comprobación de los seguros de las atracciones contratadas."}, "desktop": {"title": "Revisión de escritorio", "summary": "Recorrer el evento sobre el papel con el equipo para encontrar fallos antes de que ocurran."}, "que_si": {"title": "Supuestos «¿y si…?»", "summary": "Plantear incidentes posibles y decidir de antemano la respuesta."}, "procedimiento": {"title": "Procedimiento escrito", "summary": "Pasos, responsables y registros para cada situación normal o de emergencia, como un infarto."}, "evacuacion": {"title": "Plan de evacuación", "summary": "Puntos de reunión, puestos, punto de control alternativo y regreso autorizado."}, "ninos_perdidos": {"title": "Niños y objetos perdidos", "summary": "Procedimientos específicos para reunir a menores con sus familias y gestionar objetos."}, "go_nogo": {"title": "Decisión de continuar", "summary": "Momento de decidir con honestidad si el evento es viable antes de presentarlo."}, "presentacion": {"title": "Presentación a las autoridades", "summary": "Exposición formal de los planes para obtener licencia o aprobación escrita, a menudo ante comités conjuntos."}, "manual": {"title": "Manual del responsable", "summary": "Recopilación de planes, mapas, horarios, formularios y procedimientos para usar durante el evento."}, "copias_manual": {"title": "Copias del manual", "summary": "Varias copias completas y extractos por función, para que nadie dependa de un único ejemplar."}, "precio": {"title": "Precio de entrada", "summary": "Qué cobrar, descuentos y quién cobra en las puertas."}, "fondo_caja": {"title": "Fondo de caja", "summary": "Cantidad y desglose del cambio inicial en función de asistencia y precios."}, "seg_efectivo": {"title": "Seguridad del efectivo", "summary": "Recogidas frecuentes, oficina segura y control de billetes falsos."}, "control_cuentas": {"title": "Control de ingresos y gastos", "summary": "Guardar facturas y recibos y comparar con el presupuesto."}, "impuestos": {"title": "Obligación fiscal", "summary": "Comprobar si el resultado del evento genera impuestos."}, "video_evid": {"title": "Vídeo como evidencia", "summary": "Grabar el estado del recinto y los incidentes para defenderse ante reclamaciones."}, "video_diario": {"title": "Videodiario", "summary": "Grabación del proceso útil para formar, promocionar, reclutar y vender el próximo evento."}, "cuenta_atras": {"title": "Cuenta atrás de montaje", "summary": "Secuencia desde la inspección inicial y el marcaje hasta la apertura de puertas."}, "apertura": {"title": "Apertura de puertas", "summary": "Comprobación final de que todo está listo antes de admitir al público."}, "rondas": {"title": "Rondas de mantenimiento", "summary": "Revisión programada de aseos, carpas, papeleras y contenedores durante el evento."}, "revision_continua": {"title": "Revisión continua de seguridad", "summary": "Vigilar superficies y vallas y reevaluar riesgos tras cualquier incidente."}, "orden_desmontaje": {"title": "Orden de desmontaje", "summary": "Secuenciar la retirada de puestos, atracciones, animales y estructuras por seguridad."}, "recuento": {"title": "Recuento y recorrido final", "summary": "Confirmar que todo el personal está a salvo y revisar el recinto antes de devolverlo."}, "debrief": {"title": "Debriefing final", "summary": "Reunión estructurada para recoger lo que funcionó y lo que no."}, "registro_personas": {"title": "Registro de desempeño del personal", "summary": "Anotar quién destacó y quién falló para el próximo evento."}, "informe_final": {"title": "Informe final estandarizado", "summary": "Documento con datos útiles, contactos y lecciones para repetir el evento."}, "resumen_resp": {"title": "Resumen del responsable", "summary": "Valoración personal del responsable sobre el resultado frente al objetivo."}, "reutilizar": {"title": "Reutilizar el método", "summary": "El material acumulado sirve de base para el siguiente evento."}}, "resources": [{"id": "A", "title": "Anexo A: suplemento de gestión de proyectos (ejemplo del jardín en 14 pasos)", "page": 285, "usedBy": ["1.5", "4.3"]}, {"id": "B", "title": "Anexo B: lista de comprobación para la aprobación", "page": 301, "usedBy": ["25.3", "26.1"]}], "requires": {"chapters": {"2": [1], "3": [2], "4": [3], "5": [4], "6": [3], "7": [6], "8": [6], "9": [8], "10": [8, 9], "11": [6, 9], "12": [11], "13": [12], "14": [13, 9], "15": [14], "16": [15], "17": [12, 14], "18": [14, 15], "19": [4], "20": [12, 5], "21": [5, 9], "22": [20], "23": [5, 11], "24": [5, 19, 20], "25": [24, 17, 23], "26": [24, 20], "27": [9, 22], "28": [27], "29": [5], "30": [25, 14], "31": [30], "32": [31], "33": [32], "34": [33, 28], "35": [34]}, "sections": {"5.5": ["5.3"], "5.6": ["5.5"], "14.2": ["9.5"], "15.1": ["9.1"], "18.1": ["14.2"], "24.5": ["14.7", "19.3"], "25.3": ["17.1", "5.9"], "26.3": ["24.2", "20.9"], "21.1": ["5.3", "9.1"], "27.2": ["9.3", "27.1"], "30.1": ["14.7", "25.4"], "34.1": ["33.1", "28.1"], "13.5": ["9.1"], "12.4": ["6.3"], "20.2": ["12.2"], "16.2": ["15.5"], "17.6": ["15.5"], "11.6": ["11.4", "9.5"], "32.1": ["30.1"], "24.1": ["5.6"], "22.3": ["20.8"]}, "items": {"matriz_riesgo": ["peligro_riesgo"], "tabla_peligros": ["matriz_riesgo"], "aceptabilidad": ["matriz_riesgo"], "medidas_control": ["aceptabilidad"], "politica_hs": ["tabla_peligros", "medidas_control"], "filtro_obj": ["objetivo"], "tipos_evento": ["objetivo"], "limitaciones": ["tipos_evento"], "publico": ["tipos_evento"], "estimacion": ["publico"], "error_estim": ["estimacion"], "empezar_pequeno": ["error_estim"], "supermercado": ["estimacion"], "plan_trafico": ["supermercado", "ruta_emerg"], "ruta_emerg": ["plano_recinto"], "calendario_senales": ["plan_trafico"], "desbordamiento": ["supermercado"], "brainstorm_req": ["guia_publico"], "categorias_req": ["brainstorm_req"], "no_reservar": ["categorias_req"], "aseos": ["estimacion"], "que_si": ["medidas_control"], "desktop": ["procedimiento"], "evacuacion": ["ruta_emerg", "megafonia", "msg_emerg"], "manual": ["procedimiento", "tabla_peligros", "turnos"], "presentacion": ["politica_hs", "plan_trafico", "mapa_permisos"], "go_nogo": ["filtro_obj"], "informe_final": ["debrief"], "fondo_caja": ["estimacion", "precio"], "precio": ["objetivo"], "form_accidente": ["tabla_peligros"], "desc_puesto": ["categorias_req"], "briefing": ["desc_puesto"], "turnos": ["desc_puesto"], "msg_emerg": ["disciplina_radio"], "delegacion": ["resp_unico"], "plan_congelado": ["registro_contactos"], "cuenta_atras": ["plano_recinto"], "orden_desmontaje": ["cuenta_atras"], "resumen_resp": ["informe_final", "objetivo"], "reutilizar": ["informe_final"], "seguro_lluvia": ["rc"], "escala_medica": ["estimacion"], "guia_publico": ["publico"], "vender_publi": ["medios"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>
