@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Ugly Truth about Small Business como grafo", "subtitle": "Ruth King (Sourcebooks, 2005): 50 historias de crisis en pequeñas empresas, sus lecciones y las estrategias de supervivencia", "language": "es", "itemLabel": "Lección", "itemLabelPlural": "Lecciones", "chapterLabel": "Capítulo o grupo de historias", "sectionLabel": "Sección o historia", "searchHint": "Buscar: socio, contable, 25 %, mitos…"}, "blocks": {"marco": {"name": "Punto de partida"}, "arranque": {"name": "Arrancar, comprar y asociarse"}, "dinero": {"name": "Dinero y controles"}, "entorno": {"name": "Personas, clientes y entorno"}, "persona": {"name": "El emprendedor por dentro"}, "respuesta": {"name": "Qué hacer al respecto"}}, "chapters": [{"num": "I", "title": "Prólogo e introducción: aprender de nuestros errores", "page": "xi", "block": "marco", "summary": "Plantea el propósito del libro: los dueños de pequeñas empresas suelen callar sus problemas, y escuchar los tropiezos de otros ahorra tiempo, dinero y disgustos.", "sections": [{"num": "I.1", "title": "Prólogo: no estás solo", "page": "xi", "items": ["tres_tipos"], "summary": "La fachada de «todo va bien» que mantienen los dueños y la promesa de contar lo que de verdad ocurre."}, {"num": "I.2", "title": "Introducción: aprender de nuestros errores", "page": "xv", "items": ["pedir_consejo"], "summary": "Cómo encontrar a alguien de confianza con quien hablar y cómo preparar esa conversación."}]}, {"num": "1", "title": "Por qué somos emprendedores", "page": 1, "block": "marco", "summary": "Repasa los motivos que empujan a montar un negocio propio, con la pasión por encima de la formación o el capital.", "sections": [{"num": "1.1", "title": "La pasión como motivo principal", "page": 1, "items": ["pasion"]}, {"num": "1.2", "title": "Los emprendedores no encajan en la gran empresa", "page": 2, "items": ["salida_corporativa"]}, {"num": "1.3", "title": "No tenemos otra opción", "page": 3}, {"num": "1.4", "title": "Lo llevamos en la sangre", "page": 4}]}, {"num": "2", "title": "Mi historia: Ruth King", "page": 7, "block": "marco", "summary": "La autora cuenta cómo perdió el contrato que sostenía su canal de televisión por internet, cómo la abandonó su socio y cómo relanzó el negocio con recursos mínimos.", "sections": [{"num": "2.1", "title": "El derrumbe y el reinicio", "page": 7, "summary": "Pérdida del cliente principal, despidos, un estudio barato financiado con tarjetas y la vuelta a emitir."}, {"num": "2.2", "title": "Lo que aprendí", "page": 10, "items": ["socio_inversion"]}, {"num": "2.3", "title": "Cómo aplicarlo: preguntas antes de asociarse", "page": 10, "items": ["preguntas_socio"]}]}, {"num": "A", "title": "Historias: comprar o arrancar el negocio", "page": 15, "block": "arranque", "summary": "Historias de compras impulsivas, aficiones convertidas en negocio y arranques forzados, con un hilo común: investigar el sector y tener un plan antes de comprometerse.", "sections": [{"num": "H1", "title": "1. Compré el negocio equivocado (Bob Breaux)", "page": 15, "summary": "Una compra que salió mal; la salida vino de mantener la fe, el apoyo cercano y contactos casuales. Propone reunirse cada semana con alguien exitoso."}, {"num": "H2", "title": "2. Cicatrices de batalla (Tim Hutchinson)", "page": 18, "items": ["plan_vivo"], "summary": "Desconfiar de lo que circula en internet, verificar referencias y apoyarse en asociaciones del sector."}, {"num": "H10", "title": "10. Me vi empujado a emprender (Doug Kruse)", "page": 55, "items": ["red_previa"], "summary": "Arrancar sin elegirlo: una propuesta comercial al día, presencia en asociaciones de clientes y simplificar la vida para sostener la empresa."}, {"num": "H11", "title": "11. Solo me derrumbé dos veces", "page": 59, "summary": "Comprar el restaurante donde se trabajaba: conocer las cifras desde dentro ayudó, pero negociar siendo aún gerente fue un error."}, {"num": "H14", "title": "14. Odiaba el negocio que compré (Jim Annis)", "page": 74, "items": ["probar_sector"], "summary": "Una compra hecha por impulso; si el negocio no gusta, hay que volverlo rentable para poder venderlo."}, {"num": "H15", "title": "15. Me despidieron (Sydney LeJeune)", "page": 78, "summary": "Del despido a la empresa propia: saber llevar cuentas no es saber dirigir un negocio; leer y formarse sin parar."}, {"num": "H28", "title": "28. No debí convertir mi afición en negocio (Beverly Van Horn)", "page": 132, "items": ["plan_previo"], "summary": "Una tienda nacida de una afición: el comercio minorista exige horas e inventario, y hay que comprar lo que se vende, no lo que gusta."}, {"num": "H34", "title": "34. La diligencia debida no bastó (Larry Duckworth)", "page": 158, "summary": "Una adquisición revisada a fondo que aun así salió mal; relativizar las crisis y escuchar la intuición."}, {"num": "H35", "title": "35. Dejé que la codicia venciera al sentido común", "page": 164, "items": ["trato_demasiado_bueno"], "summary": "El entusiasmo por ganar mucho dinero llevó a justificar señales que no cuadraban en un trato."}]}, {"num": "B", "title": "Historias: socios, asesores y confianza", "page": 66, "block": "arranque", "summary": "Socios que pierden el interés, asesores que no defienden tus intereses y sueños que nublan el juicio: conocer bien a las personas y pactar las salidas por adelantado.", "sections": [{"num": "H12", "title": "12. Confiamos en las personas equivocadas", "page": 66, "summary": "Una experiencia brutal que luego se convirtió en experiencia útil para asesorar a otras empresas."}, {"num": "H21", "title": "21. Los clientes no veían por qué necesitaban nuestro producto (Gary Markle)", "page": 99, "items": ["conocer_socio", "venta_pionera"], "summary": "Socios que se conocían de una gran empresa chocaron bajo la presión del arranque, mientras vendían un producto que el mercado aún no entendía."}, {"num": "H23", "title": "23. Mi socio perdió la pasión (Jeff Fisher)", "page": 110, "items": ["pacto_salida"], "summary": "Comprar la parte del socio con un préstamo SBA; un negocio sin estructura que funcione sin el dueño vale poco."}, {"num": "H31", "title": "31. Nuestros asesores nos traicionaron (Julia Barredo Willhite)", "page": 147, "items": ["asesores_criterio"], "summary": "Abogado y banco que no estaban de su lado; explorar financiación alternativa y hacer más uno mismo al principio."}, {"num": "H42", "title": "42. Quería ser el héroe", "page": 198, "summary": "Una visión idealizada de sí mismo impidió ver lo evidente sobre un socio; responsabilidad plena por las malas decisiones."}, {"num": "H49", "title": "49. No pude construir una empresa para mi idea (David Moskowitz)", "page": 228, "items": ["acuerdos_financiadores"], "summary": "Una empresa fallida no convierte a nadie en fracasado; se puede volver a empezar con lo aprendido."}]}, {"num": "C", "title": "Historias: dinero, crédito y controles", "page": 23, "block": "dinero", "summary": "Pérdidas que crecen con las ventas, desfalcos, cortes de crédito y crisis de caja: cómo se llega a ellas y qué controles financieros las habrían evitado o suavizado.", "sections": [{"num": "H3", "title": "3. El que baila sobre las tumbas (Ron Detjen)", "page": 23, "items": ["varios_bancos"], "summary": "Un conflicto con el banco; la única vez que la emoción venció a la lógica."}, {"num": "H5", "title": "5. Perdíamos dinero a toda velocidad (Lamar Lawrence)", "page": 32, "items": ["cerrar_perdidas"], "summary": "Un negocio que consumía caja; el socio se negó a seguir poniendo dinero hasta encontrar cómo ser rentables."}, {"num": "H6", "title": "6. Echamos más leña al fuego (Frank Schimicci)", "page": 36, "items": ["prevision_prudente"], "summary": "Los socios siguieron aportando dinero a un negocio en pérdidas; previsiones incumplidas aun recortándolas."}, {"num": "H7", "title": "7. La persona de contabilidad «de confianza»", "page": 42, "items": ["control_contable"], "summary": "Un desfalco descubierto tarde; auditoría inmediata y denuncia al responsable."}, {"num": "H9", "title": "9. Estábamos a seis semanas de cerrar", "page": 51, "items": ["realismo_capital_riesgo"], "summary": "Entrar capital de riesgo a cambio de control: expectativas realistas y un mundo de grises."}, {"num": "H13", "title": "13. No tenía crédito (Kitty Ariza)", "page": 71, "items": ["credito_empresa"], "summary": "Una tienda de novias sin historial de crédito y amenazada por un competidor nacional; perseverar alrededor de los «no»."}, {"num": "H43", "title": "43. Demasiado de algo bueno (Loretta Elbel)", "page": 203, "items": ["probar_publicidad"], "summary": "Una oferta con tanto éxito que provocó una crisis de caja; la línea de crédito nunca es tan holgada como parece."}, {"num": "H46", "title": "46. No vigilé las cuentas (Maureen Mitchell)", "page": 214, "items": ["no_abdicar_cuentas"], "summary": "Delegar por completo la chequera llevó a una crisis; salir con ventas rentables a clientes existentes."}, {"num": "H47", "title": "47. Mi cliente dijo que no nos pagaría (Steve Saunders)", "page": 218, "summary": "Un impago grande; transparencia con equipo y banco para generar ideas y riesgos calculados."}]}, {"num": "D", "title": "Historias: empleados y equipo", "page": 46, "block": "entorno", "summary": "Gerentes que se marchan con su gente, competidores que captan personal, empleados clave que se van y dueños que lo hacen todo solos.", "sections": [{"num": "H8", "title": "8. Mi gerente renunció y se llevó a los empleados del departamento", "page": 46, "items": ["empleado_no_gerente"], "summary": "Ascender a quien trabaja bien no garantiza un buen gerente; esperar demasiado para despedir agrava el problema."}, {"num": "H24", "title": "24. Tuvimos que ceder el control (Jeff Russell)", "page": 114, "items": ["equipo_clave"], "summary": "Crecer exigió un núcleo de personas clave atraídas por algo más que el sueldo."}, {"num": "H30", "title": "30. Un competidor se llevó a mis empleados (Tom Powell)", "page": 142, "summary": "Foco, tenacidad y la actitud del dueño como termómetro del ambiente de trabajo."}, {"num": "H36", "title": "36. Se fue un empleado clave (Ryan Allis)", "page": 171, "summary": "No esperar a que todo esté perfecto para empezar; aprender sobre la marcha y persistir."}, {"num": "H38", "title": "38. Lo hice todo por mi cuenta (Pat Murphy)", "page": 180, "items": ["persona_correcta"], "summary": "Contratar «cuerpos» en vez de personas adecuadas hundió la productividad; faltaron planificación, apoyo y respaldo financiero."}, {"num": "H50", "title": "50. La expansión trae problemas (Lester Scaff)", "page": 237, "summary": "Crecer en tiendas exige que supervisores y empleados cuiden el negocio y el dinero como propios."}]}, {"num": "E", "title": "Historias: clientes, competencia y mercado", "page": 81, "block": "entorno", "summary": "Márgenes que se hunden, competidores agresivos, clientes que no pagan o que pesan demasiado: vigilar el mercado y repartir el riesgo comercial.", "sections": [{"num": "H16", "title": "16. Los márgenes cayeron demasiado (Eric Hansen)", "page": 81, "items": ["vigilar_competencia"], "summary": "Reaccionar y cambiar sin parar; ganar dinero en los primeros años es un regalo."}, {"num": "H18", "title": "18. Un gran competidor intentó eliminarnos (Gordon Kinne)", "page": 88, "summary": "Resistir con honestidad y trato justo, sin tomarse las decisiones de negocio como algo personal."}, {"num": "H20", "title": "20. No tenía clientes (Pauline Cormier)", "page": 96, "summary": "Mantener otro trabajo para pagar préstamos, rodearse de gente positiva y pedir ayuda experta donde falta conocimiento."}, {"num": "H26", "title": "26. No sabíamos si alguien vendría (Rich Schmidt)", "page": 125, "items": ["estilos_personalidad"], "summary": "Una persona introvertida tuvo que aprender a vender y a arriesgar más."}, {"num": "H37", "title": "37. Mi instinto me dijo que algo iba mal (Monica Y. Jackson)", "page": 175, "items": ["senales_alerta"], "summary": "Un cliente poco fiable dejó una deuda; cambio de política de facturación."}, {"num": "H39", "title": "39. Perdí el 25 % del negocio en un día (Karen Price)", "page": 185, "items": ["concentracion_clientes"], "summary": "Perder al gran cliente llevó a reconstruir con clientes pequeños y a elegir seguir siendo pequeña y rentable."}, {"num": "H44", "title": "44. Mi distribuidor quebró (Adria Manary)", "page": 206, "summary": "Años de lucha antes de ser rentable; sostener la pasión mientras crece la base de clientes."}]}, {"num": "F", "title": "Historias: crisis externas y regulación", "page": 104, "block": "entorno", "summary": "Golpes que vienen de fuera: decisiones del gobierno, permisos, el 11 de septiembre o el desplome de un mercado. La clave es actuar rápido y repartir el esfuerzo.", "sections": [{"num": "H22", "title": "22. El gobierno quita (Victoria Kamm)", "page": 104, "items": ["un_paso_al_dia"], "summary": "Una deuda heredada de una mala decisión colectiva; salir de ella poco a poco y escuchar la intuición."}, {"num": "H27", "title": "27. Mi fe nos sacó adelante (Siney Jordan)", "page": 129, "items": ["normativa_local"], "summary": "Trámites y permisos retrasaron la apertura; la fe sostuvo la espera."}, {"num": "H33", "title": "33. Abrimos en el peor momento (Christopher Pollock)", "page": 155, "items": ["plan_emergencia"], "summary": "Abrir justo antes del 11-S; reunirse esa misma tarde y planificar a días, semanas y meses."}, {"num": "H41", "title": "41. El mercado se desplomó", "page": 193, "items": ["recortes_compartidos"], "summary": "Un cliente importante dejó de comprar durante meses; comunicación con el equipo, humor y ejercicio para el estrés."}]}, {"num": "G", "title": "Historias: salud, emociones y apoyo del emprendedor", "page": 28, "block": "persona", "summary": "Soledad, infartos, enfermedad, inseguridad y emociones que deciden por uno: el lado personal de dirigir una pequeña empresa y las redes que lo sostienen.", "sections": [{"num": "H4", "title": "4. Estaba sola (Barbara A. Mather)", "page": 28, "items": ["apoyo_externo"], "summary": "Creer en uno mismo, cambiar de rumbo y no perder tiempo con quien no es cliente potencial."}, {"num": "H17", "title": "17. Tuve un infarto (Mark McGregor)", "page": 85, "items": ["estres_salud"], "summary": "El estrés no gestionado casi le cuesta la vida; la segunda oportunidad la dedicó a algo que le apasiona."}, {"num": "H19", "title": "19. Enfermé y no podía trabajar (Nita Black)", "page": 92, "items": ["plan_contingencia"], "summary": "Una enfermedad dejó la empresa sin su dueña; investigar y contrastar consejos."}, {"num": "H25", "title": "25. No confiaba en mis capacidades", "page": 120, "summary": "Las dificultades del emprendimiento como motor de crecimiento creativo y personal."}, {"num": "H29", "title": "29. No tenía ningún apoyo (Christine Kloser)", "page": 136, "summary": "Un traslado a un estudio sin conocer las cifras casi hunde el negocio; buscar gente que anime."}, {"num": "H32", "title": "32. La emoción se interpuso (Donna Fox)", "page": 152, "items": ["decidir_sin_emocion"], "summary": "Querer un trato a toda costa suele significar que no es bueno; seguir el sistema y pagarse a uno mismo."}, {"num": "H40", "title": "40. Mi sector estaba dominado por hombres (Billie Redmond)", "page": 188, "summary": "Sobrevivir a los errores y dejar que otros ayuden; el orgullo cede ante el compromiso del equipo."}, {"num": "H45", "title": "45. Estrés desde un lugar inesperado (Rochele Hirsch)", "page": 209, "summary": "Tras dejar una carrera corporativa, el estrés de fondo resultó tener raíces personales más que circunstanciales."}, {"num": "H48", "title": "48. Nuestra causa no puede ser barata (Thomas Kemper)", "page": 223, "summary": "Un proyecto con misión (papel reciclado) sostenido por la fe en el propósito y por personas de apoyo externas."}]}, {"num": "3", "title": "15 estrategias críticas de supervivencia", "page": 247, "block": "respuesta", "summary": "Destila de las historias quince formas de atravesar el miedo: primero llega la emoción, luego la lógica, y entonces se puede decidir.", "sections": [{"num": "3.1", "title": "Levántate, sacúdete y sigue adelante", "page": 248, "items": ["e_seguir"]}, {"num": "3.2", "title": "Aprende a gestionar tus emociones", "page": 249, "items": ["e_emocion_logica"]}, {"num": "3.3", "title": "Busca una vía física para el estrés continuo", "page": 252}, {"num": "3.4", "title": "Cree en lo que haces", "page": 253}, {"num": "3.5", "title": "Sé flexible", "page": 255}, {"num": "3.6", "title": "Apóyate en personas de confianza fuera del negocio", "page": 256, "items": ["e_red_externa"]}, {"num": "3.7", "title": "Ten un equipo dentro del negocio", "page": 257}, {"num": "3.8", "title": "Haz una lista", "page": 259}, {"num": "3.9", "title": "Escribe un diario", "page": 260}, {"num": "3.10", "title": "Hazle caso a tu instinto", "page": 260}, {"num": "3.11", "title": "Toma las decisiones difíciles", "page": 261, "items": ["e_decisiones_duras"]}, {"num": "3.12", "title": "Busca una vía espiritual para el miedo", "page": 262}, {"num": "3.13", "title": "Puede aparecer un ángel", "page": 264}, {"num": "3.14", "title": "Rodéate de positividad", "page": 265}, {"num": "3.15", "title": "Ten paciencia", "page": 266}]}, {"num": "4", "title": "Las realidades de tener socios", "page": 267, "block": "respuesta", "summary": "Una sociedad es un matrimonio de negocios: hay que saber cómo reacciona el otro bajo presión, que todos arriesguen dinero y qué apoyo hay en casa.", "sections": [{"num": "4.1", "title": "Saber con quién te asocias", "page": 267, "items": ["sociedad_matrimonio"]}, {"num": "4.2", "title": "Hablar de los «¿y si…?» y del compromiso financiero", "page": 268, "items": ["compromiso_financiero"]}, {"num": "4.3", "title": "¿Cómo vivirá tu cónyuge las épocas malas?", "page": 269, "items": ["apoyo_hogar"]}]}, {"num": "5", "title": "Los 7 grandes mitos de tener un negocio", "page": 273, "block": "respuesta", "summary": "Siete creencias habituales que meten en problemas a los dueños, contrastadas con lo que muestran las historias.", "sections": [{"num": "5.1", "title": "Mito 1: el producto es tan bueno que se vende solo", "page": 273, "items": ["mito_producto"]}, {"num": "5.2", "title": "Mito 2: montar un negocio para hacerse rico rápido", "page": 275}, {"num": "5.3", "title": "Mito 3: la sociedad perfecta, yo pongo la idea y el banco el dinero", "page": 276}, {"num": "5.4", "title": "Mito 4: hago un descuento y lo recupero en la próxima venta", "page": 277, "items": ["mito_descuento"]}, {"num": "5.5", "title": "Mito 5: si la competencia lo vende a ese precio, yo también", "page": 278, "items": ["mito_precio"]}, {"num": "5.6", "title": "Mito 6: mis empleados son mis amigos", "page": 279}, {"num": "5.7", "title": "Mito 7: tendré más tiempo libre y no rendiré cuentas a nadie", "page": 281, "items": ["mito_libertad"]}]}, {"num": "6", "title": "Palabras de sabiduría", "page": 285, "block": "respuesta", "summary": "Recopilación de las frases y consejos más útiles de los emprendedores entrevistados, ordenados como recordatorio final.", "sections": [{"num": "6.1", "title": "Creer, perseverar y planificar", "page": 285}, {"num": "6.2", "title": "Equipo, competencia y paciencia", "page": 287, "items": ["fracaso_no_fracasado"]}]}], "items": {"tres_tipos": {"title": "Tres tipos de empresario", "summary": "Hay quien repite errores, quien aprende de los suyos y quien aprende de los ajenos; el libro aspira a formar al tercero."}, "pedir_consejo": {"title": "Pedir consejo a quien ya pasó por ello", "summary": "Buscar a alguien admirado de un sector no competidor, invitarle a comer y llegar con preguntas preparadas."}, "pasion": {"title": "La pasión por encima de todo", "summary": "Lo que sostiene al emprendedor en los momentos oscuros es querer de verdad lo que hace, más que su formación o su capital."}, "salida_corporativa": {"title": "Choque con la gran empresa", "summary": "Muchos emprenden por falta de reconocimiento o de encaje en el mundo corporativo."}, "socio_inversion": {"title": "Un socio que no invierte no es socio", "summary": "Si solo una parte pone dinero, la otra actúa como empleado y sus intereses no coinciden con los de la empresa."}, "preguntas_socio": {"title": "Preguntas antes de asociarse", "summary": "Cuánto dinero aporta cada uno, qué pasa si hace falta más y quién firma avales personales."}, "plan_vivo": {"title": "El plan como documento vivo", "summary": "Tener un plan de principio a fin no garantiza que se cumpla, pero evita dar bandazos y se ajusta cuando cambian las circunstancias."}, "red_previa": {"title": "Relaciones antes de necesitarlas", "summary": "Conocer banquero, contable y abogado antes de abrir para saber a quién acudir cuando llegue el problema."}, "probar_sector": {"title": "Trabajar en el sector antes de comprar", "summary": "Comprar por impulso es peligroso; conviene trabajar un tiempo en la industria para saber si gusta."}, "plan_previo": {"title": "No arrancar sin plan de negocio", "summary": "Un plan bien hecho puede revelar que no conviene empezar; una afición no es por sí sola un negocio viable."}, "trato_demasiado_bueno": {"title": "Si suena demasiado bien…", "summary": "El entusiasmo y la codicia llevan a justificar incoherencias; un trato que parece perfecto exige más escepticismo, no menos."}, "conocer_socio": {"title": "Conocer la personalidad del socio", "summary": "La presión de un arranque amplifica las diferencias; haber trabajado juntos en una gran empresa no basta."}, "venta_pionera": {"title": "El coste de ser pionero", "summary": "Si el mercado no entiende aún el producto, hay que educarlo, pero esa labor misionera no puede durar indefinidamente."}, "pacto_salida": {"title": "Pactar la salida del socio", "summary": "Una sociedad no es para siempre: el acuerdo de compra de participaciones debe hablarse desde el principio."}, "asesores_criterio": {"title": "Los asesores no deciden por ti", "summary": "Abogados y banqueros pueden no estar de tu lado; contrasta opiniones y busca alternativas de financiación."}, "acuerdos_financiadores": {"title": "Acuerdos claros con financiadores", "summary": "Dejar por escrito funciones, hitos y responsabilidades de socios e inversores."}, "varios_bancos": {"title": "No depender de un solo banco", "summary": "Cultivar relación con varias entidades y fuentes de financiación por si una relación se tuerce."}, "cerrar_perdidas": {"title": "Cerrar lo que pierde dinero", "summary": "Si cada venta deja pérdida y no hay perspectiva realista de beneficio, vender más solo agranda el agujero."}, "prevision_prudente": {"title": "Previsiones a la baja", "summary": "Anticipar lo peor, recortar las previsiones propuestas y controlar costes incluso cuando todo va bien."}, "control_contable": {"title": "Separar funciones contables", "summary": "Quien lleva los libros no firma cheques, los estados financieros llegan a tiempo y el dueño abre los extractos bancarios."}, "realismo_capital_riesgo": {"title": "Capital de riesgo y pérdida de control", "summary": "Aceptar inversión obliga a ajustar expectativas sobre control, dirección y riqueza futura."}, "credito_empresa": {"title": "Construir crédito empresarial", "summary": "Un buen historial de crédito con proveedores y bancos es decisivo para crecer, aunque al principio cueste algo más."}, "probar_publicidad": {"title": "Probar la publicidad en pequeño", "summary": "Ensayar cada campaña con una muestra antes de lanzarla para no gastar de más ni quedarse sin producto si triunfa."}, "no_abdicar_cuentas": {"title": "No abdicar de las cuentas", "summary": "Se puede delegar la contabilidad, pero la responsabilidad última del dinero sigue siendo del dueño."}, "empleado_no_gerente": {"title": "Buen empleado no es buen gerente", "summary": "Hacer el trabajo y dirigirlo exigen habilidades distintas; ascender sin evaluar puede costar un buen empleado."}, "equipo_clave": {"title": "Un núcleo de personas clave", "summary": "Atraer a las personas adecuadas con algo más que dinero: buen ambiente y un equipo motivado."}, "persona_correcta": {"title": "La persona correcta en el puesto correcto", "summary": "Contratar por urgencia en lugar de por idoneidad hunde la productividad."}, "vigilar_competencia": {"title": "Vigilar a la competencia y al cliente", "summary": "Revisar el plan de forma continua permite ver amenazas antes de que sean crisis y preguntar por qué un cliente deja de comprar."}, "estilos_personalidad": {"title": "Tratar con todos los estilos de personalidad", "summary": "Vender y trabajar solo con quien se parece a uno limita; hay que aprender a comunicarse con perfiles distintos."}, "senales_alerta": {"title": "Señales de alerta y cobro por adelantado", "summary": "Atender a las banderas amarillas y rojas y cobrar parte del trabajo antes de entregarlo."}, "concentracion_clientes": {"title": "Ningún cliente por encima del 25 %", "summary": "Depender de un solo cliente grande deja la empresa expuesta a perder una cuarta parte del negocio de golpe."}, "un_paso_al_dia": {"title": "¿Qué puedo hacer hoy?", "summary": "Ante una crisis demasiado grande, avanzar con una acción concreta cada día."}, "normativa_local": {"title": "Conocer la normativa antes de mudarse o abrir", "summary": "Licencias, aparcamiento y permisos pueden retrasar o impedir la actividad si no se revisan antes."}, "plan_emergencia": {"title": "Activar el plan de emergencia", "summary": "Reconocer cuándo hace falta y actuar de inmediato, atendiendo lo urgente sin perder de vista las semanas siguientes."}, "recortes_compartidos": {"title": "El dueño da ejemplo en los recortes", "summary": "Si hay que bajar sueldos, quien dirige asume el mayor recorte y comunica con claridad."}, "apoyo_externo": {"title": "No dirigir en soledad", "summary": "Un coach, expertos y consejeros externos compensan la soledad de fijar el rumbo de la empresa."}, "estres_salud": {"title": "El estrés no gestionado enferma", "summary": "Detectar qué preocupa antes de enfermar; si el negocio no gusta, cambiarlo o planear la salida."}, "plan_contingencia": {"title": "Plan para la ausencia del dueño", "summary": "Prever qué ocurre si el dueño o sus gerentes enferman, quedan incapacitados o mueren."}, "decidir_sin_emocion": {"title": "Decidir sin emoción", "summary": "Cuando se desea demasiado un trato o una persona, el juicio se nubla; conviene seguir un sistema."}, "e_seguir": {"title": "Levantarse y seguir", "summary": "Aceptar el golpe, desahogarse y retomar la marcha; la frase del padre de la autora articula todo el libro."}, "e_emocion_logica": {"title": "Primero la emoción, después la lógica", "summary": "Todos reaccionan primero con emoción; decidir bien empieza cuando la lógica toma el relevo."}, "e_red_externa": {"title": "Personas de confianza fuera del negocio", "summary": "Cónyuge, amistades o mentores ofrecen perspectiva que el equipo interno no puede dar."}, "e_decisiones_duras": {"title": "Tomar las decisiones difíciles", "summary": "Despedir, cerrar líneas o recortar a tiempo protege lo que queda del negocio."}, "sociedad_matrimonio": {"title": "La sociedad como matrimonio de negocios", "summary": "Pasas más tiempo con tu socio que con tu pareja; hay que conocerlo bajo presión antes de firmar."}, "compromiso_financiero": {"title": "Todos los socios arriesgan algo", "summary": "Cada socio debe aportar dinero o garantías y firmar los préstamos; si no, decidirá con otros incentivos."}, "apoyo_hogar": {"title": "El apoyo en casa", "summary": "Un cónyuge que necesita un sueldo fijo añade presión; su respaldo en las épocas malas pesa mucho."}, "mito_producto": {"title": "Ningún producto se vende solo", "summary": "Aunque sea excelente, alguien tiene que explicar su valor y venderlo."}, "mito_descuento": {"title": "El descuento no se recupera", "summary": "Rebajar hoy para compensar mañana rara vez funciona y erosiona el margen."}, "mito_precio": {"title": "El precio del competidor no es tu precio", "summary": "Igualar el precio de otro sin conocer tus costes puede llevar a vender con pérdida."}, "mito_libertad": {"title": "El dueño no tiene más tiempo libre", "summary": "Tener negocio propio suele implicar más horas y rendir cuentas a clientes, empleados y bancos."}, "fracaso_no_fracasado": {"title": "Fracasar no te convierte en un fracaso", "summary": "Un negocio fallido es una experiencia de aprendizaje que puede orientar el siguiente intento."}}, "requires": {"chapters": {"2": ["I"], "B": ["2"], "4": ["B"], "5": ["C", "E"], "3": ["G"], "6": ["3"]}, "sections": {"2.3": ["2.2"], "H23": ["2.3"], "H21": ["2.2"], "H46": ["H7"], "3.1": ["2.1"], "3.2": ["H32"], "3.6": ["H4", "H29"], "3.7": ["H24"], "3.10": ["H37"], "3.11": ["H5"], "3.12": ["H27"], "4.1": ["H21"], "4.2": ["2.3", "H5", "H6"], "4.3": ["H48", "H32"], "5.1": ["H21"], "5.3": ["4.2"], "5.4": ["H5"], "5.5": ["H16"], "5.6": ["H8"], "6.2": ["H49"]}, "items": {"preguntas_socio": ["socio_inversion"], "pacto_salida": ["preguntas_socio"], "compromiso_financiero": ["socio_inversion"], "sociedad_matrimonio": ["conocer_socio"], "apoyo_hogar": ["sociedad_matrimonio"], "no_abdicar_cuentas": ["control_contable"], "decidir_sin_emocion": ["trato_demasiado_bueno"], "e_emocion_logica": ["decidir_sin_emocion"], "e_decisiones_duras": ["cerrar_perdidas"], "e_red_externa": ["apoyo_externo"], "mito_producto": ["venta_pionera"], "mito_descuento": ["cerrar_perdidas"], "mito_precio": ["vigilar_competencia"], "fracaso_no_fracasado": ["e_seguir"], "persona_correcta": ["empleado_no_gerente"], "plan_contingencia": ["estres_salud"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>
