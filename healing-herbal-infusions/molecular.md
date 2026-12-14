@@ -43,6 +43,7 @@ Skills usadas: healing-herbal-infusions (recetas, veredictos y alertas de [cheat
 | 16 | Four-Mints Hot or Iced Tea | Gelatina de cuatro mentas | Gelatina a 50 °C | 12 años (toronjil) |
 | 17 | Sleep Well Tea | Panna cotta de manzanilla y nébeda | Gelatina | Adultos |
 | 18 | (Fuera del libro) Moringa | Gel, esferas inversas, aire y aceite verde | Agar; esferificación inversa; lecitina; maltodextrina | Adultos; no en embarazo |
+| 19 | (Fuera del libro) Lulo | Lulada fría suspendida | Xantana en frío; pulpa machacada, no licuada | Sin restricción como alimento; no reemplaza antihipertensivos |
 
 ---
 
@@ -486,6 +487,56 @@ Generado: 2026-11-18. Evidencia y seguridad: [`evidencia/moringa.md`](evidencia/
 
 **Maridaje (interpretación):** limón, coco, maracuyá y jengibre. En una bebida instantánea de moringa con 30 panelistas, la versión con jengibre rojo tuvo el mejor aroma (3,97 de 5) (Rahmatu 2025, doi:10.4081/ijfs.2025.13512). El estudio no da el nombre científico. Probaron la galanga como un tratamiento aparte, y el estudio es de Indonesia, así que el jengibre rojo es casi seguro *jahe merah* (*Zingiber officinale* var. *rubrum*), no *Alpinia purpurata*. No uses la flor ornamental *A. purpurata* («jengibre rojo» en Colombia) en esta receta: no tiene datos de seguridad en humanos.
 
+### 19. Lulo: lulada fría suspendida
+
+Generado: 2026-12-07. Evidencia y seguridad: [`evidencia/lulo.md`](evidencia/lulo.md). El lulo es un **alimento**: esta bebida no tiene indicación medicinal. Su uso casero para la hipertensión no tiene evidencia en humanos.
+
+**Química que manda la técnica**
+- **Amargor:** sube al hacer jugo o secar la pulpa; lo causan derivados de dihidrocafeoil espermidina, más abundantes en las semillas (Forero 2016, doi:10.1021/acs.jafc.6b01631; Añibarro-Ortega 2025, doi:10.3390/foods14122083). Machaca la pulpa; no licúes las semillas.
+- **Aroma:** (Z)-3-hexenal, butanoato de etilo, acetato de 3-sulfanilhexilo y hexanoato de etilo; el calor lo daña (Forero 2015, doi:10.1016/j.foodchem.2014.07.111). Todo en frío y al momento.
+- **Ácido:** 4,22 g de ácido cítrico por 100 g de pulpa. El alginato directo y la gelatina fallan con este ácido. La xantana es estable a pH 1–13 ([hidrocoloides.md](../skills/gastronomia-molecular/references/hidrocoloides.md)).
+
+**Objetivo:** una lulada fría con la pulpa y las semillas suspendidas de forma pareja, sin amargor y con el aroma fresco.
+
+**Ingredientes** (2 porciones de 250 g)
+
+| Ingrediente | % | g |
+|---|---|---|
+| Pulpa de lulo maduro con semillas, sin cáscara (unos 3 frutos) | 30 | 150 |
+| Agua fría | 69,8 | 349 |
+| Goma xantana | 0,2 | 1,0 |
+| Panela rallada o azúcar (opcional) | — | hasta 10 |
+| Hielo al servir | — | al gusto |
+
+**Proceso**
+1. Frota la cáscara con un paño seco para quitar los pelos. Lava el fruto.
+2. Parte cada lulo por la mitad. Saca la pulpa y las semillas con una cuchara. Pesa 150 g.
+3. Machaca la pulpa en un tazón con un tenedor o un mazo de madera, 1 min. No uses la licuadora para este paso.
+4. Pon el agua fría en la licuadora a velocidad media hasta formar un vórtice. Espolvorea la xantana en el vórtice durante 10 s. Licua 30 s más.
+5. Si usas panela, disuélvela en el agua espesada con una cuchara.
+6. Mezcla la pulpa machacada con el agua espesada, con cuchara.
+7. Sirve en 2 vasos con hielo. Tómala en los siguientes 30 min *(interpretación: pérdida de aroma con el tiempo no medida)*.
+
+**Por qué funciona:** la xantana al 0,2 % da una fase continua con viscosidad que mantiene la pulpa y las semillas suspendidas, y no le afecta el ácido. Machacar rompe los sacos de jugo sin moler las semillas, que concentran los compuestos amargos. El frío conserva los volátiles de la vía de la lipoxigenasa.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+|---|---|---|
+| Amarga | Semillas molidas o fruta pasada | Machaca a mano; usa fruta madura reciente |
+| Las semillas caen al fondo | Xantana mal dispersa o poca | Licua el agua otra vez en vórtice; sube a 0,25 % (1,25 g) |
+| Textura babosa | Exceso de xantana | Baja a 0,15 % (0,75 g) |
+| Grumos de xantana | Polvo añadido sin vórtice | Dispersa en el vórtice o mézclala antes con 10 g de panela |
+| Huele a fruta pasada | Senescencia: sube el butanoato de metilo | Descarta los frutos blandos o con olor fuerte |
+
+**Seguridad**
+- No hay datos de toxicidad, alergia ni interacciones del lulo en PubMed: preséntalo como alimento.
+- No reemplaza un antihipertensivo.
+- Es muy ácida: con reflujo o erosión dental, dilúyela más y no la sorbas despacio *(interpretación)*.
+- La xantana no aplica en menores de 1 año (ver [hidrocoloides.md](../skills/gastronomia-molecular/references/hidrocoloides.md) §4.3). Para ellos, prepara el jugo sin xantana.
+
+**Maridaje (interpretación):** mango es el puente más fuerte (5 odorantes compartidos), después tomate y fresa; ver [`evidencia/lulo.md`](evidencia/lulo.md) §9. Hierbabuena para overtoning verde; panela para el eje caramelo del furaneol.
+
 ---
 
 ## Recetas excluidas y por qué
@@ -513,3 +564,4 @@ Generado: 2026-11-18. Evidencia y seguridad: [`evidencia/moringa.md`](evidencia/
 3. El pH de cada té no está medido. Mídelo antes de la esferificación directa.
 4. Las cantidades de hierba por taza de la mayoría de las recetas no están en los capítulos extraídos. Usa las del libro impreso.
 5. Moringa: no hay estudios de odorantes clave de la hoja pura; no está verificado que el calor inactive la mirosinasa de la hoja; no hay dosis correctiva de agar con sus taninos; la proporción de maltodextrina para el aceite verde y el plazo de conservación del aceite con hoja fresca no están confirmados.
+6. Lulo: no hay datos del pH de la pulpa, de la pérdida de aroma y vitamina C de la lulada con el tiempo, ni prueba directa de que licuar las semillas aumente el amargor.
