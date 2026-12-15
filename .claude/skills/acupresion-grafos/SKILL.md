@@ -1,24 +1,25 @@
 ---
 name: acupresion-grafos
-description: Grafo combinado de tres libros de acupresión y MTC (Dalet, Acupressure Self-Care Handbook; Rosenfarb, Healing Your Eyes; Patzek, Medicina tradicional china para mujeres) con puntos compartidos, 38 artículos de PubMed y alertas de seguridad. Úsala para saber qué dice cada libro de un punto (SP6, PC6, LI4) o de un síntoma (náuseas del embarazo, dolor menstrual, migraña, ojo seco, insomnio, intestino irritable), comparar los libros, ver la evidencia y los riesgos, o entregar el HTML, aunque no nombren los libros.
+description: Grafo combinado de cuatro libros de acupresión y MTC (Dalet, Acupressure Self-Care Handbook; Rosenfarb, Healing Your Eyes; Patzek, Medicina tradicional china para mujeres; Cheng, Chinese Medicine for the Mind) con puntos compartidos, 38 artículos de PubMed y alertas de seguridad. Úsala para saber qué dice cada libro de un punto (SP6, PC6, LI4) o de un síntoma (náuseas del embarazo, dolor menstrual, migraña, ojo seco, insomnio, intestino irritable), comparar los libros, ver la evidencia y los riesgos, o entregar el HTML, aunque no nombren los libros.
 ---
 
-# Grafos de acupresión: Dalet, Rosenfarb y Patzek
+# Grafos de acupresión: Dalet, Rosenfarb, Patzek y Cheng
 
-Esta skill une tres grafos de libro en uno. Agrega puentes entre ellos: puntos compartidos, evidencia de PubMed por tema y alertas comunes.
+Esta skill une cuatro grafos de libro en uno. Agrega puentes entre ellos: puntos compartidos, evidencia de PubMed por tema y alertas comunes.
 
 | Prefijo | Libro | Contenido |
 |---|---|---|
 | D | Dalet, *Acupressure Self-Care Handbook* (2023) | 13 partes, 83 cuadros por aparato. Puntos con código asignado y verificado con `acupuntura-puntos`. |
 | R | Rosenfarb, *Healing Your Eyes with Chinese Medicine* (2007) | 8 capítulos: teoría, patrones oculares, acupuntura, hierbas, qigong, casos y terapias en casa. |
 | P | Patzek y Hertzer, *Medicina tradicional china para mujeres* (2003) | Fundamentos, diagnóstico, ginecología y embarazo. Incluye 28 fórmulas, 13 recetas resumidas y 16 puntos de la oreja. |
-| X | Puentes (creados por Claude) | X1: 32 puntos usados en dos o tres libros. X2: evidencia de PubMed por tema, incluida X2.7 (intestino irritable, sin sección propia en los libros). X3: seguridad común. |
+| C | Nina Cheng, *Chinese Medicine for the Mind* (2024) | Salud mental en MTC: insomnio, depresión, ansiedad, TDAH, niebla mental y trauma, con acupresión, fórmulas, qigong y alimentación. Sus 12 alertas de hierbas están en `grafos/chinese-medicine-for-the-mind/alertas.md`. |
+| X | Puentes (creados por Claude) | X1: 33 puntos usados en dos o más libros; LI4 está en los cuatro. X2: evidencia de PubMed por tema, incluida X2.7 (intestino irritable, sin sección propia en los libros). X3: seguridad común. |
 
 Archivos:
 - `references/grafo.json`: el grafo combinado (esquema de la skill `grafo-de-libro`). Las secciones llevan el prefijo del libro (`P3.5` = Patzek 3.5) y los ítems también (`p_sp6`, `d_ev_pc6_nvp`, `x_sp6`).
 - `references/evidencia.md`: tabla de los 38 artículos de PubMed con PMID, DOI y sección, log de búsqueda y huecos.
 - `scripts/buscar.py`: busca un punto, un síntoma o una sección.
-- `assets/grafo-acupresion-tres-libros.html`: el HTML combinado. También están los tres HTML de cada libro.
+- `assets/grafo-acupresion-tres-libros.html`: el HTML combinado. También están los HTML de Dalet, Rosenfarb y Patzek; el de Cheng está en `grafos/chinese-medicine-for-the-mind/`.
 
 Si estos archivos no están en la sesión, lee el repositorio GitHub `Melari1593/bookskills`, carpeta `.claude/skills/acupresion-grafos/`. Los grafos de cada libro están en `grafos/`.
 
@@ -79,9 +80,13 @@ La fila completa de cada tema, con PMID y DOI, está en `references/evidencia.md
 
 ## Entregar el mapa
 
-- Para ver los tres libros juntos, entrega `assets/grafo-acupresion-tres-libros.html`. Tiene un buscador, una leyenda con un color por libro y tres vistas. El botón «Trazar prerrequisitos» lleva de un punto o tema a las secciones de cada libro.
+- Para ver los cuatro libros juntos, entrega `assets/grafo-acupresion-tres-libros.html`. Tiene un buscador, una leyenda con un color por libro y tres vistas. El botón «Trazar prerrequisitos» lleva de un punto o tema a las secciones de cada libro.
 - Para un solo libro, entrega su HTML.
 - Para modificar el grafo, edita el `grafo.json` del libro en `grafos/`. Después ejecuta `combinar.py` y reconstruye el HTML con la skill `grafo-de-libro`. Si no tienes `combinar.py`, edita `references/grafo.json` directamente.
+
+## Grafo relacionado
+
+Para aprender la toma del pulso, use `grafos/barrera-pulso-mtc-simuladores/`: la tesis de Barrera (Universidad Nacional, 2016) con los 27 pulsos de Li Shi Zhen y la práctica con simulador. No tiene recetas de puntos, por eso no está en el grafo combinado.
 
 ## Límites
 
