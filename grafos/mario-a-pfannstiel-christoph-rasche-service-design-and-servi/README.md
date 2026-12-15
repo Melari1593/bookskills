@@ -1,0 +1,7 @@
+# Grafo de *Mario A. Pfannstiel, Christoph Rasche - Service Design and Service Thinking in Healthcare and Hospital Management_ Theory, Concepts, Practice-Springer International Publishing (2019)*
+
+[`grafo_mario_a_pfannstiel_christoph_rasche_service_design_and_servi.html`](grafo_mario_a_pfannstiel_christoph_rasche_service_design_and_servi.html) es el mapa interactivo del libro: 31 capítulos, 173 secciones, 165 conceptos clave y 111 prerrequisitos, en 6 bloques (Capítulos 1–6: Service designs, Oslo norway; Capítulos 7–12: Roadmap, Competitive advantage; Capítulos 13–18: Municipal Health, Welcoming desk; Capítulos 19–24: Seams, Wireframing tool; Capítulos 25–30: Neonatal Care, Patient data; Capítulo 31: Culturally competent). Tiene buscador, tres vistas (capítulos, conceptos y completo) y trazado de prerrequisitos.
+
+Los datos están en [`grafo_mario_a_pfannstiel_christoph_rasche_service_design_and_servi.json`](grafo_mario_a_pfannstiel_christoph_rasche_service_design_and_servi.json); `grafo_nodes.csv`, `grafo_edges.csv` y `grafo.graphml` abren el mismo grafo en Gephi, Cytoscape o networkx.
+
+Método: generado sin IA: estructura del índice y conceptos por relevancia estadística (TF-IDF). Fuente: `Mario A. Pfannstiel, Christoph Rasche - Service Design and Service Thinking in Healthcare and Hospital Management_ Theory, Concepts, Practice-Springer International Publishing (2019).pdf` (pdf).

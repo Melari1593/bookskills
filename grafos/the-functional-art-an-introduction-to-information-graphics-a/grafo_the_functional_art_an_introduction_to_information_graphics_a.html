@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Functional Art - An Introduction to Information Graphics and Visualization — grafo", "subtitle": "Alberto Cairo, 22 capítulos, 33 secciones y 106 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"introduccion": {"name": "Introducción"}, "part_i_foundations": {"name": "Part I: Foundations"}, "part_ii_cognition": {"name": "Part II: Cognition"}, "part_iii_practice": {"name": "Part III: Practice"}, "part_iv_profiles": {"name": "Part IV: Profiles"}, "cierre": {"name": "Cierre"}}, "chapters": [{"num": 1, "title": "Introduction: Infographics and Visualization", "page": 14, "summary": "The remarkable mechanisms by which the senses understand the environment are all but identical with the operations described by the psychology of thinking. —Rudolf Arnhe im, from Visual Thinking The partnership of presentation and exploration If you asked me to choose one mystery that has fascinated me through the…", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["information_visualization", "theme", "exploration"]}], "block": "introduccion"}, {"num": 2, "title": "1. Why Visualize: From Information to Wisdom", "page": 21, "summary": "My expertise has always been my ignorance, my admission and acceptance of not knowing....", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["rich_countries", "fertility_rate", "information_architecture", "bytes", "poor_countries"]}], "block": "part_i_foundations"}, {"num": 3, "title": "2. Forms and Functions: Visualization as a Technology", "page": 34, "summary": "The usefulness of a graph can be evaluated only in the context of the type of data, the questions the designer wants the readers to answer, and the nature of the audience. —Ste phe n M.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["longer_necks", "armed_forces", "follows_function", "form_follows", "slightly_longer"]}], "block": "part_i_foundations"}, {"num": 4, "title": "3. The Beauty Paradox: Art and Communication", "page": 50, "summary": "No one can write decently who is distrustful of the reader ’s intelligence, or whose attitude is patronizing. —E. White , from The Elements of Style Learning to deal with frustration is part of professional life.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["data_ink_ratio", "nige_holme", "prison_population", "second_group", "reader_intelligence"]}], "block": "part_i_foundations"}, {"num": 5, "title": "4. The Complexity Challenge: Presentation and Exploration", "page": 73, "summary": "understanding in some way without undermining it in another.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["visualization_wheel", "readers", "states", "games", "candidate"]}], "block": "part_i_foundations"}, {"num": 6, "title": "5. The Eye and the Visual Brain", "page": 88, "summary": "The distinctive feature of brains such as the one we own is their uncanny ability to create maps. —Antonio Damasio, from Self Comes to Mind: Constructing the Conscious Brain Imagine yourself sitting on a bench in your favorite park.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["light", "white_square", "brain", "white_triangle", "cones"]}], "block": "part_ii_cognition"}, {"num": 7, "title": "6. Visualizing for the Mind", "page": 100, "summary": "Perception is a fantasy that coincides with reality. —Christ Firth, from Making Up the Mind: How the Brain Creates Our Mental World If you know what tricks and shortcuts the brain uses to make sense of the information gathered from the senses, you can use that knowledge to your advantage.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["graphical_form", "ptual_tasks", "atte_ntive", "visual_perception", "depth_perception"]}], "block": "part_ii_cognition"}, {"num": 8, "title": "7. Images in the Head", "page": 121, "summary": "In order to understand perception, you need first to get rid of the notion that the image at the back of your eye simply gets “relayed” back to your brain to be displayed on a screen.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["working_memory", "long_term_memory", "iconic_memory", "visual_working", "proce_ssing"]}], "block": "part_ii_cognition"}, {"num": 9, "title": "8. Creating Information Graphics", "page": 135, "summary": "A large part of the infographic’s intrinsic appeal seems to lie in its visual reductionism of complex information. Reductionism itself is not inherently bad—in fact, it’s an essential part of any kind of synthesis, be it mapmaking, journalism, particle physics, or statistical analysis.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["braz_ilian", "epoca_translate", "saints", "adobe_illustrator", "inequality"]}], "block": "part_iii_practice"}, {"num": 10, "title": "9. The Rise of Interactive Graphics", "page": 156, "summary": "It’s not the number of dials or controls or how many features it has: It is whether the person using the device has a good conceptual model of how it operates. —Donald A.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["buttons", "worldwide_http", "http_online", "documentary_project", "wall_street"]}], "block": "part_iii_practice"}, {"num": 11, "title": "Profile 1. The Infographics Gentleman", "page": 178, "summary": "Before moving to the United States, he worked for 14 years in newspapers in London (including six years as head of graphics at The Times). He co-hosts the annual Malofiej “Show Don’t Tell” infographics workshop in Pamplona, Spain, and teaches information graphics at the School of Visual Arts in Manhattan.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["john_grimwade", "conde_nast", "nast_traveler", "transatlantic_supe", "supe_rhighway"]}], "block": "part_iv_profiles"}, {"num": 12, "title": "Profile 2. Information Art", "page": 191, "summary": "Juan Ve lasco is the art director of National Geographic magazine. From 1998 to 2001, Juan was the graphics art director for The New York Times. Prior to this he was a graphics reporter for the Spanish newspaper El Mundo (Madrid).", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["national_geographic", "holy_family", "geographic_magazine", "common_kind", "rnando_baptista"]}], "block": "part_iv_profiles"}, {"num": 13, "title": "Profile 3. All the Infographics That Are Fit to Print", "page": 207, "summary": "Steve Duenes and Xaquín G.V. (The New York Times) All the Infographics That Are Fit to Print Ste ve Due ne s is the graphics director at The New York Times, a position he has held since 2004.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["desk", "rmission", "nytime", "graphics_director", "reporting"]}], "block": "part_iv_profiles"}, {"num": 14, "title": "Profile 4. Capital Infographics", "page": 222, "summary": "graphics director at The Washington Post, a position she held from 2010– 2012. She is currently a senior graphics editor for The New York Times, where she worked for 10 years before moving to The Post.", "sections": [{"num": "14.1", "title": "Ideas clave", "summary": "", "items": ["washington_post", "hannah_fairfie", "todd_linde", "post_hannah", "graphics_team"]}], "block": "part_iv_profiles"}, {"num": 15, "title": "Profile 5. Germanic Precision", "page": 235, "summary": "Jan Schwochow is the executive creative director of the infographics agency Golden Section Graphics (http://www.golden-section-graphics.com/), based in Berlin, Germany. He has been an infographics designer for over 20 years.", "sections": [{"num": "15.1", "title": "Ideas clave", "summary": "", "items": ["berlin_wall", "infographics_designer", "section_graphics", "golden_section", "hostage_crisis"]}], "block": "part_iv_profiles"}, {"num": 16, "title": "Profile 6. Visualization in Academia", "page": 244, "summary": "story-telling at the Bill Lane Center for the American West, a research institute at Stanford University. From 2000 to 2008, he worked as graphics editor, enterprise editor, chief multimedia producer, and video journalist at The New York Times.", "sections": [{"num": "16.1", "title": "Ideas clave", "summary": "", "items": ["bill_lane", "stanford_university", "source_data", "maligne_explore", "lane_center"]}], "block": "part_iv_profiles"}, {"num": 17, "title": "Profile 7. Quantitative Humanism", "page": 254, "summary": "He is also a world-famous medical doctor, statistician, and speaker. He has lectured on health and development at many important conferences, including TED.", "sections": [{"num": "17.1", "title": "Ideas clave", "summary": "", "items": ["hans_rosling", "gapminde_foundation", "public", "life", "statistics"]}], "block": "part_iv_profiles"}, {"num": 18, "title": "Profile 8. Truth and Beauty Operator", "page": 259, "summary": "Moritz Ste fane r works on the crossroads of data visualization, information aesthetics, and user interface design.", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": ["fane", "moritz", "interface_design", "data_sets", "cognitive_science"]}], "block": "part_iv_profiles"}, {"num": 19, "title": "Profile 9. The Rising Stars", "page": 268, "summary": "Gre gor Aisch (http://driven-by-data.net) is a freelance visualization architect who combines skills in development, design, and data journalism. He has worked for clients such as General Electric and news organizations such as ZEIT Online.", "sections": [{"num": "19.1", "title": "Ideas clave", "summary": "", "items": ["wille_tulp", "drive_n_by_data", "aisch_drive", "tulp_tulp", "airport"]}], "block": "part_iv_profiles"}, {"num": 20, "title": "Profile 10. Visualizing Literature", "page": 277, "summary": "Ste fanie Posave c, originally from Denver, Colorado, moved to London to complete an MA in Communication Design and never went home. Her studies focused mainly on the visualization of literature, which led to work as a book cover designer at Penguin Books UK, after which she went freelance.", "sections": [{"num": "20.1", "title": "Ideas clave", "summary": "", "items": ["axis_visualization", "mission_infographic", "university_press", "object_recognition", "york_norton"]}], "block": "part_iv_profiles"}, {"num": 21, "title": "Where are the Lesson Files?", "page": 312, "summary": "Thank you for purchasing this digital version of: The Functional Art The print version of this title comes with a disc of lesson files. As an eBook reader, you have access to these files by following the steps below: 1.", "sections": [{"num": "21.1", "title": "Ideas clave", "summary": "", "items": ["files", "peachpit_press", "software"]}], "block": "cierre"}, {"num": 22, "title": "Footnotes", "page": 313, "summary": "Deacon, The Symbolic Species: The Co-Evolution of Language and the Brain (New York: W.W. Norton & Company, 1998). 2 Steven Pinker, The Language Instinct: How the Mind Creates Language (New York: Harper Collins Publishers, Inc., 1994).", "sections": [{"num": "22.1", "title": "Introduction: Infographics and Visualization", "page": 313, "summary": "Deacon, The Symbolic Species: The Co-Evolution of Language and the Brain (New York: W.W.", "items": ["html_http", "introduction_infographics"]}, {"num": "22.2", "title": "Chapter 1", "page": 313, "summary": "1 William Easterly, “A High-Five for the Invisible Hand,” The New York Times, June 11, 2010. 2 Matt Ridley, The Rational Optimist: How Prosperity Evolves (New York: Harper Collins). 3 This idea has inspired some of the…", "items": ["ormation", "edward_tufte"]}, {"num": "22.3", "title": "Chapter 2", "page": 313, "summary": "1 Louis Sullivan, “The Tall Office Building Artistically Considered,” Lippincott’s Magazine, March, 1896, accessed Feb. 11, 2012, http://academics.triton.edu/faculty/fheitzman/tallofficebuilding.html. 2 Carl Zimmer, At…", "items": ["accessed"]}, {"num": "22.4", "title": "Chapter 3", "page": 313, "summary": "Wang, “Familial Linkage between Neuropsychiatric Disorders and Intellectual Interests,” PLoS ONE 7(1): e30405.", "items": []}, {"num": "22.5", "title": "Chapter 4", "page": 314, "summary": "1 Few, February 1, 2012, blog post, “Should Data Visualizations Be Beautiful?,” Perceptual Edge, http://www.perceptualedge.com/blog/?p=1169. 2 When I lived in Brazil, Luiz’s style and mine were considered at opposite…", "items": []}, {"num": "22.6", "title": "Chapter 5", "page": 314, "summary": "1 Antonio Damasio, Self Comes to Mind: Constructing the Conscious Brain (Toronto Pantheon Books, 2010).", "items": []}, {"num": "22.7", "title": "Chapter 6", "page": 314, "summary": "1 If you want to dig deeper into the contents of this chapter, take a look at the work of Ware (2004), Malamed (2009), Few (2004), and Maceachren (2004), all listed in the bibliography at the end of this book. 2 Today,…", "items": []}, {"num": "22.8", "title": "Chapter 7", "page": 314, "summary": "1 Recent academic papers claim that the number of items that can be handled in working memory is even smaller—four or less—and that the number depends on circumstances such as the kind of information being processed.", "items": []}, {"num": "22.9", "title": "Profile 5", "page": 315, "summary": "extensively about the perception of statistical charts. See the bibliography. 3 Cognitive Psychology: Mind and Brain is a wonderful, comprehensive and deep introduction to cognitive psychology.", "items": []}, {"num": "22.10", "title": "Chapter 9", "page": 315, "summary": "1 I made this 3D illustration with Autodesk Maya 2010. 2 Shneiderman, Ben. “The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations.” Proc.", "items": []}, {"num": "22.11", "title": "Profile 3", "page": 315, "summary": "Profile 3: Steve Duenes and Xaquín G.V. 4 If you want to see a photograph of Fernando’s office and get more details about the projects in this Profile, refer to Lesson 3 in the DVD. 5 Watch Lesson 3, in the DVD, to see…", "items": []}, {"num": "22.12", "title": "Profile 10", "page": 316, "summary": "15 Dieter Rams embraced specific principles of design in the 1980s: Good design should be innovative, aesthetic, unobtrusive, honest, long-lasting, thorough, and make a product useful and understandable.", "items": []}], "block": "cierre"}], "items": {"information_visualization": {"title": "Information visualization", "summary": "The second theme is the common nature of infographics and information visualization."}, "theme": {"title": "Theme", "summary": "This is the first theme of the book you have in your hands."}, "exploration": {"title": "Exploration", "summary": "On the line at the bottom, write “presentation” on the left, and “exploration” on the right."}, "rich_countries": {"title": "Rich countries", "summary": "On average, fertility in rich countries is very low, but in the past few years it has trended slightly upward."}, "fertility_rate": {"title": "Fertility rate", "summary": "One chapter about the fertility rate, or the average number of children born to women in each country, caught my eye."}, "information_architecture": {"title": "Information architecture", "summary": "Wurman suggests that one of the main goals of information architecture is to help users avoid information anxiety, the “black hole between data and knowledge.” People still have anxiety about how to assimilate a body of knowledge that is expanding by the nanosecond...."}, "bytes": {"title": "Bytes", "summary": "Citing research by International Data Corp (IDC), The Economist reported that the information generated in 2010 alone reached 1,200 exabytes,4 an amount equivalent to thousands of billions of issues of the venerable British magazine."}, "poor_countries": {"title": "Poor countries", "summary": "On the other hand, poor countries show a decrease in average fertility."}, "longer_necks": {"title": "Longer necks", "summary": "As a consequence, they were born with slightly longer necks than the previous generation."}, "armed_forces": {"title": "Armed forces", "summary": "Although Brazil is a huge country and the main power in South America, its armed forces are not on par with its status as the sixth-largest economy in the world."}, "follows_function": {"title": "Follows function", "summary": "In this chapter I will explore this idea and its usefulness for infographics and visualization, starting with the original phrase “form follows function,” and the critiques and iterations it has undergone over time."}, "form_follows": {"title": "Form follows", "summary": "In this chapter I will explore this idea and its usefulness for infographics and visualization, starting with the original phrase “form follows function,” and the critiques and iterations it has undergone over time."}, "slightly_longer": {"title": "Slightly longer", "summary": "As a consequence, they were born with slightly longer necks than the previous generation."}, "data_ink_ratio": {"title": "Data-ink ratio", "summary": "Tufte even proposed a little formula: Data-ink ratio = Ink that encodes data / Total amount of ink used to print the graphic Nigel Holmes’s diamonds graphic scores low in this formula."}, "nige_holme": {"title": "Nige holme", "summary": "De signe rs: Edward Tufte and Nige l Holme s There has always been a fundamental clash in information graphics and visualization between those who favor a rational, scientific approach to the profession, emphasizing functionality, and those who consider themselves “artists,” placing emphasis on emotion and aesthetics."}, "prison_population": {"title": "Prison population", "summary": "I kept repeating those maxims to myself on November 1, 2010, after the weekly news magazine I worked for, Época, published what I considered a decent graphic about the prison population in Brazil."}, "second_group": {"title": "Second group", "summary": "But, in general, it is my perception that those in the first group typically come from technical backgrounds (statistics, cartography, computer science, and engineering), while those in the second group are graduates of graphic design, art, and journalism programs."}, "reader_intelligence": {"title": "Reader intelligence", "summary": "The Beauty Paradox: Art and Communication No one can write decently who is distrustful of the reader ’s intelligence, or whose attitude is patronizing. —E."}, "visualization_wheel": {"title": "Visualization wheel", "summary": "If we apply the visualization wheel (see Chapter 3) to it, we can see that it’s pretty dense, albeit one-dimensional."}, "readers": {"title": "Readers", "summary": "In other words, an information graphic is a tool for the designer to communicate with readers, and a tool for readers to analyze what’s being presented to them."}, "states": {"title": "States", "summary": "Try to identify the states with a higher obesity rate, or states where people use more public or private transportation."}, "games": {"title": "Games", "summary": "It’s Not the Style, It’s the Content Figure 4.1 contains a graphic I made about the economic performance of the Games&Toys Company (which doesn’t exist, of course)."}, "candidate": {"title": "Candidate", "summary": "Within the wheel are three color lines: the red representing results for Dilma Rousseff, candidate of the Brazilian left; the blue for José Serra, candidate of the center-right; and the green for Marina Silva, candidate for the (surprise) Green Party."}, "light": {"title": "Light", "summary": "Light coming from a source—the sun, a light bulb—hits an object."}, "white_square": {"title": "White square", "summary": "Can you se e two square s, a white square ove r four circle s, and a white triangle ?"}, "brain": {"title": "Brain", "summary": "The Eye and the Visual Brain The distinctive feature of brains such as the one we own is their uncanny ability to create maps. —Antonio Damasio, from Self Comes to Mind: Constructing the Conscious Brain Imagine yourself sitting on a bench in your favorite park."}, "white_triangle": {"title": "White triangle", "summary": "Can you se e two square s, a white square ove r four circle s, and a white triangle ?"}, "cones": {"title": "Cones", "summary": "They come in two main groups: rods and cones, so called because of their shapes."}, "graphical_form": {"title": "Graphical form", "summary": "But can a slight knowledge of visual perception also help us decide what graphical form is best suited to the tasks our graphic must help readers with?"}, "ptual_tasks": {"title": "Ptual tasks", "summary": "The authors designed a list of 10 e le me ntary pe rce ptual tasks, each one a method to represent data, and ranked them according to how accurately the human brain can detect differences and make comparisons between them."}, "atte_ntive": {"title": "Atte ntive", "summary": "In this chapter, I will focus on the mechanisms of detecting basic features, also called pre atte ntive fe ature s."}, "visual_perception": {"title": "Visual perception", "summary": "Visualizing for the Mind Perception is a fantasy that coincides with reality. —Christ Firth, from Making Up the Mind: How the Brain Creates Our Mental World If you know what tricks and shortcuts the brain uses to make sense of the information gathered from the senses, you can use that knowledge to your advantage."}, "depth_perception": {"title": "Depth perception", "summary": "Why are we able to see in depth when visual perception starts with the stimulation of cells attached to a flat surface, the retina?"}, "working_memory": {"title": "Working memory", "summary": "From iconic memory, information encoded in neural impulses is transmitted to visual working memory."}, "long_term_memory": {"title": "Long-term memory", "summary": "The relationship between working memory and long-term memory can be compared to the one that exists between RAM memory and a hard drive in a computer."}, "iconic_memory": {"title": "Iconic memory", "summary": "The role of iconic memory in perception and cognition is to keep a coherent picture of the world that can later be interpreted by the brain."}, "visual_working": {"title": "Visual working", "summary": "From iconic memory, information encoded in neural impulses is transmitted to visual working memory."}, "proce_ssing": {"title": "Proce ssing", "summary": "The first pathway brings impulses from the retina to the brain; the other retrieves contents from our memory and brings them to the visual processing areas."}, "braz_ilian": {"title": "Braz ilian", "summary": "Brazilian Saints Brazil is a land of sometimes shocking paradoxes, a reality that Brazilians face with a sense of humor as well as concern."}, "epoca_translate": {"title": "Época translate", "summary": ""}, "saints": {"title": "Saints", "summary": "Brazilian Saints Brazil is a land of sometimes shocking paradoxes, a reality that Brazilians face with a sense of humor as well as concern."}, "adobe_illustrator": {"title": "Adobe Illustrator", "summary": "A map de signe d with Estatcart and the n style d in Adobe Illustrator."}, "inequality": {"title": "Inequality", "summary": "Inequality and the Economy I am not ashamed to admit that I copy from the people I admire."}, "buttons": {"title": "Buttons", "summary": "What all of them remember very clearly is the excitement of entering uncharted territory of play buttons and moving arrows rather than plain old ink, paper, and still pictures."}, "worldwide_http": {"title": "Worldwide http", "summary": "All Rights Re se rve d Worldwide (http://online .wsj.com/article /SB1000142405270230444460457733840337996 Figure 9.13."}, "http_online": {"title": "Http online", "summary": "All Rights Re se rve d Worldwide (http://online .wsj.com/article /SB1000142405270230444460457733840337996 Figure 9.13."}, "documentary_project": {"title": "Documentary project", "summary": "In Figure 9.8, in one of the infographics included in a big multimedia documentary project made by students of mine at UNC-Chapel Hill, the reader can rotate 3D illustrations of whales to see them from different angles, but only horizontally."}, "wall_street": {"title": "Wall Street", "summary": "You can see almost all of these at work in the interactive graphics in Figure s 9.12, 9.13, and 9.14, all published by The Wall Street Journal."}, "john_grimwade": {"title": "John Grimwade", "summary": "John Grimwade (Condé Nast Traveler magazine) The Infographics Ge ntle man John Grimwade is graphics director of Condé Nast Traveler magazine (based in New York) and has his own information graphics business (www.johngrimwade.com)."}, "conde_nast": {"title": "Condé Nast", "summary": "John Grimwade (Condé Nast Traveler magazine) The Infographics Ge ntle man John Grimwade is graphics director of Condé Nast Traveler magazine (based in New York) and has his own information graphics business (www.johngrimwade.com)."}, "nast_traveler": {"title": "Nast Traveler", "summary": "John Grimwade (Condé Nast Traveler magazine) The Infographics Ge ntle man John Grimwade is graphics director of Condé Nast Traveler magazine (based in New York) and has his own information graphics business (www.johngrimwade.com)."}, "transatlantic_supe": {"title": "Transatlantic Supe", "summary": "It was titled “The Transatlantic Superhighway,” and it explained the busy flow of flights over the Northern Atlantic (Figure 10.1)."}, "supe_rhighway": {"title": "Supe rhighway", "summary": "It was titled “The Transatlantic Superhighway,” and it explained the busy flow of flights over the Northern Atlantic (Figure 10.1)."}, "national_geographic": {"title": "National Geographic", "summary": "Juan Velasco and Fernando Baptista (National Geographic magazine) Information Art Juan Ve lasco is the art director of National Geographic magazine."}, "holy_family": {"title": "Holy Family", "summary": "“The Face of Se ve n Billion.” (Artwork by Bryan Christie De sign.) Q Fe rnando, one of your most impre ssive proje cts is about the Basilica of the Holy Family, in Barce lona."}, "geographic_magazine": {"title": "Geographic magazine", "summary": "Juan Velasco and Fernando Baptista (National Geographic magazine) Information Art Juan Ve lasco is the art director of National Geographic magazine."}, "common_kind": {"title": "Common kind", "summary": "What if we focused our population graphic on the most common kind of person?"}, "rnando_baptista": {"title": "rnando Baptista", "summary": "Juan Velasco and Fernando Baptista (National Geographic magazine) Information Art Juan Ve lasco is the art director of National Geographic magazine."}, "desk": {"title": "Desk", "summary": "In 2002, he moved to El Mundo (Spain), and three years later was heading the online graphics desk and having fun blurring the lines of interactive graphics and multimedia."}, "rmission": {"title": "Rmission", "summary": "Graphic by Evan Carmi, Matthe w Ericson, David Nole n, Ke vin Que aly, Michae l Strickland, Je re my White , and De re k Willis. (Re produce d with pe rmission from The New York Times.) Q That sounds like a dre am job, but you be came a manage r."}, "nytime": {"title": "Nytime", "summary": "“The 2012 Mone y Race : Compare the Candidate s,” one of the many visualiz ations The New York Times publishe s on a re gular basis. http://e le ctions.nytime s.com/2012/campaign-finance ."}, "graphics_director": {"title": "Graphics director", "summary": "Steve Duenes and Xaquín G.V. (The New York Times) All the Infographics That Are Fit to Print Ste ve Due ne s is the graphics director at The New York Times, a position he has held since 2004."}, "reporting": {"title": "Reporting", "summary": "A serious graphics group should be capable of high-level reporting, and everyone on the desk should have an impulse toward journalism."}, "washington_post": {"title": "Washington Post", "summary": "Hannah Fairfield (The Washington Post) Capital Infographics When she was interviewed for this article, Hannah Fairfie ld was the graphics director at The Washington Post, a position she held from 2010– 2012."}, "hannah_fairfie": {"title": "Hannah Fairfie", "summary": "Hannah Fairfield (The Washington Post) Capital Infographics When she was interviewed for this article, Hannah Fairfie ld was the graphics director at The Washington Post, a position she held from 2010– 2012."}, "todd_linde": {"title": "Todd Linde", "summary": "We have brilliant designer/developers like Wilson Andrews and Sisi Wei, incredible traditional artists like Alberto Cuadra and Patterson Clark, gifted data visualizers like Todd Lindeman and Laura Stanton, and smart database editors like Dan Keating and Ted Mellnik."}, "post_hannah": {"title": "Post hannah", "summary": "Hannah Fairfield (The Washington Post) Capital Infographics When she was interviewed for this article, Hannah Fairfie ld was the graphics director at The Washington Post, a position she held from 2010– 2012."}, "graphics_team": {"title": "Graphics team", "summary": "We have reporters, designers, database editors, and developers—and many people on the graphics team have several or all of those skills."}, "berlin_wall": {"title": "Berlin Wall", "summary": "JS That’s exactly the point: There’s a lot of information about the Berlin Wall out there."}, "infographics_designer": {"title": "Infographics designer", "summary": "He has been an infographics designer for over 20 years."}, "section_graphics": {"title": "Section Graphics", "summary": "Jan Schwochow (Golden Section Graphics) Ge rmanic Pre cision Jan Schwochow is the executive creative director of the infographics agency Golden Section Graphics (http://www.golden-section-graphics.com/), based in Berlin, Germany."}, "golden_section": {"title": "Golden Section", "summary": "Jan Schwochow (Golden Section Graphics) Ge rmanic Pre cision Jan Schwochow is the executive creative director of the infographics agency Golden Section Graphics (http://www.golden-section-graphics.com/), based in Berlin, Germany."}, "hostage_crisis": {"title": "Hostage Crisis", "summary": "Remember the 2002 Moscow Dubrovka Theatre crisis, when a group of Chechen terrorists took several hundred people as hostages?16 Q I do."}, "bill_lane": {"title": "Bill Lane", "summary": "Geoff McGhee (Stanford University) Visualiz ation in Acade mia Ge off McGhe e works on interactive data visualization and multimedia story-telling at the Bill Lane Center for the American West, a research institute at Stanford University."}, "stanford_university": {"title": "Stanford University", "summary": "Geoff McGhee (Stanford University) Visualiz ation in Acade mia Ge off McGhe e works on interactive data visualization and multimedia story-telling at the Bill Lane Center for the American West, a research institute at Stanford University."}, "source_data": {"title": "Source data", "summary": "So the reason those academics keep an eye on graphics in journalism is that they are used to the core idea of data viz, which is to preserve the source data as opposed to being some one-off snapshot of a particular point."}, "maligne_explore": {"title": "Maligne explore", "summary": "“Re asse ssing the Works of a Maligne d Explore r and Artist,” one of Ge off McGhe e ’s proje cts for the Bill Lane Ce nte r for the Ame rican We st, at Stanford Unive rsity."}, "lane_center": {"title": "Lane Center", "summary": "Geoff McGhee (Stanford University) Visualiz ation in Acade mia Ge off McGhe e works on interactive data visualization and multimedia story-telling at the Bill Lane Center for the American West, a research institute at Stanford University."}, "hans_rosling": {"title": "Hans Rosling", "summary": "Hans Rosling (Gapminder Foundation) Quantitative Humanism Hans Rosling is a professor of International Health at the Karolinska Institute, in Sweden."}, "gapminde_foundation": {"title": "Gapminde foundation", "summary": "Hans Rosling (Gapminder Foundation) Quantitative Humanism Hans Rosling is a professor of International Health at the Karolinska Institute, in Sweden."}, "public": {"title": "Public", "summary": "He is head of Gapminder, which produces software that helps visualize publicly available data and whose goal is to raise awareness of world health issues through the use of statistics and animations."}, "life": {"title": "Life", "summary": "Hans Rosling’s life changed one day in February of 2006."}, "statistics": {"title": "Statistics", "summary": "He is head of Gapminder, which produces software that helps visualize publicly available data and whose goal is to raise awareness of world health issues through the use of statistics and animations."}, "fane": {"title": "Fane", "summary": "Moritz Stefaner Truth and Be auty Ope rator Moritz Ste fane r works on the crossroads of data visualization, information aesthetics, and user interface design."}, "moritz": {"title": "Moritz", "summary": "Moritz Stefaner Truth and Be auty Ope rator Moritz Ste fane r works on the crossroads of data visualization, information aesthetics, and user interface design."}, "interface_design": {"title": "Interface design", "summary": "Moritz Stefaner Truth and Be auty Ope rator Moritz Ste fane r works on the crossroads of data visualization, information aesthetics, and user interface design."}, "data_sets": {"title": "Data sets", "summary": "In the past, he has helped clients like the Organization for Economic Cooperation and Development (OECD), the World Economic Forum, Skype, the German Press Agency (DPA), the International Federation of Soccer (FIFA), and the Max Planck Research Society to find insights and beauty in large data sets."}, "cognitive_science": {"title": "Cognitive science", "summary": "With a background in cognitive science (a Bachelor ’s degree in science with distinction, University of Osnabrück) and interface design (M.A., University of Applied Sciences Potsdam), his work balances analytical and aesthetic aspects in mapping abstract and complex phenomena."}, "wille_tulp": {"title": "Wille tulp", "summary": "Gregor Aisch (driven-by-data.net) and Jan Willem Tulp (TULP interactive) The Rising Stars Gre gor Aisch (http://driven-by-data.net) is a freelance visualization architect who combines skills in development, design, and data journalism."}, "drive_n_by_data": {"title": "Drive n-by-data", "summary": "Gregor Aisch (driven-by-data.net) and Jan Willem Tulp (TULP interactive) The Rising Stars Gre gor Aisch (http://driven-by-data.net) is a freelance visualization architect who combines skills in development, design, and data journalism."}, "aisch_drive": {"title": "Aisch drive", "summary": "Gregor Aisch (driven-by-data.net) and Jan Willem Tulp (TULP interactive) The Rising Stars Gre gor Aisch (http://driven-by-data.net) is a freelance visualization architect who combines skills in development, design, and data journalism."}, "tulp_tulp": {"title": "Tulp tulp", "summary": "Gregor Aisch (driven-by-data.net) and Jan Willem Tulp (TULP interactive) The Rising Stars Gre gor Aisch (http://driven-by-data.net) is a freelance visualization architect who combines skills in development, design, and data journalism."}, "airport": {"title": "Airport", "summary": "My first two were the Amsterdam Airport and the World Economic Forum."}, "axis_visualization": {"title": "Axis visualization", "summary": ""}, "mission_infographic": {"title": "Mission infographic", "summary": ""}, "university_press": {"title": "University Press", "summary": ""}, "object_recognition": {"title": "Object recognition", "summary": ""}, "york_norton": {"title": "York norton", "summary": ""}, "files": {"title": "Files", "summary": "Thank you for purchasing this digital version of: The Functional Art The print version of this title comes with a disc of lesson files."}, "peachpit_press": {"title": "Peachpit Press", "summary": "Legal Notice: Peachpit Press makes no warranty or representation, either express or implied, with respect to this software, its quality, performance, merchantability, or fitness for a particular purpose."}, "software": {"title": "Software", "summary": "Legal Notice: Peachpit Press makes no warranty or representation, either express or implied, with respect to this software, its quality, performance, merchantability, or fitness for a particular purpose."}, "html_http": {"title": "Html http", "summary": ""}, "introduction_infographics": {"title": "Introduction infographics", "summary": "Introduction: Infographics and Visualization 1 Terence W."}, "ormation": {"title": "Ormation", "summary": "See the Bibliography for references. 4 “All too much: monstrous amounts of data.” The Economist, Feb. 25, 2010. 5 Google Atmosphere 2010 conference. 6 Wurman, p. 14. 7 David Weinberg, “The P roblem with the Data-Information-Knowledge-Wisdom Hierarchy,” Harvard Business Review, February 2010. 8 Robert Jacobson, ed."}, "accessed": {"title": "Accessed", "summary": "Accessed Feb. 11, 2012 at http://www.edwardtufte.com/tufte/s15427625tcq1304_5.pdf."}, "edward_tufte": {"title": "Edward Tufte", "summary": "Accessed Feb. 11, 2012 at http://www.edwardtufte.com/tufte/s15427625tcq1304_5.pdf."}}, "requires": {"chapters": {"4": [1], "5": [1], "7": [6, 5], "8": [6], "9": [5], "10": [5], "11": [5], "14": [13], "16": [1], "18": [17], "19": [18], "20": [5, 17], "22": [6, 17]}, "items": {"visualization_wheel": ["exploration"], "readers": ["exploration"], "states": ["exploration"], "games": ["exploration"], "candidate": ["exploration"], "light": ["readers"], "white_square": ["readers"], "brain": ["readers"], "white_triangle": ["readers"], "cones": ["readers"], "graphical_form": ["brain", "readers"], "ptual_tasks": ["brain", "readers"], "atte_ntive": ["brain", "readers"], "visual_perception": ["brain", "readers"], "depth_perception": ["brain", "readers"], "working_memory": ["brain", "light"], "long_term_memory": ["brain", "light"], "iconic_memory": ["brain", "light"], "visual_working": ["brain", "light"], "proce_ssing": ["brain", "light"], "braz_ilian": ["readers"], "epoca_translate": ["readers"], "saints": ["readers"], "adobe_illustrator": ["readers"], "inequality": ["readers"], "buttons": ["readers", "states"], "worldwide_http": ["readers", "states"], "http_online": ["readers", "states"], "documentary_project": ["readers", "states"], "wall_street": ["readers", "states"], "john_grimwade": ["readers"], "conde_nast": ["readers"], "nast_traveler": ["readers"], "transatlantic_supe": ["readers"], "supe_rhighway": ["readers"], "washington_post": ["reporting", "graphics_director"], "hannah_fairfie": ["reporting", "graphics_director"], "todd_linde": ["reporting", "graphics_director"], "post_hannah": ["reporting", "graphics_director"], "graphics_team": ["reporting", "graphics_director"], "bill_lane": ["exploration"], "stanford_university": ["exploration"], "source_data": ["exploration"], "maligne_explore": ["exploration"], "lane_center": ["exploration"], "fane": ["life", "statistics"], "moritz": ["life", "statistics"], "interface_design": ["life", "statistics"], "data_sets": ["life", "statistics"], "cognitive_science": ["life", "statistics"], "wille_tulp": ["moritz"], "drive_n_by_data": ["moritz"], "aisch_drive": ["moritz"], "tulp_tulp": ["moritz"], "airport": ["moritz"], "axis_visualization": ["visualization_wheel", "brain"], "mission_infographic": ["visualization_wheel", "brain"], "university_press": ["visualization_wheel", "brain"], "object_recognition": ["visualization_wheel", "brain"], "york_norton": ["visualization_wheel", "brain"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

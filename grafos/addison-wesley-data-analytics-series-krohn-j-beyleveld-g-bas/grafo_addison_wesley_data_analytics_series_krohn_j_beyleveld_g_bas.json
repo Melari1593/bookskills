@@ -1,0 +1,470 @@
+{
+ "meta": {
+  "title": "(Addison-Wesley Data & Analytics Series) Krohn, J._Beyleveld, G._Bassens, A. - Deep Learning Illustrated_ A Visual, Interactive Guide to Artificial Intelligence-Pearson Education (2019) — grafo",
+  "subtitle": "8 capítulos, 8 secciones y 38 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–4: Visual cortex, Vector space"
+  },
+  "b2": {
+   "name": "Capítulos 5–8: Neuron labelled, Gradient descent"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Parte 1 (pág. 1): Deep Learning Illustrated",
+   "page": 1,
+   "summary": "Chapter 1 Biological and Machine Vision Chapter 2 Human and Machine Language Chapter 3 Machine Art Chapter 4 GamePlaying Machines 1 Biological and Machine Vision Throughout this chapter and much of this book, the visual system of biological organisms is used as an analogy to bring deep learning to, um... life.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "visual_cortex",
+      "primary_visual",
+      "cerebral_cortex",
+      "machine_vision",
+      "feature_engineering"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Parte 2 (pág. 29): machine learning competition out of the water in the ImageNet LargeSca",
+   "page": 29,
+   "summary": "machine learning competition out of the water in the ImageNet LargeScale Visual Recognition Competition (Figure 1.16). For a time, this staggering machine vision performance heralded a focus on applying deep learning to machine vision applications.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "vector_space",
+      "word_vectors",
+      "onehot_representations",
+      "target_word",
+      "context_words"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Parte 3 (pág. 52): vector is analogous to the word vectors described in Chapter 2. Just a",
+   "page": 52,
+   "summary": "vector is analogous to the word vectors described in Chapter 2. Just as with word vectors, we can perform arithmetic with these vectors and move through the latent space in a semantic way. Figure 3.3 showcases an instance of latentspace arithmetic from Radford and his coworkers.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "reinforcement_learning",
+      "deep_reinforcement",
+      "alphago_zero",
+      "supervised_learning",
+      "agent"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Parte 4 (pág. 77): joseki —corner sequences that are considered heuristics of good play. ",
+   "page": 77,
+   "summary": "joseki —corner sequences that are considered heuristics of good play. Eventually, after further training, the mature model tended to prefer novel joseki that were previously unknown to humankind.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "alpha_zero",
+      "deep_blue",
+      "reinforcement",
+      "chess",
+      "valid"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Parte 5 (pág. 103): Putting the cart before the horse, in this chapter we coded up a shall",
+   "page": 103,
+   "summary": "Putting the cart before the horse, in this chapter we coded up a shallow, elementary artificial neural network. With decent accuracy, it is able to classify the MNIST images.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "neuron_labelled",
+      "perceptron",
+      "sigmoid_function",
+      "activation_function",
+      "output_neuron"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 6,
+   "title": "Parte 6 (pág. 132): Given the above arithmetic, the etymology of the “softmax” name should",
+   "page": 132,
+   "summary": "Given the above arithmetic, the etymology of the “softmax” name should now be discernible: The function returns z with the highest value (the max), but it does so soft ly.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "gradient_descent",
+      "cost",
+      "learning_rate",
+      "stochastic_gradient",
+      "local_minimum"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Parte 7 (pág. 158): œ Corresponding to the decreasing cost of the validation data is a cor",
+   "page": 158,
+   "summary": "œ Corresponding to the decreasing cost of the validation data is a corresponding increase in accuracy (val_acc). As mentioned in the previous paragraph, validation accuracy plateaued at about 97.6%, which is a vast improvement over the 86% of our shallow net.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "normal_distribution",
+      "activations_output",
+      "weight_initialization",
+      "batch_norm",
+      "dropout"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Parte 8 (pág. 183): As before, we instantiate a Sequential model object. After we add our ",
+   "page": 183,
+   "summary": "As before, we instantiate a Sequential model object. After we add our first hidden layer to it, however, we also add a BatchNormalization() layer.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "tensorboard_tensorboard",
+      "tensorboard_object",
+      "logs_deepnet"
+     ]
+    }
+   ],
+   "block": "b2"
+  }
+ ],
+ "items": {
+  "visual_cortex": {
+   "title": "Visual cortex",
+   "summary": "Indeed, in modern mammals, a large proportion of the cerebral cortex—the outer, grey matter of the brain —is involved in visual perception."
+  },
+  "primary_visual": {
+   "title": "Primary visual",
+   "summary": "As depicted in Figure 1.4, Hubel and Wiesel conducted their research by showing images to anaesthetized cats while simultaneously recording the activity of individual neurons from the primary visual cortex, the first part of the cerebral cortex to receive visual input from the eyes."
+  },
+  "cerebral_cortex": {
+   "title": "Cerebral cortex",
+   "summary": "Indeed, in modern mammals, a large proportion of the cerebral cortex—the outer, grey matter of the brain —is involved in visual perception."
+  },
+  "machine_vision": {
+   "title": "Machine vision",
+   "summary": "MACHINE VISION We haven’t been discussing the biological visual system solely because it’s interesting (though hopefully you did find the previous section thoroughly interesting)."
+  },
+  "feature_engineering": {
+   "title": "Feature engineering",
+   "summary": "As conveyed by Figure 1.13, the traditional machine learning (ML) approach is characterized by practitioners investing the bulk of their efforts into engineering features."
+  },
+  "vector_space": {
+   "title": "Vector space",
+   "summary": "When creating word vectors, the overarching concept is that we’d like to assign each word within a corpus to a particular, meaningful location within a multidimensional space called the vector space."
+  },
+  "word_vectors": {
+   "title": "Word vectors",
+   "summary": "Two popular methods for converting text into numbers are onehot encoding and word vectors."
+  },
+  "onehot_representations": {
+   "title": "Onehot representations",
+   "summary": "One-Hot Representations of Words The traditional approach to encoding natural language numerically for processing it with a machine is onehot encoding (Figure 2.4)."
+  },
+  "target_word": {
+   "title": "Target word",
+   "summary": "Commencing at the first word in our corpus and moving to the right one word at a time until we reach the final word in our corpus, we consider each word in our corpus to be the target word."
+  },
+  "context_words": {
+   "title": "Context words",
+   "summary": "For each target word in turn, we consider it relative to the words around it—its context words."
+  },
+  "reinforcement_learning": {
+   "title": "Reinforcement learning",
+   "summary": "In this chapter, we’ll introduce what reinforcement learning is as well as how its fusion with deep learning has enabled machines to meet or surpass humanlevel performance on a diverse range of complex challenges, including Atari video games, the boardgame Go, and subtle physical manipulation tasks."
+  },
+  "deep_reinforcement": {
+   "title": "Deep reinforcement",
+   "summary": "In this chapter, we’ll introduce what reinforcement learning is as well as how its fusion with deep learning has enabled machines to meet or surpass humanlevel performance on a diverse range of complex challenges, including Atari video games, the boardgame Go, and subtle physical manipulation tasks."
+  },
+  "alphago_zero": {
+   "title": "AlphaGo Zero",
+   "summary": "Perhaps most strikingly, AlphaGo was also able to defeat Fan Hui, the thenreigning European Go champion, five games to zero."
+  },
+  "supervised_learning": {
+   "title": "Supervised learning",
+   "summary": "Unsupervised Representation Learning with Deep Convolutional Generative Adversarial networks. arXiv:1511.06434v2. 12."
+  },
+  "agent": {
+   "title": "Agent",
+   "summary": "As illustrated lightheartedly in Figure 4.3, reinforcement learning problems are ones that we can frame as having an agent take actions within some environment."
+  },
+  "alpha_zero": {
+   "title": "Alpha Zero",
+   "summary": "AlphaGo Zero did spontaneously learn a whole range of classical Go moves, implying a pragmatic alignment with these techniques."
+  },
+  "deep_blue": {
+   "title": "Deep Blue",
+   "summary": "Perhaps the most famous to date is Deep Blue, a creation of IBM, that went on to beat the world champion Garry Kasparov in 1997 ."
+  },
+  "reinforcement": {
+   "title": "Reinforcement",
+   "summary": "The network learns the parameters for these move probabilities and outcomes entirely from selfplay deep reinforcement learning, AlphaGo Zero did."
+  },
+  "chess": {
+   "title": "Chess",
+   "summary": "To put this to the test, they added two new games to the repertoire: chess and shogi ."
+  },
+  "valid": {
+   "title": "Valid",
+   "summary": "It consists of sixty thousand handwritten digits for training an algorithm and ten thousand more for validating the algorithm’s performance on previously unseen data."
+  },
+  "neuron_labelled": {
+   "title": "Neuron labelled",
+   "summary": "Figure 7.1 A dense network of artificial neurons, highlighting the inputs to the neuron labelled a ."
+  },
+  "perceptron": {
+   "title": "Perceptron",
+   "summary": "THE PERCEPTRON In the late 1950s, the American neurobiologist Frank Rosenblatt (Figure 6.2) published on his perceptron, an algorithm influenced by his understanding of biological neurons, making it the earliest formulation of an artificial neuron."
+  },
+  "sigmoid_function": {
+   "title": "Sigmoid function",
+   "summary": "As we’ll see as this section progresses, the sigmoid function is the canonical activation function; so much so that the Greek letter σ (sigma) is conventionally used to denote any activation function."
+  },
+  "activation_function": {
+   "title": "Activation function",
+   "summary": "END SIDEBAR. i n i n MODERN NEURONS AND ACTIVATION FUNCTIONS Modern artificial neurons, such as those in the hidden layer of the shallow architecture we built in the previous chapter (look back to Figure 5.4 or to our Shallow Net in Keras notebook), are not perceptrons."
+  },
+  "output_neuron": {
+   "title": "Output neuron",
+   "summary": "“Hidden” layers are so called because they are not exposed; data impact them only indirectly, via the input layer or the output layer of neurons. 9 ."
+  },
+  "gradient_descent": {
+   "title": "Gradient descent",
+   "summary": "In this chapter, we will become acquainted with two methods—called gradient descent and backpropagation—that work in tandem to learn artificial neural network parameters."
+  },
+  "cost": {
+   "title": "Cost",
+   "summary": "COST FUNCTIONS In Chapter 7, we discovered that, upon forward propagating some input values all the way through an artificial neural network, the network provides its estimated output, which is denoted ŷ."
+  },
+  "learning_rate": {
+   "title": "Learning rate",
+   "summary": "Cross-Entropy Cost One of the ways to minimize the impact of saturated neurons on learning speed is to use crossentropy cost in lieu of quadratic cost."
+  },
+  "stochastic_gradient": {
+   "title": "Stochastic gradient",
+   "summary": "Batch Size and Stochastic Gradient Descent When we introduced gradient descent, we suggested that it is efficient for machine learning problems that involve a large data set."
+  },
+  "local_minimum": {
+   "title": "Local minimum",
+   "summary": "Escaping the Local Minimum In all of the examples of gradient descent thus far in the chapter, our hiking trilobite has encountered no hurdles on its journey toward minimum cost."
+  },
+  "normal_distribution": {
+   "title": "Normal distribution",
+   "summary": "Figure 9.1 Histogram of the a activations output by a layer of sigmoid neurons, with weights initialized using a normal distribution."
+  },
+  "activations_output": {
+   "title": "Activations output",
+   "summary": "Figure 9.1 Histogram of the a activations output by a layer of sigmoid neurons, with weights initialized using a normal distribution."
+  },
+  "weight_initialization": {
+   "title": "Weight initialization",
+   "summary": "WEIGHT INITIALIZATION Back in Chapter 8, we introduced the concept of neuron saturation (see Figure 8.1), where very low or very high values of z diminish the capacity for a given neuron to learn."
+  },
+  "batch_norm": {
+   "title": "Batch norm",
+   "summary": "Batch Normalization During the course of normal training, the distribution of hidden parameters in a layer may gradually move around—this is known as internal covariate shift."
+  },
+  "dropout": {
+   "title": "Dropout",
+   "summary": "Dropout L1 and L2 regularization work fine to reduce overfitting in deep learning models, but deep learning practitioners tend to favor the use of a neural networkspecific regularization technique instead."
+  },
+  "tensorboard_tensorboard": {
+   "title": "TensorBoard tensorboard",
+   "summary": "TENSORBOARD When evaluating the performance of your model epoch over epoch, it can be tedious and timeconsuming to read individual results numerically, as in Figure 9.7, particularly if the model has been training for many epochs."
+  },
+  "tensorboard_object": {
+   "title": "TensorBoard object",
+   "summary": "Instantiate a TensorBoard object (we’ll call it tensorboard) and specify a new, unique directory name (e.g., deepnet) that you’d like to create and have TensorBoard log data written into for this particular run of modelfitting: tensorboard = TensorBoard(log_dir='logs/deepnet') c."
+  },
+  "logs_deepnet": {
+   "title": "Logs deepnet",
+   "summary": "Instantiate a TensorBoard object (we’ll call it tensorboard) and specify a new, unique directory name (e.g., deepnet) that you’d like to create and have TensorBoard log data written into for this particular run of modelfitting: tensorboard = TensorBoard(log_dir='logs/deepnet') c."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "2": [
+    1
+   ],
+   "3": [
+    1
+   ],
+   "4": [
+    3
+   ],
+   "6": [
+    5
+   ],
+   "7": [
+    6,
+    5
+   ],
+   "8": [
+    6,
+    7
+   ]
+  },
+  "items": {
+   "vector_space": [
+    "machine_vision"
+   ],
+   "word_vectors": [
+    "machine_vision"
+   ],
+   "onehot_representations": [
+    "machine_vision"
+   ],
+   "target_word": [
+    "machine_vision"
+   ],
+   "context_words": [
+    "machine_vision"
+   ],
+   "reinforcement_learning": [
+    "machine_vision",
+    "word_vectors"
+   ],
+   "deep_reinforcement": [
+    "machine_vision",
+    "word_vectors"
+   ],
+   "alphago_zero": [
+    "machine_vision",
+    "word_vectors"
+   ],
+   "supervised_learning": [
+    "machine_vision",
+    "word_vectors"
+   ],
+   "agent": [
+    "machine_vision",
+    "word_vectors"
+   ],
+   "alpha_zero": [
+    "reinforcement_learning",
+    "deep_reinforcement"
+   ],
+   "deep_blue": [
+    "reinforcement_learning",
+    "deep_reinforcement"
+   ],
+   "reinforcement": [
+    "reinforcement_learning",
+    "deep_reinforcement"
+   ],
+   "chess": [
+    "reinforcement_learning",
+    "deep_reinforcement"
+   ],
+   "valid": [
+    "reinforcement_learning",
+    "deep_reinforcement"
+   ],
+   "gradient_descent": [
+    "activation_function"
+   ],
+   "cost": [
+    "activation_function"
+   ],
+   "learning_rate": [
+    "activation_function"
+   ],
+   "stochastic_gradient": [
+    "activation_function"
+   ],
+   "local_minimum": [
+    "activation_function"
+   ],
+   "normal_distribution": [
+    "cost",
+    "learning_rate"
+   ],
+   "activations_output": [
+    "cost",
+    "learning_rate"
+   ],
+   "weight_initialization": [
+    "cost",
+    "learning_rate"
+   ],
+   "batch_norm": [
+    "cost",
+    "learning_rate"
+   ],
+   "dropout": [
+    "cost",
+    "learning_rate"
+   ],
+   "tensorboard_tensorboard": [
+    "learning_rate",
+    "cost"
+   ],
+   "tensorboard_object": [
+    "learning_rate",
+    "cost"
+   ],
+   "logs_deepnet": [
+    "learning_rate",
+    "cost"
+   ]
+  }
+ }
+}

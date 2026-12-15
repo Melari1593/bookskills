@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Design of Everyday Things — grafo", "subtitle": "Don Norman, 9 capítulos, 61 secciones y 59 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Revised Edition, System image"}, "b2": {"name": "Capítulos 6–9: Human error, Right problem"}}, "chapters": [{"num": 1, "title": "Preface to the Revised Edition", "page": 12, "summary": "It is intended to be enjoyable and informative for everyone: everyday people, technical people, designers, and nondesigners. One goal is to turn readers into great observers of the absurd, of the poor design that gives rise to so many of the problems of modern life, especially of modern technology.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["revised_edition", "memory_lapses", "radical_innovation"]}], "block": "b1"}, {"num": 2, "title": "1. The Psychopathology of Everyday Things", "page": 20, "summary": "I push doors that are meant to be pulled, pull doors that should be pushed, and walk into doors that neither pull nor push, but slide. Moreover, I see others having the same troubles—unnecessary troubles.", "sections": [{"num": "2.1", "title": "The Complexity of Modern Devices", "page": 23, "summary": "Whether it is the layout of furniture in a room, the paths through a garden or forest, or the intricacies of an electronic device, some person or group of people had to decide upon the layout, operation, and mechanisms.", "items": []}, {"num": "2.2", "title": "Human-Centered Design", "page": 27, "summary": "complexity of the automobile dashboard, to the increasing automation in the home with its internal networks, complex music, video, and game systems for entertainment and communication, and the increasing automation in…", "items": []}, {"num": "2.3", "title": "Fundamental Principles of Interaction", "page": 29, "summary": "Engineers tend not to like it; it is too subjective.", "items": ["fresh_food", "affordance", "temperature_sensor", "conceptual_model", "physical_structure", "freezer"]}, {"num": "2.4", "title": "The System Image", "page": 50, "summary": "People create mental models of themselves, others, the environment, and the things with which they interact. These are conceptual models formed through experience, training, and instruction.", "items": ["system_image"]}, {"num": "2.5", "title": "The Paradox of Technology", "page": 51, "summary": "Technology offers the potential to make life easier and more enjoyable; each new technology provides increased benefits. At the same time, added complexities increase our difficulty and frustration with technology.", "items": []}, {"num": "2.6", "title": "The Design Challenge", "page": 53, "summary": "separate disciplines, each with different goals and priorities. Each discipline has a different perspective of the relative importance of the many factors that make up a product.", "items": []}], "block": "b1"}, {"num": 3, "title": "2. The Psychology of Everyday Actions", "page": 56, "summary": "pushed it forward and backward, right and left, up and down, without success. Then I twisted the front panel, pushed down hard, and banged the front with the palm of one hand. I am so bad at mechanical things.” No, she had it backward.", "sections": [{"num": "3.1", "title": "How People Do Things: The Gulfs of Execution and Evaluation", "page": 57, "summary": "How People Do Things: The Gulfs of Execution and Evaluation When people use something, they face two gulfs: the Gulf of Execution, where they try to figure out how it operates, and the Gulf of Evaluation, where they…", "items": []}, {"num": "3.2", "title": "The Seven Stages of Action", "page": 59, "summary": "Suppose I am sitting in my armchair, reading a book. It is dusk, and the light is getting dimmer and dimmer. My current activity is reading, but that goal is starting to fail because of the decreasing illumination.", "items": ["action_sequence", "three_stages"]}, {"num": "3.3", "title": "Human Thought: Mostly Subconscious", "page": 63, "summary": "are designed to be used by people, and without a deep understanding of people, the designs are apt to be faulty, difficult to use, difficult to understand.", "items": ["emotional_system", "emotional_state"]}, {"num": "3.4", "title": "Human Cognition and Emotion", "page": 68, "summary": "The mind and brain are complex entities, still the topic of considerable scientific research.", "items": ["visceral", "reflective_level"]}, {"num": "3.5", "title": "The Seven Stages of Action and the Three Levels of Processing", "page": 74, "summary": "The stages of action can readily be associated with the three different levels of processing, as shown in Figure 2.4.", "items": []}, {"num": "3.6", "title": "People as Storytellers", "page": 75, "summary": "emotion, we are ready to look at some of the implications. Levels of Processing and the Stages of the Action Cycle.", "items": []}, {"num": "3.7", "title": "Blaming the Wrong Things", "page": 78, "summary": "They tend to assign a causal relation whenever two things occur in succession.", "items": []}, {"num": "3.8", "title": "Falsely Blaming Yourself", "page": 84, "summary": "with mechanical devices, light switches and fuses, computer operating systems and word processors, even airplanes and nuclear power plants.", "items": []}, {"num": "3.9", "title": "The Seven Stages of Action: Seven Fundamental Design Principles", "page": 90, "summary": "The Seven Stages of Action: Seven Fundamental Design Principles The seven-stage model of the action cycle can be a valuable design tool, for it provides a basic checklist of questions to ask.", "items": ["seven_stages"]}], "block": "b1"}, {"num": 4, "title": "3. Knowledge In the Head and In the World", "page": 93, "summary": "A friend kindly let me borrow his car, an older, classic Saab. Just before I was about to leave, I found a note waiting for me: “I should have mentioned that to get the key out of the ignition, the car needs to be in reverse.” The car needs to be in reverse!", "sections": [{"num": "4.1", "title": "Precise Behavior from Imprecise Knowledge", "page": 94, "summary": "Technically, knowledge can only be in the head, because knowledge requires interpretation and understanding, but once the world’s structure has been interpreted and understood, it counts as knowledge.", "items": ["distinguish_among", "coin"]}, {"num": "4.2", "title": "Memory Is Knowledge in the Head", "page": 105, "summary": "and learned the secret phrase that opened the cave: “Open Simsim.” (Simsim means “sesame” in Persian, so many versions of the story translate the phrase as “Open Sesame.”) ‘Ali Baba’s brotherin-law, Kasim, forced him…", "items": []}, {"num": "4.3", "title": "The Structure of Memory", "page": 110, "summary": "Try again if you must, perhaps closing your eyes, the better to “hear” the sound still echoing in mental activity. The memory of the just present is available immediately, clear and complete, without mental effort.", "items": ["memory", "left_handlebar"]}, {"num": "4.4", "title": "Approximate Models: Memory in the Real World", "page": 119, "summary": "skills bypass the need for conscious oversight and control: conscious control is only required for initial learning and for dealing with unexpected situations.", "items": []}, {"num": "4.5", "title": "Knowledge in the Head", "page": 124, "summary": "That is, most scientists usually agree about the broad details: their disagreements are often about tiny details that are important for distinguishing between two competing theories, but that might have very little…", "items": []}, {"num": "4.6", "title": "The Tradeoff Between Knowledge in the World and in the Head", "page": 128, "summary": "Knowledge in the world and knowledge in the head are both essential in our daily functioning. But to some extent we can choose to lean more heavily on one or the other.", "items": []}, {"num": "4.7", "title": "Memory in Multiple Heads, Multiple Devices", "page": 130, "summary": "If knowledge and structure in the world can combine with knowledge in the head to enhance memory performance, why not use the knowledge in multiple heads, or in multiple devices?", "items": ["external_knowledge"]}, {"num": "4.8", "title": "Natural Mapping", "page": 132, "summary": "Did you ever turn the wrong burner of a stove on or off? You would think that doing it correctly would be an easy task.", "items": ["burners"]}, {"num": "4.9", "title": "Culture and Design: Natural Mappings Can Vary with Culture", "page": 137, "summary": "Culture and Design: Natural Mappings Can Vary with Culture I was in Asia, giving a talk. My computer was connected to a projector and I was given a remote controller for advancing through the illustrations for my talk.", "items": ["moving_text"]}], "block": "b1"}, {"num": 5, "title": "4. Knowing What to Do: Constraints, Discoverability, and Feedback", "page": 142, "summary": "combine knowledge in the world with that in the head. Knowledge in the world includes perceived affordances and signifiers, the mappings between the parts that appear to be controls or places to manipulate and the resulting actions, and the physical constraints that limit what can be done.", "sections": [{"num": "5.1", "title": "Four Kinds of Constraints: Physical, Cultural, Semantic, and Logical", "page": 144, "summary": "Four Kinds of Constraints: Physical, Cultural, Semantic, and Logical PHYSICAL CONSTRAINTS Physical limitations constrain possible operations.", "items": ["four_knowing", "constraints_discoverability", "physical_constraints"]}, {"num": "5.2", "title": "Applying Affordances, Signifiers, and Constraints to Everyday Objects", "page": 151, "summary": "THE PROBLEM WITH DOORS In Chapter 1 we encountered the sad story of my friend who was trapped between sets of glass doors at a post office, trapped because there were no clues to the doors’ operation.", "items": []}, {"num": "5.3", "title": "Constraints That Force the Desired Behavior", "page": 160, "summary": "which the actions are constrained so that failure at one stage prevents the next step from happening.", "items": ["forcing_function"]}, {"num": "5.4", "title": "Conventions, Constraints, and Affordances", "page": 164, "summary": "Affordances refer to the potential actions that are possible, but these are easily discoverable only if they are perceivable: perceived affordances.", "items": ["floor", "elevator"]}, {"num": "5.5", "title": "The Faucet: A Case History of Design", "page": 169, "summary": "The Faucet: A Case History of Design It may be hard to believe that an everyday water faucet could need an instruction manual.", "items": []}, {"num": "5.6", "title": "Using Sound as Signifiers", "page": 174, "summary": "sound: sound can provide information available in no other way. Sound can tell us that things are working properly or that they need maintenance or repair.", "items": ["electric_vehicles"]}], "block": "b1"}, {"num": 6, "title": "5. Human Error? No, Bad Design", "page": 181, "summary": "NO, BAD DESIGN Most industrial accidents are caused by human error: estimates range between 75 and 95 percent. If the number of accidents blamed upon human error were 1 to 5 percent, I might believe that people were at fault.", "sections": [{"num": "6.1", "title": "Understanding Why There Is Error", "page": 182, "summary": "of the tasks and procedures that require people to behave in unnatural ways—staying alert for hours at a time, providing precise, accurate control specifications, all the while multitasking, doing several things at…", "items": ["human_error", "five_human"]}, {"num": "6.2", "title": "Deliberate Violations", "page": 188, "summary": "When the outcome is positive, they are often rewarded. When the result is negative, they might be punished. But how do we classify these deliberate violations of known, proper behavior?", "items": []}, {"num": "6.3", "title": "Two Types of Errors: Slips and Mistakes", "page": 189, "summary": "Many years ago, the British psychologist James Reason and I developed a general classification of human error. We divided human error into two major categories: slips and mistakes (Figure 5.1).", "items": ["slips", "mistakes"]}, {"num": "6.4", "title": "The Classification of Slips", "page": 192, "summary": "drove away, he realized that he had forgotten his briefcase, so he turned around and went back. He stopped the car, turned off the engine, and unbuckled his wristwatch.", "items": ["memory_lapse"]}, {"num": "6.5", "title": "The Classification of Mistakes", "page": 198, "summary": "from faulty comparison of the outcome with the goals during evaluation. In mistakes, a person makes a poor decision, misclassifies a situation, or fails to take all the relevant factors into account.", "items": []}, {"num": "6.6", "title": "Social and Institutional Pressures", "page": 205, "summary": "A subtle issue that seems to figure in many accidents is social pressure. Although at first it may not seem relevant to design, it has strong influence on everyday behavior.", "items": ["social_pressures"]}, {"num": "6.7", "title": "Reporting Error", "page": 210, "summary": "Moreover, social pressures often make it difficult for people to admit to their own errors (or to report the errors of others). If people report their own errors, they might be fined or punished.", "items": []}, {"num": "6.8", "title": "Detecting Error", "page": 213, "summary": "If the result of the action is not visible, how can the error be detected? Memory-lapse slips are difficult to detect precisely because there is nothing to see.", "items": []}, {"num": "6.9", "title": "Designing for Error", "page": 217, "summary": "goes well, where people use the device in the way that was intended, and no unforeseen events occur. The tricky part is to design for when things go wrong.", "items": ["accident"]}, {"num": "6.10", "title": "When Good Design Isn’t Enough", "page": 229, "summary": "Even competent people can lose competency if sleep deprived, fatigued, or under the influence of drugs.", "items": []}, {"num": "6.11", "title": "The Paradox of Automation", "page": 232, "summary": "and aviation have increased efficiency while lowering both error and the rate of injury. When automation works, it is wonderful, but when it fails, the resulting impact is usually unexpected and, as a result, dangerous.", "items": []}, {"num": "6.12", "title": "Design Principles for Dealing with Error", "page": 234, "summary": "Machines are rigid, precise, and relatively fixed in their operations. There is a mismatch between the two, one that can lead to enhanced capability if used properly.", "items": []}], "block": "b2"}, {"num": 7, "title": "6. Design Thinking", "page": 236, "summary": "Because, invariably, the problem I am asked to solve is not the real, fundamental, root problem. Just as in Chapter 5, where the solution to accidents and errors was to determine the real, underlying cause of the events, in design, the secret to success is to understand what the real problem is.", "sections": [{"num": "7.1", "title": "Solving the Correct Problem", "page": 237, "summary": "Engineers and businesspeople are trained to solve problems. Designers are trained to discover the real problems. A brilliant solution to the wrong problem can be worse than no solution at all: solve the correct problem.", "items": ["right_problem", "correct_problem"]}, {"num": "7.2", "title": "The Double-Diamond Model of Design", "page": 239, "summary": "Designers often start by questioning the problem given to them: they expand the scope of the problem, diverging to examine all the fundamental issues that underlie it.", "items": ["product_manager"]}, {"num": "7.3", "title": "The Human-Centered Design Process", "page": 240, "summary": "This is where the human-centered design process comes into play: it takes place within the double-diamond diverge-converge process.", "items": ["design_research", "target_population"]}, {"num": "7.4", "title": "What I Just Told You? It Doesn't Really Work That Way", "page": 255, "summary": "technologies will probably change, making some of the proposed work irrelevant and obsolete; the people who will make use of the results might very well change; and the people involved in executing the project…", "items": ["product_development"]}, {"num": "7.5", "title": "The Design Challenge", "page": 258, "summary": "That is why it is such a rich, engaging profession with results that can be powerful and effective. Designers are asked to figure out how to manage complex things, to manage the interaction of technology and people.", "items": ["peeler"]}, {"num": "7.6", "title": "Complexity Is Good: It Is Confusion That Is Bad", "page": 266, "summary": "people; flexible solutions at least offer a chance for those with different needs. Complexity Is Good; It Is Confusion That Is Bad The everyday kitchen is complex.", "items": []}, {"num": "7.7", "title": "Standardization and Technology", "page": 267, "summary": "we see that some improvements come naturally through the technology itself, others come through standardization. The early history of the automobile is a good example.", "items": []}, {"num": "7.8", "title": "Deliberately Making Things Difficult", "page": 274, "summary": "is, some applications of design involve areas that are sensitive and necessitate strict control over who uses and understands them.", "items": []}, {"num": "7.9", "title": "Design: Developing Technology for People", "page": 276, "summary": "At the same time, the designers must always keep foremost in mind that the products are to be used by people.", "items": []}], "block": "b2"}, {"num": 8, "title": "7. Design In the World of Business", "page": 277, "summary": "Up to now I have described the ideal case, assuming that human-centered design principles could be followed in a vacuum; that is, without attention to the real world of competition, costs, and schedules.", "sections": [{"num": "8.1", "title": "Competitive Forces", "page": 278, "summary": "Today, manufacturers around the world compete with one another.", "items": ["startup_company"]}, {"num": "8.2", "title": "New Technologies Force Change", "page": 283, "summary": "portable devices that don’t have room for a full keyboard. Touchand gesture-sensitive screens allow a new form of typing. We can bypass typing altogether through handwriting recognition and speech understanding.", "items": []}, {"num": "8.3", "title": "How Long Does It Take to Introduce a New Product?", "page": 287, "summary": "How long does it take for an idea to become a product? And after that, how long before the product becomes a long-lasting success?", "items": ["typewriter", "keyboards", "research_laboratories"]}, {"num": "8.4", "title": "Two Forms of Innovation: Incremental and Radical", "page": 298, "summary": "Two Forms of Innovation: Incremental and Radical There are two major forms of product innovation: one follows a natural, slow evolutionary process; the other is achieved through radical new development.", "items": ["innovation", "radical"]}, {"num": "8.5", "title": "The Design of Everyday Things: 1988-2038", "page": 301, "summary": "movies, musicians and music, but the way by which they are distributed has changed, thereby requiring massive restructuring of their corresponding industries.", "items": ["technology_changes"]}, {"num": "8.6", "title": "The Future of Books", "page": 307, "summary": "Why should a book comprise words and some illustrations meant to be read linearly from front to back? Why shouldn’t it be composed of small sections, readable in whatever order is desired?", "items": []}, {"num": "8.7", "title": "The Moral Obligations of Design", "page": 310, "summary": "But the conscious manipulation of society has severe drawbacks, not the least of which is the fact that not everyone agrees on the appropriate goals.", "items": []}, {"num": "8.8", "title": "Design Thinking and Thinking About Design", "page": 312, "summary": "Design is successful only if the final product is successful—if people buy it, use it, and enjoy it, thus spreading the word.", "items": []}], "block": "b2"}, {"num": 9, "title": "General Readings and Notes", "page": 324, "summary": "by chapter, I give the specific sources used or cited in the book. In this world of rapid access to information, you can find information about the topics discussed here by yourself. Here is an example: In Chapter 5, I discuss root cause analysis as well as the Japanese method called the Five Whys.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["http", "retrieved_february", "human_computer_interaction", "human_factors", "university_press", "wikipedia_contributors", "interaction_design"]}], "block": "b2"}], "items": {"revised_edition": {"title": "Revised Edition", "summary": "The combination of good observation skills and good design principles is a powerful xii Preface to the Revised Edition tool, one that everyone can use, even people who are not professional designers."}, "memory_lapses": {"title": "Memory lapses", "summary": ""}, "radical_innovation": {"title": "Radical innovation", "summary": "Here I discuss “featuritis,” the changes being forced upon us through the invention of new technologies, and the distinction between incremental and radical innovation."}, "system_image": {"title": "System image", "summary": "The System Image People create mental models of themselves, others, the environment, and the things with which they interact."}, "fresh_food": {"title": "Fresh food", "summary": "Two compartments— fresh food and freezer—and two controls (in the fresh food unit)."}, "affordance": {"title": "Affordance", "summary": "Discoverability results from appropriate application of five fundamental psychological concepts covered in the next few chapters: affordances, signifiers, constraints, mappings, and feedback."}, "temperature_sensor": {"title": "Temperature sensor", "summary": "In addition, there must be a temperature sensor, but there is no way of knowing where it is located."}, "conceptual_model": {"title": "Conceptual model", "summary": "But there is a sixth principle, perhaps most important of all: the conceptual model of the system."}, "physical_structure": {"title": "Physical structure", "summary": "At the same time, its physical structure blocks the passage of most physical objects."}, "freezer": {"title": "Freezer", "summary": "There were only two things to do: adjust the temperature of the freezer compartment and adjust the tempera- FIGURE 1.9."}, "visceral": {"title": "Visceral", "summary": "Subconscious and Conscious Systems of Cognition that a useful approximate model of human cognition and emotion is to consider three levels of processing: visceral, behavioral, and reflective."}, "seven_stages": {"title": "Seven stages", "summary": "The Seven Stages of Action: Seven Fundamental Design Principles The seven-stage model of the action cycle can be a valuable design tool, for it provides a basic checklist of questions to ask."}, "action_sequence": {"title": "Action sequence", "summary": "If I am a skilled driver, I don’t have to give much conscious attention to specify or perform the action sequence."}, "reflective_level": {"title": "Reflective level", "summary": "Subconscious and Conscious Systems of Cognition that a useful approximate model of human cognition and emotion is to consider three levels of processing: visceral, behavioral, and reflective."}, "three_stages": {"title": "Three stages", "summary": "There are three stages of execution that follow from the goal: plan, specify, and perform (the left side of Figure 2.2)."}, "emotional_system": {"title": "Emotional system", "summary": "In fact, the emotional system is a powerful information processing system that works in tandem with cognition."}, "emotional_state": {"title": "Emotional state", "summary": "A positive emotional state is ideal for creative thought, but it is not very well suited for getting things done."}, "memory": {"title": "Memory", "summary": "The Structure of Memory Say aloud the numbers 1, 7, 4, 2, 8."}, "distinguish_among": {"title": "Distinguish among", "summary": "In normal life, we have to distinguish between the penny and other coins, not among several versions of one denomination."}, "coin": {"title": "Coin", "summary": "In normal life, we have to distinguish between the penny and other coins, not among several versions of one denomination."}, "moving_text": {"title": "Moving text", "summary": "With the moving text metaphor, the mouse and the text move in the same directions: move the mouse up and the text moves up."}, "left_handlebar": {"title": "Left handlebar", "summary": "A Japanese colleague, Professor Yutaka Sayeki of the University of Tokyo, had difficulty remembering how to use the turn signal switch on his motorcycle’s left handlebar."}, "external_knowledge": {"title": "External knowledge", "summary": "What happens when we rely too much upon external knowledge, be it knowledge in the world, knowledge of friends, or knowledge provided by our technology?"}, "burners": {"title": "Burners", "summary": "Most stoves have only four burners and four controls in oneto-one correspondence."}, "four_knowing": {"title": "Four knowing", "summary": "Each end of the battery has the same three concentric rings, with the center one on both ends being the “plus” terminal and the middle one being the “minus” terminal. four: Knowing What to Do: Constraints, Discoverability, and Feedback 127 to a single orientation."}, "constraints_discoverability": {"title": "Constraints discoverability", "summary": "Each end of the battery has the same three concentric rings, with the center one on both ends being the “plus” terminal and the middle one being the “minus” terminal. four: Knowing What to Do: Constraints, Discoverability, and Feedback 127 to a single orientation."}, "floor": {"title": "Floor", "summary": "When “modern” elevators were first installed in buildings in the late 1800s, they always had a human operator who controlled the speed and direction of the elevator, stopped at the appropri- four: Knowing What to Do: Constraints, Discoverability, and Feedback ate floors, and opened and shut the doors."}, "forcing_function": {"title": "Forcing function", "summary": "Constraints That Force the Desired Behavior FORCING FUNCTIONS Forcing functions are a form of physical constraint: situations in which the actions are constrained so that failure at one stage prevents the next step from happening."}, "elevator": {"title": "Elevator", "summary": "Although conventions provide valuable guidance for novel situations, their existence can make it difficult to enact change: consider the story of destination-control elevators."}, "electric_vehicles": {"title": "Electric vehicles", "summary": "We were evaluating sound designs for BMW’s new electric vehicles."}, "physical_constraints": {"title": "Physical constraints", "summary": "Four Kinds of Constraints: Physical, Cultural, Semantic, and Logical PHYSICAL CONSTRAINTS Physical limitations constrain possible operations."}, "human_error": {"title": "Human error", "summary": "This is what James Reason, the noted British authority on human error, has called the “Swiss cheese model of accidents” (shown in Figure 5.3 of this chapter on page 208, and discussed in more detail there)."}, "slips": {"title": "Slips", "summary": "Two Types of Errors: Slips and Mistakes Many years ago, the British psychologist James Reason and I developed a general classification of human error."}, "accident": {"title": "Accident", "summary": "This has led to tragic accidents, especially in health care, where inappropriate design of infusion pumps and X-ray machines allowed extreme overdoses of medication or radiation to be administered to patients, leading to their deaths."}, "social_pressures": {"title": "Social pressures", "summary": "Social and Institutional Pressures A subtle issue that seems to figure in many accidents is social pressure."}, "five_human": {"title": "Five human", "summary": "Nor did they consider redesigning the systems and procedures to make the incidents five: Human Error?"}, "mistakes": {"title": "Mistakes", "summary": "Two Types of Errors: Slips and Mistakes Many years ago, the British psychologist James Reason and I developed a general classification of human error."}, "memory_lapse": {"title": "Memory-lapse", "summary": "The story illustrates both a memory-lapse slip and an action slip."}, "right_problem": {"title": "Right problem", "summary": "HCD is a procedure for addressing these requirements, but with an emphasis on two things: solving the right problem, and doing so in a way that meets human needs and capabilities."}, "product_manager": {"title": "Product manager", "summary": "But you can sympathize with a product manager who, having given the designers a problem to solve, finds them questioning the assignment and insisting on traveling all over the world to seek deeper understanding."}, "design_research": {"title": "Design research", "summary": "OBSERVATION The initial research to understand the nature of the problem itself is part of the discipline of design research."}, "product_development": {"title": "Product development", "summary": "The hardest part of the development of complex products is management: organizing and communicating and synchronizing the many different people, groups, and departmental divisions that are required to make it happen."}, "target_population": {"title": "Target population", "summary": "Make observations on the intended target population, generate ideas, produce prototypes and test them."}, "correct_problem": {"title": "Correct problem", "summary": "Solving the Correct Problem Engineers and businesspeople are trained to solve problems."}, "peeler": {"title": "Peeler", "summary": "For example, vegetable peelers used to be an inexpensive, simple metal tool, often of the form shown on the left in Figure 6.3."}, "typewriter": {"title": "Typewriter", "summary": "Products that failed at first commercial introduction include the first American automobile (Duryea), the first typewriters, the first digital cameras, and the first home computers (for example, the Altair 8800 computer of 1975)."}, "technology_changes": {"title": "Technology changes", "summary": "The Design of Everyday Things: Technology changes rapidly, people and culture change slowly."}, "innovation": {"title": "Innovation", "summary": "Two Forms of Innovation: Incremental and Radical There are two major forms of product innovation: one follows a natural, slow evolutionary process; the other is achieved through radical new development."}, "keyboards": {"title": "Keyboards", "summary": "Whereas all previous electronic devices had numerous knobs and buttons on the outside, physical keyboards, and ways of calling up numerous menus of commands, scrolling through them, and selecting the desired command, the new devices eliminated almost all physical controls and menus."}, "radical": {"title": "Radical", "summary": "Two Forms of Innovation: Incremental and Radical There are two major forms of product innovation: one follows a natural, slow evolutionary process; the other is achieved through radical new development."}, "startup_company": {"title": "Startup company", "summary": "I am working with a new startup company, developing an innovative line of cooking equipment."}, "research_laboratories": {"title": "Research laboratories", "summary": "Touch-sensitive displays that could detect the positions of simultaneous finger presses (even if by multiple people) had been in the research laboratories for almost thirty years (these are called multi touch displays)."}, "http": {"title": "Http", "summary": "Cambridge, MA: MIT Press. http:// www.designinginteractions.com."}, "retrieved_february": {"title": "Retrieved February", "summary": "Retrieved February 13, 2013, from http://aviation-safety.net/database /record.php?id=19920120–0 Baum, L."}, "human_computer_interaction": {"title": "Human-computer interaction", "summary": "The proliferation of books, texts, and journals in human-computer interaction, experience design, and usability is huge: too large to cite."}, "human_factors": {"title": "Human factors", "summary": "The academic disciplines of computer science, psychology, human factors, and ergonomics all knew of one another’s existence and often worked together, but design was not included."}, "university_press": {"title": "University Press", "summary": "Cambridge, UK; New York, NY: Cambridge University Press."}, "wikipedia_contributors": {"title": "Wikipedia contributors", "summary": "The picture comes from Wikipedia (Wikipedia contributors, 2013d), where it is in the public domain because of its age. 276 QWERTY keyboard: The history of the QWERTY keyboard is discussed in numerous articles."}, "interaction_design": {"title": "Interaction design", "summary": "Some product design was taught in departments of mechanical engineering, but again, with little interaction with design."}}, "requires": {"chapters": {"3": [2], "4": [2], "5": [2], "6": [4, 1], "7": [2], "8": [1, 4], "9": [6, 8]}, "items": {"seven_stages": ["conceptual_model"], "memory": ["conceptual_model"], "left_handlebar": ["conceptual_model"], "floor": ["affordance"], "elevator": ["affordance"], "slips": ["memory", "memory_lapses"], "accident": ["memory"], "social_pressures": ["memory"], "mistakes": ["memory", "memory_lapses"], "memory_lapse": ["memory", "forcing_function"], "design_research": ["conceptual_model"], "target_population": ["conceptual_model"], "technology_changes": ["radical_innovation", "memory"], "innovation": ["radical_innovation"], "radical": ["radical_innovation"], "http": ["memory", "slips"], "retrieved_february": ["memory", "slips"], "human_computer_interaction": ["memory", "slips"], "human_factors": ["memory", "slips"], "university_press": ["memory", "slips"], "wikipedia_contributors": ["memory", "slips"], "interaction_design": ["memory", "slips"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

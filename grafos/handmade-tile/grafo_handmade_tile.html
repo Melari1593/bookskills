@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Handmade Tile — grafo", "subtitle": "Forrest Lesch-Middelton, 9 capítulos, 45 secciones y 37 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Tile Artist, Making tile"}, "b2": {"name": "Capítulos 6–9: Square inches, Grout"}}, "chapters": [{"num": 1, "title": "Foreword", "page": 6, "summary": "Then imagine repeating the task thousands upon thousands of times in an effort not unlike that of Sisyphus, the doomed king of Greek mythology. Such was my viewpoint on tile for the first fifteen years that I worked in clay.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["tile_artist", "artist_feature", "understanding"]}], "block": "b1"}, {"num": 2, "title": "Introduction", "page": 10, "summary": "person had I not encountered clay: It captivated my mind, occupied my hands, populated my senses, and set me on a path that defined who I am. Along that path there have been many twists and turns, but none so transformative as tile.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["making_tile"]}], "block": "b1"}, {"num": 3, "title": "CHAPTER 1 THE BASICS", "page": 12, "summary": "I admit that when I first started making tile, I didn’t have a clear understanding of which lens to view it through. Although I encountered tile on a daily basis, it was rarely something I noticed.", "sections": [{"num": "3.1", "title": "Tile Throughout History", "page": 15, "summary": "parts of the world, tile is the most lasting documentation of the people and places in which it is found.", "items": ["glazed_brick", "tile_tile"]}, {"num": "3.2", "title": "Understanding Tile", "page": 22, "summary": "I’ve grown comfortable with the idea that handmade and industrially made pots and tile can coexist synergistically.", "items": ["porcelain_tile"]}, {"num": "3.3", "title": "Types of Tile", "page": 27, "summary": "Most tile is broadly categorized into three different types: terra-cotta tile, ceramic tile, and porcelain tile. As someone who studied ceramics and works with clay as a potter, these descriptions drive me crazy!", "items": ["field_tile", "accent_tile"]}, {"num": "3.4", "title": "Artist Feature: Boris Aldridge", "page": 33, "summary": "a straight edge—it's possible to create extraordinarily complex geometric patterns. I'll often take a break from making tiles to explore new geometric designs and ideas, which I’ll then incorporate into my new work.", "items": []}], "block": "b1"}, {"num": 4, "title": "CHAPTER 2 MAKING TILE", "page": 34, "summary": "approach the medium in the same way I ask my students to approach a new idea: concept first, followed by history, technique, conclusion, and repeat. Now, I am years down the rabbit hole of making tile and I feel I have just scratched the surface!", "sections": [{"num": "4.1", "title": "Clay Considerations for Tile", "page": 36, "summary": "Clay choice is everything in ceramics—from durability and firing considerations, to the aesthetics and life of your finished tile. Your clay is the foundation upon which everything is built, so treat it accordingly.", "items": []}, {"num": "4.2", "title": "Artist Feature: Bobby Silverman", "page": 45, "summary": "Because scale and color are aspects of my work, architects and designers began to take note. I eventually decided that my commercial tile could be an extension from what I already made.", "items": []}, {"num": "4.3", "title": "Rolling Slabs for Tile by Hand", "page": 46, "summary": "However, there are significant downsides to this method as well. It is more labor-intensive than others and can be difficult to achieve the consistent results of a slab roller.", "items": []}, {"num": "4.4", "title": "Rolling Slabs for Tile with a Slab Roller", "page": 51, "summary": "with a handmade feel, but with increased production compared to rolling by hand.", "items": ["slab"]}, {"num": "4.5", "title": "Cutting Clay into Tiles", "page": 56, "summary": "(11.2 × 11.2 cm) square template or tile cutter to account for shrinkage. This tutorial picks up where the slab rolling tutorials end.", "items": []}, {"num": "4.6", "title": "Extruding Tiles", "page": 64, "summary": "equipment needed to make upward of five hundred tiles a day.", "items": ["drywall_board"]}, {"num": "4.7", "title": "Making a Tile Mold", "page": 67, "summary": "outlined in this chapter in that it uses a onepiece mold made by hand which can be used repeatedly, yielding the same result. To cast, we’ll use plaster, which has been used as a mold-making tool for millennia.", "items": ["acrylic_glass", "mold", "plaster"]}, {"num": "4.8", "title": "Using a Tile Mold", "page": 73, "summary": "of clay. • tile mold(s) • 3⁄4 lb (0.3 kg) of clay per tile, with each unit rolled into a ball • rubber mallet • 6\" × 6\" × 3⁄4\" (15 × 15 × 2 cm) wooden board • 18\" × 24\" (45.7 × 61 cm) drywall board for placing finished…", "items": []}], "block": "b1"}, {"num": 5, "title": "CHAPTER 3 SURFACE: GLAZE, DECORATION, AND FIRING TILE", "page": 76, "summary": "that we may be rendered speechless by a mosque laden with intricate Persian tile or the allure of a satin glaze, tile speaks to our most basic instincts and unconsciously draws us in. Deciding on glazes and slips, patterning, color choice, and other surface options can lead to a lifetime of discovery.", "sections": [{"num": "5.1", "title": "Surface", "page": 78, "summary": "matte or glossy, colorful or earthy, glazed or unglazed, whatever your choice, you should get to know how a tile’s surface speaks for itself and in conversation with its surroundings.", "items": []}, {"num": "5.2", "title": "Artist Feature: Gordon Bryan, Blue Slide Art Tile", "page": 83, "summary": "offer are my hands, my eyes, and inspiration from where I live. What has allowed you to be successful, and is there anything you can say that would be helpful to someone starting out?", "items": []}, {"num": "5.3", "title": "Testing Your Clay and Glazes", "page": 84, "summary": "vary in color, durability, and level of vitrification. My clay, for instance, has a broad firing range, and with each one I can expect a different fired result.", "items": []}, {"num": "5.4", "title": "Glazing", "page": 90, "summary": "of the most studied elements in the entire ceramic process.", "items": []}, {"num": "5.5", "title": "Applying Glaze", "page": 92, "summary": "immediate gratification that working with clay does. A piece of brittle bisqueware hardly compares to its malleable former self, and as such the glaze process represents an afterthought to many people.", "items": ["glaze", "spray"]}, {"num": "5.6", "title": "Decorative Ideas", "page": 99, "summary": "and materials that can be used when embellishing tile. I recommend choosing a single motif and trying each of these options to see which one works best with your tastes.", "items": []}, {"num": "5.7", "title": "Image Transfer: Printing on Clay", "page": 104, "summary": "Image Transfer: Printing on Clay I remember being captivated the first time I saw Paul McMullen magically add an image to a slab of clay with the ease of a temporary tattoo.", "items": ["screen", "printed", "hinge_clamps"]}, {"num": "5.8", "title": "Artist Feature: Susanne Redfield, founder of Kibak Tile", "page": 111, "summary": "dry line was a technique that I could teach others. I was infinitely more interested in designing, manufacturing, and building a business than producing one-of-a-kind artwork.", "items": []}, {"num": "5.9", "title": "Cuerda Seca (Dry Cord)", "page": 114, "summary": "bottle for printing with the silkscreen (See the recipe on page 199.) • 8 ounce (237 ml) squeeze bottle–style applicators for each glaze you will be using • several sheets of 18\" × 24\" (45.5 × 61 cm) 25- or 30-pound…", "items": []}, {"num": "5.10", "title": "Plaster Transfer", "page": 120, "summary": "This project shares some elements with the tutorial beginning on page 103, but instead of applying your transfer medium (underglaze or slip) to newsprint, you will print your image directly on a clean and smooth…", "items": ["plaster_slab"]}, {"num": "5.11", "title": "Firing", "page": 124, "summary": "Read this section for some tips that can help to ensure the success of your next firing. STACKING How you stack a kiln with tile is extremely important.", "items": ["kiln"]}], "block": "b1"}, {"num": 6, "title": "CHAPTER 4 DESIGNING YOUR SPACE", "page": 130, "summary": "Although flooring is one of the most used surfaces in any room, it is also the surface that is taken for granted most often. Just like any cup, plate, car, or umbrella, tile is designed for both form and function.", "sections": [{"num": "6.1", "title": "Artist Feature: David Dick and Krista Schrock, DISC Interiors", "page": 133, "summary": "between commercial production and truly artisanal work. Both have their place and the balance between the two can be remarkable.", "items": []}, {"num": "6.2", "title": "Understanding Tile in the Context of Your Home", "page": 134, "summary": "In hot climates, nothing beats solid earth for moderating indoor temperatures. Homes made of clay, brick, rammed earth, and stucco keep buildings warm in the winter by storing heat in their thick walls.", "items": ["floor_tile"]}, {"num": "6.3", "title": "Designing with Tile", "page": 142, "summary": "Tile can take center stage, or it can play a supporting role. It can aid in the stark minimalism of a room or make a bold statement with color and pattern.", "items": []}, {"num": "6.4", "title": "Artist Feature: Allison Dehn Bloom", "page": 147, "summary": "say that may be helpful in their pursuit of breaking into the world of home design and decor? People respond to why you do things, as much as they respond to what you are doing.", "items": []}, {"num": "6.5", "title": "Choosing Your Tile", "page": 150, "summary": "be able to develop a better understanding of what kind of tile is right for your project.", "items": []}, {"num": "6.6", "title": "Measuring a Space for Tile", "page": 162, "summary": "It may come as a surprise, but many tile makers, myself included, sell tile by the piece and not the square foot (square meter [m2]).", "items": ["square_inches", "total_area", "square_feet", "fixtures"]}], "block": "b2"}, {"num": 7, "title": "CHAPTER 5 INSTALLATION", "page": 168, "summary": "By this point you should have a good understanding of quality handmade tile as well as an understanding of the history, aesthetic choices, design process, and certainly the blood, sweat, and tears of creating the tile itself!", "sections": [{"num": "7.1", "title": "Do it Yourself?", "page": 171, "summary": "I am an advocate of finding the right person for the job. Sometimes that person is you, but often it is not. When it comes to installing tile, I’ve found there is no substitute for experience.", "items": []}, {"num": "7.2", "title": "Removing Old Tile", "page": 172, "summary": "to lay and the finished result will be much better. • work gloves • kneepads • claw hammer • flat bar • 5-in-1 painter’s tool • chisel • filter mask • safety glasses First find a good place to start.", "items": []}, {"num": "7.3", "title": "Backing and Preparing the Subfloor", "page": 174, "summary": "Different applications such as wet walls and floors require materials unique to those locations, and installing tile outdoors has different requirements than indoor applications.", "items": ["cement_board", "notched_trowel"]}, {"num": "7.4", "title": "Setting the Tile", "page": 178, "summary": "Once cured for 24 hours, your cement board should be ready for tile. Take some time to inspect it for screws that may not have fully penetrated the cement board and may be sticking up; screw them down if need be.", "items": ["mortar"]}, {"num": "7.5", "title": "Artist Feature: Paul Vyenielo, PV Tile", "page": 189, "summary": "a wall is out of plumb, or the surfaces and lines aren’t level, it is a dead giveaway to how much pride one takes in their work. What can you share about the difference between installing handmade and massproduced tile?", "items": []}, {"num": "7.6", "title": "Grouting your Tile", "page": 190, "summary": "Being as patient as possible will save you from regret. • tile sealer or grout release that is appropriate for your specific tile (Read the label and purchase enough for your space + 10 percent more.) • grout specified…", "items": ["grout"]}, {"num": "7.7", "title": "Final Sealing", "page": 196, "summary": "Also note that some sealers can change the appearance of tile. Though these changes are usually minor, sometimes they may change both the surface and color of a tile.", "items": ["tile_sealer"]}], "block": "b2"}, {"num": 8, "title": "Recipes", "page": 200, "summary": "I use Jamaica clay commercially made by Aardvark Clay & Supplies in Santa Ana, CA for my tile. I chose this clay for its high iron content as I fire in a reduction-cooled atmosphere.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["reduction_cooling", "ball_clay", "wallpaper_paste"]}], "block": "b2"}, {"num": 9, "title": "Resources", "page": 202, "summary": "When you have a good supplier willing to let them go for free, you have hit the jackpot! Hake brushes for slip transfer I use Mandalay hake brushes from 3\"–10\" (7.6–25 cm). www.jerrysartarama.com Tile cutters Scott Creek Pottery www.scottcreekpottery.com Pug mills, tile extruders, hydraulic tile extruders, etc.", "sections": [{"num": "9.1", "title": "C", "page": 207, "summary": "B Back buttering, 23 Bagged clay, 38, 41 Base layer or backing, 23 Bath tile, 135 Beall, Barbara Vantrease, 109 Block forms, cutting clay with, 54, 56–57, 60–61 Bloom, Allison Dehn, 145 Bone-dry clay, 39 Brick tiles,…", "items": ["thank", "offset_printing"]}, {"num": "9.2", "title": "H", "page": 208, "summary": "G Gas kilns, 127 Glazed tile, 24, 79–80 Glazes commercial, 88–89 cuerda seca (“dry cord”) technique and, 112, 117 homemade, 89 in-glaze, 101 overglaze (on-glaze), 98 recipes, 198–199 underglaze, 100 Glazes, applying…", "items": []}, {"num": "9.3", "title": "P", "page": 209, "summary": "Latex resists, 95 Lawenda, Harry, 109–110 Leather hard clay, 38 M Maallem, 158 Maiolica in-glaze, 17 Moisture, importance of, 41 Molds making, 65–69 using, 71–73 Moravian Pottery and Tile Works (Doylestown,…", "items": ["rolling_slabs"]}, {"num": "9.4", "title": "Q", "page": 209, "summary": "S Sacks, Ann, 110 Sealer, 24 Setting tile cutting tile, 184 defining, 24 laying tile, 181–183 mapping layout, 178–179 perimeter tile, 184 spreading mortar, 179–180 tools and mats, 176 “Silver mars,” 86 Sil", "items": []}, {"num": "9.5", "title": "T", "page": 210, "summary": "Slip recipes, 198 Space, designing, 128–131 Spacers, 24 Splashing gla", "items": []}, {"num": "9.6", "title": "Z", "page": 210, "summary": "glazed, 77–78 unglazed, 78 T Taccogna, Gemma, 109 Terminology, 23–24 Terra-cotta about, 24, 26 as architectural tile, 29 Test bars, 85 Tests absorption, 86 hardness, 86 Tile adhesive for, 24 defining, 23 purchasing…", "items": []}], "block": "b2"}], "items": {"tile_artist": {"title": "Tile Artist", "summary": "Frustration with my lack of technical understanding clouded my ability to acknowledge the potential of ceramic tile as a medium and, further, to see its relevance to my own artistic practice."}, "artist_feature": {"title": "Artist Feature", "summary": ""}, "understanding": {"title": "Understanding", "summary": "Frustration with my lack of technical understanding clouded my ability to acknowledge the potential of ceramic tile as a medium and, further, to see its relevance to my own artistic practice."}, "making_tile": {"title": "Making tile", "summary": "I first “discovered” tile when I started making single tile designs as one-offs for craft shows."}, "field_tile": {"title": "Field tile", "summary": "Aside from the specific clay your tile is made from, you should also be able to determine whether it is going to be used as field tile, accent tile, or ornamental tile."}, "accent_tile": {"title": "Accent tile", "summary": "Aside from the specific clay your tile is made from, you should also be able to determine whether it is going to be used as field tile, accent tile, or ornamental tile."}, "glazed_brick": {"title": "Glazed brick", "summary": "Some of the oldest examples of tile are glazed brick from the Pre-Iranian, Elamite civilization circa the third millennium BCE."}, "tile_tile": {"title": "Tile tile", "summary": "Tile Throughout History Fired clay is one of the oldest and most enduring manufactured materials on earth; it bares record of the time and place that it was created."}, "porcelain_tile": {"title": "Porcelain tile", "summary": "Ceramic tile: This category describes tile that is more durable than terra-cotta tile, yet less than porcelain tile."}, "drywall_board": {"title": "Drywall board", "summary": "Make sure your receiving table is at a height so that the top of the drywall board is in line with the bottom of the opening of the extruder die."}, "acrylic_glass": {"title": "Acrylic glass", "summary": "I recommend acrylic glass or a laminated composite material as they are both smooth and easy to clean up."}, "slab": {"title": "Slab", "summary": "Rolling Slabs for Tile with a Slab Roller Slab rollers are a great tool for making quality tile with a handmade feel, but with increased production compared to rolling by hand."}, "mold": {"title": "Mold", "summary": "Making a Tile Mold Pressing tile is a time-tested technique that offers artists the option to mass produce the exact same tile with relief in the form of carved or raised elements, texture, or embossed and debossed surfaces."}, "plaster": {"title": "Plaster", "summary": "To cast, we’ll use plaster, which has been used as a mold-making tool for millennia."}, "screen": {"title": "Screen", "summary": "In this section, I explain my screen printing process as well as some variations that I have seen, used, and developed over time."}, "glaze": {"title": "Glaze", "summary": "Applying Glaze Glazing is the most magnificent and mysterious element of the ceramic process."}, "kiln": {"title": "Kiln", "summary": "Unloading a kiln can be a complete joy, or a frustration beyond compare."}, "printed": {"title": "Printed", "summary": "Lift the frame upward on the hinges just high enough so that you can see whether your image printed."}, "spray": {"title": "Spray", "summary": "SPRAYING Spraying glaze is an incredibly common application in the industry."}, "plaster_slab": {"title": "Plaster slab", "summary": "Plaster Transfer Plaster transfer is a unique method of getting an image with fine detail on to a slab or tile with underglazes."}, "hinge_clamps": {"title": "Hinge clamps", "summary": "Next make sure that the hinge clamps are screwed down in place at the top of the board, or on the table, so that when the screen is in the down position it does not hang off the front (1)."}, "square_inches": {"title": "Square inches", "summary": "The dimensions of the Figure A kitchen are 120\" × 164\" (304.8 × 416.6 cm) or, when multiplied together, 19,680 square inches (126,967.49 cm2). (We calculate this in inches because it is more precise."}, "total_area": {"title": "Total area", "summary": "To determine the total area to be tiled, subtract the area of the fixtures (the hood and range top splash) from the total area above the countertops."}, "square_feet": {"title": "Square feet", "summary": "The last step is to do a quick conversion from square inches to square feet (cm2 to m2) to determine how many feet (meters) you will need."}, "fixtures": {"title": "Fixtures", "summary": "Color-code the space to separate tiles and fixtures by shading or outlining each a different color."}, "floor_tile": {"title": "Floor tile", "summary": "Stoneware and porcelain are the modern standard for floor tile because they are more durable than their earthenware cousin."}, "grout": {"title": "Grout", "summary": "Pay attention as a poorly grouted installation will stick out like a sore thumb."}, "cement_board": {"title": "Cement board", "summary": "You don’t want any obstacles as you lay the cement board."}, "mortar": {"title": "Mortar", "summary": "Once you’re comfortable with the look of that 3 foot (0.9 m) section, outline it with a pencil so that you will know where to spread the mortar."}, "tile_sealer": {"title": "Tile sealer", "summary": "Sealer is as much for the grout as it is for the tile, so I do recommend being cautious, sealing every installation and making sure that you give it ample time to cure before it is used."}, "notched_trowel": {"title": "Notched trowel", "summary": "Using the notched trowel, scoop about a pint (473 ml) of the thin-set mortar from the bucket to the top left corner of the first section."}, "reduction_cooling": {"title": "Reduction Cooling", "summary": "I use one for reduction cooling and one for oxidation; both are high fire."}, "ball_clay": {"title": "Ball clay", "summary": ""}, "wallpaper_paste": {"title": "Wallpaper paste", "summary": "FLM Printing Medium for Reduction Cooling Red iron oxide 50.00 Black iron oxide 50.00 20% Sherwin Williams Pro-880 wallpaper paste so that it will adhere to the newsprint."}, "thank": {"title": "Thank", "summary": "Thank you for being ever patient, pragmatic, supportive, and loving; for all your great talents; and for the way you remind me of my own talents when I need it most."}, "offset_printing": {"title": "Offset printing", "summary": "Resources SPECIALTY EQUIPMENT Offset printing blankets In the slab rolling section, I mentioned using offset printing blankets as a great tool for rolling slabs and wedging clay."}, "rolling_slabs": {"title": "Rolling slabs", "summary": "Resources SPECIALTY EQUIPMENT Offset printing blankets In the slab rolling section, I mentioned using offset printing blankets as a great tool for rolling slabs and wedging clay."}}, "requires": {"chapters": {"3": [1, 2], "4": [2], "5": [4, 1], "6": [1, 3], "7": [6, 1], "8": [5], "9": [4, 7]}, "items": {"screen": ["slab"], "kiln": ["understanding"], "printed": ["slab"], "plaster_slab": ["plaster", "slab"], "hinge_clamps": ["slab"], "tile_sealer": ["square_feet"], "reduction_cooling": ["glaze", "screen"], "ball_clay": ["glaze", "screen"], "wallpaper_paste": ["glaze", "screen"], "thank": ["glaze"], "offset_printing": ["glaze"], "rolling_slabs": ["plaster", "glaze"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1297 @@
+{
+ "meta": {
+  "title": "Kieran Healy - Data Visualization_ A Practical Introduction-Princeton University Press (2019) — grafo",
+  "subtitle": "16 capítulos, 70 secciones y 66 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–4: Data, Ggplot"
+  },
+  "b2": {
+   "name": "Capítulos 5–8: Console, Install"
+  },
+  "b3": {
+   "name": "Capítulos 9–12: Afghanistan Asia, Geom smooth"
+  },
+  "b4": {
+   "name": "Capítulos 13–16: Asia tibble, Geom polygon"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Title",
+   "page": 4,
+   "summary": "41 William Street, Princeton, New Jersey 08540 6 Oxford Street, Woodstock, Oxfordshire OX20 1TR press.princeton.edu All Rights Reserved Library of Congress Control Number: 2018935810 ISBN 978-0-691-18161-5 ISBN (pbk.) 978-0-691-18162-2 British Library Cataloging-in-Publication Data is available This book has been…",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Preface",
+   "page": 12,
+   "summary": "My main goal is to introduce you to both the ideas and the methods of data visualization in a sensible, comprehensible, reproducible way.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "data"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "What You Will Learn",
+   "page": 13,
+   "summary": "This book is a hands-on introduction to the principles and practice of looking at and presenting data using R and ggplot. R is a powerful, widely used, and freely available programming language for data analysis.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "ggplot",
+      "plots",
+      "produce"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "The Right Frame of Mind",
+   "page": 15,
+   "summary": "to fit together in order for things to work properly. It can seem like you have to learn everything before you can do anything. The language has some possibly unfamiliar concepts that define how it works, like “object,” “function,” or “class.” The syntactic rules for writing code are annoyingly picky.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "seem"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "How to Use This Book",
+   "page": 16,
+   "summary": "you can sit down and read it for a general overview of good practices in data visualization, together with many worked examples of graphics from their beginnings to a properly finished state.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 6,
+   "title": "Conventions",
+   "page": 17,
+   "summary": "exist in the R language or in your R project—tables of data, variables, functions, and so on—will also appear in a monospaced or “typewriter” typeface.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "console",
+      "output",
+      "line"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Before You Begin",
+   "page": 18,
+   "summary": "The book is designed for you to follow along in an active way, writing out the examples and experimenting with the code as you go. You will be able to reproduce almost all the plots in the text.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "install",
+      "packages",
+      "code"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "1 Look at Data",
+   "page": 22,
+   "summary": "While it is tempting to simply start laying down the law about what works and what doesn’t, the process of making a really good or really useful graph cannot be boiled down to a list of simple rules to be followed without exception in all circumstances.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "1.1 Why Look at Data?",
+     "page": 23,
+     "summary": "Anscombe’s quartet (Anscombe 1973; Chatterjee & Firat 2007), shown in figure 1.1, presents its argument for looking at data in visual form.",
+     "items": [
+      "south_africa",
+      "normal_residuals"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "1.2 What Makes Bad Figures Bad?",
+     "page": 26,
+     "summary": "It is traditional to begin discussions of data visualization with a “parade of horribles,” in an effort to motivate good behavior later.",
+     "items": [
+      "chart"
+     ]
+    },
+    {
+     "num": "8.3",
+     "title": "1.3 Perception and Data Visualization",
+     "page": 35,
+     "summary": "research on visual perception, written from the perspective of people designing graphs, figures, and systems for representing data (Ware 2008, 2013).",
+     "items": [
+      "visual_system",
+      "perception",
+      "palette_varies"
+     ]
+    },
+    {
+     "num": "8.4",
+     "title": "1.4 Visual Tasks and Decoding Graphs",
+     "page": 44,
+     "summary": "The workings of our visual system and our tendency to make inferences about relationships between visible elements form the basis of our ability to interpret graphs of data.",
+     "items": [
+      "common_scale"
+     ]
+    },
+    {
+     "num": "8.5",
+     "title": "1.5 Channels for Representing Data",
+     "page": 47,
+     "summary": "Graphical elements represent our data in ways that we can see.",
+     "items": []
+    },
+    {
+     "num": "8.6",
+     "title": "1.6 Problems of Honesty and Good Judgment",
+     "page": 48,
+     "summary": "Each of these plots is far less noisy than the junk-filled monstrosity we began with. But they also have design features that could be argued over and might even matter substantively depending on the circumstances.",
+     "items": []
+    },
+    {
+     "num": "8.7",
+     "title": "1.7 Think Clearly about Graphs",
+     "page": 50,
+     "summary": "often start thinking about specific ways they want their graph to look.",
+     "items": []
+    },
+    {
+     "num": "8.8",
+     "title": "1.8 Where to Go Next",
+     "page": 52,
+     "summary": "effects and optical “illusions,” take a look at Michael Bach’s website at michaelbach.de.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "2 Get Started",
+   "page": 53,
+   "summary": "In this chapter, we will begin to learn how to create pictures of data that people, including ourselves, can look at and learn from. The best way to learn them is to follow along and repeatedly write code as you go.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "2.1 Work in Plain Text, Using RMarkdown",
+     "page": 53,
+     "summary": "the tables and figures you make) as what’s “real” about your project. Instead, it’s better to think of the data and code as what’s real, together with the text you write.",
+     "items": [
+      "asia_afghanistan",
+      "plain_text"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "2.2 Use R with RStudio",
+     "page": 56,
+     "summary": "R itself is a relatively small application with next to no user interface. Everything works through a command line, or console.",
+     "items": [
+      "file",
+      "life_easier"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "2.3 Things to Know about R",
+     "page": 59,
+     "summary": "getting oriented to the language itself (what happens at the console) while learning to take notes in what might seem like an odd format (chunks of code interspersed with plain-text comments), in an IDE that has many…",
+     "items": []
+    },
+    {
+     "num": "9.4",
+     "title": "2.4 Be Patient with R, and with Yourself",
+     "page": 69,
+     "summary": "but also extremely literal-minded robot to order around. Remember that no one writes fluent, error-free code on the first go all the time.",
+     "items": []
+    },
+    {
+     "num": "9.5",
+     "title": "2.5 Get Data into R",
+     "page": 70,
+     "summary": "across the social sciences. is the reason that many of the datasets for this book are provided in a preprepared form via the socviz library rather than as data files you must manually read in.",
+     "items": []
+    },
+    {
+     "num": "9.6",
+     "title": "2.6 Make Your First Figure",
+     "page": 72,
+     "summary": "Writing code can be frustrating, but it also allows you to do interesting things quickly.",
+     "items": [
+      "afghanistan_asia"
+     ]
+    },
+    {
+     "num": "9.7",
+     "title": "2.7 Where to Go Next",
+     "page": 73,
+     "summary": "also spend a little more time getting familiar with R and RStudio. Figure 2.6: Life expectancy plotted against GDP per capita for a large number of country-years.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 10,
+   "title": "3 Make a Plot",
+   "page": 75,
+   "summary": "that the central activity of visualizing data with ggplot more or less always involves the same sequence of steps. From another point of view, though, we will move fast.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "3.1 How Ggplot Works",
+     "page": 75,
+     "summary": "There is some structured relationship, some mapping, between the variables in your data and their representation in the plot displayed on your screen or on the page.",
+     "items": [
+      "geom_smooth",
+      "data_gapminder",
+      "gapminder_mapping",
+      "gdppercap_lifeexp"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "3.2 Tidy Data",
+     "page": 77,
+     "summary": "The tidyverse tools we will be using want to see your data in a particular sort of shape, generally referred to as “tidy data” (Wickham 2014).",
+     "items": []
+    },
+    {
+     "num": "10.3",
+     "title": "3.3 Mappings Link Data to Things You See",
+     "page": 77,
+     "summary": "Life Expectancy data in wide format. country Afghanistan Albania Algeria Angola Argentina shape that ggplot understands. Usually this will be a data frame or some augmented version of it, like a tibble.",
+     "items": []
+    },
+    {
+     "num": "10.4",
+     "title": "3.4 Build Your Plots Layer by Layer",
+     "page": 80,
+     "summary": "Figure 3.4: A scatterplot of life expectancy vs GDP. could reproduce our work. We then learned the basics of how R works, and the sort of tidy data that ggplot expects.",
+     "items": [
+      "life_expectancy"
+     ]
+    },
+    {
+     "num": "10.5",
+     "title": "3.5 Mapping Aesthetics vs Setting Them",
+     "page": 84,
+     "summary": "one of the available visual elements, such as size, or color, or shape.",
+     "items": []
+    },
+    {
+     "num": "10.6",
+     "title": "3.6 Aesthetics Can Be Mapped per Geom",
+     "page": 87,
+     "summary": "Mappings specified in the initial ggplot() function—here, x and y—will carry through to all subsequent geoms. p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) p + geom_point(mapping = aes(color =…",
+     "items": []
+    },
+    {
+     "num": "10.7",
+     "title": "3.7 Save Your Work",
+     "page": 89,
+     "summary": "You can set the default size of plots within your .Rmd document by setting an option in your first code chunk.",
+     "items": []
+    },
+    {
+     "num": "10.8",
+     "title": "3.8 Where to Go Next",
+     "page": 92,
+     "summary": "What happens when you put the geom_smooth() function before geom_point() instead of after it? What does this tell you about how the plot is drawn?",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 11,
+   "title": "4 Show the Right Numbers",
+   "page": 94,
+   "summary": "This means learning some new geoms, the functions that make particular kinds of plots. But we will also get a better sense of what ggplot is doing when it draws plots, and learn more about how to write code that prepares our data to be plotted.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "4.1 Colorless Green Data Sleeps Furiously",
+     "page": 95,
+     "summary": "ggplot library is an implementation of the “grammar” of graphics, an idea developed by Wilkinson (2005).",
+     "items": []
+    },
+    {
+     "num": "11.2",
+     "title": "4.2 Grouped Data and the “Group” Aesthetic",
+     "page": 95,
+     "summary": "to plot the trajectory of life expectancy over time for each country in the data.",
+     "items": []
+    },
+    {
+     "num": "11.3",
+     "title": "4.3 Facet to Make Small Multiples",
+     "page": 97,
+     "summary": "trend is more or less clear, it looks a little messy. One option is to facet the data by some third variable, making a “small multiple” plot.",
+     "items": []
+    },
+    {
+     "num": "11.4",
+     "title": "4.4 Geoms Can Transform Data",
+     "page": 101,
+     "summary": "We did not have to have any strong idea of the differences between these methods.",
+     "items": [
+      "religion"
+     ]
+    },
+    {
+     "num": "11.5",
+     "title": "4.5 Frequency Plots the Slightly Awkward Way",
+     "page": 103,
+     "summary": "This is the graphical equivalent of a frequency table of counts or proportions.",
+     "items": [
+      "protestant_catholic",
+      "catholic_jewish",
+      "jewish_none",
+      "west_bigregion"
+     ]
+    },
+    {
+     "num": "11.6",
+     "title": "4.6 Histograms and Density Plots",
+     "page": 106,
+     "summary": "We can see similar transformations at work when summarizing a continuous variable using a histogram, for example.",
+     "items": []
+    },
+    {
+     "num": "11.7",
+     "title": "4.7 Avoid Transformations When Necessary",
+     "page": 109,
+     "summary": "scenes to produce the counts or proportions it displays. In the previous section, we looked at a case where we wanted to group and aggregate our data ourselves before handing it off to ggplot.",
+     "items": []
+    },
+    {
+     "num": "11.8",
+     "title": "4.8 Where to Go Next",
+     "page": 112,
+     "summary": "and experiment with different ways to facet the data. Try plotting population and per capita GDP while faceting on year, or even on country.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 12,
+   "title": "5 Graph Tables, Add Labels, Make Notes",
+   "page": 114,
+   "summary": "While convenient, this can sometimes be awkward or even a little opaque. Often it’s better to get things into the right shape before we send anything to ggplot. This is a job for another tidyverse component, the dplyr library.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "5.1 Use Pipes to Summarize Data",
+     "page": 115,
+     "summary": "shows the column marginals, where the numbers sum to a hundred by column and show, e.g., the distribution of Protestants across regions.",
+     "items": [
+      "donors_mean",
+      "presumed_presumed",
+      "informed_informed",
+      "organdata_mapping",
+      "geom_text",
+      "country_donors",
+      "data_organdata"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "5.2 Continuous Variables by Group or Category",
+     "page": 123,
+     "summary": "decade’s worth of information on the donation of organs for transplants in seventeen OECD countries.",
+     "items": []
+    },
+    {
+     "num": "12.3",
+     "title": "5.3 Plot Text Directly",
+     "page": 136,
+     "summary": "Figure 5.15: A dot-and-whisker plot, with the range defined by the standard deviation of the measured variable.",
+     "items": []
+    },
+    {
+     "num": "12.4",
+     "title": "5.4 Label Outliers",
+     "page": 142,
+     "summary": "We do this by telling geom_text_repel() to use a different dataset from the one geom_point() is using.",
+     "items": []
+    },
+    {
+     "num": "12.5",
+     "title": "5.5 Write and Draw in the Plot Area",
+     "page": 145,
+     "summary": "to point out something important that is not mapped to a variable. It isn’t quite a geom, as it doesn’t accept any variable mappings from our data.",
+     "items": []
+    },
+    {
+     "num": "12.6",
+     "title": "5.6 Understanding Scales, Guides, and Themes",
+     "page": 146,
+     "summary": "Second, we made use of new functions controlling some aspects of the appearance of our graph. We used scale_x_log10(), scale_x_continuous(), and other scale_ functions to adjust axis labels.",
+     "items": []
+    },
+    {
+     "num": "12.7",
+     "title": "5.7 Where to Go Next",
+     "page": 152,
+     "summary": "The subset() function is very useful when used in conjunction with a series of layered geoms.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 13,
+   "title": "6 Work with Models",
+   "page": 155,
+   "summary": "Data visualization is about more than generating figures that display the raw numbers from a table of data. Right from the beginning, it involves summarizing or transforming parts of the data and then plotting the results.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "6.1 Show Several Fits at Once, with a Legend",
+     "page": 156,
+     "summary": "different values for each fit, we can easily distinguish them visually. However, ggplot will not draw a legend that guides us about which fit is which.",
+     "items": [
+      "asia_tibble",
+      "africa_africa",
+      "tibble_asia"
+     ]
+    },
+    {
+     "num": "13.2",
+     "title": "6.2 Look Inside Model Objects",
+     "page": 158,
+     "summary": "For a comprehensive, modern introduction to that topic you should work your way through Gelman & Hill (2018). Harrell (2016) is also good on the many practical connections between modeling and graphing data.",
+     "items": [
+      "model_object"
+     ]
+    },
+    {
+     "num": "13.3",
+     "title": "6.3 Get Model-Based Graphics Right",
+     "page": 162,
+     "summary": "Figures based on statistical models face all the ordinary challenges of effective data visualization and then some.",
+     "items": []
+    },
+    {
+     "num": "13.4",
+     "title": "6.4 Generate Predictions to Graph",
+     "page": 164,
+     "summary": "the estimates it produces over the range of some particular variable, holding other covariates constant at some sensible values.",
+     "items": []
+    },
+    {
+     "num": "13.5",
+     "title": "6.5 Tidy Model Objects with Broom",
+     "page": 167,
+     "summary": "pieces of them into data frames that you can use easily with ggplot. library(broom) Broom takes ggplot’s approach to tidy data and extends it to the model objects that R produces.",
+     "items": []
+    },
+    {
+     "num": "13.6",
+     "title": "6.6 Grouped Analysis and List Columns",
+     "page": 172,
+     "summary": "Broom makes it possible to quickly fit models to different subsets of your data and get consistent and usable tables of results out the other end.",
+     "items": []
+    },
+    {
+     "num": "13.7",
+     "title": "6.7 Plot Marginal Effects",
+     "page": 178,
+     "summary": "way of presenting accurate and interpretively useful predictions.",
+     "items": [
+      "polviews"
+     ]
+    },
+    {
+     "num": "13.8",
+     "title": "6.8 Plots from Complex Surveys",
+     "page": 182,
+     "summary": "them comparable to a reference population, have a clustered structure, and so on.",
+     "items": [
+      "high_school",
+      "race"
+     ]
+    },
+    {
+     "num": "13.9",
+     "title": "6.9 Where to Go Next",
+     "page": 189,
+     "summary": "to fit it, especially when it involves interactions, cross-level effects, or transformations of the predictor or response scales.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 14,
+   "title": "7 Draw Maps",
+   "page": 194,
+   "summary": "especially when the spatial units of the map are familiar entities, like the countries of the European Union, or states in the United States. But maps like this can also sometimes be misleading.",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "7.1 Map U.S. State-Level Data",
+     "page": 196,
+     "summary": "some columns and sample a few rows at random. election %>% select(state, total_vote, r_points, pct_trump, party, census) %>% sample_n(5) state total_vote r_points pct_trump party census <chr> <dbl> <chr> <chr> ## 1…",
+     "items": [
+      "geom_polygon",
+      "group_group",
+      "polygon_color",
+      "size_coord"
+     ]
+    },
+    {
+     "num": "14.2",
+     "title": "7.2 America’s Ur-choropleths",
+     "page": 203,
+     "summary": "The modifiable areal unit problem evident at the state level, as we have seen, also arises even more at the county level.",
+     "items": [
+      "population_density"
+     ]
+    },
+    {
+     "num": "14.3",
+     "title": "7.3 Statebins",
+     "page": 210,
+     "summary": "As an alternative to state-level choropleths, we can consider statebins, using a package developed by Bob Rudis. We will use it to look again at our state-level election results.",
+     "items": []
+    },
+    {
+     "num": "14.4",
+     "title": "7.4 Small-Multiple Maps",
+     "page": 212,
+     "summary": "A common case is to have a country- or state-level measure observed over a period of years. In these cases, we might want to make a small-multiple map to show changes over time.",
+     "items": []
+    },
+    {
+     "num": "14.5",
+     "title": "7.5 Is Your Data Really Spatial?",
+     "page": 215,
+     "summary": "As we noted at the beginning of the chapter, even if our data is collected via or grouped into spatial units, it is always worth asking whether a map is the best way to present it.",
+     "items": []
+    },
+    {
+     "num": "14.6",
+     "title": "7.6 Where to Go Next",
+     "page": 219,
+     "summary": "spatial data is its own research area, with its own research disciplines in geography and cartography. Concepts and methods for representing spatial features are both well developed and standardized.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 15,
+   "title": "8 Refine Your Plots",
+   "page": 220,
+   "summary": "So far we have mostly used ggplot’s default output when making our plots, generally not looking at opportunities to tweak or customize things to any great extent. In general, when making figures during exploratory data analysis, the default settings in ggplot should be pretty good to work with.",
+   "sections": [
+    {
+     "num": "15.1",
+     "title": "8.1 Use Color to Your Advantage",
+     "page": 222,
+     "summary": "An unordered categorical variable like “country” or “sex,” for example, requires distinct colors that won’t be easily confused with one another.",
+     "items": [
+      "element_text"
+     ]
+    },
+    {
+     "num": "15.2",
+     "title": "8.2 Layer Color and Text Together",
+     "page": 226,
+     "summary": "We will build up a plot of data about the U.S. general election in 2016. It is contained in the county_data object in the socviz library.",
+     "items": [
+      "flipped_counties"
+     ]
+    },
+    {
+     "num": "15.3",
+     "title": "8.3 Change the Appearance of Plots with Themes",
+     "page": 229,
+     "summary": "Try the following: theme_set(theme_bw()) p4 + theme(legend.position = \"top\") theme_set(theme_dark()) p4 + theme(legend.position = \"top\") Internally, theme functions are a set of detailed instructions to turn on, turn…",
+     "items": [
+      "theme",
+      "text_size"
+     ]
+    },
+    {
+     "num": "15.4",
+     "title": "8.4 Use Theme Elements in a Substantive Way",
+     "page": 232,
+     "summary": "But it is also worth remembering that ggplot’s theme system is very flexible. It permits a wide range of design elements to be adjusted to create custom figures.",
+     "items": []
+    },
+    {
+     "num": "15.5",
+     "title": "8.5 Case Studies",
+     "page": 236,
+     "summary": "the final sections of this chapter we will work through some common visualization problems or dilemmas, as seen through some real-life cases.",
+     "items": [
+      "monetary_base",
+      "revenue",
+      "borrowers"
+     ]
+    },
+    {
+     "num": "15.6",
+     "title": "8.6 Where to Go Next",
+     "page": 251,
+     "summary": "should be in a strong position to forge ahead in two main ways. The first is to become more confident and practiced with your coding.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 16,
+   "title": "Appendix",
+   "page": 256,
+   "summary": "But feeling stumped is a standard experience for everyone who writes code.",
+   "sections": [
+    {
+     "num": "16.1",
+     "title": "1 A Little More about R",
+     "page": 256,
+     "summary": "Functions, datasets, and other built-in objects in R are documented in its help system. You can search or browse this documentation via the “Help” tab in RStudio’s lower right-hand window.",
+     "items": [
+      "https_cran",
+      "cran_r_project",
+      "male_male",
+      "australia_australia",
+      "element_blank"
+     ]
+    },
+    {
+     "num": "16.2",
+     "title": "2 Common Problems Reading in Data",
+     "page": 266,
+     "summary": "data: head(bad_date) date N <chr> <int> ## 1 9/1/11 44426 ## 2 9/2/11 55112 ## 3 9/3/11 19263 ## 4 9/4/11 12330 ## 5 9/5/11 ## 6 9/6/11 59490 The data in the date column has been read in as a character string, but we…",
+     "items": [
+      "date"
+     ]
+    },
+    {
+     "num": "16.3",
+     "title": "3 Managing Projects and Files",
+     "page": 274,
+     "summary": "The aim was to make a simple format that could incorporate some structural information about the document (such as headings and subheadings, emphasis, hyperlinks, lists, and footnotes with minimal loss of readability…",
+     "items": []
+    },
+    {
+     "num": "16.4",
+     "title": "4 Some Features of This Book",
+     "page": 278,
+     "summary": "Bob’s code extracts the (countyidentifying) rownames from the imported spatial data frame and then moves Alaska and Hawaii to new locations in the bottom left of the map area so that we can map all fifty states.",
+     "items": [
+      "xviii"
+     ]
+    }
+   ],
+   "block": "b4"
+  }
+ ],
+ "items": {
+  "data": {
+   "title": "Data",
+   "summary": "Good data visualizations also make it easier to communicate your ideas and findings to other people."
+  },
+  "ggplot": {
+   "title": "Ggplot",
+   "summary": "What You Will Learn This book is a hands-on introduction to the principles and practice of looking at and presenting data using R and ggplot."
+  },
+  "plots": {
+   "title": "Plots",
+   "summary": "Afterinstallingthesoftwareweneed,webeginwithanoverview ofsomebasicprinciplesofvisualization.Wefocusnotjustontheaesthetic aspects of good plots but on how their effectiveness is rooted in the way we perceive properties like length, absolute and relative size, orientation, shape, and color."
+  },
+  "produce": {
+   "title": "Produce",
+   "summary": "We then learn how to produce and refine plots using ggplot2, a powerful, versatile, and widely used visualization package for R (Wickham 2016)."
+  },
+  "seem": {
+   "title": "Seem",
+   "summary": "The Right Frame of Mind It can be a little disorienting to learn a programming language like R, mostly because at the beginning there seem to be so many pieces to fit together in order for things to work properly."
+  },
+  "console": {
+   "title": "Console",
+   "summary": "Code you can type directly into R at the console will be in gray boxes and also monospaced, like this: my_numbers ← c(1, 1, 4, 1, 1, 4, 1) If you type that line of code into R’s console, it will create a thing called my_numbers."
+  },
+  "output": {
+   "title": "Output",
+   "summary": "Conventions In this book we alternate between regular text (like this), samples of code that you can type and run yourself, and the output of that code."
+  },
+  "line": {
+   "title": "Line",
+   "summary": "Code you can type directly into R at the console will be in gray boxes and also monospaced, like this: my_numbers ← c(1, 1, 4, 1, 1, 4, 1) If you type that line of code into R’s console, it will create a thing called my_numbers."
+  },
+  "install": {
+   "title": "Install",
+   "summary": "Once R is installed, download and install R Studio, which is an rstudio.com “Integrated Development Environment,” or IDE."
+  },
+  "packages": {
+   "title": "Packages",
+   "summary": "Install the tidyverse and several other add-on packages for R. tidyverse.org These packages provide useful functionality that we will take advantage of throughout the book."
+  },
+  "code": {
+   "title": "Code",
+   "summary": "Before You Begin The book is designed for you to follow along in an active way, writing out the examples and experimenting with the code as you go."
+  },
+  "visual_system": {
+   "title": "Visual system",
+   "summary": "For a much more thorough treatment of these topics, Colin Ware’s books on information design are excellent overviews of research on visual perception, written from the perspective of people designing graphs, figures, and systems for representing data (Ware 2008, 2013)."
+  },
+  "common_scale": {
+   "title": "Common scale",
+   "summary": "Types 1–3 use position encoding along a common scale while types 4 and 5 use length encoding."
+  },
+  "perception": {
+   "title": "Perception",
+   "summary": "1.3 Perception and Data Visualization While a detailed discussion of visual perception is well beyond the scope of this book, even a simple sense of how we see things will help us understand why some figures work and others do not."
+  },
+  "chart": {
+   "title": "Chart",
+   "summary": "The chart in figure 1.4 both is tasteless and has far too much going on in it, given the modest amount of information it displays."
+  },
+  "south_africa": {
+   "title": "South Africa",
+   "summary": "Bivariate slope including South Africa (N = 18) Bivariate slope excluding South Africa (N = 17) South Africa Figure 1.2: Seeing the effect of an outlier on a regression line."
+  },
+  "palette_varies": {
+   "title": "Palette varies",
+   "summary": "From top to bottom, the sequential grayscale palette varies only in luminance, or brightness."
+  },
+  "normal_residuals": {
+   "title": "Normal residuals",
+   "summary": "Uniform x, normal residuals 3. + skewed x, normal residuals 4. – skewed x, normal residuals 5."
+  },
+  "afghanistan_asia": {
+   "title": "Afghanistan Asia",
+   "summary": ""
+  },
+  "file": {
+   "title": "File",
+   "summary": "In addition to interacting with the console, you can also write your code in a text file and send that to R all at once."
+  },
+  "asia_afghanistan": {
+   "title": "Asia afghanistan",
+   "summary": ""
+  },
+  "plain_text": {
+   "title": "Plain text",
+   "summary": "2.1 Work in Plain Text, Using RMarkdown When taking notes, and when writing your own code, you should write plain text in a text editor."
+  },
+  "life_easier": {
+   "title": "Life easier",
+   "summary": "We can make life easier for ourselves by using RStudio."
+  },
+  "geom_smooth": {
+   "title": "Geom smooth",
+   "summary": "For example, let’s try a different geom_ function with our plot. p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) p + geom_smooth() Figure 3.5: Life expectancy vs GDP, using a smoother."
+  },
+  "data_gapminder": {
+   "title": "Data gapminder",
+   "summary": "We’ll use the gapminder data to make our first plots."
+  },
+  "gapminder_mapping": {
+   "title": "Gapminder mapping",
+   "summary": "Remember, use Option+minus on MacOS or Alt+minus on Windows to type the assignment operator. p ←ggplot(data = gapminder) At this point ggplot knows our data but not the mapping."
+  },
+  "gdppercap_lifeexp": {
+   "title": "Gdppercap lifeexp",
+   "summary": "In ggplot, mappings are specified using the aes() function, like this: p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) Here we’ve given the ggplot() function two arguments instead of one: data and mapping."
+  },
+  "life_expectancy": {
+   "title": "Life expectancy",
+   "summary": "We set up our software IDE and made sure we Figure 3.4: A scatterplot of life expectancy vs GDP. could reproduce our work."
+  },
+  "religion": {
+   "title": "Religion",
+   "summary": "The gss_sm data contains a religion variable derived from a question asking “What is your religious preference?"
+  },
+  "protestant_catholic": {
+   "title": "Protestant Catholic",
+   "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."
+  },
+  "catholic_jewish": {
+   "title": "Catholic Jewish",
+   "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."
+  },
+  "jewish_none": {
+   "title": "Jewish None",
+   "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."
+  },
+  "west_bigregion": {
+   "title": "West Bigregion",
+   "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."
+  },
+  "donors_mean": {
+   "title": "Donors mean",
+   "summary": "We accomplish this by reordering the country variable by the mean of donors."
+  },
+  "presumed_presumed": {
+   "title": "Presumed presumed",
+   "summary": "Informed Presumed Donor procurement rate Figure 5.14: A faceted dotplot with free scales on the y-axis."
+  },
+  "informed_informed": {
+   "title": "Informed informed",
+   "summary": "Informed Presumed Donor procurement rate Figure 5.14: A faceted dotplot with free scales on the y-axis."
+  },
+  "organdata_mapping": {
+   "title": "Organdata mapping",
+   "summary": "We can take a look at a scatterplot of donors vs year (fig. 5.4). p ←ggplot(data = organdata, mapping = aes(x = year, y = donors)) p + geom_point() ## Warning: Removed 34 rows containing missing values ## (geom_point)."
+  },
+  "geom_text": {
+   "title": "Geom text",
+   "summary": "Donor procurement rate p ←ggplot(data = by_country, mapping = aes(x = roads_mean, y = donors_mean)) p + geom_point() + geom_text(mapping = aes(label = country)) The text in figure 5.16 is plotted right on top of the points because both are positioned using the same x and y mapping."
+  },
+  "country_donors": {
+   "title": "Country donors",
+   "summary": "This time we can also facet the figure by country (fig. 5.5), as we do not have too many of them. p ←ggplot(data = organdata, mapping = aes(x = year, y = donors)) p + geom_line(aes(group = country)) + facet_wrap(~country) By default the facets are ordered alphabetically by country."
+  },
+  "data_organdata": {
+   "title": "Data organdata",
+   "summary": "The organdata table is included in the socviz library."
+  },
+  "asia_tibble": {
+   "title": "Asia tibble",
+   "summary": ""
+  },
+  "high_school": {
+   "title": "High School",
+   "summary": "Educational attainment by race GSS 1976–2016 Race White Black Lt high school High school Junior college Bachelor Graduate Lt high school High school Junior college Bachelor Graduate Percent instead of year."
+  },
+  "model_object": {
+   "title": "Model object",
+   "summary": "6.2 Look Inside Model Objects Covering the details of fitting statistical models in R is beyond the scope of this book."
+  },
+  "africa_africa": {
+   "title": "Africa africa",
+   "summary": ""
+  },
+  "race": {
+   "title": "Race",
+   "summary": "Here we will use this design information to calculate weighted estimates of the distribution of educational attainment by race for selected survey years from 1976 to 2016."
+  },
+  "tibble_asia": {
+   "title": "Tibble asia",
+   "summary": ""
+  },
+  "polviews": {
+   "title": "Polviews",
+   "summary": "We will fit a logistic regression on obama, with age, polviews, race, and sex as the predictors."
+  },
+  "geom_polygon": {
+   "title": "Geom polygon",
+   "summary": "We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = \"gray90\", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection."
+  },
+  "group_group": {
+   "title": "Group group",
+   "summary": "We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = \"gray90\", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection."
+  },
+  "polygon_color": {
+   "title": "Polygon color",
+   "summary": "We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = \"gray90\", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection."
+  },
+  "size_coord": {
+   "title": "Size coord",
+   "summary": ""
+  },
+  "population_density": {
+   "title": "Population density",
+   "summary": "The result is that most choropleth maps of the United States for whatever variable in effect show population density more than anything else."
+  },
+  "monetary_base": {
+   "title": "Monetary Base",
+   "summary": "Two y-axes In January 2016 Liz Ann Sonders, chief investment strategist with Charles Schwab, Inc., tweeted about the apparent correlation between two economic time series: the Standard and Poor’s 500 stock market index and the Monetary Base, a measure of the size of money supply."
+  },
+  "theme": {
+   "title": "Theme",
+   "summary": "8.3 Change the Appearance of Plots with Themes Our elections plot is in a pretty finished state."
+  },
+  "element_text": {
+   "title": "Element text",
+   "summary": "The theme() function allows you to exert fine-grained control over the appearance of all kinds of text and graphical elements in a plot."
+  },
+  "flipped_counties": {
+   "title": "Flipped counties",
+   "summary": "We subset the data, including only counties with a value of “No” on the flipped variable."
+  },
+  "revenue": {
+   "title": "Revenue",
+   "summary": "It seems to want to say something about the relationship between Yahoo’s number of employees and its revenue, in the context of Mayer’s tenure as CEO."
+  },
+  "text_size": {
+   "title": "Text size",
+   "summary": "For example, we can change the color, typeface, and font size of text."
+  },
+  "borrowers": {
+   "title": "Borrowers",
+   "summary": "The data describe the percent of all borrowers and the percent of all balances divided up across the size of balances owed, from less than five thousand dollars to more than two hundred thousand dollars."
+  },
+  "https_cran": {
+   "title": "Https cran",
+   "summary": "Ggthemes: Extra themes, scales and geoms for ’ggplot2.’ https:// CRAN.R-project.org/package=ggthemes."
+  },
+  "cran_r_project": {
+   "title": "Cran r-project",
+   "summary": "Ggthemes: Extra themes, scales and geoms for ’ggplot2.’ https:// CRAN.R-project.org/package=ggthemes."
+  },
+  "date": {
+   "title": "Date",
+   "summary": "2 Common Problems Reading in Data Date formats Date formats can be annoying."
+  },
+  "male_male": {
+   "title": "Male male",
+   "summary": ""
+  },
+  "australia_australia": {
+   "title": "Australia australia",
+   "summary": ""
+  },
+  "element_blank": {
+   "title": "Element blank",
+   "summary": "In the function here, you can see each of the thematic elements that are switched off using the element_blank() function."
+  },
+  "xviii": {
+   "title": "Xviii",
+   "summary": ""
+  }
+ },
+ "requires": {
+  "chapters": {
+   "3": [
+    2
+   ],
+   "5": [
+    2,
+    3
+   ],
+   "8": [
+    3,
+    6
+   ],
+   "9": [
+    6,
+    3
+   ],
+   "10": [
+    3,
+    9
+   ],
+   "11": [
+    3,
+    6
+   ],
+   "12": [
+    3,
+    11
+   ],
+   "13": [
+    3,
+    6
+   ],
+   "14": [
+    3,
+    6
+   ],
+   "15": [
+    3,
+    7
+   ],
+   "16": [
+    7,
+    3
+   ]
+  },
+  "items": {
+   "ggplot": [
+    "data"
+   ],
+   "plots": [
+    "data"
+   ],
+   "produce": [
+    "data"
+   ],
+   "seem": [
+    "data"
+   ],
+   "visual_system": [
+    "data",
+    "seem"
+   ],
+   "common_scale": [
+    "data"
+   ],
+   "perception": [
+    "data",
+    "seem"
+   ],
+   "chart": [
+    "data",
+    "seem"
+   ],
+   "south_africa": [
+    "data",
+    "plots"
+   ],
+   "palette_varies": [
+    "data",
+    "seem"
+   ],
+   "normal_residuals": [
+    "data",
+    "plots"
+   ],
+   "afghanistan_asia": [
+    "data",
+    "code"
+   ],
+   "file": [
+    "code",
+    "line"
+   ],
+   "asia_afghanistan": [
+    "code",
+    "output"
+   ],
+   "plain_text": [
+    "code",
+    "output"
+   ],
+   "life_easier": [
+    "code",
+    "line"
+   ],
+   "geom_smooth": [
+    "ggplot",
+    "data"
+   ],
+   "data_gapminder": [
+    "ggplot",
+    "data"
+   ],
+   "gapminder_mapping": [
+    "ggplot",
+    "data"
+   ],
+   "gdppercap_lifeexp": [
+    "ggplot",
+    "data"
+   ],
+   "life_expectancy": [
+    "ggplot",
+    "data"
+   ],
+   "religion": [
+    "data",
+    "ggplot"
+   ],
+   "protestant_catholic": [
+    "ggplot",
+    "chart"
+   ],
+   "catholic_jewish": [
+    "ggplot",
+    "chart"
+   ],
+   "jewish_none": [
+    "ggplot",
+    "chart"
+   ],
+   "west_bigregion": [
+    "ggplot",
+    "chart"
+   ],
+   "donors_mean": [
+    "religion",
+    "data"
+   ],
+   "presumed_presumed": [
+    "religion",
+    "data"
+   ],
+   "informed_informed": [
+    "religion",
+    "data"
+   ],
+   "organdata_mapping": [
+    "religion",
+    "data"
+   ],
+   "geom_text": [
+    "religion",
+    "data"
+   ],
+   "country_donors": [
+    "religion",
+    "data"
+   ],
+   "data_organdata": [
+    "religion",
+    "data"
+   ],
+   "asia_tibble": [
+    "ggplot",
+    "data"
+   ],
+   "high_school": [
+    "data",
+    "line"
+   ],
+   "model_object": [
+    "data",
+    "afghanistan_asia"
+   ],
+   "africa_africa": [
+    "ggplot",
+    "data"
+   ],
+   "race": [
+    "data",
+    "line"
+   ],
+   "tibble_asia": [
+    "ggplot",
+    "data"
+   ],
+   "polviews": [
+    "data",
+    "ggplot"
+   ],
+   "geom_polygon": [
+    "data",
+    "ggplot"
+   ],
+   "group_group": [
+    "data",
+    "ggplot"
+   ],
+   "polygon_color": [
+    "data",
+    "ggplot"
+   ],
+   "size_coord": [
+    "data",
+    "ggplot"
+   ],
+   "population_density": [
+    "data",
+    "ggplot"
+   ],
+   "monetary_base": [
+    "data",
+    "chart"
+   ],
+   "theme": [
+    "ggplot",
+    "plots"
+   ],
+   "element_text": [
+    "ggplot",
+    "data"
+   ],
+   "flipped_counties": [
+    "data",
+    "plots"
+   ],
+   "revenue": [
+    "data",
+    "chart"
+   ],
+   "text_size": [
+    "ggplot",
+    "plots"
+   ],
+   "borrowers": [
+    "data",
+    "chart"
+   ],
+   "https_cran": [
+    "data",
+    "ggplot"
+   ],
+   "cran_r_project": [
+    "data",
+    "ggplot"
+   ],
+   "date": [
+    "data",
+    "ggplot"
+   ],
+   "male_male": [
+    "data",
+    "ggplot"
+   ],
+   "australia_australia": [
+    "data",
+    "ggplot"
+   ],
+   "element_blank": [
+    "data",
+    "ggplot"
+   ],
+   "xviii": [
+    "data",
+    "theme"
+   ]
+  }
+ }
+}

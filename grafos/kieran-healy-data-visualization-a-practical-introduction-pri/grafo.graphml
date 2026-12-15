@@ -1,0 +1,1345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Title</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina">4</data>
+      <data key="resumen">41 William Street, Princeton, New Jersey 08540 6 Oxford Street, Woodstock, Oxfordshire OX20 1TR press.princeton.edu All Rights Reserved Library of Congress Control Number: 2018935810 ISBN 978-0-691-18161-5 ISBN (pbk.) 978-0-691-18162-2 British Library Cataloging-in-Publication Data is available This book has been…</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Preface</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina">12</data>
+      <data key="resumen">My main goal is to introduce you to both the ideas and the methods of data visualization in a sensible, comprehensible, reproducible way.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">What You Will Learn</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina">13</data>
+      <data key="resumen">This book is a hands-on introduction to the principles and practice of looking at and presenting data using R and ggplot. R is a powerful, widely used, and freely available programming language for data analysis.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="4">
+      <data key="label">The Right Frame of Mind</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina">15</data>
+      <data key="resumen">to fit together in order for things to work properly. It can seem like you have to learn everything before you can do anything. The language has some possibly unfamiliar concepts that define how it works, like “object,” “function,” or “class.” The syntactic rules for writing code are annoyingly picky.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Data, Ggplot</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="5">
+      <data key="label">How to Use This Book</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">16</data>
+      <data key="resumen">you can sit down and read it for a general overview of good practices in data visualization, together with many worked examples of graphics from their beginnings to a properly finished state.</data>
+    </node>
+    <node id="5.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="6">
+      <data key="label">Conventions</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">17</data>
+      <data key="resumen">exist in the R language or in your R project—tables of data, variables, functions, and so on—will also appear in a monospaced or “typewriter” typeface.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="7">
+      <data key="label">Before You Begin</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">18</data>
+      <data key="resumen">The book is designed for you to follow along in an active way, writing out the examples and experimenting with the code as you go. You will be able to reproduce almost all the plots in the text.</data>
+    </node>
+    <node id="7.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="8">
+      <data key="label">1 Look at Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">22</data>
+      <data key="resumen">While it is tempting to simply start laying down the law about what works and what doesn’t, the process of making a really good or really useful graph cannot be boiled down to a list of simple rules to be followed without exception in all circumstances.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">1.1 Why Look at Data?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">23</data>
+      <data key="resumen">Anscombe’s quartet (Anscombe 1973; Chatterjee &amp; Firat 2007), shown in figure 1.1, presents its argument for looking at data in visual form.</data>
+    </node>
+    <node id="8.2">
+      <data key="label">1.2 What Makes Bad Figures Bad?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">26</data>
+      <data key="resumen">It is traditional to begin discussions of data visualization with a “parade of horribles,” in an effort to motivate good behavior later.</data>
+    </node>
+    <node id="8.3">
+      <data key="label">1.3 Perception and Data Visualization</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">35</data>
+      <data key="resumen">research on visual perception, written from the perspective of people designing graphs, figures, and systems for representing data (Ware 2008, 2013).</data>
+    </node>
+    <node id="8.4">
+      <data key="label">1.4 Visual Tasks and Decoding Graphs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">44</data>
+      <data key="resumen">The workings of our visual system and our tendency to make inferences about relationships between visible elements form the basis of our ability to interpret graphs of data.</data>
+    </node>
+    <node id="8.5">
+      <data key="label">1.5 Channels for Representing Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">47</data>
+      <data key="resumen">Graphical elements represent our data in ways that we can see.</data>
+    </node>
+    <node id="8.6">
+      <data key="label">1.6 Problems of Honesty and Good Judgment</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">48</data>
+      <data key="resumen">Each of these plots is far less noisy than the junk-filled monstrosity we began with. But they also have design features that could be argued over and might even matter substantively depending on the circumstances.</data>
+    </node>
+    <node id="8.7">
+      <data key="label">1.7 Think Clearly about Graphs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">50</data>
+      <data key="resumen">often start thinking about specific ways they want their graph to look.</data>
+    </node>
+    <node id="8.8">
+      <data key="label">1.8 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Console, Install</data>
+      <data key="pagina">52</data>
+      <data key="resumen">effects and optical “illusions,” take a look at Michael Bach’s website at michaelbach.de.</data>
+    </node>
+    <node id="9">
+      <data key="label">2 Get Started</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">53</data>
+      <data key="resumen">In this chapter, we will begin to learn how to create pictures of data that people, including ourselves, can look at and learn from. The best way to learn them is to follow along and repeatedly write code as you go.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">2.1 Work in Plain Text, Using RMarkdown</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">53</data>
+      <data key="resumen">the tables and figures you make) as what’s “real” about your project. Instead, it’s better to think of the data and code as what’s real, together with the text you write.</data>
+    </node>
+    <node id="9.2">
+      <data key="label">2.2 Use R with RStudio</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">56</data>
+      <data key="resumen">R itself is a relatively small application with next to no user interface. Everything works through a command line, or console.</data>
+    </node>
+    <node id="9.3">
+      <data key="label">2.3 Things to Know about R</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">59</data>
+      <data key="resumen">getting oriented to the language itself (what happens at the console) while learning to take notes in what might seem like an odd format (chunks of code interspersed with plain-text comments), in an IDE that has many…</data>
+    </node>
+    <node id="9.4">
+      <data key="label">2.4 Be Patient with R, and with Yourself</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">69</data>
+      <data key="resumen">but also extremely literal-minded robot to order around. Remember that no one writes fluent, error-free code on the first go all the time.</data>
+    </node>
+    <node id="9.5">
+      <data key="label">2.5 Get Data into R</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">70</data>
+      <data key="resumen">across the social sciences. is the reason that many of the datasets for this book are provided in a preprepared form via the socviz library rather than as data files you must manually read in.</data>
+    </node>
+    <node id="9.6">
+      <data key="label">2.6 Make Your First Figure</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">72</data>
+      <data key="resumen">Writing code can be frustrating, but it also allows you to do interesting things quickly.</data>
+    </node>
+    <node id="9.7">
+      <data key="label">2.7 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">73</data>
+      <data key="resumen">also spend a little more time getting familiar with R and RStudio. Figure 2.6: Life expectancy plotted against GDP per capita for a large number of country-years.</data>
+    </node>
+    <node id="10">
+      <data key="label">3 Make a Plot</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">75</data>
+      <data key="resumen">that the central activity of visualizing data with ggplot more or less always involves the same sequence of steps. From another point of view, though, we will move fast.</data>
+    </node>
+    <node id="10.1">
+      <data key="label">3.1 How Ggplot Works</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">75</data>
+      <data key="resumen">There is some structured relationship, some mapping, between the variables in your data and their representation in the plot displayed on your screen or on the page.</data>
+    </node>
+    <node id="10.2">
+      <data key="label">3.2 Tidy Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">77</data>
+      <data key="resumen">The tidyverse tools we will be using want to see your data in a particular sort of shape, generally referred to as “tidy data” (Wickham 2014).</data>
+    </node>
+    <node id="10.3">
+      <data key="label">3.3 Mappings Link Data to Things You See</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">77</data>
+      <data key="resumen">Life Expectancy data in wide format. country Afghanistan Albania Algeria Angola Argentina shape that ggplot understands. Usually this will be a data frame or some augmented version of it, like a tibble.</data>
+    </node>
+    <node id="10.4">
+      <data key="label">3.4 Build Your Plots Layer by Layer</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">80</data>
+      <data key="resumen">Figure 3.4: A scatterplot of life expectancy vs GDP. could reproduce our work. We then learned the basics of how R works, and the sort of tidy data that ggplot expects.</data>
+    </node>
+    <node id="10.5">
+      <data key="label">3.5 Mapping Aesthetics vs Setting Them</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">84</data>
+      <data key="resumen">one of the available visual elements, such as size, or color, or shape.</data>
+    </node>
+    <node id="10.6">
+      <data key="label">3.6 Aesthetics Can Be Mapped per Geom</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">87</data>
+      <data key="resumen">Mappings specified in the initial ggplot() function—here, x and y—will carry through to all subsequent geoms. p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) p + geom_point(mapping = aes(color =…</data>
+    </node>
+    <node id="10.7">
+      <data key="label">3.7 Save Your Work</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">89</data>
+      <data key="resumen">You can set the default size of plots within your .Rmd document by setting an option in your first code chunk.</data>
+    </node>
+    <node id="10.8">
+      <data key="label">3.8 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">92</data>
+      <data key="resumen">What happens when you put the geom_smooth() function before geom_point() instead of after it? What does this tell you about how the plot is drawn?</data>
+    </node>
+    <node id="11">
+      <data key="label">4 Show the Right Numbers</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">94</data>
+      <data key="resumen">This means learning some new geoms, the functions that make particular kinds of plots. But we will also get a better sense of what ggplot is doing when it draws plots, and learn more about how to write code that prepares our data to be plotted.</data>
+    </node>
+    <node id="11.1">
+      <data key="label">4.1 Colorless Green Data Sleeps Furiously</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">95</data>
+      <data key="resumen">ggplot library is an implementation of the “grammar” of graphics, an idea developed by Wilkinson (2005).</data>
+    </node>
+    <node id="11.2">
+      <data key="label">4.2 Grouped Data and the “Group” Aesthetic</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">95</data>
+      <data key="resumen">to plot the trajectory of life expectancy over time for each country in the data.</data>
+    </node>
+    <node id="11.3">
+      <data key="label">4.3 Facet to Make Small Multiples</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">97</data>
+      <data key="resumen">trend is more or less clear, it looks a little messy. One option is to facet the data by some third variable, making a “small multiple” plot.</data>
+    </node>
+    <node id="11.4">
+      <data key="label">4.4 Geoms Can Transform Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">101</data>
+      <data key="resumen">We did not have to have any strong idea of the differences between these methods.</data>
+    </node>
+    <node id="11.5">
+      <data key="label">4.5 Frequency Plots the Slightly Awkward Way</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">103</data>
+      <data key="resumen">This is the graphical equivalent of a frequency table of counts or proportions.</data>
+    </node>
+    <node id="11.6">
+      <data key="label">4.6 Histograms and Density Plots</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">106</data>
+      <data key="resumen">We can see similar transformations at work when summarizing a continuous variable using a histogram, for example.</data>
+    </node>
+    <node id="11.7">
+      <data key="label">4.7 Avoid Transformations When Necessary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">109</data>
+      <data key="resumen">scenes to produce the counts or proportions it displays. In the previous section, we looked at a case where we wanted to group and aggregate our data ourselves before handing it off to ggplot.</data>
+    </node>
+    <node id="11.8">
+      <data key="label">4.8 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">112</data>
+      <data key="resumen">and experiment with different ways to facet the data. Try plotting population and per capita GDP while faceting on year, or even on country.</data>
+    </node>
+    <node id="12">
+      <data key="label">5 Graph Tables, Add Labels, Make Notes</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">114</data>
+      <data key="resumen">While convenient, this can sometimes be awkward or even a little opaque. Often it’s better to get things into the right shape before we send anything to ggplot. This is a job for another tidyverse component, the dplyr library.</data>
+    </node>
+    <node id="12.1">
+      <data key="label">5.1 Use Pipes to Summarize Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">115</data>
+      <data key="resumen">shows the column marginals, where the numbers sum to a hundred by column and show, e.g., the distribution of Protestants across regions.</data>
+    </node>
+    <node id="12.2">
+      <data key="label">5.2 Continuous Variables by Group or Category</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">123</data>
+      <data key="resumen">decade’s worth of information on the donation of organs for transplants in seventeen OECD countries.</data>
+    </node>
+    <node id="12.3">
+      <data key="label">5.3 Plot Text Directly</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">136</data>
+      <data key="resumen">Figure 5.15: A dot-and-whisker plot, with the range defined by the standard deviation of the measured variable.</data>
+    </node>
+    <node id="12.4">
+      <data key="label">5.4 Label Outliers</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">142</data>
+      <data key="resumen">We do this by telling geom_text_repel() to use a different dataset from the one geom_point() is using.</data>
+    </node>
+    <node id="12.5">
+      <data key="label">5.5 Write and Draw in the Plot Area</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">145</data>
+      <data key="resumen">to point out something important that is not mapped to a variable. It isn’t quite a geom, as it doesn’t accept any variable mappings from our data.</data>
+    </node>
+    <node id="12.6">
+      <data key="label">5.6 Understanding Scales, Guides, and Themes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">146</data>
+      <data key="resumen">Second, we made use of new functions controlling some aspects of the appearance of our graph. We used scale_x_log10(), scale_x_continuous(), and other scale_ functions to adjust axis labels.</data>
+    </node>
+    <node id="12.7">
+      <data key="label">5.7 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–12: Afghanistan Asia, Geom smooth</data>
+      <data key="pagina">152</data>
+      <data key="resumen">The subset() function is very useful when used in conjunction with a series of layered geoms.</data>
+    </node>
+    <node id="13">
+      <data key="label">6 Work with Models</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">155</data>
+      <data key="resumen">Data visualization is about more than generating figures that display the raw numbers from a table of data. Right from the beginning, it involves summarizing or transforming parts of the data and then plotting the results.</data>
+    </node>
+    <node id="13.1">
+      <data key="label">6.1 Show Several Fits at Once, with a Legend</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">156</data>
+      <data key="resumen">different values for each fit, we can easily distinguish them visually. However, ggplot will not draw a legend that guides us about which fit is which.</data>
+    </node>
+    <node id="13.2">
+      <data key="label">6.2 Look Inside Model Objects</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">158</data>
+      <data key="resumen">For a comprehensive, modern introduction to that topic you should work your way through Gelman &amp; Hill (2018). Harrell (2016) is also good on the many practical connections between modeling and graphing data.</data>
+    </node>
+    <node id="13.3">
+      <data key="label">6.3 Get Model-Based Graphics Right</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">162</data>
+      <data key="resumen">Figures based on statistical models face all the ordinary challenges of effective data visualization and then some.</data>
+    </node>
+    <node id="13.4">
+      <data key="label">6.4 Generate Predictions to Graph</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">164</data>
+      <data key="resumen">the estimates it produces over the range of some particular variable, holding other covariates constant at some sensible values.</data>
+    </node>
+    <node id="13.5">
+      <data key="label">6.5 Tidy Model Objects with Broom</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">167</data>
+      <data key="resumen">pieces of them into data frames that you can use easily with ggplot. library(broom) Broom takes ggplot’s approach to tidy data and extends it to the model objects that R produces.</data>
+    </node>
+    <node id="13.6">
+      <data key="label">6.6 Grouped Analysis and List Columns</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">172</data>
+      <data key="resumen">Broom makes it possible to quickly fit models to different subsets of your data and get consistent and usable tables of results out the other end.</data>
+    </node>
+    <node id="13.7">
+      <data key="label">6.7 Plot Marginal Effects</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">178</data>
+      <data key="resumen">way of presenting accurate and interpretively useful predictions.</data>
+    </node>
+    <node id="13.8">
+      <data key="label">6.8 Plots from Complex Surveys</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">182</data>
+      <data key="resumen">them comparable to a reference population, have a clustered structure, and so on.</data>
+    </node>
+    <node id="13.9">
+      <data key="label">6.9 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">189</data>
+      <data key="resumen">to fit it, especially when it involves interactions, cross-level effects, or transformations of the predictor or response scales.</data>
+    </node>
+    <node id="14">
+      <data key="label">7 Draw Maps</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">194</data>
+      <data key="resumen">especially when the spatial units of the map are familiar entities, like the countries of the European Union, or states in the United States. But maps like this can also sometimes be misleading.</data>
+    </node>
+    <node id="14.1">
+      <data key="label">7.1 Map U.S. State-Level Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">196</data>
+      <data key="resumen">some columns and sample a few rows at random. election %&gt;% select(state, total_vote, r_points, pct_trump, party, census) %&gt;% sample_n(5) state total_vote r_points pct_trump party census &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; ## 1…</data>
+    </node>
+    <node id="14.2">
+      <data key="label">7.2 America’s Ur-choropleths</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">203</data>
+      <data key="resumen">The modifiable areal unit problem evident at the state level, as we have seen, also arises even more at the county level.</data>
+    </node>
+    <node id="14.3">
+      <data key="label">7.3 Statebins</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">210</data>
+      <data key="resumen">As an alternative to state-level choropleths, we can consider statebins, using a package developed by Bob Rudis. We will use it to look again at our state-level election results.</data>
+    </node>
+    <node id="14.4">
+      <data key="label">7.4 Small-Multiple Maps</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">212</data>
+      <data key="resumen">A common case is to have a country- or state-level measure observed over a period of years. In these cases, we might want to make a small-multiple map to show changes over time.</data>
+    </node>
+    <node id="14.5">
+      <data key="label">7.5 Is Your Data Really Spatial?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">215</data>
+      <data key="resumen">As we noted at the beginning of the chapter, even if our data is collected via or grouped into spatial units, it is always worth asking whether a map is the best way to present it.</data>
+    </node>
+    <node id="14.6">
+      <data key="label">7.6 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">219</data>
+      <data key="resumen">spatial data is its own research area, with its own research disciplines in geography and cartography. Concepts and methods for representing spatial features are both well developed and standardized.</data>
+    </node>
+    <node id="15">
+      <data key="label">8 Refine Your Plots</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">220</data>
+      <data key="resumen">So far we have mostly used ggplot’s default output when making our plots, generally not looking at opportunities to tweak or customize things to any great extent. In general, when making figures during exploratory data analysis, the default settings in ggplot should be pretty good to work with.</data>
+    </node>
+    <node id="15.1">
+      <data key="label">8.1 Use Color to Your Advantage</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">222</data>
+      <data key="resumen">An unordered categorical variable like “country” or “sex,” for example, requires distinct colors that won’t be easily confused with one another.</data>
+    </node>
+    <node id="15.2">
+      <data key="label">8.2 Layer Color and Text Together</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">226</data>
+      <data key="resumen">We will build up a plot of data about the U.S. general election in 2016. It is contained in the county_data object in the socviz library.</data>
+    </node>
+    <node id="15.3">
+      <data key="label">8.3 Change the Appearance of Plots with Themes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">229</data>
+      <data key="resumen">Try the following: theme_set(theme_bw()) p4 + theme(legend.position = "top") theme_set(theme_dark()) p4 + theme(legend.position = "top") Internally, theme functions are a set of detailed instructions to turn on, turn…</data>
+    </node>
+    <node id="15.4">
+      <data key="label">8.4 Use Theme Elements in a Substantive Way</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">232</data>
+      <data key="resumen">But it is also worth remembering that ggplot’s theme system is very flexible. It permits a wide range of design elements to be adjusted to create custom figures.</data>
+    </node>
+    <node id="15.5">
+      <data key="label">8.5 Case Studies</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">236</data>
+      <data key="resumen">the final sections of this chapter we will work through some common visualization problems or dilemmas, as seen through some real-life cases.</data>
+    </node>
+    <node id="15.6">
+      <data key="label">8.6 Where to Go Next</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">251</data>
+      <data key="resumen">should be in a strong position to forge ahead in two main ways. The first is to become more confident and practiced with your coding.</data>
+    </node>
+    <node id="16">
+      <data key="label">Appendix</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">256</data>
+      <data key="resumen">But feeling stumped is a standard experience for everyone who writes code.</data>
+    </node>
+    <node id="16.1">
+      <data key="label">1 A Little More about R</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">256</data>
+      <data key="resumen">Functions, datasets, and other built-in objects in R are documented in its help system. You can search or browse this documentation via the “Help” tab in RStudio’s lower right-hand window.</data>
+    </node>
+    <node id="16.2">
+      <data key="label">2 Common Problems Reading in Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">266</data>
+      <data key="resumen">data: head(bad_date) date N &lt;chr&gt; &lt;int&gt; ## 1 9/1/11 44426 ## 2 9/2/11 55112 ## 3 9/3/11 19263 ## 4 9/4/11 12330 ## 5 9/5/11 ## 6 9/6/11 59490 The data in the date column has been read in as a character string, but we…</data>
+    </node>
+    <node id="16.3">
+      <data key="label">3 Managing Projects and Files</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">274</data>
+      <data key="resumen">The aim was to make a simple format that could incorporate some structural information about the document (such as headings and subheadings, emphasis, hyperlinks, lists, and footnotes with minimal loss of readability…</data>
+    </node>
+    <node id="16.4">
+      <data key="label">4 Some Features of This Book</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 13–16: Asia tibble, Geom polygon</data>
+      <data key="pagina">278</data>
+      <data key="resumen">Bob’s code extracts the (countyidentifying) rownames from the imported spatial data frame and then moves Alaska and Hawaii to new locations in the bottom left of the map area so that we can map all fifty states.</data>
+    </node>
+    <node id="data">
+      <data key="label">Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Good data visualizations also make it easier to communicate your ideas and findings to other people.</data>
+    </node>
+    <node id="ggplot">
+      <data key="label">Ggplot</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">What You Will Learn This book is a hands-on introduction to the principles and practice of looking at and presenting data using R and ggplot.</data>
+    </node>
+    <node id="plots">
+      <data key="label">Plots</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Afterinstallingthesoftwareweneed,webeginwithanoverview ofsomebasicprinciplesofvisualization.Wefocusnotjustontheaesthetic aspects of good plots but on how their effectiveness is rooted in the way we perceive properties like length, absolute and relative size, orientation, shape, and color.</data>
+    </node>
+    <node id="produce">
+      <data key="label">Produce</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We then learn how to produce and refine plots using ggplot2, a powerful, versatile, and widely used visualization package for R (Wickham 2016).</data>
+    </node>
+    <node id="seem">
+      <data key="label">Seem</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Right Frame of Mind It can be a little disorienting to learn a programming language like R, mostly because at the beginning there seem to be so many pieces to fit together in order for things to work properly.</data>
+    </node>
+    <node id="console">
+      <data key="label">Console</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Code you can type directly into R at the console will be in gray boxes and also monospaced, like this: my_numbers ← c(1, 1, 4, 1, 1, 4, 1) If you type that line of code into R’s console, it will create a thing called my_numbers.</data>
+    </node>
+    <node id="output">
+      <data key="label">Output</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Conventions In this book we alternate between regular text (like this), samples of code that you can type and run yourself, and the output of that code.</data>
+    </node>
+    <node id="line">
+      <data key="label">Line</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Code you can type directly into R at the console will be in gray boxes and also monospaced, like this: my_numbers ← c(1, 1, 4, 1, 1, 4, 1) If you type that line of code into R’s console, it will create a thing called my_numbers.</data>
+    </node>
+    <node id="install">
+      <data key="label">Install</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Once R is installed, download and install R Studio, which is an rstudio.com “Integrated Development Environment,” or IDE.</data>
+    </node>
+    <node id="packages">
+      <data key="label">Packages</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Install the tidyverse and several other add-on packages for R. tidyverse.org These packages provide useful functionality that we will take advantage of throughout the book.</data>
+    </node>
+    <node id="code">
+      <data key="label">Code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Before You Begin The book is designed for you to follow along in an active way, writing out the examples and experimenting with the code as you go.</data>
+    </node>
+    <node id="visual_system">
+      <data key="label">Visual system</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For a much more thorough treatment of these topics, Colin Ware’s books on information design are excellent overviews of research on visual perception, written from the perspective of people designing graphs, figures, and systems for representing data (Ware 2008, 2013).</data>
+    </node>
+    <node id="common_scale">
+      <data key="label">Common scale</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Types 1–3 use position encoding along a common scale while types 4 and 5 use length encoding.</data>
+    </node>
+    <node id="perception">
+      <data key="label">Perception</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">1.3 Perception and Data Visualization While a detailed discussion of visual perception is well beyond the scope of this book, even a simple sense of how we see things will help us understand why some figures work and others do not.</data>
+    </node>
+    <node id="chart">
+      <data key="label">Chart</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The chart in figure 1.4 both is tasteless and has far too much going on in it, given the modest amount of information it displays.</data>
+    </node>
+    <node id="south_africa">
+      <data key="label">South Africa</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Bivariate slope including South Africa (N = 18) Bivariate slope excluding South Africa (N = 17) South Africa Figure 1.2: Seeing the effect of an outlier on a regression line.</data>
+    </node>
+    <node id="palette_varies">
+      <data key="label">Palette varies</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">From top to bottom, the sequential grayscale palette varies only in luminance, or brightness.</data>
+    </node>
+    <node id="normal_residuals">
+      <data key="label">Normal residuals</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Uniform x, normal residuals 3. + skewed x, normal residuals 4. – skewed x, normal residuals 5.</data>
+    </node>
+    <node id="afghanistan_asia">
+      <data key="label">Afghanistan Asia</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="file">
+      <data key="label">File</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In addition to interacting with the console, you can also write your code in a text file and send that to R all at once.</data>
+    </node>
+    <node id="asia_afghanistan">
+      <data key="label">Asia afghanistan</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="plain_text">
+      <data key="label">Plain text</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">2.1 Work in Plain Text, Using RMarkdown When taking notes, and when writing your own code, you should write plain text in a text editor.</data>
+    </node>
+    <node id="life_easier">
+      <data key="label">Life easier</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We can make life easier for ourselves by using RStudio.</data>
+    </node>
+    <node id="geom_smooth">
+      <data key="label">Geom smooth</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, let’s try a different geom_ function with our plot. p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) p + geom_smooth() Figure 3.5: Life expectancy vs GDP, using a smoother.</data>
+    </node>
+    <node id="data_gapminder">
+      <data key="label">Data gapminder</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll use the gapminder data to make our first plots.</data>
+    </node>
+    <node id="gapminder_mapping">
+      <data key="label">Gapminder mapping</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Remember, use Option+minus on MacOS or Alt+minus on Windows to type the assignment operator. p ←ggplot(data = gapminder) At this point ggplot knows our data but not the mapping.</data>
+    </node>
+    <node id="gdppercap_lifeexp">
+      <data key="label">Gdppercap lifeexp</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In ggplot, mappings are specified using the aes() function, like this: p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) Here we’ve given the ggplot() function two arguments instead of one: data and mapping.</data>
+    </node>
+    <node id="life_expectancy">
+      <data key="label">Life expectancy</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We set up our software IDE and made sure we Figure 3.4: A scatterplot of life expectancy vs GDP. could reproduce our work.</data>
+    </node>
+    <node id="religion">
+      <data key="label">Religion</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The gss_sm data contains a religion variable derived from a question asking “What is your religious preference?</data>
+    </node>
+    <node id="protestant_catholic">
+      <data key="label">Protestant Catholic</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region.</data>
+    </node>
+    <node id="catholic_jewish">
+      <data key="label">Catholic Jewish</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region.</data>
+    </node>
+    <node id="jewish_none">
+      <data key="label">Jewish None</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region.</data>
+    </node>
+    <node id="west_bigregion">
+      <data key="label">West Bigregion</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region.</data>
+    </node>
+    <node id="donors_mean">
+      <data key="label">Donors mean</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We accomplish this by reordering the country variable by the mean of donors.</data>
+    </node>
+    <node id="presumed_presumed">
+      <data key="label">Presumed presumed</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Informed Presumed Donor procurement rate Figure 5.14: A faceted dotplot with free scales on the y-axis.</data>
+    </node>
+    <node id="informed_informed">
+      <data key="label">Informed informed</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Informed Presumed Donor procurement rate Figure 5.14: A faceted dotplot with free scales on the y-axis.</data>
+    </node>
+    <node id="organdata_mapping">
+      <data key="label">Organdata mapping</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We can take a look at a scatterplot of donors vs year (fig. 5.4). p ←ggplot(data = organdata, mapping = aes(x = year, y = donors)) p + geom_point() ## Warning: Removed 34 rows containing missing values ## (geom_point).</data>
+    </node>
+    <node id="geom_text">
+      <data key="label">Geom text</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Donor procurement rate p ←ggplot(data = by_country, mapping = aes(x = roads_mean, y = donors_mean)) p + geom_point() + geom_text(mapping = aes(label = country)) The text in figure 5.16 is plotted right on top of the points because both are positioned using the same x and y mapping.</data>
+    </node>
+    <node id="country_donors">
+      <data key="label">Country donors</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This time we can also facet the figure by country (fig. 5.5), as we do not have too many of them. p ←ggplot(data = organdata, mapping = aes(x = year, y = donors)) p + geom_line(aes(group = country)) + facet_wrap(~country) By default the facets are ordered alphabetically by country.</data>
+    </node>
+    <node id="data_organdata">
+      <data key="label">Data organdata</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The organdata table is included in the socviz library.</data>
+    </node>
+    <node id="asia_tibble">
+      <data key="label">Asia tibble</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="high_school">
+      <data key="label">High School</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Educational attainment by race GSS 1976–2016 Race White Black Lt high school High school Junior college Bachelor Graduate Lt high school High school Junior college Bachelor Graduate Percent instead of year.</data>
+    </node>
+    <node id="model_object">
+      <data key="label">Model object</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">6.2 Look Inside Model Objects Covering the details of fitting statistical models in R is beyond the scope of this book.</data>
+    </node>
+    <node id="africa_africa">
+      <data key="label">Africa africa</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="race">
+      <data key="label">Race</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Here we will use this design information to calculate weighted estimates of the distribution of educational attainment by race for selected survey years from 1976 to 2016.</data>
+    </node>
+    <node id="tibble_asia">
+      <data key="label">Tibble asia</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="polviews">
+      <data key="label">Polviews</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We will fit a logistic regression on obama, with age, polviews, race, and sex as the predictors.</data>
+    </node>
+    <node id="geom_polygon">
+      <data key="label">Geom polygon</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = "gray90", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection.</data>
+    </node>
+    <node id="group_group">
+      <data key="label">Group group</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = "gray90", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection.</data>
+    </node>
+    <node id="polygon_color">
+      <data key="label">Polygon color</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = "gray90", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection.</data>
+    </node>
+    <node id="size_coord">
+      <data key="label">Size coord</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="population_density">
+      <data key="label">Population density</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The result is that most choropleth maps of the United States for whatever variable in effect show population density more than anything else.</data>
+    </node>
+    <node id="monetary_base">
+      <data key="label">Monetary Base</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Two y-axes In January 2016 Liz Ann Sonders, chief investment strategist with Charles Schwab, Inc., tweeted about the apparent correlation between two economic time series: the Standard and Poor’s 500 stock market index and the Monetary Base, a measure of the size of money supply.</data>
+    </node>
+    <node id="theme">
+      <data key="label">Theme</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">8.3 Change the Appearance of Plots with Themes Our elections plot is in a pretty finished state.</data>
+    </node>
+    <node id="element_text">
+      <data key="label">Element text</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The theme() function allows you to exert fine-grained control over the appearance of all kinds of text and graphical elements in a plot.</data>
+    </node>
+    <node id="flipped_counties">
+      <data key="label">Flipped counties</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We subset the data, including only counties with a value of “No” on the flipped variable.</data>
+    </node>
+    <node id="revenue">
+      <data key="label">Revenue</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It seems to want to say something about the relationship between Yahoo’s number of employees and its revenue, in the context of Mayer’s tenure as CEO.</data>
+    </node>
+    <node id="text_size">
+      <data key="label">Text size</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, we can change the color, typeface, and font size of text.</data>
+    </node>
+    <node id="borrowers">
+      <data key="label">Borrowers</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The data describe the percent of all borrowers and the percent of all balances divided up across the size of balances owed, from less than five thousand dollars to more than two hundred thousand dollars.</data>
+    </node>
+    <node id="https_cran">
+      <data key="label">Https cran</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ggthemes: Extra themes, scales and geoms for ’ggplot2.’ https:// CRAN.R-project.org/package=ggthemes.</data>
+    </node>
+    <node id="cran_r_project">
+      <data key="label">Cran r-project</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ggthemes: Extra themes, scales and geoms for ’ggplot2.’ https:// CRAN.R-project.org/package=ggthemes.</data>
+    </node>
+    <node id="date">
+      <data key="label">Date</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">2 Common Problems Reading in Data Date formats Date formats can be annoying.</data>
+    </node>
+    <node id="male_male">
+      <data key="label">Male male</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="australia_australia">
+      <data key="label">Australia australia</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="element_blank">
+      <data key="label">Element blank</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In the function here, you can see each of the thematic elements that are switched off using the element_blank() function.</data>
+    </node>
+    <node id="xviii">
+      <data key="label">Xviii</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e2" source="2.1" target="data"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e4" source="3.1" target="ggplot"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="3.1" target="plots"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="3.1" target="produce"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e8" source="4.1" target="seem"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e10" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e11" source="6.1" target="console"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="6.1" target="output"><data key="relacion">presenta</data></edge>
+    <edge id="e13" source="6.1" target="line"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e15" source="7.1" target="install"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="7.1" target="packages"><data key="relacion">presenta</data></edge>
+    <edge id="e17" source="7.1" target="code"><data key="relacion">presenta</data></edge>
+    <edge id="e18" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e19" source="8.1" target="south_africa"><data key="relacion">presenta</data></edge>
+    <edge id="e20" source="8.1" target="normal_residuals"><data key="relacion">presenta</data></edge>
+    <edge id="e21" source="8" target="8.2"><data key="relacion">contiene</data></edge>
+    <edge id="e22" source="8.2" target="chart"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="8" target="8.3"><data key="relacion">contiene</data></edge>
+    <edge id="e24" source="8.3" target="visual_system"><data key="relacion">presenta</data></edge>
+    <edge id="e25" source="8.3" target="perception"><data key="relacion">presenta</data></edge>
+    <edge id="e26" source="8.3" target="palette_varies"><data key="relacion">presenta</data></edge>
+    <edge id="e27" source="8" target="8.4"><data key="relacion">contiene</data></edge>
+    <edge id="e28" source="8.4" target="common_scale"><data key="relacion">presenta</data></edge>
+    <edge id="e29" source="8" target="8.5"><data key="relacion">contiene</data></edge>
+    <edge id="e30" source="8" target="8.6"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="8" target="8.7"><data key="relacion">contiene</data></edge>
+    <edge id="e32" source="8" target="8.8"><data key="relacion">contiene</data></edge>
+    <edge id="e33" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e34" source="9.1" target="asia_afghanistan"><data key="relacion">presenta</data></edge>
+    <edge id="e35" source="9.1" target="plain_text"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="9" target="9.2"><data key="relacion">contiene</data></edge>
+    <edge id="e37" source="9.2" target="file"><data key="relacion">presenta</data></edge>
+    <edge id="e38" source="9.2" target="life_easier"><data key="relacion">presenta</data></edge>
+    <edge id="e39" source="9" target="9.3"><data key="relacion">contiene</data></edge>
+    <edge id="e40" source="9" target="9.4"><data key="relacion">contiene</data></edge>
+    <edge id="e41" source="9" target="9.5"><data key="relacion">contiene</data></edge>
+    <edge id="e42" source="9" target="9.6"><data key="relacion">contiene</data></edge>
+    <edge id="e43" source="9.6" target="afghanistan_asia"><data key="relacion">presenta</data></edge>
+    <edge id="e44" source="9" target="9.7"><data key="relacion">contiene</data></edge>
+    <edge id="e45" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e46" source="10.1" target="geom_smooth"><data key="relacion">presenta</data></edge>
+    <edge id="e47" source="10.1" target="data_gapminder"><data key="relacion">presenta</data></edge>
+    <edge id="e48" source="10.1" target="gapminder_mapping"><data key="relacion">presenta</data></edge>
+    <edge id="e49" source="10.1" target="gdppercap_lifeexp"><data key="relacion">presenta</data></edge>
+    <edge id="e50" source="10" target="10.2"><data key="relacion">contiene</data></edge>
+    <edge id="e51" source="10" target="10.3"><data key="relacion">contiene</data></edge>
+    <edge id="e52" source="10" target="10.4"><data key="relacion">contiene</data></edge>
+    <edge id="e53" source="10.4" target="life_expectancy"><data key="relacion">presenta</data></edge>
+    <edge id="e54" source="10" target="10.5"><data key="relacion">contiene</data></edge>
+    <edge id="e55" source="10" target="10.6"><data key="relacion">contiene</data></edge>
+    <edge id="e56" source="10" target="10.7"><data key="relacion">contiene</data></edge>
+    <edge id="e57" source="10" target="10.8"><data key="relacion">contiene</data></edge>
+    <edge id="e58" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e59" source="11" target="11.2"><data key="relacion">contiene</data></edge>
+    <edge id="e60" source="11" target="11.3"><data key="relacion">contiene</data></edge>
+    <edge id="e61" source="11" target="11.4"><data key="relacion">contiene</data></edge>
+    <edge id="e62" source="11.4" target="religion"><data key="relacion">presenta</data></edge>
+    <edge id="e63" source="11" target="11.5"><data key="relacion">contiene</data></edge>
+    <edge id="e64" source="11.5" target="protestant_catholic"><data key="relacion">presenta</data></edge>
+    <edge id="e65" source="11.5" target="catholic_jewish"><data key="relacion">presenta</data></edge>
+    <edge id="e66" source="11.5" target="jewish_none"><data key="relacion">presenta</data></edge>
+    <edge id="e67" source="11.5" target="west_bigregion"><data key="relacion">presenta</data></edge>
+    <edge id="e68" source="11" target="11.6"><data key="relacion">contiene</data></edge>
+    <edge id="e69" source="11" target="11.7"><data key="relacion">contiene</data></edge>
+    <edge id="e70" source="11" target="11.8"><data key="relacion">contiene</data></edge>
+    <edge id="e71" source="12" target="12.1"><data key="relacion">contiene</data></edge>
+    <edge id="e72" source="12.1" target="donors_mean"><data key="relacion">presenta</data></edge>
+    <edge id="e73" source="12.1" target="presumed_presumed"><data key="relacion">presenta</data></edge>
+    <edge id="e74" source="12.1" target="informed_informed"><data key="relacion">presenta</data></edge>
+    <edge id="e75" source="12.1" target="organdata_mapping"><data key="relacion">presenta</data></edge>
+    <edge id="e76" source="12.1" target="geom_text"><data key="relacion">presenta</data></edge>
+    <edge id="e77" source="12.1" target="country_donors"><data key="relacion">presenta</data></edge>
+    <edge id="e78" source="12.1" target="data_organdata"><data key="relacion">presenta</data></edge>
+    <edge id="e79" source="12" target="12.2"><data key="relacion">contiene</data></edge>
+    <edge id="e80" source="12" target="12.3"><data key="relacion">contiene</data></edge>
+    <edge id="e81" source="12" target="12.4"><data key="relacion">contiene</data></edge>
+    <edge id="e82" source="12" target="12.5"><data key="relacion">contiene</data></edge>
+    <edge id="e83" source="12" target="12.6"><data key="relacion">contiene</data></edge>
+    <edge id="e84" source="12" target="12.7"><data key="relacion">contiene</data></edge>
+    <edge id="e85" source="13" target="13.1"><data key="relacion">contiene</data></edge>
+    <edge id="e86" source="13.1" target="asia_tibble"><data key="relacion">presenta</data></edge>
+    <edge id="e87" source="13.1" target="africa_africa"><data key="relacion">presenta</data></edge>
+    <edge id="e88" source="13.1" target="tibble_asia"><data key="relacion">presenta</data></edge>
+    <edge id="e89" source="13" target="13.2"><data key="relacion">contiene</data></edge>
+    <edge id="e90" source="13.2" target="model_object"><data key="relacion">presenta</data></edge>
+    <edge id="e91" source="13" target="13.3"><data key="relacion">contiene</data></edge>
+    <edge id="e92" source="13" target="13.4"><data key="relacion">contiene</data></edge>
+    <edge id="e93" source="13" target="13.5"><data key="relacion">contiene</data></edge>
+    <edge id="e94" source="13" target="13.6"><data key="relacion">contiene</data></edge>
+    <edge id="e95" source="13" target="13.7"><data key="relacion">contiene</data></edge>
+    <edge id="e96" source="13.7" target="polviews"><data key="relacion">presenta</data></edge>
+    <edge id="e97" source="13" target="13.8"><data key="relacion">contiene</data></edge>
+    <edge id="e98" source="13.8" target="high_school"><data key="relacion">presenta</data></edge>
+    <edge id="e99" source="13.8" target="race"><data key="relacion">presenta</data></edge>
+    <edge id="e100" source="13" target="13.9"><data key="relacion">contiene</data></edge>
+    <edge id="e101" source="14" target="14.1"><data key="relacion">contiene</data></edge>
+    <edge id="e102" source="14.1" target="geom_polygon"><data key="relacion">presenta</data></edge>
+    <edge id="e103" source="14.1" target="group_group"><data key="relacion">presenta</data></edge>
+    <edge id="e104" source="14.1" target="polygon_color"><data key="relacion">presenta</data></edge>
+    <edge id="e105" source="14.1" target="size_coord"><data key="relacion">presenta</data></edge>
+    <edge id="e106" source="14" target="14.2"><data key="relacion">contiene</data></edge>
+    <edge id="e107" source="14.2" target="population_density"><data key="relacion">presenta</data></edge>
+    <edge id="e108" source="14" target="14.3"><data key="relacion">contiene</data></edge>
+    <edge id="e109" source="14" target="14.4"><data key="relacion">contiene</data></edge>
+    <edge id="e110" source="14" target="14.5"><data key="relacion">contiene</data></edge>
+    <edge id="e111" source="14" target="14.6"><data key="relacion">contiene</data></edge>
+    <edge id="e112" source="15" target="15.1"><data key="relacion">contiene</data></edge>
+    <edge id="e113" source="15.1" target="element_text"><data key="relacion">presenta</data></edge>
+    <edge id="e114" source="15" target="15.2"><data key="relacion">contiene</data></edge>
+    <edge id="e115" source="15.2" target="flipped_counties"><data key="relacion">presenta</data></edge>
+    <edge id="e116" source="15" target="15.3"><data key="relacion">contiene</data></edge>
+    <edge id="e117" source="15.3" target="theme"><data key="relacion">presenta</data></edge>
+    <edge id="e118" source="15.3" target="text_size"><data key="relacion">presenta</data></edge>
+    <edge id="e119" source="15" target="15.4"><data key="relacion">contiene</data></edge>
+    <edge id="e120" source="15" target="15.5"><data key="relacion">contiene</data></edge>
+    <edge id="e121" source="15.5" target="monetary_base"><data key="relacion">presenta</data></edge>
+    <edge id="e122" source="15.5" target="revenue"><data key="relacion">presenta</data></edge>
+    <edge id="e123" source="15.5" target="borrowers"><data key="relacion">presenta</data></edge>
+    <edge id="e124" source="15" target="15.6"><data key="relacion">contiene</data></edge>
+    <edge id="e125" source="16" target="16.1"><data key="relacion">contiene</data></edge>
+    <edge id="e126" source="16.1" target="https_cran"><data key="relacion">presenta</data></edge>
+    <edge id="e127" source="16.1" target="cran_r_project"><data key="relacion">presenta</data></edge>
+    <edge id="e128" source="16.1" target="male_male"><data key="relacion">presenta</data></edge>
+    <edge id="e129" source="16.1" target="australia_australia"><data key="relacion">presenta</data></edge>
+    <edge id="e130" source="16.1" target="element_blank"><data key="relacion">presenta</data></edge>
+    <edge id="e131" source="16" target="16.2"><data key="relacion">contiene</data></edge>
+    <edge id="e132" source="16.2" target="date"><data key="relacion">presenta</data></edge>
+    <edge id="e133" source="16" target="16.3"><data key="relacion">contiene</data></edge>
+    <edge id="e134" source="16" target="16.4"><data key="relacion">contiene</data></edge>
+    <edge id="e135" source="16.4" target="xviii"><data key="relacion">presenta</data></edge>
+    <edge id="e136" source="2" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e137" source="2" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e138" source="3" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e139" source="3" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e140" source="6" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e141" source="6" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e142" source="3" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e143" source="3" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e144" source="9" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e145" source="3" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e146" source="6" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e147" source="3" target="12"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e148" source="11" target="12"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e149" source="3" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e150" source="6" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e151" source="3" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e152" source="6" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e153" source="3" target="15"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e154" source="7" target="15"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e155" source="7" target="16"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e156" source="3" target="16"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e157" source="data" target="ggplot"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e158" source="data" target="plots"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e159" source="data" target="produce"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e160" source="data" target="seem"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e161" source="data" target="visual_system"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e162" source="seem" target="visual_system"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e163" source="data" target="common_scale"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e164" source="data" target="perception"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e165" source="seem" target="perception"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e166" source="data" target="chart"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e167" source="seem" target="chart"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e168" source="data" target="south_africa"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e169" source="plots" target="south_africa"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e170" source="data" target="palette_varies"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e171" source="seem" target="palette_varies"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e172" source="data" target="normal_residuals"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e173" source="plots" target="normal_residuals"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e174" source="data" target="afghanistan_asia"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e175" source="code" target="afghanistan_asia"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e176" source="code" target="file"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e177" source="line" target="file"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e178" source="code" target="asia_afghanistan"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e179" source="output" target="asia_afghanistan"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e180" source="code" target="plain_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e181" source="output" target="plain_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e182" source="code" target="life_easier"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e183" source="line" target="life_easier"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e184" source="ggplot" target="geom_smooth"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e185" source="data" target="geom_smooth"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e186" source="ggplot" target="data_gapminder"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e187" source="data" target="data_gapminder"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e188" source="ggplot" target="gapminder_mapping"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e189" source="data" target="gapminder_mapping"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e190" source="ggplot" target="gdppercap_lifeexp"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e191" source="data" target="gdppercap_lifeexp"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e192" source="ggplot" target="life_expectancy"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e193" source="data" target="life_expectancy"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e194" source="data" target="religion"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e195" source="ggplot" target="religion"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e196" source="ggplot" target="protestant_catholic"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e197" source="chart" target="protestant_catholic"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e198" source="ggplot" target="catholic_jewish"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e199" source="chart" target="catholic_jewish"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e200" source="ggplot" target="jewish_none"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e201" source="chart" target="jewish_none"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e202" source="ggplot" target="west_bigregion"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e203" source="chart" target="west_bigregion"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e204" source="religion" target="donors_mean"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e205" source="data" target="donors_mean"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e206" source="religion" target="presumed_presumed"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e207" source="data" target="presumed_presumed"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e208" source="religion" target="informed_informed"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e209" source="data" target="informed_informed"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e210" source="religion" target="organdata_mapping"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e211" source="data" target="organdata_mapping"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e212" source="religion" target="geom_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e213" source="data" target="geom_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e214" source="religion" target="country_donors"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e215" source="data" target="country_donors"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e216" source="religion" target="data_organdata"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e217" source="data" target="data_organdata"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e218" source="ggplot" target="asia_tibble"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e219" source="data" target="asia_tibble"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e220" source="data" target="high_school"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e221" source="line" target="high_school"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e222" source="data" target="model_object"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e223" source="afghanistan_asia" target="model_object"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e224" source="ggplot" target="africa_africa"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e225" source="data" target="africa_africa"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e226" source="data" target="race"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e227" source="line" target="race"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e228" source="ggplot" target="tibble_asia"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e229" source="data" target="tibble_asia"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e230" source="data" target="polviews"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e231" source="ggplot" target="polviews"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e232" source="data" target="geom_polygon"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e233" source="ggplot" target="geom_polygon"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e234" source="data" target="group_group"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e235" source="ggplot" target="group_group"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e236" source="data" target="polygon_color"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e237" source="ggplot" target="polygon_color"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e238" source="data" target="size_coord"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e239" source="ggplot" target="size_coord"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e240" source="data" target="population_density"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e241" source="ggplot" target="population_density"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e242" source="data" target="monetary_base"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e243" source="chart" target="monetary_base"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e244" source="ggplot" target="theme"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e245" source="plots" target="theme"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e246" source="ggplot" target="element_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e247" source="data" target="element_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e248" source="data" target="flipped_counties"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e249" source="plots" target="flipped_counties"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e250" source="data" target="revenue"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e251" source="chart" target="revenue"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e252" source="ggplot" target="text_size"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e253" source="plots" target="text_size"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e254" source="data" target="borrowers"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e255" source="chart" target="borrowers"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e256" source="data" target="https_cran"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e257" source="ggplot" target="https_cran"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e258" source="data" target="cran_r_project"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e259" source="ggplot" target="cran_r_project"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e260" source="data" target="date"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e261" source="ggplot" target="date"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e262" source="data" target="male_male"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e263" source="ggplot" target="male_male"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e264" source="data" target="australia_australia"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e265" source="ggplot" target="australia_australia"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e266" source="data" target="element_blank"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e267" source="ggplot" target="element_blank"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e268" source="data" target="xviii"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e269" source="theme" target="xviii"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

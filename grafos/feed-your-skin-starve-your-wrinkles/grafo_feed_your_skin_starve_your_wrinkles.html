@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Feed Your Skin, Starve Your Wrinkles — grafo", "subtitle": "Allison Tannis, 10 capítulos, 16 secciones y 52 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Right foods, Oily skin"}, "b2": {"name": "Capítulos 6–10: Wheat germ, Potato peels"}}, "chapters": [{"num": 1, "title": "1: What’s Food Got to Do with It?", "page": 17, "summary": "BEAUTIFUL SKIN IS A MUCH sought-after trait in our society. Regardless of our sex, age, or ethnicity, we all want to feel good in our own skin.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["right_foods", "skin_healthy", "appearance"]}], "block": "b1"}, {"num": 2, "title": "2: Beauty Is Skin Deep", "page": 32, "summary": "components in your skin are responsible for giving it its healthy, radiant look. So when something happens to change your skin’s health and structure, its appearance changes, too. In fact, the appearance of your skin can tell you and the people around you a lot about your entire body’s health.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["oily_skin", "dermis", "wrinkle_preventer", "skin_pigmentation", "healthy_oils"]}], "block": "b1"}, {"num": 3, "title": "3: Foods That Fight Wrinkles", "page": 69, "summary": "WHEN WRINKLES FORM in the skin, many factors are involved, including age, genetics, sun exposure, smoking, and, of course, diet. All wrinkles are a sign of damage, and this type of repetitive damage to the skin may be hard to avoid completely.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["wrinkle_fighting", "wrinkle_formation", "goji_berries", "sunflower_seeds", "wrinkle_prevention", "fight_wrinkles", "bell_peppers"]}], "block": "b1"}, {"num": 4, "title": "4: Foods That Moisturize", "page": 201, "summary": "ACHIEVING THE PERFECT moisture balance allows the full beauty of your skin to shine through. If it’s too dry, skin can appear tight, red, and flaky, and can accentuate the signs of wrinkles. If it’s too oily, skin can look shiny and have blocked pores and acne.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["moisture_barrier", "moisture_content", "coconut", "borage", "moisture_level"]}], "block": "b1"}, {"num": 5, "title": "5: Foods That Tighten, Smooth, and Fight Sag", "page": 262, "summary": "methods to tighten, smooth, and fight sagging—but it’s much more simple (and fun) to eat your way to beautiful skin. Some of your favorite foods, such as peanuts, cheese, and mango can help you do this.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["face_lift", "black_eyed_peas", "brazil_nuts", "tight_toned", "natural_face"]}], "block": "b1"}, {"num": 6, "title": "6: Foods That Brighten Your Complexion", "page": 335, "summary": "Inflammation, sun damage, and poor skin cell turnover, for example, are all factors that might prompt you to reach for concealer and blush.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["wheat_germ", "sesame_seeds", "lima_beans", "bright_complexion", "atlantic_mackerel"]}], "block": "b2"}, {"num": 7, "title": "7: Foods That Fight Puffiness and Inflammation", "page": 412, "summary": "SWOLLEN, RED, and unattractive skin is a nightmare we all want to avoid. Puffiness and inflammation can cause problems for your complexion, increase aging of the skin, and promote the appearance of wrinkles.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["potato_peels", "maple_syrup", "broccoli", "hemp", "units_gram"]}], "block": "b2"}, {"num": 8, "title": "8: Foods That Fight Acne and Psoriasis", "page": 497, "summary": "ACNE AND PSORIASIS are not merely skin conditions; they can be crippling diseases that leave sufferers feeling depressed and self-conscious, and can make social interaction difficult and embarrassing.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["psoriasis_sufferers", "acne", "sebaceous_glands", "psoriasis_patients", "limes"]}], "block": "b2"}, {"num": 9, "title": "9: Delicious Recipes for Beautiful Skin", "page": 552, "summary": "NOW THAT YOU’VE discovered how the skin works and which foods provide it with the greatest benefits, it’s time to get your skin-healthy lifestyle started. This chapter is full of mouth-watering recipes—from soups and salads, to main courses, desserts, and more.", "sections": [{"num": "9.1", "title": "Breakfast", "page": 553, "summary": "A perfect balance of good fats and antioxidants, this smoothie offers your skin the tools it needs to stay radiant, moisturized, and wrinkle-free.", "items": ["provides_calories", "calories_total"]}, {"num": "9.2", "title": "Appetizers and Snacks", "page": 569, "summary": "Pecans are delicious on their own, but they taste even better when they’re combined with potassium-rich maple syrup. 2 teaspoons (9 g) butter 1 cup (110 g) roughly chopped pecans 2 tablespoons (30 ml) maple syrup Salt…", "items": []}, {"num": "9.3", "title": "Soups, Salads, and Dressings", "page": 591, "summary": "Turkey helps your skin fight the inflammation that can make your complexion look red and puffy.", "items": ["serving_provides", "ingredient_spotlight"]}, {"num": "9.4", "title": "Side Dishes", "page": 637, "summary": "Your kids will never complain about eating Brussels sprouts again, and you can sit back and smile, knowing that this side dish is packed with nutrients—vitamin A, vitamin C, magnesium, and fiber—that help your skin…", "items": ["pepper", "teaspoon", "minutes"]}, {"num": "9.5", "title": "Main Courses", "page": 669, "summary": "Beautiful skin is only a meal away with this delicious dish packed with skin-beautifying nutrients.", "items": []}, {"num": "9.6", "title": "Drinks", "page": 694, "summary": "ice cubes in large glasses and garnish with a leaf or two of fresh mint, if desired.", "items": []}, {"num": "9.7", "title": "Desserts", "page": 705, "summary": "This dessert is as elegant and beautiful as your skin will be, thanks to the probiotics in yogurt and the antioxidants in chocolate. Yes, chocolate is good for you—it helps fight wrinkles!", "items": []}], "block": "b2"}, {"num": 10, "title": "Reading List", "page": 726, "summary": "The following is a list of recommended titles that offer additional information on food and herbs and how they relate to skin and health: Barnes, J., L.A. Herbal Medicine: A Guide for Healthcare Professionals.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["getty_images", "fruit_smoothie", "winds_press", "wiley_sons", "john_wiley"]}], "block": "b2"}], "items": {"right_foods": {"title": "Right foods", "summary": "Eating the right foods can arm your skin with all the nutrients it needs to fight disease and damage."}, "skin_healthy": {"title": "Skin healthy", "summary": "This desire, coupled with the growing number of aging baby boomers who are unhappy about their wrinkles, age spots, and sagging skin, has created an evergrowing demand for solutions to prevent the signs and symptoms of aging— including ways to look younger and to keep skin healthy."}, "appearance": {"title": "Appearance", "summary": "The entire body needs nutrients in order to work properly, and give us the glowing, healthy appearance we all crave."}, "oily_skin": {"title": "Oily skin", "summary": "Understanding Oily Problems The glands in the skin provide moisture that is necessary for avoiding dryness and psoriasis, but too much moisture can result in oily skin, which is susceptible to clogged pores."}, "dermis": {"title": "Dermis", "summary": "To start with, let’s examine each of the skin’s three layers: the epidermis, the dermis, and the hypodermis."}, "wrinkle_preventer": {"title": "Wrinkle Preventer", "summary": "Wrinkle Preventers There are three key elements in the skin that play a role in preventing wrinkles—keratin, collagen, and elastin."}, "skin_pigmentation": {"title": "Skin pigmentation", "summary": "Skin pigmentation varies among populations and across ages, as does its texture, moisture content, and firmness."}, "healthy_oils": {"title": "Healthy oils", "summary": "Nutrition can also offer the skin healthy oils (e.g., monounsaturated fats, omega-6 fatty acids) to promote a balanced, healthy moisture level."}, "wrinkle_fighting": {"title": "Wrinkle-fighting", "summary": "This puts alpha lipoic acid among the best wrinkle-fighting nutrients."}, "wrinkle_formation": {"title": "Wrinkle formation", "summary": "Ultraviolet radiation also leads to wrinkle formation by causing elastin to accumulate and clump in the skin."}, "goji_berries": {"title": "Goji berries", "summary": "Pomegranate emerged as the next big antioxidant-packed fruit, but it was soon replaced by goji berries and açai.) Nutrients in plants that offer healthy benefits to the body are called phytonutrients."}, "sunflower_seeds": {"title": "Sunflower seeds", "summary": "Sunflower Seeds Sprinkled on salads, added to your nut mix, or eaten on their own, sunflower seeds are a fabulous food that can help you fight wrinkles."}, "wrinkle_prevention": {"title": "Wrinkle prevention", "summary": "Having strong skin is a key factor in wrinkle prevention."}, "fight_wrinkles": {"title": "Fight wrinkles", "summary": "3 Foods That Fight Wrinkles WHEN WRINKLES FORM in the skin, many factors are involved, including age, genetics, sun exposure, smoking, and, of course, diet."}, "bell_peppers": {"title": "Bell peppers", "summary": "One cup (30–70 g) of leafy vegetables, like kale or spinach, or a half cup (50–75 g) of other vegetables, like green beans, bell peppers, carrots, or Brussels sprouts."}, "moisture_barrier": {"title": "Moisture barrier", "summary": "Luscious Lipids Lipids are the oily components within the skin that provide a barrier to slow the loss of moisture; they are critical to healthy skin appearance."}, "moisture_content": {"title": "Moisture content", "summary": "Lutein can improve the moisture content of the skin and is sometimes added to topical skin products to help moisturize."}, "coconut": {"title": "Coconut", "summary": "Coconut Oil If you can’t take the heat, get out of the kitchen."}, "borage": {"title": "Borage", "summary": "Borage oil and evening primrose oil are the richest sources of linolenic acid and are very effective moisturizing oils."}, "moisture_level": {"title": "Moisture level", "summary": "Finding the perfect moisture level for skin to emit a radiant glow can be a challenge—which might explain why moisturizer sales have been growing at rates of up to 25 percent around the world—but it’s a challenge that can easily be overcome by paying attention to diet and the foods that pass through your lips."}, "face_lift": {"title": "Face lift", "summary": "Natural Face-Lift Consuming nutrients is the equivalent of giving yourself a natural face-lift."}, "black_eyed_peas": {"title": "Black-Eyed Peas", "summary": "Black-Eyed Peas Black-eyed peas might be the name of a popular rock group, but they are also your ticket to beautiful skin."}, "brazil_nuts": {"title": "Brazil nuts", "summary": "Mix dried fruit with Brazil nuts for a great snack with a natural nip and tuck effect on your skin."}, "tight_toned": {"title": "Tight toned", "summary": "Iron and protein, two nutrients found in rich amounts in black-eyed peas, can help these muscles stay strong, toned, and healthy, giving your skin a tighter appearance."}, "natural_face": {"title": "Natural face", "summary": "Natural Face-Lift Consuming nutrients is the equivalent of giving yourself a natural face-lift."}, "wheat_germ": {"title": "Wheat germ", "summary": "Such vitamins can be found in foods like brewer’s yeast, mushrooms, and wheat germ—just to name a few—and can give your skin a glowing complexion."}, "sesame_seeds": {"title": "Sesame seeds", "summary": "Sesame Seeds Sesame seeds date back more than 5,000 years and are believed to be one of the oldest condiments known to man."}, "lima_beans": {"title": "Lima beans", "summary": "Lima Beans Lima beans contain molybdenum, a lesser-known mineral that plays a very important role in the body."}, "bright_complexion": {"title": "Bright complexion", "summary": "6 Foods That Brighten Your Complexion THERE ARE A NUMBER of reasons why your complexion can appear dull, spotted, or blotchy."}, "atlantic_mackerel": {"title": "Atlantic mackerel", "summary": "Mackerel “Mackerel” commonly refers to the Atlantic mackerel fish, also known as the Boston mackerel, which lives in the northern parts of the Atlantic Ocean."}, "potato_peels": {"title": "Potato peels", "summary": "Potato Peels Did you know that potato peels are better than gauze for dressing burns?"}, "maple_syrup": {"title": "Maple syrup", "summary": "Maple Syrup First recognized by the Native Americans as a good source of energy and nutrition, maple syrup has become a favorite treat the world over."}, "broccoli": {"title": "Broccoli", "summary": "Green cauliflower, sometimes called broccoflower, combines the physical features of cauliflower with the chlorophyll of broccoli."}, "hemp": {"title": "Hemp", "summary": "Hemp Seeds Hemp is a versatile crop that is used to produce rope, clothing, paper, and many other products."}, "units_gram": {"title": "Units gram", "summary": "The ORAC value for the pomegranate ranks highest in this lineup at 105 ORAC units/gram, followed by cranberries at 93 ORAC units/gram, blueberries at 77 ORAC units/gram, and blackberries and raspberries at 55 ORAC units/gram."}, "psoriasis_sufferers": {"title": "Psoriasis sufferers", "summary": "8 Foods That Fight Acne and Psoriasis ACNE AND PSORIASIS are not merely skin conditions; they can be crippling diseases that leave sufferers feeling depressed and self-conscious, and can make social interaction difficult and embarrassing."}, "acne": {"title": "Acne", "summary": "8 Foods That Fight Acne and Psoriasis ACNE AND PSORIASIS are not merely skin conditions; they can be crippling diseases that leave sufferers feeling depressed and self-conscious, and can make social interaction difficult and embarrassing."}, "sebaceous_glands": {"title": "Sebaceous glands", "summary": "The Sebaceous Glands: The Oil Moguls of Our Skin The sebaceous glands are small oil-producing glands at the base of hair follicles in the skin."}, "psoriasis_patients": {"title": "Psoriasis patients", "summary": "While normal skin cells mature and are shed from the skin’s surface every 28 to 30 days; skin cells in psoriasis patients mature in 3 to 6 days and quickly move to the skin surface."}, "limes": {"title": "Limes", "summary": "Lemons and limes are packed with vitamin C and contain unique compounds that are great antioxidants for your skin."}, "provides_calories": {"title": "Provides calories", "summary": "Each serving provides: 241 calories; 14 g total fat; 1.5 g saturated fat; 5 g protein; 25.7 g carbohydrate; 3 g dietary fiber; 2 mg cholesterol."}, "calories_total": {"title": "Calories total", "summary": "Each serving provides: 241 calories; 14 g total fat; 1.5 g saturated fat; 5 g protein; 25.7 g carbohydrate; 3 g dietary fiber; 2 mg cholesterol."}, "serving_provides": {"title": "Serving provides", "summary": "Each serving provides: 181 calories; 5 g total fat; 1 g saturated fat; 12 g INGREDIENT SPOTLIGHT Turkey Turkey is an excellent source of protein, providing 65 percent of your daily value in one 4-ounce (113 g) serving."}, "ingredient_spotlight": {"title": "INGREDIENT SPOTLIGHT", "summary": "Each serving provides: 181 calories; 5 g total fat; 1 g saturated fat; 12 g INGREDIENT SPOTLIGHT Turkey Turkey is an excellent source of protein, providing 65 percent of your daily value in one 4-ounce (113 g) serving."}, "pepper": {"title": "Pepper", "summary": "Pinch of salt 1 pint or 2 cups (175 g) Brussels sprouts 1 tablespoon (15 ml) walnut oil 1⁄4 cup (40 g) finely chopped onions 2 teaspoons (8 g) Dijon mustard 1 teaspoon (5 ml) red wine vinegar Salt and pepper to taste cup (33 g) Spicy Maple Pecans (p. 200) 1."}, "teaspoon": {"title": "Teaspoon", "summary": "Pinch of salt 1 pint or 2 cups (175 g) Brussels sprouts 1 tablespoon (15 ml) walnut oil 1⁄4 cup (40 g) finely chopped onions 2 teaspoons (8 g) Dijon mustard 1 teaspoon (5 ml) red wine vinegar Salt and pepper to taste cup (33 g) Spicy Maple Pecans (p. 200) 1."}, "minutes": {"title": "Minutes", "summary": "Parboil the Brussels sprouts for about 8 to 10 minutes, or until tender."}, "getty_images": {"title": "Getty Images", "summary": ""}, "fruit_smoothie": {"title": "Fruit Smoothie", "summary": "See also specific drinks Creamy Fruit Smoothie, 190–191 Iced Minted Green Tea, 272–273 Spiced Hot Cocoa, 276–277 Tropical Fruit Smoothie, 192–193 Watermelon Punch, 274–275 dry skin, 25, 27, 79–80, 83, 87–94."}, "winds_press": {"title": "Winds Press", "summary": "Thanks to Jill and the entire Fair Winds Press team for such a fun adventure in the world of food."}, "wiley_sons": {"title": "Wiley sons", "summary": ""}, "john_wiley": {"title": "John Wiley", "summary": ""}}, "requires": {"chapters": {"2": [1], "3": [1], "4": [1], "5": [1], "6": [1, 2], "7": [1, 4], "8": [4], "9": [3, 5], "10": [3, 7]}, "items": {"oily_skin": ["appearance", "skin_healthy"], "dermis": ["appearance", "skin_healthy"], "wrinkle_preventer": ["appearance", "skin_healthy"], "skin_pigmentation": ["appearance", "skin_healthy"], "healthy_oils": ["appearance", "skin_healthy"], "wrinkle_fighting": ["appearance", "skin_healthy"], "wrinkle_formation": ["appearance", "skin_healthy"], "goji_berries": ["appearance", "skin_healthy"], "sunflower_seeds": ["appearance", "skin_healthy"], "wrinkle_prevention": ["appearance", "skin_healthy"], "fight_wrinkles": ["appearance", "skin_healthy"], "bell_peppers": ["appearance", "skin_healthy"], "moisture_barrier": ["appearance", "skin_healthy"], "moisture_content": ["appearance", "skin_healthy"], "coconut": ["appearance", "skin_healthy"], "borage": ["appearance", "skin_healthy"], "moisture_level": ["appearance", "skin_healthy"], "face_lift": ["appearance"], "black_eyed_peas": ["appearance"], "brazil_nuts": ["appearance"], "tight_toned": ["appearance"], "natural_face": ["appearance"], "wheat_germ": ["dermis", "appearance"], "sesame_seeds": ["dermis", "appearance"], "lima_beans": ["dermis", "appearance"], "bright_complexion": ["dermis", "appearance"], "atlantic_mackerel": ["dermis", "appearance"], "potato_peels": ["skin_healthy", "appearance"], "maple_syrup": ["skin_healthy", "appearance"], "broccoli": ["skin_healthy", "appearance"], "hemp": ["skin_healthy", "appearance"], "units_gram": ["skin_healthy", "appearance"], "psoriasis_sufferers": ["borage", "skin_healthy"], "acne": ["borage", "skin_healthy"], "sebaceous_glands": ["borage", "skin_healthy"], "psoriasis_patients": ["borage", "skin_healthy"], "limes": ["borage", "skin_healthy"], "provides_calories": ["maple_syrup", "wrinkle_fighting"], "calories_total": ["maple_syrup", "wrinkle_fighting"], "serving_provides": ["lima_beans", "wrinkle_fighting"], "ingredient_spotlight": ["lima_beans", "wrinkle_fighting"], "pepper": ["black_eyed_peas", "fight_wrinkles"], "teaspoon": ["black_eyed_peas", "fight_wrinkles"], "minutes": ["black_eyed_peas", "fight_wrinkles"], "getty_images": ["black_eyed_peas", "acne"], "fruit_smoothie": ["black_eyed_peas", "acne"], "winds_press": ["black_eyed_peas", "acne"], "wiley_sons": ["black_eyed_peas", "acne"], "john_wiley": ["black_eyed_peas", "acne"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

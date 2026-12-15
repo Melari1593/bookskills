@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1 (pág. 1): How Many Gigatonnes of CO2...?</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulo 1: Superpower Showdown</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Best in Show Train Wrecks Recycling Movie Lens Save The Cat!</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulo 1: Superpower Showdown</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="superpower_showdown">
+      <data key="label">Superpower Showdown</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="superpower_showdown"><data key="relacion">presenta</data></edge>
+  </graph>
+</graphml>

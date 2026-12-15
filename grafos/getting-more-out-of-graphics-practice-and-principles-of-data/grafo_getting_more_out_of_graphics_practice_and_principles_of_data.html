@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Getting (more out of) Graphics: Practice and Principles of Data Visualisation — grafo", "subtitle": "Antony Unwin, 13 capítulos, 13 secciones y 65 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Antony Unwin, Life expectancy"}, "b2": {"name": "Capítulos 6–10: Gentoo penguins, Error rates"}, "b3": {"name": "Capítulos 11–13: Ordering sorting, Plots developing"}}, "chapters": [{"num": 1, "title": "Parte 1 (pág. 1): Getting (more out of) Graphics", "page": 1, "summary": "Data graphics are used extensively to present information. Understanding graphics is a lot about understanding the data represented by the graphics, having a feel not just for the numbers themselves, the reliability and uncertainty associated with them, but also for what they mean.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["antony_unwin", "data_science", "case_studies", "data_visualisation", "exploratory_graphics"]}], "block": "b1"}, {"num": 2, "title": "Parte 2 (pág. 23): 1.6 Structure of the book", "page": 23, "summary": "why much of the book’s advice is expressed in cautionary fashion. Words like ‘may’, ‘might’, ‘could’, ‘possibly’, ‘sometimes’ qualify what is said. Readers who are looking for clear-cut, straightforward rules may (!) be surprised.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["life_expectancy", "delegates", "films", "figure_life", "college_votes"]}], "block": "b1"}, {"num": 3, "title": "Parte 3 (pág. 67): 4.4 When did the ballots actually take place?", "page": 67, "summary": "Answers Many ballots took place without any change in support for the various candidates. There were up to six critical points that determined the result. Further questions Which states voted as one during the convention?", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["modern_olympic", "gold_medal", "olympic_games", "agricultural_workers", "medal_performances"]}], "block": "b1"}, {"num": 4, "title": "Parte 4 (pág. 102): 7 Re-viewing Bertin’s main example", "page": 102, "summary": "An alternative that avoids excluding departments is to use natural logarithms of population density. Figure 7.7 shows two versions, one using a default colour scale and one using a more detailed one.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["active_players", "same_sex_marriage", "comparing_chess", "players_across", "rated_players"]}], "block": "b1"}, {"num": 5, "title": "Parte 5 (pág. 142): 10 Who went up in space for how long?", "page": 142, "summary": "Checking the data with graphics Checking whether other missions had differing times for their crews in the dataset uncovered a number of inconsistencies.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["charging_stations", "percentage_depth", "facility_type", "placebo_group", "charging_electric"]}], "block": "b1"}, {"num": 6, "title": "Parte 6 (pág. 186): 15 Home or away: where do soccer players play?", "page": 186, "summary": "To show which players play where, barcharts are drawn, one for the national team of each participating country. The individual bars show where Finland’s players play their club football. The bars have been ordered by the total number of players from that league playing in Euro 2020.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["gentoo_penguins", "tier", "dream_island", "chinstrap_penguins", "bill_length"]}], "block": "b2"}, {"num": 7, "title": "Parte 7 (pág. 229): 19.2 Additional analyses", "page": 229, "summary": "ROMD, the proposed new method, identified more cases as having malaria than the other three methods. Further questions How sensitive are the results to changing the ROMD cut-off?", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["error_rates", "swimmers", "breaststroke", "skin_colour", "pronounced_eyebrows"]}], "block": "b2"}, {"num": 8, "title": "Parte 8 (pág. 277): 24.1 Vehicle accidents involving deer", "page": 277, "summary": "apart for the summer months and closer together for the winter months. According to Hothorn et al. (2015) the deer are on the move more around sunrise and after sunset, which explains these peaks and their pattern across the year.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["class_passengers", "survival_rates", "daily_patterns", "party", "german_election"]}], "block": "b2"}, {"num": 9, "title": "Parte 9 (pág. 317): 27.3 The provenance of datasets used in the book", "page": 317, "summary": "Elaborate experiments to determine the speed of light were carried out in the late nineteenth century. They generally involved timing the passage of light between mirrors a large distance apart.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["layers", "real_datasets", "layered_graphics", "numeric_variables", "wrangling"]}], "block": "b2"}, {"num": 10, "title": "Parte 10 (pág. 344): Colour", "page": 344, "summary": "I found I could say things with color and shapes that I couldn’t say any other way - things I had no words for. — Georgia O’Keeffe Theory and implementation Colour is a complex topic.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["colour_palettes", "colour_colours", "colour_blind", "different_colours", "colour_schemes"]}], "block": "b2"}, {"num": 11, "title": "Parte 11 (pág. 372): 30 Setting the scene", "page": 372, "summary": "Boxplots and scatterplots can be transposed to give alternative views. Boxplot examples include Figures 3.1, 8.2, 8.6, 10.8, 17.3, and 20.4. In Figure 14.2, repeated here as Figure 30.10, the boxplots were rotated to make the labels more legible and to ensure only one set of labels was needed.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["ordering_sorting", "pelvic_breadth", "natural_order", "default_alphabetic", "affects_interpretation"]}], "block": "b3"}, {"num": 12, "title": "Parte 12 (pág. 402): 32 What affects interpretation?", "page": 402, "summary": "The peaks in the finishing times for the Comrades marathon in Figure 21.9, drawn again in Figure 32.7, are an example. Others have seen similar patterns in other marathon races (marastats (2019)).", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["plots_developing", "developing_plots", "later_graphics", "early_drafts", "changes_include"]}], "block": "b3"}, {"num": 13, "title": "Parte 13 (pág. 435): References", "page": 435, "summary": "The Rating of Chess Players, Past and Present. 1st ed. “Encyclopedia Titanica.” 2021. https://www.encyclopedia-titanica.org/.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["https", "university_press", "data_visualization", "york_springer", "princeton_university"]}], "block": "b3"}], "items": {"antony_unwin": {"title": "Antony Unwin", "summary": "Antony Unwin was the first Professor of Computer-oriented Statistics and Data Analysis at the University of Augsburg in Germany."}, "data_science": {"title": "Data Science", "summary": "CHAPMAN & HALL/CRC DATA SCIENCE SERIES Reflecting the interdisciplinary nature of the field, this book series brings together researchers, practitioners, and instructors from statistics, computer science, machine learning, and analytics."}, "case_studies": {"title": "Case studies", "summary": "The first part of the book is a series of case studies, each describing a graphical analysis of a real dataset."}, "data_visualisation": {"title": "Data visualisation", "summary": "This book presents a practical approach to data visualisation with real applications front and centre."}, "exploratory_graphics": {"title": "Exploratory graphics", "summary": "It is also more about exploratory graphics than presentation graphics."}, "life_expectancy": {"title": "Life expectancy", "summary": "Questions How has life expectancy changed over time?"}, "delegates": {"title": "Delegates", "summary": "These territories had delegates at the Convention as did Washington DC and Puerto Rico."}, "films": {"title": "Films", "summary": "How have the numbers of films of different genres developed?"}, "figure_life": {"title": "Figure life", "summary": "FIGURE 2.3: Further features in the life expectancy graphic Countries with highest values in the nineteenth century can be found by looking at the maximum values by year."}, "college_votes": {"title": "College votes", "summary": "FIGURE 4.4: Percentage state shares of delegates by region 4 Voting 46 times to choose a Presidential candidate There is a further distribution of votes per state to consider, their votes in the Electoral College that actually elects the President."}, "modern_olympic": {"title": "modern Olympic", "summary": "A closer look uncovered a number of problems 6 The modern Olympic Games in numbers and illustrates how graphics can be used to support checking, editing, and restructuring data, as well as for exploring and displaying results."}, "gold_medal": {"title": "Gold medal", "summary": "Concentrating on the two most frequent disciplines, athletics and swimming, excluding mixed and open events, and restricting the dataset to gold medal winners gave Figure 6.3 showing the numbers of events at each Olympic Games."}, "olympic_games": {"title": "Olympic Games", "summary": "There is much data on the changing events at the Olympic Games (IOC (2022)), the new countries taking part, and especially on the improved performances of the participants over the years."}, "agricultural_workers": {"title": "Agricultural workers", "summary": "A first map: agricultural workers Figure 7.1 shows the 90 departments of France in 1954 with the 40 highlighted in which agricultural workers made up at least 40% of the workforce."}, "medal_performances": {"title": "Medal performances", "summary": "Gold Medal performances are sometimes world records, more often not."}, "active_players": {"title": "Active players", "summary": "FIGURE 8.2: Boxplot of ratings of all FIDE rated chess players in December 8.2 Comparing chess players by age and sex Comparing chess players by age and sex Further information in the dataset includes the sex of the players, their year of birth, and whether they are “active” or not."}, "same_sex_marriage": {"title": "Same-sex marriage", "summary": "Questions How did people’s opinions on same-sex marriage vary with age?"}, "comparing_chess": {"title": "Comparing chess", "summary": "Ratings in the December 2020 dataset range from 1001 to 2862 (the then world champion, Magnus Carlsen). 8 Comparing chess players across the board Figure 8.1 gives one view of the distribution of player ratings."}, "players_across": {"title": "Players across", "summary": "Ratings in the December 2020 dataset range from 1001 to 2862 (the then world champion, Magnus Carlsen). 8 Comparing chess players across the board Figure 8.1 gives one view of the distribution of player ratings."}, "rated_players": {"title": "Rated players", "summary": "FIGURE 8.1: Histogram of ratings of all chess players rated by FIDE in December 2020 There is certainly no sign of a normal distribution, but then that would not be expected."}, "charging_stations": {"title": "Charging stations", "summary": "Which incentives work in controlling use of charging stations?"}, "percentage_depth": {"title": "Percentage depth", "summary": "Confusingly there is another variable actually called depth that is defined as total depth percentage and will be referred to as depthp here."}, "facility_type": {"title": "Facility type", "summary": "The hierarchical structure of the study was that there were four types of company facility, each with a number of different locations, and that there were different numbers of identical charging stations at the various locations."}, "placebo_group": {"title": "Placebo group", "summary": "Comparing treatment and placebo groups As part of their Wonderful Wednesdays project (PSI (2021a)), the Statisticians in the Pharmaceutical Industry group made available a dataset of a treatment for psoriasis (PSI (2021b))."}, "charging_electric": {"title": "Charging electric", "summary": "FIGURE 13.3: Numbers of charges per day with smooth added 13 Charging electric cars The study lasted for a year from mid-November 2014 to early October 2015."}, "gentoo_penguins": {"title": "Gentoo penguins", "summary": "Some of the data have been made available in the palmerpenguins R package, primarily size measurements and isotopic signature information for three species of penguin: Adélie, Chinstrap, and Gentoo."}, "tier": {"title": "Tier", "summary": "For simplicity’s sake this report, like the dataset, refers to the different levels as the four tiers."}, "dream_island": {"title": "Dream Island", "summary": "Dream Island has all the Chinstrap penguins and some Adélie penguins."}, "chinstrap_penguins": {"title": "Chinstrap penguins", "summary": "Some of the data have been made available in the palmerpenguins R package, primarily size measurements and isotopic signature information for three species of penguin: Adélie, Chinstrap, and Gentoo."}, "bill_length": {"title": "Bill length", "summary": "Figure 18.5 shows boxplots for bill length and depth with the lightest penguins drawn in separate boxplots in brown beside boxplots for the rest of the data."}, "error_rates": {"title": "Error rates", "summary": "Questions How do the error rates vary by sex and skin colour?"}, "swimmers": {"title": "Swimmers", "summary": "Swimming could be taught by lecturing the student swimmers in the classroom three times a week on the various kinds of strokes and the principles of buoyancy and so forth."}, "breaststroke": {"title": "Breaststroke", "summary": "FIGURE 20.1: Best times by male swimmers for the 100 m freestyle There are four different events over 50 m: freestyle, breaststroke, butterfly, and backstroke."}, "skin_colour": {"title": "Skin colour", "summary": "Questions How do the error rates vary by sex and skin colour?"}, "pronounced_eyebrows": {"title": "Pronounced eyebrows", "summary": "The single unusual Galápagos case is emphasised, partly because it turns out to be one of the few birds with very pronounced eyebrows."}, "class_passengers": {"title": "Class passengers", "summary": "FIGURE 25.4: Numbers boarding the Titanic by sex and by passenger or crew 25 The Titanic Disaster Figure 25.5 looks at differences in boarding patterns for passengers by sex and class."}, "survival_rates": {"title": "Survival rates", "summary": "The dataset used here only includes passengers and crew who sailed for America. 25 The Titanic Disaster Before looking at survival rates, it is interesting to look at who actually travelled."}, "daily_patterns": {"title": "Daily patterns", "summary": "FIGURE 24.5: Average daily patterns in numbers of deer-vehicle accidents by month (the coloured lines) and year FIGURE 24.6: Daily patterns in numbers of deer-vehicle accidents by month across the years (the coloured lines) 24 When do road accidents with deer happen in Bavaria?"}, "party": {"title": "Party", "summary": "What structural factors are linked to party support?"}, "german_election": {"title": "German Election", "summary": "The election in Autumn 2021 could be said to be the first of a new era in German politics."}, "layers": {"title": "Layers", "summary": "It is likely that the information 27.3 The provenance of datasets used in the book about the best chess players is more reliable than information about some of the weakest."}, "real_datasets": {"title": "Real datasets", "summary": "FIGURE 27.7: Titanic survival rates by class and crew, older dataset on the left, newer on the right 27 Provenance and quality How do invented, simulated, and real datasets compare?"}, "layered_graphics": {"title": "Layered graphics", "summary": "Wrangling for layered graphics Wickham (2016) emphasised the advantages of thinking of data graphics as being built up of layers, one on top of the other, an idea that has been used in cartography for a long time."}, "numeric_variables": {"title": "Numeric variables", "summary": "Numeric variables with extra blanks will not be recognised as numeric."}, "wrangling": {"title": "Wrangling", "summary": "The human spaceflight 28 Wrangling dataset in Chapter 10 recorded different times for people on the same mission and had a few other data issues that are discussed in §10.3."}, "colour_palettes": {"title": "Colour palettes", "summary": "R software has kept pace, and there are many packages offering colour palettes and ways of creating new ones."}, "colour_colours": {"title": "Colour Colours", "summary": "The illustrations used are smaller versions of graphics occurring elsewhere in the book. 29 Colour Perception of colour How colours are perceived depends on an individual’s eyesight and experience and on the ambient lighting."}, "colour_blind": {"title": "Colour blind", "summary": "In addition, palettes have been designed to counteract colour blindness."}, "different_colours": {"title": "Different colours", "summary": "There is some suggestion that women are able to identify more colours than men, seeing different shades where men see a single colour."}, "colour_schemes": {"title": "Colour schemes", "summary": "There are several ways colour works, and colour schemes accentuate (or play down) particular features."}, "ordering_sorting": {"title": "Ordering sorting", "summary": "Ordering, sorting, and arranging When Laura was here I had the records arranged alphabetically; before that I had them filed in chronological order. . ."}, "pelvic_breadth": {"title": "Pelvic breadth", "summary": "FIGURE 32.1: Scatterplot of Biacromial diameter against pelvic breadth (Biiliac) for 507 adults Does Figure 32.1 demand attention?"}, "natural_order": {"title": "Natural order", "summary": "In the plot on the left the passenger classes have been drawn first in the natural order of first, second, third (alphabetic in English, but not in all languages), followed by the crew departments ordered by survival rates."}, "default_alphabetic": {"title": "Default alphabetic", "summary": "If you draw up a summary table of counts or draw barcharts of them, the categories are likely to be ordered alphabetically by default."}, "affects_interpretation": {"title": "Affects interpretation", "summary": "Different alternatives may reveal different information. 31.4 Arranging graphics FIGURE 31.11: Barcharts of collar faceted by eyebrows, border, and undertail for the Audubon and Galápagos shearwaters What affects interpretation?"}, "plots_developing": {"title": "Plots developing", "summary": "Accordingly, the same display may be interpreted in different ways depending on its context and on what kind of data it represents. 33 Varieties of plots, developing plots For illustration, consider the 100 m freestyle swimming event, one which has been swum by both men and women at all Olympics since 1912."}, "developing_plots": {"title": "Developing plots", "summary": "Accordingly, the same display may be interpreted in different ways depending on its context and on what kind of data it represents. 33 Varieties of plots, developing plots For illustration, consider the 100 m freestyle swimming event, one which has been swum by both men and women at all Olympics since 1912."}, "later_graphics": {"title": "Later graphics", "summary": "For the treatment group the average scores were substantially less on all questions (dark orange dashed line) 33 Varieties of plots, developing plots Differences between early drafts and later graphics Quickly drawn default graphics can reveal valuable information."}, "early_drafts": {"title": "Early drafts", "summary": "For the treatment group the average scores were substantially less on all questions (dark orange dashed line) 33 Varieties of plots, developing plots Differences between early drafts and later graphics Quickly drawn default graphics can reveal valuable information."}, "changes_include": {"title": "Changes include", "summary": ""}, "https": {"title": "Https", "summary": "“Encyclopedia Titanica.” 2021. https://www.encyclopedia-titanica.org/."}, "university_press": {"title": "University Press", "summary": "Cambridge, Massachusetts: Harvard University Press."}, "data_visualization": {"title": "Data Visualization", "summary": "“A Brief History of Data Visualization.” In Handbook of Data Visualization, edited by C."}, "york_springer": {"title": "York springer", "summary": "Springer- Verlag New York. https://ggplot2.tidyverse.org. ———. 2019."}, "princeton_university": {"title": "Princeton University", "summary": "Princeton University Press. https://books.google.de/books?id=o6BYtgEACAAJ."}}, "requires": {"chapters": {"2": [1], "8": [2], "9": [3, 8], "10": [9, 4], "11": [8, 2], "12": [5, 3], "13": [1]}, "items": {"life_expectancy": ["case_studies"], "delegates": ["case_studies"], "films": ["case_studies"], "figure_life": ["case_studies"], "college_votes": ["case_studies"], "class_passengers": ["films"], "survival_rates": ["films"], "daily_patterns": ["films"], "party": ["films"], "german_election": ["films"], "layers": ["medal_performances", "gold_medal"], "real_datasets": ["medal_performances", "gold_medal"], "layered_graphics": ["medal_performances", "gold_medal"], "numeric_variables": ["medal_performances", "gold_medal"], "wrangling": ["medal_performances", "gold_medal"], "colour_palettes": ["layers", "exploratory_graphics"], "colour_colours": ["layers", "exploratory_graphics"], "colour_blind": ["layers", "exploratory_graphics"], "different_colours": ["layers", "exploratory_graphics"], "colour_schemes": ["layers", "exploratory_graphics"], "ordering_sorting": ["survival_rates", "party"], "pelvic_breadth": ["survival_rates", "party"], "natural_order": ["survival_rates", "party"], "default_alphabetic": ["survival_rates", "party"], "affects_interpretation": ["survival_rates", "party"], "plots_developing": ["charging_stations", "gold_medal"], "developing_plots": ["charging_stations", "gold_medal"], "later_graphics": ["charging_stations", "gold_medal"], "early_drafts": ["charging_stations", "gold_medal"], "changes_include": ["charging_stations", "gold_medal"], "https": ["olympic_games", "data_visualisation"], "university_press": ["olympic_games", "data_visualisation"], "data_visualization": ["olympic_games", "data_visualisation"], "york_springer": ["olympic_games", "data_visualisation"], "princeton_university": ["olympic_games", "data_visualisation"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

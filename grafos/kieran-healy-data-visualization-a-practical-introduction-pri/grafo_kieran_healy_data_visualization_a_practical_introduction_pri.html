@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Kieran Healy - Data Visualization_ A Practical Introduction-Princeton University Press (2019) — grafo", "subtitle": "16 capítulos, 70 secciones y 66 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Data, Ggplot"}, "b2": {"name": "Capítulos 5–8: Console, Install"}, "b3": {"name": "Capítulos 9–12: Afghanistan Asia, Geom smooth"}, "b4": {"name": "Capítulos 13–16: Asia tibble, Geom polygon"}}, "chapters": [{"num": 1, "title": "Title", "page": 4, "summary": "41 William Street, Princeton, New Jersey 08540 6 Oxford Street, Woodstock, Oxfordshire OX20 1TR press.princeton.edu All Rights Reserved Library of Congress Control Number: 2018935810 ISBN 978-0-691-18161-5 ISBN (pbk.) 978-0-691-18162-2 British Library Cataloging-in-Publication Data is available This book has been…", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 2, "title": "Preface", "page": 12, "summary": "My main goal is to introduce you to both the ideas and the methods of data visualization in a sensible, comprehensible, reproducible way.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["data"]}], "block": "b1"}, {"num": 3, "title": "What You Will Learn", "page": 13, "summary": "This book is a hands-on introduction to the principles and practice of looking at and presenting data using R and ggplot. R is a powerful, widely used, and freely available programming language for data analysis.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["ggplot", "plots", "produce"]}], "block": "b1"}, {"num": 4, "title": "The Right Frame of Mind", "page": 15, "summary": "to fit together in order for things to work properly. It can seem like you have to learn everything before you can do anything. The language has some possibly unfamiliar concepts that define how it works, like “object,” “function,” or “class.” The syntactic rules for writing code are annoyingly picky.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["seem"]}], "block": "b1"}, {"num": 5, "title": "How to Use This Book", "page": 16, "summary": "you can sit down and read it for a general overview of good practices in data visualization, together with many worked examples of graphics from their beginnings to a properly finished state.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b2"}, {"num": 6, "title": "Conventions", "page": 17, "summary": "exist in the R language or in your R project—tables of data, variables, functions, and so on—will also appear in a monospaced or “typewriter” typeface.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["console", "output", "line"]}], "block": "b2"}, {"num": 7, "title": "Before You Begin", "page": 18, "summary": "The book is designed for you to follow along in an active way, writing out the examples and experimenting with the code as you go. You will be able to reproduce almost all the plots in the text.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["install", "packages", "code"]}], "block": "b2"}, {"num": 8, "title": "1 Look at Data", "page": 22, "summary": "While it is tempting to simply start laying down the law about what works and what doesn’t, the process of making a really good or really useful graph cannot be boiled down to a list of simple rules to be followed without exception in all circumstances.", "sections": [{"num": "8.1", "title": "1.1 Why Look at Data?", "page": 23, "summary": "Anscombe’s quartet (Anscombe 1973; Chatterjee & Firat 2007), shown in figure 1.1, presents its argument for looking at data in visual form.", "items": ["south_africa", "normal_residuals"]}, {"num": "8.2", "title": "1.2 What Makes Bad Figures Bad?", "page": 26, "summary": "It is traditional to begin discussions of data visualization with a “parade of horribles,” in an effort to motivate good behavior later.", "items": ["chart"]}, {"num": "8.3", "title": "1.3 Perception and Data Visualization", "page": 35, "summary": "research on visual perception, written from the perspective of people designing graphs, figures, and systems for representing data (Ware 2008, 2013).", "items": ["visual_system", "perception", "palette_varies"]}, {"num": "8.4", "title": "1.4 Visual Tasks and Decoding Graphs", "page": 44, "summary": "The workings of our visual system and our tendency to make inferences about relationships between visible elements form the basis of our ability to interpret graphs of data.", "items": ["common_scale"]}, {"num": "8.5", "title": "1.5 Channels for Representing Data", "page": 47, "summary": "Graphical elements represent our data in ways that we can see.", "items": []}, {"num": "8.6", "title": "1.6 Problems of Honesty and Good Judgment", "page": 48, "summary": "Each of these plots is far less noisy than the junk-filled monstrosity we began with. But they also have design features that could be argued over and might even matter substantively depending on the circumstances.", "items": []}, {"num": "8.7", "title": "1.7 Think Clearly about Graphs", "page": 50, "summary": "often start thinking about specific ways they want their graph to look.", "items": []}, {"num": "8.8", "title": "1.8 Where to Go Next", "page": 52, "summary": "effects and optical “illusions,” take a look at Michael Bach’s website at michaelbach.de.", "items": []}], "block": "b2"}, {"num": 9, "title": "2 Get Started", "page": 53, "summary": "In this chapter, we will begin to learn how to create pictures of data that people, including ourselves, can look at and learn from. The best way to learn them is to follow along and repeatedly write code as you go.", "sections": [{"num": "9.1", "title": "2.1 Work in Plain Text, Using RMarkdown", "page": 53, "summary": "the tables and figures you make) as what’s “real” about your project. Instead, it’s better to think of the data and code as what’s real, together with the text you write.", "items": ["asia_afghanistan", "plain_text"]}, {"num": "9.2", "title": "2.2 Use R with RStudio", "page": 56, "summary": "R itself is a relatively small application with next to no user interface. Everything works through a command line, or console.", "items": ["file", "life_easier"]}, {"num": "9.3", "title": "2.3 Things to Know about R", "page": 59, "summary": "getting oriented to the language itself (what happens at the console) while learning to take notes in what might seem like an odd format (chunks of code interspersed with plain-text comments), in an IDE that has many…", "items": []}, {"num": "9.4", "title": "2.4 Be Patient with R, and with Yourself", "page": 69, "summary": "but also extremely literal-minded robot to order around. Remember that no one writes fluent, error-free code on the first go all the time.", "items": []}, {"num": "9.5", "title": "2.5 Get Data into R", "page": 70, "summary": "across the social sciences. is the reason that many of the datasets for this book are provided in a preprepared form via the socviz library rather than as data files you must manually read in.", "items": []}, {"num": "9.6", "title": "2.6 Make Your First Figure", "page": 72, "summary": "Writing code can be frustrating, but it also allows you to do interesting things quickly.", "items": ["afghanistan_asia"]}, {"num": "9.7", "title": "2.7 Where to Go Next", "page": 73, "summary": "also spend a little more time getting familiar with R and RStudio. Figure 2.6: Life expectancy plotted against GDP per capita for a large number of country-years.", "items": []}], "block": "b3"}, {"num": 10, "title": "3 Make a Plot", "page": 75, "summary": "that the central activity of visualizing data with ggplot more or less always involves the same sequence of steps. From another point of view, though, we will move fast.", "sections": [{"num": "10.1", "title": "3.1 How Ggplot Works", "page": 75, "summary": "There is some structured relationship, some mapping, between the variables in your data and their representation in the plot displayed on your screen or on the page.", "items": ["geom_smooth", "data_gapminder", "gapminder_mapping", "gdppercap_lifeexp"]}, {"num": "10.2", "title": "3.2 Tidy Data", "page": 77, "summary": "The tidyverse tools we will be using want to see your data in a particular sort of shape, generally referred to as “tidy data” (Wickham 2014).", "items": []}, {"num": "10.3", "title": "3.3 Mappings Link Data to Things You See", "page": 77, "summary": "Life Expectancy data in wide format. country Afghanistan Albania Algeria Angola Argentina shape that ggplot understands. Usually this will be a data frame or some augmented version of it, like a tibble.", "items": []}, {"num": "10.4", "title": "3.4 Build Your Plots Layer by Layer", "page": 80, "summary": "Figure 3.4: A scatterplot of life expectancy vs GDP. could reproduce our work. We then learned the basics of how R works, and the sort of tidy data that ggplot expects.", "items": ["life_expectancy"]}, {"num": "10.5", "title": "3.5 Mapping Aesthetics vs Setting Them", "page": 84, "summary": "one of the available visual elements, such as size, or color, or shape.", "items": []}, {"num": "10.6", "title": "3.6 Aesthetics Can Be Mapped per Geom", "page": 87, "summary": "Mappings specified in the initial ggplot() function—here, x and y—will carry through to all subsequent geoms. p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) p + geom_point(mapping = aes(color =…", "items": []}, {"num": "10.7", "title": "3.7 Save Your Work", "page": 89, "summary": "You can set the default size of plots within your .Rmd document by setting an option in your first code chunk.", "items": []}, {"num": "10.8", "title": "3.8 Where to Go Next", "page": 92, "summary": "What happens when you put the geom_smooth() function before geom_point() instead of after it? What does this tell you about how the plot is drawn?", "items": []}], "block": "b3"}, {"num": 11, "title": "4 Show the Right Numbers", "page": 94, "summary": "This means learning some new geoms, the functions that make particular kinds of plots. But we will also get a better sense of what ggplot is doing when it draws plots, and learn more about how to write code that prepares our data to be plotted.", "sections": [{"num": "11.1", "title": "4.1 Colorless Green Data Sleeps Furiously", "page": 95, "summary": "ggplot library is an implementation of the “grammar” of graphics, an idea developed by Wilkinson (2005).", "items": []}, {"num": "11.2", "title": "4.2 Grouped Data and the “Group” Aesthetic", "page": 95, "summary": "to plot the trajectory of life expectancy over time for each country in the data.", "items": []}, {"num": "11.3", "title": "4.3 Facet to Make Small Multiples", "page": 97, "summary": "trend is more or less clear, it looks a little messy. One option is to facet the data by some third variable, making a “small multiple” plot.", "items": []}, {"num": "11.4", "title": "4.4 Geoms Can Transform Data", "page": 101, "summary": "We did not have to have any strong idea of the differences between these methods.", "items": ["religion"]}, {"num": "11.5", "title": "4.5 Frequency Plots the Slightly Awkward Way", "page": 103, "summary": "This is the graphical equivalent of a frequency table of counts or proportions.", "items": ["protestant_catholic", "catholic_jewish", "jewish_none", "west_bigregion"]}, {"num": "11.6", "title": "4.6 Histograms and Density Plots", "page": 106, "summary": "We can see similar transformations at work when summarizing a continuous variable using a histogram, for example.", "items": []}, {"num": "11.7", "title": "4.7 Avoid Transformations When Necessary", "page": 109, "summary": "scenes to produce the counts or proportions it displays. In the previous section, we looked at a case where we wanted to group and aggregate our data ourselves before handing it off to ggplot.", "items": []}, {"num": "11.8", "title": "4.8 Where to Go Next", "page": 112, "summary": "and experiment with different ways to facet the data. Try plotting population and per capita GDP while faceting on year, or even on country.", "items": []}], "block": "b3"}, {"num": 12, "title": "5 Graph Tables, Add Labels, Make Notes", "page": 114, "summary": "While convenient, this can sometimes be awkward or even a little opaque. Often it’s better to get things into the right shape before we send anything to ggplot. This is a job for another tidyverse component, the dplyr library.", "sections": [{"num": "12.1", "title": "5.1 Use Pipes to Summarize Data", "page": 115, "summary": "shows the column marginals, where the numbers sum to a hundred by column and show, e.g., the distribution of Protestants across regions.", "items": ["donors_mean", "presumed_presumed", "informed_informed", "organdata_mapping", "geom_text", "country_donors", "data_organdata"]}, {"num": "12.2", "title": "5.2 Continuous Variables by Group or Category", "page": 123, "summary": "decade’s worth of information on the donation of organs for transplants in seventeen OECD countries.", "items": []}, {"num": "12.3", "title": "5.3 Plot Text Directly", "page": 136, "summary": "Figure 5.15: A dot-and-whisker plot, with the range defined by the standard deviation of the measured variable.", "items": []}, {"num": "12.4", "title": "5.4 Label Outliers", "page": 142, "summary": "We do this by telling geom_text_repel() to use a different dataset from the one geom_point() is using.", "items": []}, {"num": "12.5", "title": "5.5 Write and Draw in the Plot Area", "page": 145, "summary": "to point out something important that is not mapped to a variable. It isn’t quite a geom, as it doesn’t accept any variable mappings from our data.", "items": []}, {"num": "12.6", "title": "5.6 Understanding Scales, Guides, and Themes", "page": 146, "summary": "Second, we made use of new functions controlling some aspects of the appearance of our graph. We used scale_x_log10(), scale_x_continuous(), and other scale_ functions to adjust axis labels.", "items": []}, {"num": "12.7", "title": "5.7 Where to Go Next", "page": 152, "summary": "The subset() function is very useful when used in conjunction with a series of layered geoms.", "items": []}], "block": "b3"}, {"num": 13, "title": "6 Work with Models", "page": 155, "summary": "Data visualization is about more than generating figures that display the raw numbers from a table of data. Right from the beginning, it involves summarizing or transforming parts of the data and then plotting the results.", "sections": [{"num": "13.1", "title": "6.1 Show Several Fits at Once, with a Legend", "page": 156, "summary": "different values for each fit, we can easily distinguish them visually. However, ggplot will not draw a legend that guides us about which fit is which.", "items": ["asia_tibble", "africa_africa", "tibble_asia"]}, {"num": "13.2", "title": "6.2 Look Inside Model Objects", "page": 158, "summary": "For a comprehensive, modern introduction to that topic you should work your way through Gelman & Hill (2018). Harrell (2016) is also good on the many practical connections between modeling and graphing data.", "items": ["model_object"]}, {"num": "13.3", "title": "6.3 Get Model-Based Graphics Right", "page": 162, "summary": "Figures based on statistical models face all the ordinary challenges of effective data visualization and then some.", "items": []}, {"num": "13.4", "title": "6.4 Generate Predictions to Graph", "page": 164, "summary": "the estimates it produces over the range of some particular variable, holding other covariates constant at some sensible values.", "items": []}, {"num": "13.5", "title": "6.5 Tidy Model Objects with Broom", "page": 167, "summary": "pieces of them into data frames that you can use easily with ggplot. library(broom) Broom takes ggplot’s approach to tidy data and extends it to the model objects that R produces.", "items": []}, {"num": "13.6", "title": "6.6 Grouped Analysis and List Columns", "page": 172, "summary": "Broom makes it possible to quickly fit models to different subsets of your data and get consistent and usable tables of results out the other end.", "items": []}, {"num": "13.7", "title": "6.7 Plot Marginal Effects", "page": 178, "summary": "way of presenting accurate and interpretively useful predictions.", "items": ["polviews"]}, {"num": "13.8", "title": "6.8 Plots from Complex Surveys", "page": 182, "summary": "them comparable to a reference population, have a clustered structure, and so on.", "items": ["high_school", "race"]}, {"num": "13.9", "title": "6.9 Where to Go Next", "page": 189, "summary": "to fit it, especially when it involves interactions, cross-level effects, or transformations of the predictor or response scales.", "items": []}], "block": "b4"}, {"num": 14, "title": "7 Draw Maps", "page": 194, "summary": "especially when the spatial units of the map are familiar entities, like the countries of the European Union, or states in the United States. But maps like this can also sometimes be misleading.", "sections": [{"num": "14.1", "title": "7.1 Map U.S. State-Level Data", "page": 196, "summary": "some columns and sample a few rows at random. election %>% select(state, total_vote, r_points, pct_trump, party, census) %>% sample_n(5) state total_vote r_points pct_trump party census <chr> <dbl> <chr> <chr> ## 1…", "items": ["geom_polygon", "group_group", "polygon_color", "size_coord"]}, {"num": "14.2", "title": "7.2 America’s Ur-choropleths", "page": 203, "summary": "The modifiable areal unit problem evident at the state level, as we have seen, also arises even more at the county level.", "items": ["population_density"]}, {"num": "14.3", "title": "7.3 Statebins", "page": 210, "summary": "As an alternative to state-level choropleths, we can consider statebins, using a package developed by Bob Rudis. We will use it to look again at our state-level election results.", "items": []}, {"num": "14.4", "title": "7.4 Small-Multiple Maps", "page": 212, "summary": "A common case is to have a country- or state-level measure observed over a period of years. In these cases, we might want to make a small-multiple map to show changes over time.", "items": []}, {"num": "14.5", "title": "7.5 Is Your Data Really Spatial?", "page": 215, "summary": "As we noted at the beginning of the chapter, even if our data is collected via or grouped into spatial units, it is always worth asking whether a map is the best way to present it.", "items": []}, {"num": "14.6", "title": "7.6 Where to Go Next", "page": 219, "summary": "spatial data is its own research area, with its own research disciplines in geography and cartography. Concepts and methods for representing spatial features are both well developed and standardized.", "items": []}], "block": "b4"}, {"num": 15, "title": "8 Refine Your Plots", "page": 220, "summary": "So far we have mostly used ggplot’s default output when making our plots, generally not looking at opportunities to tweak or customize things to any great extent. In general, when making figures during exploratory data analysis, the default settings in ggplot should be pretty good to work with.", "sections": [{"num": "15.1", "title": "8.1 Use Color to Your Advantage", "page": 222, "summary": "An unordered categorical variable like “country” or “sex,” for example, requires distinct colors that won’t be easily confused with one another.", "items": ["element_text"]}, {"num": "15.2", "title": "8.2 Layer Color and Text Together", "page": 226, "summary": "We will build up a plot of data about the U.S. general election in 2016. It is contained in the county_data object in the socviz library.", "items": ["flipped_counties"]}, {"num": "15.3", "title": "8.3 Change the Appearance of Plots with Themes", "page": 229, "summary": "Try the following: theme_set(theme_bw()) p4 + theme(legend.position = \"top\") theme_set(theme_dark()) p4 + theme(legend.position = \"top\") Internally, theme functions are a set of detailed instructions to turn on, turn…", "items": ["theme", "text_size"]}, {"num": "15.4", "title": "8.4 Use Theme Elements in a Substantive Way", "page": 232, "summary": "But it is also worth remembering that ggplot’s theme system is very flexible. It permits a wide range of design elements to be adjusted to create custom figures.", "items": []}, {"num": "15.5", "title": "8.5 Case Studies", "page": 236, "summary": "the final sections of this chapter we will work through some common visualization problems or dilemmas, as seen through some real-life cases.", "items": ["monetary_base", "revenue", "borrowers"]}, {"num": "15.6", "title": "8.6 Where to Go Next", "page": 251, "summary": "should be in a strong position to forge ahead in two main ways. The first is to become more confident and practiced with your coding.", "items": []}], "block": "b4"}, {"num": 16, "title": "Appendix", "page": 256, "summary": "But feeling stumped is a standard experience for everyone who writes code.", "sections": [{"num": "16.1", "title": "1 A Little More about R", "page": 256, "summary": "Functions, datasets, and other built-in objects in R are documented in its help system. You can search or browse this documentation via the “Help” tab in RStudio’s lower right-hand window.", "items": ["https_cran", "cran_r_project", "male_male", "australia_australia", "element_blank"]}, {"num": "16.2", "title": "2 Common Problems Reading in Data", "page": 266, "summary": "data: head(bad_date) date N <chr> <int> ## 1 9/1/11 44426 ## 2 9/2/11 55112 ## 3 9/3/11 19263 ## 4 9/4/11 12330 ## 5 9/5/11 ## 6 9/6/11 59490 The data in the date column has been read in as a character string, but we…", "items": ["date"]}, {"num": "16.3", "title": "3 Managing Projects and Files", "page": 274, "summary": "The aim was to make a simple format that could incorporate some structural information about the document (such as headings and subheadings, emphasis, hyperlinks, lists, and footnotes with minimal loss of readability…", "items": []}, {"num": "16.4", "title": "4 Some Features of This Book", "page": 278, "summary": "Bob’s code extracts the (countyidentifying) rownames from the imported spatial data frame and then moves Alaska and Hawaii to new locations in the bottom left of the map area so that we can map all fifty states.", "items": ["xviii"]}], "block": "b4"}], "items": {"data": {"title": "Data", "summary": "Good data visualizations also make it easier to communicate your ideas and findings to other people."}, "ggplot": {"title": "Ggplot", "summary": "What You Will Learn This book is a hands-on introduction to the principles and practice of looking at and presenting data using R and ggplot."}, "plots": {"title": "Plots", "summary": "Afterinstallingthesoftwareweneed,webeginwithanoverview ofsomebasicprinciplesofvisualization.Wefocusnotjustontheaesthetic aspects of good plots but on how their effectiveness is rooted in the way we perceive properties like length, absolute and relative size, orientation, shape, and color."}, "produce": {"title": "Produce", "summary": "We then learn how to produce and refine plots using ggplot2, a powerful, versatile, and widely used visualization package for R (Wickham 2016)."}, "seem": {"title": "Seem", "summary": "The Right Frame of Mind It can be a little disorienting to learn a programming language like R, mostly because at the beginning there seem to be so many pieces to fit together in order for things to work properly."}, "console": {"title": "Console", "summary": "Code you can type directly into R at the console will be in gray boxes and also monospaced, like this: my_numbers ← c(1, 1, 4, 1, 1, 4, 1) If you type that line of code into R’s console, it will create a thing called my_numbers."}, "output": {"title": "Output", "summary": "Conventions In this book we alternate between regular text (like this), samples of code that you can type and run yourself, and the output of that code."}, "line": {"title": "Line", "summary": "Code you can type directly into R at the console will be in gray boxes and also monospaced, like this: my_numbers ← c(1, 1, 4, 1, 1, 4, 1) If you type that line of code into R’s console, it will create a thing called my_numbers."}, "install": {"title": "Install", "summary": "Once R is installed, download and install R Studio, which is an rstudio.com “Integrated Development Environment,” or IDE."}, "packages": {"title": "Packages", "summary": "Install the tidyverse and several other add-on packages for R. tidyverse.org These packages provide useful functionality that we will take advantage of throughout the book."}, "code": {"title": "Code", "summary": "Before You Begin The book is designed for you to follow along in an active way, writing out the examples and experimenting with the code as you go."}, "visual_system": {"title": "Visual system", "summary": "For a much more thorough treatment of these topics, Colin Ware’s books on information design are excellent overviews of research on visual perception, written from the perspective of people designing graphs, figures, and systems for representing data (Ware 2008, 2013)."}, "common_scale": {"title": "Common scale", "summary": "Types 1–3 use position encoding along a common scale while types 4 and 5 use length encoding."}, "perception": {"title": "Perception", "summary": "1.3 Perception and Data Visualization While a detailed discussion of visual perception is well beyond the scope of this book, even a simple sense of how we see things will help us understand why some figures work and others do not."}, "chart": {"title": "Chart", "summary": "The chart in figure 1.4 both is tasteless and has far too much going on in it, given the modest amount of information it displays."}, "south_africa": {"title": "South Africa", "summary": "Bivariate slope including South Africa (N = 18) Bivariate slope excluding South Africa (N = 17) South Africa Figure 1.2: Seeing the effect of an outlier on a regression line."}, "palette_varies": {"title": "Palette varies", "summary": "From top to bottom, the sequential grayscale palette varies only in luminance, or brightness."}, "normal_residuals": {"title": "Normal residuals", "summary": "Uniform x, normal residuals 3. + skewed x, normal residuals 4. – skewed x, normal residuals 5."}, "afghanistan_asia": {"title": "Afghanistan Asia", "summary": ""}, "file": {"title": "File", "summary": "In addition to interacting with the console, you can also write your code in a text file and send that to R all at once."}, "asia_afghanistan": {"title": "Asia afghanistan", "summary": ""}, "plain_text": {"title": "Plain text", "summary": "2.1 Work in Plain Text, Using RMarkdown When taking notes, and when writing your own code, you should write plain text in a text editor."}, "life_easier": {"title": "Life easier", "summary": "We can make life easier for ourselves by using RStudio."}, "geom_smooth": {"title": "Geom smooth", "summary": "For example, let’s try a different geom_ function with our plot. p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) p + geom_smooth() Figure 3.5: Life expectancy vs GDP, using a smoother."}, "data_gapminder": {"title": "Data gapminder", "summary": "We’ll use the gapminder data to make our first plots."}, "gapminder_mapping": {"title": "Gapminder mapping", "summary": "Remember, use Option+minus on MacOS or Alt+minus on Windows to type the assignment operator. p ←ggplot(data = gapminder) At this point ggplot knows our data but not the mapping."}, "gdppercap_lifeexp": {"title": "Gdppercap lifeexp", "summary": "In ggplot, mappings are specified using the aes() function, like this: p ←ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) Here we’ve given the ggplot() function two arguments instead of one: data and mapping."}, "life_expectancy": {"title": "Life expectancy", "summary": "We set up our software IDE and made sure we Figure 3.4: A scatterplot of life expectancy vs GDP. could reproduce our work."}, "religion": {"title": "Religion", "summary": "The gss_sm data contains a religion variable derived from a question asking “What is your religious preference?"}, "protestant_catholic": {"title": "Protestant Catholic", "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."}, "catholic_jewish": {"title": "Catholic Jewish", "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."}, "jewish_none": {"title": "Jewish None", "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."}, "west_bigregion": {"title": "West Bigregion", "summary": "Let’s begin by mapping fill to religion. p ←ggplot(data = gss_sm, mapping = aes(x = bigregion, fill = religion)) p + geom_bar() Northeast Midwest South West Bigregion Count Religion Protestant Catholic Jewish None Other Figure 4.10: A stacked bar chart of religious preference by census region."}, "donors_mean": {"title": "Donors mean", "summary": "We accomplish this by reordering the country variable by the mean of donors."}, "presumed_presumed": {"title": "Presumed presumed", "summary": "Informed Presumed Donor procurement rate Figure 5.14: A faceted dotplot with free scales on the y-axis."}, "informed_informed": {"title": "Informed informed", "summary": "Informed Presumed Donor procurement rate Figure 5.14: A faceted dotplot with free scales on the y-axis."}, "organdata_mapping": {"title": "Organdata mapping", "summary": "We can take a look at a scatterplot of donors vs year (fig. 5.4). p ←ggplot(data = organdata, mapping = aes(x = year, y = donors)) p + geom_point() ## Warning: Removed 34 rows containing missing values ## (geom_point)."}, "geom_text": {"title": "Geom text", "summary": "Donor procurement rate p ←ggplot(data = by_country, mapping = aes(x = roads_mean, y = donors_mean)) p + geom_point() + geom_text(mapping = aes(label = country)) The text in figure 5.16 is plotted right on top of the points because both are positioned using the same x and y mapping."}, "country_donors": {"title": "Country donors", "summary": "This time we can also facet the figure by country (fig. 5.5), as we do not have too many of them. p ←ggplot(data = organdata, mapping = aes(x = year, y = donors)) p + geom_line(aes(group = country)) + facet_wrap(~country) By default the facets are ordered alphabetically by country."}, "data_organdata": {"title": "Data organdata", "summary": "The organdata table is included in the socviz library."}, "asia_tibble": {"title": "Asia tibble", "summary": ""}, "high_school": {"title": "High School", "summary": "Educational attainment by race GSS 1976–2016 Race White Black Lt high school High school Junior college Bachelor Graduate Lt high school High school Junior college Bachelor Graduate Percent instead of year."}, "model_object": {"title": "Model object", "summary": "6.2 Look Inside Model Objects Covering the details of fitting statistical models in R is beyond the scope of this book."}, "africa_africa": {"title": "Africa africa", "summary": ""}, "race": {"title": "Race", "summary": "Here we will use this design information to calculate weighted estimates of the distribution of educational attainment by race for selected survey years from 1976 to 2016."}, "tibble_asia": {"title": "Tibble asia", "summary": ""}, "polviews": {"title": "Polviews", "summary": "We will fit a logistic regression on obama, with age, polviews, race, and sex as the predictors."}, "geom_polygon": {"title": "Geom polygon", "summary": "We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = \"gray90\", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection."}, "group_group": {"title": "Group group", "summary": "We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = \"gray90\", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection."}, "polygon_color": {"title": "Polygon color", "summary": "We’ll also tell R not to plot a legend. p ←ggplot(data = us_states, aes(x = long, y = lat, group = group, fill = region)) p + geom_polygon(color = \"gray90\", size = 0.1) + guides(fill = FALSE) Next, let’s deal with the projection."}, "size_coord": {"title": "Size coord", "summary": ""}, "population_density": {"title": "Population density", "summary": "The result is that most choropleth maps of the United States for whatever variable in effect show population density more than anything else."}, "monetary_base": {"title": "Monetary Base", "summary": "Two y-axes In January 2016 Liz Ann Sonders, chief investment strategist with Charles Schwab, Inc., tweeted about the apparent correlation between two economic time series: the Standard and Poor’s 500 stock market index and the Monetary Base, a measure of the size of money supply."}, "theme": {"title": "Theme", "summary": "8.3 Change the Appearance of Plots with Themes Our elections plot is in a pretty finished state."}, "element_text": {"title": "Element text", "summary": "The theme() function allows you to exert fine-grained control over the appearance of all kinds of text and graphical elements in a plot."}, "flipped_counties": {"title": "Flipped counties", "summary": "We subset the data, including only counties with a value of “No” on the flipped variable."}, "revenue": {"title": "Revenue", "summary": "It seems to want to say something about the relationship between Yahoo’s number of employees and its revenue, in the context of Mayer’s tenure as CEO."}, "text_size": {"title": "Text size", "summary": "For example, we can change the color, typeface, and font size of text."}, "borrowers": {"title": "Borrowers", "summary": "The data describe the percent of all borrowers and the percent of all balances divided up across the size of balances owed, from less than five thousand dollars to more than two hundred thousand dollars."}, "https_cran": {"title": "Https cran", "summary": "Ggthemes: Extra themes, scales and geoms for ’ggplot2.’ https:// CRAN.R-project.org/package=ggthemes."}, "cran_r_project": {"title": "Cran r-project", "summary": "Ggthemes: Extra themes, scales and geoms for ’ggplot2.’ https:// CRAN.R-project.org/package=ggthemes."}, "date": {"title": "Date", "summary": "2 Common Problems Reading in Data Date formats Date formats can be annoying."}, "male_male": {"title": "Male male", "summary": ""}, "australia_australia": {"title": "Australia australia", "summary": ""}, "element_blank": {"title": "Element blank", "summary": "In the function here, you can see each of the thematic elements that are switched off using the element_blank() function."}, "xviii": {"title": "Xviii", "summary": ""}}, "requires": {"chapters": {"3": [2], "5": [2, 3], "8": [3, 6], "9": [6, 3], "10": [3, 9], "11": [3, 6], "12": [3, 11], "13": [3, 6], "14": [3, 6], "15": [3, 7], "16": [7, 3]}, "items": {"ggplot": ["data"], "plots": ["data"], "produce": ["data"], "seem": ["data"], "visual_system": ["data", "seem"], "common_scale": ["data"], "perception": ["data", "seem"], "chart": ["data", "seem"], "south_africa": ["data", "plots"], "palette_varies": ["data", "seem"], "normal_residuals": ["data", "plots"], "afghanistan_asia": ["data", "code"], "file": ["code", "line"], "asia_afghanistan": ["code", "output"], "plain_text": ["code", "output"], "life_easier": ["code", "line"], "geom_smooth": ["ggplot", "data"], "data_gapminder": ["ggplot", "data"], "gapminder_mapping": ["ggplot", "data"], "gdppercap_lifeexp": ["ggplot", "data"], "life_expectancy": ["ggplot", "data"], "religion": ["data", "ggplot"], "protestant_catholic": ["ggplot", "chart"], "catholic_jewish": ["ggplot", "chart"], "jewish_none": ["ggplot", "chart"], "west_bigregion": ["ggplot", "chart"], "donors_mean": ["religion", "data"], "presumed_presumed": ["religion", "data"], "informed_informed": ["religion", "data"], "organdata_mapping": ["religion", "data"], "geom_text": ["religion", "data"], "country_donors": ["religion", "data"], "data_organdata": ["religion", "data"], "asia_tibble": ["ggplot", "data"], "high_school": ["data", "line"], "model_object": ["data", "afghanistan_asia"], "africa_africa": ["ggplot", "data"], "race": ["data", "line"], "tibble_asia": ["ggplot", "data"], "polviews": ["data", "ggplot"], "geom_polygon": ["data", "ggplot"], "group_group": ["data", "ggplot"], "polygon_color": ["data", "ggplot"], "size_coord": ["data", "ggplot"], "population_density": ["data", "ggplot"], "monetary_base": ["data", "chart"], "theme": ["ggplot", "plots"], "element_text": ["ggplot", "data"], "flipped_counties": ["data", "plots"], "revenue": ["data", "chart"], "text_size": ["ggplot", "plots"], "borrowers": ["data", "chart"], "https_cran": ["data", "ggplot"], "cran_r_project": ["data", "ggplot"], "date": ["data", "ggplot"], "male_male": ["data", "ggplot"], "australia_australia": ["data", "ggplot"], "element_blank": ["data", "ggplot"], "xviii": ["data", "theme"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>
