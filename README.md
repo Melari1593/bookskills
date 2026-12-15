@@ -235,6 +235,10 @@ La carpeta incluye además `grafo_derrico_qfd4mat.graphml` y los CSV de nodos y 
 
 [`apps/graphify-py/`](apps/graphify-py/) instala la distribución oficial `graphifyy==0.9.91` con soporte para PDF y Office, y expone el comando `bookskills-graphify`. Incluye instrucciones para generar un grafo de código local y consultarlo. El código del proyecto original permanece en su distribución oficial bajo licencia Apache 2.0.
 
+## Aplicación Grafos de libros
+
+[`apps/grafos-de-libros/`](apps/grafos-de-libros/) es una aplicación de escritorio (Tkinter) que convierte un libro en PDF, EPUB, DOCX, Markdown, TXT o HTML (y MOBI, AZW, RTF… con Calibre) en un grafo con el formato de `grafos/`: HTML con buscador, tres vistas y trazado de prerrequisitos, JSON, CSV, GraphML y README. Tiene dos modos: local sin IA (TF-IDF, gratis y sin conexión) o con Claude (resúmenes, ideas clave, bloques y prerrequisitos en español). También funciona por línea de comandos: `python -m grafolibros libro.pdf --salida carpeta`. El ejecutable de Windows `GrafosDeLibros.exe` está en [Releases](https://github.com/Melari1593/bookskills/releases).
+
 ## Grafo de Handbook of Medicinal Herbs (Duke)
 
 [`grafos/duke-medicinal-herbs/grafo_duke_herbs.html`](grafos/duke-medicinal-herbs/grafo_duke_herbs.html) es el mapa interactivo del volumen 1 de *Handbook of Medicinal Herbs* (James A. Duke, CRC Press, 2002): 493 hierbas en 14 grupos de actividad (antiinflamatorio, antimicrobiano, digestivo, ginecológico y reproductivo, etc.), en 10 bloques. Tiene buscador, tres vistas y leyenda filtrable. Los datos están en [`grafo_duke_herbs.json`](grafos/duke-medicinal-herbs/grafo_duke_herbs.json).
@@ -286,7 +290,7 @@ Los resúmenes están redactados con palabras propias y no incluyen cantidades n
 
 ## Grafos de diseño, datos, cosmética y oficios
 
-Mapas interactivos generados sin IA con la [aplicación Python de Graphify](#aplicación-python-de-graphify): estructura del índice y conceptos por relevancia estadística (TF-IDF). Cada carpeta tiene el HTML autocontenido (buscador, tres vistas y trazado de prerrequisitos), el JSON, las exportaciones `grafo_nodes.csv`, `grafo_edges.csv` y `grafo.graphml`, y un `README.md` con el método y la fuente.
+Mapas interactivos generados sin IA con la [aplicación Grafos de libros](apps/grafos-de-libros/): estructura del índice y conceptos por relevancia estadística (TF-IDF). Cada carpeta tiene el HTML autocontenido (buscador, tres vistas y trazado de prerrequisitos), el JSON, las exportaciones `grafo_nodes.csv`, `grafo_edges.csv` y `grafo.graphml`, y un `README.md` con el método y la fuente.
 
 | Grafo | Libro | Contenido |
 |---|---|---|
