@@ -1,0 +1,374 @@
+id,label,tipo,bloque,pagina,resumen
+1,Author Peter Corke,capitulo,Introducción,4,"Queensland University of Technology (QUT), Brisbane QLD 4000, Australia e-mail: rvc@petercorke.com ISSN 1610-7438 ISSN 1610-742X (electronic) Springer Tracts in Advanced Robotics ISBN 978-3-319-54412-0 ISBN 978-3-319-54413-7 (eBook) DOI 10.1007/978-3-319-54413-7 Library of Congress Control Number: 1st ed. 2011 ©…"
+1.1,Ideas clave,seccion,Introducción,,
+2,Foreword,capitulo,Cierre,7,"Once upon a time, a very thick document of a dissertation from a faraway land came to me for evaluation. Visual robot control was the thesis theme and Peter Corke was its author."
+2.1,Ideas clave,seccion,Cierre,,
+3,Preface,capitulo,Cierre,8,"Chinese proverb Simple things should be simple, complex things should be possible. Alan Kay “Computers in the future may weigh no more than 1.5 tons.” Popular Mechanics, forecasting the relentless march of science, 1949 xii Preface Two developments come to our aid."
+3.1,Ideas clave,seccion,Cierre,,
+4,Nomenclature,capitulo,Cierre,21,"The notation used in robotics and computer vision varies considerably across books and research papers. The symbols used in this book, and their units where appropriate, are listed below."
+4.1,Ideas clave,seccion,Cierre,,
+5,1 Introduction,capitulo,Cierre,26,The term robot means different things to different people. Science fi ction books and movies have strongly infl uenced what many people expect a robot to be or what it can do. Sadly the practice of robotics is far behind this popular conception.
+5.1,"1.1 Robots, Jobs and Ethics",seccion,Cierre,32,For example the underwater robots that surveyed the wreck of the Titanic were technically remotely operated vehicles (ROVs).
+5.2,1.2 About the Book,seccion,Cierre,33,In many developed countries people no longer aspire to hard physical outdoor work in remote locations. What are the alternatives if people don’t want to do the work?
+5.3,Further Reading,seccion,Cierre,39,"The Handbook of Robotics (Siciliano and Khatib 2016) provides encyclopedic coverage of the fi eld of robotics today, covering theory, technology and the different types of robot such as telerobots, service robots, fi…"
+6,2 Representing Position and Orientation,capitulo,Cierre,41,to an absolute coordinate frame. b The points are described with respect to the object’s coordinate frame {B} which in turn is described by a relative pose ξB.
+6.1,2.1 Working in Two Dimensions (2D),seccion,Cierre,46,A point is described by a bound coordinate vector that represents its displacement from the origin of a reference coordinate system. 2.
+6.2,2.2 Working in Three Dimensions (3D),seccion,Cierre,55,"If we wish to perform translational motion i n the direction (1, 1) the relevant unit twist is◁ >> tw = Twist('T', [1 1]) tw = ( 0.70711 0.70711; 0 ) and for a displacement of √⎯2 in the direction defi ned by this…"
+6.3,2.3 Advanced Topics,seccion,Cierre,73,lNormalization Floating-point arithmetic has fi nite precision◁ and consecutive operations will accumulate error.
+6.4,2.4 Using the Toolbox,seccion,Cierre,80,The number of independent generalized coordinates N is known as the number of degrees of freedom o f the system.
+6.5,2.5 Wrapping Up,seccion,Cierre,82,In this chapter we learned how to represent points and poses in 2- and 3-dimensional worlds. Points are represented by coordinate vectors relative to a coordinate frame.
+6.6,Further Reading,seccion,Cierre,84,The treatment in this chapter is a hybrid mathematical and graphical approach that covers the 2D and 3D cases by means of abstract representations and operators which are later made tangible.
+6.7,Exercises,seccion,Cierre,85,Explore the many options associated with trplot. 2.
+7,3 Time and Motion,capitulo,Cierre,87,In the previous chapter we learned how to describe the pose of objects in 2- or 3-dimensional space. This chapter extends those concepts to poses that change as a function of time.
+7.1,3.1 Time-Varying Pose,seccion,Cierre,87,In the previous chapter we learned how to describe the pose of objects in 2- or 3-dimensional space. This chapter extends those concepts to poses that change as a function of time.
+7.2,3.2 Accelerating Bodies and Reference Frames,seccion,Cierre,92,"So far we have considered only the fi rst derivative, the velocity of coordinate frames ."
+7.3,3.3 Creating Time-Varying Pose,seccion,Cierre,94,"In Newtonian mechanics, gravity is considered a real body force mg – a free object will accelerate relative to the inertial frame. An everyday example of a noninertial reference frame is an accelerating car or airplane."
+7.4,3.4 Application: Inertial Navigation,seccion,Cierre,103,"An inertial navigation system or INS is a “black box” that estimates its velocity, orientation and position by measuring accelerations and angular velocities and integrating them over time."
+7.5,3.5 Wrapping Up,seccion,Cierre,114,"attitude_ecf(k+1) = attitude_ecf(k) .* UnitQuaternion.omega( wp*dt ); b(:,k+1) = b(:,k) - kI*sigmaR*dt; end and plot the angular difference between the estimated and the attitude as a blue line >> plot(t,…"
+7.6,Further Reading,seccion,Cierre,114,"The earliest work on manipulator Cartesian trajectory generation was by Paul (1972, 1979) and Taylor (1979)."
+7.7,Exercises,seccion,Cierre,115,Express the incremental rotation BR∆ as an exponential series and verify Eq. 3.7. 2. Derive the unit-quaternion update equation Eq. 3.8. 3.
+8,II Mobile Robots,capitulo,Part II Mobile Robots,118,"In this part we discuss mobile robots, a class of robots that are able to move through the environment. The fi gures show an assortment of mobile robots that can move over the ground, over the water, through the air, or through the water."
+8.1,Ideas clave,seccion,Part II Mobile Robots,,
+9,4 Mobile Robot Vehicles,capitulo,Cierre,121,into important issues of under-actuation and nonholonomy. lWheeled Mobile Robots Wheeled locomotion is one of humanity’s great innovations. The wheel was invented around 3000 bce and the two-wheeled cart around 2000 bce.
+9.1,4.1 Wheeled Mobile Robots,seccion,Cierre,121,into important issues of under-actuation and nonholonomy. lWheeled Mobile Robots Wheeled locomotion is one of humanity’s great innovations.
+9.2,4.2 Flying Robots,seccion,Cierre,136,"In order to fl y, all one must do is simply miss the ground."
+9.3,4.3 Advanced Topics,seccion,Cierre,141,"which has one row per timestep, and each row contains the time followed by the state vector (elements 2–13) and the commanded rotor speeds ω i (elements 14–17)."
+9.4,4.4Wrapping Up,seccion,Cierre,143,"road provides, for free, the centripetal force which would otherwise require an extra actuator to provide."
+9.5,Further Reading,seccion,Cierre,144,Comprehensive modeling of mobile ground robots is provided in the book by Siegwart et al. (2011).
+9.6,Toolbox and MATLAB Notes,seccion,Cierre,145,In addition to the Simulink Bicycle model used in this chapter the Toolbox also provides a MATLAB class which implements these kinematic equations and which we will use in Chap. 6.
+9.7,Exercises,seccion,Cierre,145,For a 4-wheel vehicle with L = 2 m and width between wheel centers of 1.5 m a) What steering wheel angle is needed for a turn rate of 10 deg s−1 at a forward speed of 20 km h−1? b) compute the difference in wheel steer…
+10,5 Navigation,capitulo,Cierre,147,"the process of directing a vehicle so as to reach the intended destination IEEE Standard 172-1983 Robot navigation is the problem of guiding a robot towards a goal. The human approach to navigation is to make maps and erect signposts, and at fi rst glance it seems obvious that robots should operate the same way."
+10.1,Chapter,seccion,Cierre,147,the process of directing a vehicle so as to reach the intended destination IEEE Standard 172-1983 Robot navigation is the problem of guiding a robot towards a goal.
+10.2,5.1 Reactive Navigation,seccion,Cierre,148,Surprisingly complex tasks can be performed by a robot even if it has no map and no real idea about where it is.
+10.3,5.2 Map-Based Planning,seccion,Cierre,152,"It would perhaps have been quicker in this case to turn left, rather than right, at the fi rst obstacle but that strategy might give a worse outcome somewhere else."
+10.4,5.3 Wrapping Up,seccion,Cierre,168,and the result is shown in Fig. 5.20 with some vehicle confi gurations overlaid.
+10.5,Further Reading,seccion,Cierre,169,Comprehensive coverage of planning for robots is provided by two text books.
+10.6,Resources,seccion,Cierre,170,"resources is also an excellent introduction to reactive control, behavior based control and robot navigation."
+10.7,MATLAB Notes,seccion,Cierre,170,The Robotics System ToolboxTM from The MathWorks Inc. includes functions Binary- OccupancyGrid and PRM to create occupancy grids and plan paths using probabilistic roadmaps.
+10.8,Exercises,seccion,Cierre,170,a) Experiment with different starting confi gurations and control gains. b) Modify the signs on the steering signal to make the vehicle light-phobic. c) Modify the sensorfi eld function so that the peak moves with…
+11,6 Localization,capitulo,Cierre,172,In our discussion of map-based navigation we assumed that the robot had a means of knowing its position. In this chapter we discuss some of the common techniques used to estimate the location of a robot in the world – a process known as localization.
+11.1,Chapter,seccion,Cierre,172,In our discussion of map-based navigation we assumed that the robot had a means of knowing its position.
+11.2,6.1 Dead Reckoning,seccion,Cierre,176,"Dead reckoning is the estimation of a robot’s pose based on its estimated speed, direction and time of travel with respect to a previous estimate."
+11.3,6.2 Localizing with a Map,seccion,Cierre,181,Note that we have used the odometry covariance matrix V twice.
+11.4,6.3 Creating a Map,seccion,Cierre,186,"So far we have taken the existence of the map for granted, an understandable mindset given that maps today are common and available for free via the internet."
+11.5,6.4 Localization and Mapping,seccion,Cierre,188,and see an animation of the robot moving and the covariance ellipses associated with the map features evolving over time.
+11.6,6.5 Rao-Blackwellized SLAM,seccion,Cierre,190,represent correlation between the landmarks in the map.
+11.7,6.6 Pose Graph SLAM,seccion,Cierre,191,each independently estimating the position of a single landmark and have a 2 × 2 covariance matrix. Independent estimation leads to a considerable saving in both memory and computation.
+11.8,6.7 Sequential Monte-Carlo Localization,seccion,Cierre,196,Since the graph is only ever extended in a local region it is possible to optimize just a local subset of the pose graph and less frequently optimize the entire graph.
+11.9,6.8 Application: Scanning Laser Rangefinder,seccion,Cierre,199,The initial part of the estimated path has quite high standard deviation since the particles have not converged on the true confi guration.
+11.10,Laser Odometry,seccion,Cierre,200,"A common application of scanning laser rangefi nders is laser odometry, estimating the change in robot pose using laser scan data rather than wheel encoder data ."
+11.11,Laser-Based Map Building,seccion,Cierre,202,"If the robot pose is suffi ciently well known, through some localization process, then we can transform all the laser scans to a global coordinate frame and build a map."
+11.12,Laser-Based Localization,seccion,Cierre,203,We have mentioned landmarks a number of times in this chapter but avoided concrete examples of what they are.
+11.13,Further Reading,seccion,Cierre,204,"The tutorials by Bailey and Durrant-Whyte (2006) and Durrant- Whyte and Bailey (2006) are a good introduction to this topic, while the textbook Probabilistic Robotics (Thrun et al. 2005) is a readable and comprehensive…"
+11.14,Toolbox and MATLAB Notes,seccion,Cierre,206,This chapter has introduced a number of Toolbox classes to solve mapping and localization problems.
+11.15,Exercises,seccion,Cierre,206,What is the value of the Longitude Prize in today’s currency? 2. Implement a driver object (page 157) that drives the robot around inside a circle with specifi ed center and radius. 3.
+12,III Arm-Type Robots,capitulo,Part III Arm-Type Robots,210,"Arm-type robots or robot manipulators are a very common and familiar type of robot. We are used to seeing pictures or video of them at work in factories doing jobs such as assembly, welding and handling tasks, or even in operating rooms doing surgery."
+12.1,Ideas clave,seccion,Part III Arm-Type Robots,,
+13,7 Robot Arm Kinematics,capitulo,Cierre,212,It is more fecund than geometry; it adds a fourth dimension to space. Chebyshev to Sylvester 1873 position of each joint given the end-effector pose. Section 7.3 describes methods for generating smooth paths for the end-effector.
+13.1,7.1 Forward Kinematics,seccion,Cierre,212,It is more fecund than geometry; it adds a fourth dimension to space. Chebyshev to Sylvester 1873 position of each joint given the end-effector pose.
+13.2,7.2 Inverse Kinematics,seccion,Cierre,224,Creating trajectories will be covered in Sect. 7.3. lInverse Kinematics We have shown how to determine the pose of the end-effector given the joint coordinates and optional tool and base transforms.
+13.3,7.3 Trajectories,seccion,Cierre,230,"We will illustrate this with the Baxter robot shown in Fig. 7.1b. This is a two armed robot, and each arm has 7 joints."
+13.4,7.4 Advanced Topics,seccion,Cierre,236,The pose of the robot with zero joint angles is an arbitrary decision of the robot designer and might even be a mechanically unachievable pose.
+13.5,7.5 Applications,seccion,Cierre,239,Our goal is to create a trajectory that will allow a robot to draw a letter. The Toolbox comes with a preprocessed version of the Hershey font  >> load hershey as a cell array of character descriptors.
+13.6,Kinematics,seccion,Cierre,240,"The Puma is drawing the letter ‘B’, and lifting its pen in between strokes!"
+13.7,Motion of One Leg,seccion,Cierre,242,"The next step is to defi ne the path that the end-effector of the leg, its foot, will follow."
+13.8,Motion of Four Legs,seccion,Cierre,243,"We create multiple instances of the leg by cloning the leg object we created earlier, and providing different base transforms so as to attach the legs to different points on the body >> legs(1) = SerialLink(leg,…"
+13.9,7.6 Wrapping Up,seccion,Cierre,244,"Note that legs 3 and 4, on the lefthand side of the body have been rotated about the z-axis so that they point away from the body. As mentioned earlier each leg must take its turn to reset."
+13.10,Further Reading,seccion,Cierre,245,"Serial-link manipulator kinematics are covered in all the standard robotics textbooks such as the Robotics Handbook (Siciliano and Khatib 2016), Siciliano et al. (2009), Spong et al. (2006) and Paul (1981)."
+13.11,MATLAB and Toolbox Notes,seccion,Cierre,246,The workhorse of the Toolbox is the SerialLink class which has considerable functionality and very many methods – we will use it extensively for the remainder of Part III.
+13.12,Exercises,seccion,Cierre,246,"Forward kinematics for planar robot from Sect. 7.1.1. a) For the 2-joint robot use the teach method to determine the two sets of joint angles that will position the end-effector at (0.5, 0.5). b) Experiment with the…"
+14,8 Manipulator Velocity,capitulo,Cierre,248,strates how the Jacobian transpose is used to transform forces from the end-effector to the joints and between coordinate frames.
+14.1,8.1 Manipulator Jacobian,seccion,Cierre,248,strates how the Jacobian transpose is used to transform forces from the end-effector to the joints and between coordinate frames.
+14.2,8.2 Jacobian Condition and Manipulability,seccion,Cierre,253,We have discussed how the Jacobian matrix maps joint rates to end-effector Cartesian velocity but the inverse problem has strong practical use – what joint velocities are needed to achieve a required end-effector…
+14.3,8.3 Resolved-Rate Motion Control,seccion,Cierre,256,which indicates very poor manipulability for translation and zero for rotation.
+14.4,8.4 Under- and Over-Actuated Manipulators,seccion,Cierre,259,For the case of a square Jacobian where det(J(q)) = 0 we cannot solve Eq. 8.3 directly.
+14.5,8.5 Force Relationships,seccion,Cierre,263,"In Sect. 3.2.2 we introduced wrenches W = (fx, fy, fz, mx, my, mz) ∈R6 which are a vector of forces and moments. lTransforming Wrenches to Joint Space The manipulator Jacobian transforms joint velocity to an…"
+14.6,8.6 Inverse Kinematics: a General Numerical Approach,seccion,Cierre,264,which is the equation of points on the surface of a 6-dimensional ellipsoid in the endeffector wrench space.
+14.7,8.8 Wrapping Up,seccion,Cierre,266,In Sect. 7.1.2.2 we computed the forward kinematics as a product of exponentials based on the screws representing the joint axes in a zero-joint angle confi guration.
+14.8,Further Reading,seccion,Cierre,267,"The manipulator Jacobian is covered by almost all standard robotics texts such as the robotics handbook (Siciliano and Khatib 2016), Lynch and Park (2017), Siciliano et al. (2008), Spong et al. (2006), Craig (2005),…"
+14.9,MATLAB and Toolbox Notes,seccion,Cierre,267,The MATLAB Robotics System ToolboxTM describes a serial-link manipulator using an instance of the RigidBodyTree class. Jacobians can be computed using the class method GeometricJacobian.
+14.10,Exercises,seccion,Cierre,267,For the simple 2-link example (page 230) compute the determinant symbolically and determine when it is equal to zero. For the Puma 560 robot can you devise a confi guration in which three joint axes are parallel? 3.
+15,9 Dynamics and Control,capitulo,Cierre,269,"In this chapter we consider the dynamics and control of a serial-link manipulator arm . The motion of the end-effector is the composition of the motion of each link, and the links are ultimately moved by forces and torques exerted by the joints."
+15.1,9.1 Independent Joint Control,seccion,Cierre,269,In this chapter we consider the dynamics and control of a serial-link manipulator arm .
+15.2,9.2 Rigid-Body Equations of Motion,seccion,Cierre,281,Consider the motor which actuates the jth revolute joint of a serial-link manipulator. From Fig. 7.5 we recall that joint j connects link j −1 to link j.
+15.3,9.3 Forward Dynamics,seccion,Cierre,289,"The scalar dynamic manipulability measure proposed by Asada is similar but considers the ratios of the eigenvalues of and returns a uniformity measure m ∈[0, 1] where 1 indicates uniformity of acceleration in all…"
+15.4,9.4 Rigid-Body Dynamics Compensation,seccion,Cierre,290,The method fdyn can be used as a nongraphical alternative to Simulink and is described in the online documentation.
+15.5,9.5 Applications,seccion,Cierre,294,For high-speed robots the elasticity of the links and the joints becomes a signifi cant dynamic effect which will affect path following accuracy.
+15.6,9.6 Wrapping Up,seccion,Cierre,296,In this Chapter we discussed approaches to robot manipulator control.
+15.7,Further Reading,seccion,Cierre,296,The engineering design of motor control systems is covered in mechatronics textbooks such as Bolton (2015).
+15.8,Exercises,seccion,Cierre,298,a) Investigate different values of Kv and Ki as well as demand signal shape and amplitude. b) Perform a root-locus analysis of vloop to determine the maximum permissible gain for the proportional case.
+16,IV Computer Vision,capitulo,Part IV Computer Vision,301,"David Marr Almost all animal species use eyes – in fact evolution has invented the eye many times over. Figure IV.1 shows a variety of eyes from nature: the compound eye of a fl y, the main and secondary eyes of a spider, the refl ector-based eyes of a scallop, and the lens-based eye of a human."
+16.1,Ideas clave,seccion,Part IV Computer Vision,,
+17,10 Light and Color,capitulo,Cierre,303,I rejoice with the brilliant ones and am genuinely sorry for the poor browns.
+17.1,10.1 Spectral Representation of Light,seccion,Cierre,303,I rejoice with the brilliant ones and am genuinely sorry for the poor browns.
+17.2,10.2 Color,seccion,Cierre,307,"It is this spectrum that is interpreted by our eyes as the color red. lColor Color is the general name for all sensations arising from the activity of the retina of the eye and its attached nervous mechanisms, this…"
+17.3,10.3 Advanced Topics,seccion,Cierre,322,In the previous section we touched on the subject of white. White is both the absence of color and also the sum of all colors.
+17.4,10.4 Application: Color Image,seccion,Cierre,328,In this section we bring together many of the concepts and tools introduced in this chapter.
+17.5,10.5 Wrapping Up,seccion,Cierre,331,"To achieve this result we have made some approximations and a number of rather strong assumptions: the camera has a linear response from scene luminance to RGB tristimulus values , the color channels of the camera have…"
+17.6,Further Reading,seccion,Cierre,332,At face value color is a simple concept that we learn in kindergarten but as we delve in we fi nd it is a fascinating and complex topic with a massive literature.
+17.7,Data Sources,seccion,Cierre,332,The Toolbox contains a number of data fi les describing various spectra which are summarized in Table 10.4. Each fi le has as its fi rst column the wavelength in meters.
+17.8,Exercises,seccion,Cierre,333,What sort of sensor would you use to detect this? 2. Consider a sensor that measures the amount of radiated power P1 and P2 at wavelengths λ1 and λ2 respectively.
+18,11 Image Formation,capitulo,Cierre,335,"Marcus Aurelius In this chapter we discuss how images are formed and captured, the fi rst step in robot and human perception of the world. From images we can deduce the size, shape and position of objects in the world as well as other characteristics such as color and texture which ultimately lead to recognition."
+18.1,11.1 Perspective Camera,seccion,Cierre,335,"Marcus Aurelius In this chapter we discuss how images are formed and captured, the fi rst step in robot and human perception of the world."
+18.2,11.2 Camera Calibration,seccion,Cierre,347,"Distortion can be modeled by the CentralCamera class using the 'distortion' option, for example >> cam = CentralCamera('focal', 0.015, 'pixel', 10e-6, ... 'resolution', [1280 1024], 'centre', [512 512], ...…"
+18.3,11.3 Wide Field-of-View Imaging,seccion,Cierre,352,and a graphical user interface (GUI) is displayed. The fi rst step is to load the images using the Image Names button.
+18.4,11.4 Unified Imaging,seccion,Cierre,360,We have introduced a number of different imaging models in this chapter.
+18.5,11.5 Novel Cameras,seccion,Cierre,364,The original wide-angle image contains a lot of detail though it can be hard to see because of the distortion.
+18.6,11.6 Advanced Topics,seccion,Cierre,366,"Unintuitively lines in 3D space have only four parameters, see Sect."
+18.7,11.7 Wrapping Up,seccion,Cierre,369,"Orthographic or parallel projection is a simple perspective-free projection of 3D points onto a plane, like a “plan view”. For small objects close to the camera this projection can be achieved using a telecentric lens."
+18.8,Further Reading and Resources,seccion,Cierre,370,"Computer vision textbooks such as Szeliski (2011), Hartley and Zisserman (2003), Forsyth and Ponce (2011) and Gonzalez and Woods (2008) provide deeper coverage of the topics introduced in this chapter."
+18.9,Toolbox Notes,seccion,Cierre,371,"The Toolbox camera classes CentralCamera, FishEyeCamera and SphericalCamera are all derived from the abstract superclass Camera. Common methods of all classes are shown in Table 11.3."
+18.10,Exercises,seccion,Cierre,372,Create a central camera and a cube target and visualize it for different camera and cube poses. Create and visualize different 3D mesh shapes such as created by the MATLAB functions cylinder and sphere. 2.
+19,12 Images and Image Processing,capitulo,Cierre,374,"Image processing is frequently used to enhance an image for human viewing or interpretation, for example to improve contrast. Alternatively, and of more interest to robotics, it is the foundation for the process of feature extraction which will be discussed in much more detail in the next chapter."
+19.1,12.1 Obtaining an Image,seccion,Cierre,374,"Image processing is frequently used to enhance an image for human viewing or interpretation, for example to improve contrast."
+19.2,12.2 Image Histograms,seccion,Cierre,384,The distribution of pixel values provides useful information about the quality of the image and the composition of the scene.
+19.3,12.3 Monadic Operations,seccion,Cierre,385,The peaks in the histogram correspond to particular populations of pixels in the image. The lowest peak corresponds to the dark pixels which generally belong to the ground and the roof.
+19.4,12.4 Diadic Operations,seccion,Cierre,387,Many monadic operations are concerned with altering the distribution of grey levels within the image.
+19.5,12.5 Spatial Operations,seccion,Cierre,391,"if isempty(im) break; end; % end of fi le? d = im-bg; d = max( min(d, sigma), -sigma); % apply c(.) bg = bg + d; idisp(bg); end One frame from this sequence is shown in Fig. 12.11a."
+19.6,12.5.2 Template Matching,seccion,Cierre,402,which is known as the Marr-Hildreth operator or the Mexican hat kernel and is shown in Fig. 12.14e.
+19.7,12.5.3 Nonlinear Operations,seccion,Cierre,407,This can be computed by counting the number of set bits in the exclusive-or of the two bit strings.
+19.8,12.6 Mathematical Morphology,seccion,Cierre,408,The third argument to irank can be a matrix instead of a scalar and this allows for some very powerful operations.
+19.9,12.7 Shape Changing,seccion,Cierre,416,"If we summed the distance transform for every point on the red square, or even just the vertices, we obtain a total distance measure which will only be zero when our model square overlays the original square."
+19.10,12.8 Wrapping Up,seccion,Cierre,422,"In this chapter we learned how to acquire images from a variety of sources such as image fi les, movie fi les, video cameras and the internet, and load them into the MATLAB workspace."
+19.11,Further Reading,seccion,Cierre,422,Image processing is a large fi eld and this chapter has provided an introduction to many of the most useful techniques from a robotics perspective.
+19.12,Sources of Image Data,seccion,Cierre,424,All the images used in this part of the book are provided with the Toolbox in the images folder of the Machine Vision Toolbox.
+19.13,MATLAB Notes,seccion,Cierre,424,"Table 12.2 shows the image processing functions that have been discussed in this chapter and the equivalent functions from several toolboxes available from MathWorks: Image Processing ToolboxTM, Image Acquisition…"
+19.14,General Software Tools,seccion,Cierre,424,There are many high quality software tools for image and video manipulation outside the MATLAB environment.
+19.15,Exercises,seccion,Cierre,425,"Become familiar with idisp for greyscale and color images. Explore pixel values in the image as well as the zoom, line and histogram buttons."
+20,13 Image Feature Extraction,capitulo,Cierre,427,In the last chapter we discussed the acquisition and processing of images. We learned that images are simply large arrays of pixel values but for robotic applications images have too much data and not enough information.
+20.1,Chapter,seccion,Cierre,427,In the last chapter we discussed the acquisition and processing of images. We learned that images are simply large arrays of pixel values but for robotic applications images have too much data and not enough information.
+20.2,13.1.1 Classification,seccion,Cierre,429,Image segmentation is the process of partitioning an image into application meaningful regions as illustrated in Fig. 13.1.
+20.3,13.1.2 Representation,seccion,Cierre,438,In the previous section we took greyscale or color images and processed them to produce binary or blob images. Representation is the subproblem of connecting adjacent pixels of the same class to form spatial sets S1...
+20.4,13.1.3 Description,seccion,Cierre,441,"where label is a matrix, shown in Fig. 13.10b, whose elements are the region label for the corresponding input pixels. The pixel classifi cation step has been integrated into the representation step."
+20.5,13.1.4 Summary,seccion,Cierre,451,"previously and apply OCR to a region of interest specifi ed as (u, v, w, h) where (u, v) are the coordinates of the top-left of region >> castle = iread('castle.png'); >> words = ocr(castle, [420 300 580 420]); which…"
+20.6,13.2 Line Features,seccion,Cierre,452,The MSER and graphcuts algorithms are powerful because they combines steps 1 and 2 and consider regions of pixels and localized differences in order to create a segmentation.
+20.7,13.3 Point Features,seccion,Cierre,457,The Hough transform is elegant in principle and in practice it can either work well or infuriatingly badly. It performs poorly when the scene contains a lot of texture or the edges are indistinct.
+20.8,13.4 Wrapping Up,seccion,Cierre,468,In this chapter we have discussed the extraction of features from an image.
+20.9,MATLAB Notes,seccion,Cierre,468,The hierarchy of feature classes used in the Toolbox is shown in Fig. 13.30. A list of Toolbox functions and MATLAB equivalents is given in Table 13.2.
+20.10,Further Reading,seccion,Cierre,469,"This chapter has presented a classical bottom up approach for feature extraction, starting with pixels and working our way up to higher level concepts such as regions and lines."
+20.11,Exercises,seccion,Cierre,471,a) Experiment with ithresh on the images castle.png and castle2.png. b) Experiment with the Niblack algorithm and vary the value of k and window size. c) Apply iblobs to the output of the MSER segmentation.
+21,14 Using Multiple Images,capitulo,Cierre,473,points are characterized by high image gradients in orthogonal directions and typically occur on the corners of objects.
+21.1,Chapter,seccion,Cierre,473,points are characterized by high image gradients in orthogonal directions and typically occur on the corners of objects.
+21.2,14.1 Feature Correspondence,seccion,Cierre,474,"an image with obvious perspective distortion into one without, effectively synthesizing the view from a virtual camera at a different location."
+21.3,14.2 Geometry of Multiple Views,seccion,Cierre,478,It shows that 35% of all matches have descriptor distances below 0.05 whereas the maximum distance can be over ten times larger – such matches are less likely to be valid.
+21.4,14.3 Stereo Vision,seccion,Cierre,493,Stereo vision is the technique of estimating the 3-dimensional structure of the world from two images taken from different viewpoints as for example shown in Fig. 14.15.
+21.5,14.4 Bundle Adjustment,seccion,Cierre,511,"We can think of these images as having come from a virtual stereo camera with parallel axes and aligned pixel rows, and they can now be used for dense stereo matching >> d = istereo(Lr, Rr, [180 530], 7, 'interp'); and…"
+21.6,14.5 Point Clouds,seccion,Cierre,517,"The bundle adjustment technique , but not this implementation, allows for constraints between cameras."
+21.7,14.6 Structured Light,seccion,Cierre,521,which are points in the model not observed by the sensor.
+21.8,14.7 Applications,seccion,Cierre,523,"This is an example of an RGBD camera, returning an RGB color values as well as depth (D) at every pixel."
+21.9,14.8 Wrapping Up,seccion,Cierre,537,we see that the average time between images is 44.6 ms but there are two spikes where the interval is twice that.
+21.10,MATLAB and Toolbox Notes,seccion,Cierre,538,The Toolbox uses open-source code to support SIFT (VLFeat) and SURF (OpenSURF http://www.mathworks.com/matlabcentral/fileexchange/28300) features.
+21.11,Further Reading,seccion,Cierre,538,"3-dimensional reconstruction and camera pose estimation has been studied by the photogrammetry community since the mid nineteenth century, see page 354. 3-dimensional computer vision or robot vision has been studied by…"
+21.12,Resources,seccion,Cierre,542,The fi eld of computer vision has progressed through the availability of standard datasets. These have enabled researchers to quantitatively compare the performance of different algorithms on the same data.
+21.13,Exercises,seccion,Cierre,543,Examine the cumulative distribution of corner strength for Harris and SURF features. What is an appropriate way to choose strong corners for feature matching? 2.
+22,"V Robotics, Vision and Control",capitulo,"Part V Robotics, Vision and Control",548,"It is common to talk about a robot moving to an object, but in reality the robot is only moving to a pose at which it expects the object to be. A consequence of this is that the robot will fail to grasp the object if it is not at the expected pose."
+22.1,Ideas clave,seccion,"Part V Robotics, Vision and Control",,
+23,15 Vision-Based Control,capitulo,Cierre,550,"The task in visual servoing is to control the pose of the robot’s end-effector, relative to the goal, using visual features extracted from an image of the goal object. As shown in Fig. 15.1 the camera may be carried by the robot or be fi xed in the world."
+23.1,15.1 Position-Based Visual Servoing,seccion,Cierre,551,"Image-based visual servoing, shown in Fig. 15.2b, omits the pose estimation step, and uses the image features directly. The control is performed in image coordinate space R2."
+23.2,15.2 Image-Based Visual Servoing,seccion,Cierre,554,which is a subclass of the VisualServo class and implements the controller outlined above.
+23.3,15.3 Using Other Image Features,seccion,Cierre,569,"In a real system we would use the feature extraction techniques discussed in Chap. 13 and the points would be the centroids of distinct regions, or Harris or SURF corner features."
+23.4,15.4 Wrapping Up,seccion,Cierre,573,"In this chapter we have learned about the fundamentals of vision-based robot control, and the fundamental techniques developed over two decades up to the mid 1990s."
+24,16 Advanced Visual Servoing,capitulo,Cierre,577,This chapter builds on the previous one and introduces some advanced visual servo techniques and applications. Section 16.1 introduces a hybrid visual servo method that avoids some of the limitations of the IBVS and PBVS schemes described previously.
+24.1,16.1 XY/Z-Partitioned IBVS,seccion,Cierre,577,This chapter builds on the previous one and introduces some advanced visual servo techniques and applications.
+24.2,16.2 IBVS Using Polar Coordinates,seccion,Cierre,580,"In Sect. 15.3 we showed image feature Jacobians for nonpoint features, but here we will show the point feature Jacobian expressed in terms of a different coordinate system."
+24.3,16.3 IBVS for a Spherical Camera,seccion,Cierre,582,In Sect. 11.3 we looked at nonperspective cameras such as the fi sheye lens camera and the catadioptric camera.
+24.4,16.4 Applications,seccion,Cierre,584,The animation shows the feature motion on the φθ -plane and the camera and world points in a world view. Spherical imaging has many advantages for visual servoing.
+24.5,16.5 Wrapping Up,seccion,Cierre,590,"A good introduction to advanced visual servo techniques is the tutorial article by Chaumette and Hutchinson (2007) and also the visual servoing chapter in Siciliano and Khatib (2016, § 34)."
+25,Appendices,capitulo,Cierre,593,"Appendix C Geometry Appendix D Lie Groups and Algebras Appendix E Linearization, Jacobians and Hessians Appendix F Solving Systems of Equations Appendix G Gaussian Random Variables Appendix H Kalman Filter Appendix I Graphs Appendix J Peak Finding"
+25.1,Ideas clave,seccion,Cierre,,
+26,A Installing the Toolboxes,capitulo,Cierre,594,"which also has a lot of additional information related to the book such as web links (all those printed in the book and more), code, fi gures, exercises and errata. Downloading and Installing Two toolboxes support this book: the Robotics Toolbox (RTB) and the Machine Vision Toolbox (MVTB)."
+26.1,Ideas clave,seccion,Cierre,,
+27,B Linear Algebra Refresher,capitulo,Cierre,597,"We will only consider real vectors◁ which are an ordered n-tuple of real numbers v1, v2,  vn which is usually written as which are a colum- and row-vector respectively. These are equivalent to an n × 1 and a 1 × n matrix respectively, and can be multiplied with a conforming matrix."
+27.1,B.1 Vectors,seccion,Cierre,597,"We will only consider real vectors◁ which are an ordered n-tuple of real numbers v1, v2,  vn which is usually written as which are a colum- and row-vector respectively."
+27.2,B.2 Matrices,seccion,Cierre,598,"where ' is a unit-vector parallel to the x-axis etc., [·]× is a skew-symmetric matrix as described in the next section, and % is a unit-vector normal to the plane containing a and b."
+28,C Geometry,capitulo,Cierre,604,"Geometric concepts such as points, lines, ellipses and planes are critical to the fi elds of robotics and robotic vision. We briefl y summarize key representations in both Euclidean and projective (homogeneous coordinate) space."
+28.1,C.1.2.1 Lines in 2D,seccion,Cierre,604,"Geometric concepts such as points, lines, ellipses and planes are critical to the fi elds of robotics and robotic vision."
+28.2,C.1.2.2 Lines in 3D and Plücker Coordinates,seccion,Cierre,605,"We can defi ne a line by two points, p and q, as shown in Fig. C.1, which would require a total of six parameters ` = (qx, qy, qz,px, py, pz)."
+28.3,C.1.3 Planes,seccion,Cierre,607,"for a plane containing a point with coordinate p and a normal n, or more generally as A plane can be defi ned by 3 points and solved for using the right-null space of the left-most term, or by two nonparallel lines or…"
+28.4,C.1.4 Ellipses and Ellipsoids,seccion,Cierre,608,An ellipse belongs to the family of planar curves known as conics. The simplest form of an ellipse is defi ned implicitly and is shown in Fig.
+28.5,C.1.4.1 Properties,seccion,Cierre,609,C.3 but with the ellipse defi ned by the diagonal matrix Λ with respect to the rotated coordinated frame x′ = XTx. The major and minor ellipse axes are aligned with the eigenvectors of E.
+28.6,C.1.4.2 Drawing an Ellipse,seccion,Cierre,610,"The eigenvectors and eigenvalues of E are >> [x,e] = eig(E) x = -0.5257 -0.8507 -0.8507 0.5257 e = 0.3820 0 0 2.6180 and the ellipse radii are >> r = sqrt(diag(e)) r = which correspond to b and a respectively."
+28.7,C.1.4.3 Fitting an Ellipse to Data,seccion,Cierre,611,which transforms a point on the unit circle to a point on an ellipse.
+28.8,C.2 Homogeneous Coordinates,seccion,Cierre,613,"We can overlay the estimated ellipse on the point data >> plot_ellipse(E_est, [xc yc], 'r') and the result is shown in red in Fig."
+28.9,C.3 Geometric Transformations,seccion,Cierre,617,which comprises a linear transformation and a change of origin.
+29,D Lie Groups and Algebras,capitulo,Cierre,619,"We cannot go very far in the study of rotations or rigid-body motion without coming across the terms Lie groups , Lie algebras or Lie brackets – all named in honor of the Norwegian mathematician Sophus Lie ."
+29.1,Ideas clave,seccion,Cierre,,
+30,"E Linearization, Jacobians and Hessians",capitulo,Cierre,624,In robotics and computer vision the equations we encounter are often nonlinear. To apply familiar and powerful analytic techniques we must work with linear or quadratic approximations to these equations.
+30.1,Ideas clave,seccion,Cierre,,
+31,F Solving Systems of Equations,capitulo,Cierre,628,"Solving systems of linear and nonlinear equations, particularly over-constrained systems, is a common problem in robotics and computer vision. F.1 lLinear Problems F.1.1 lNonhomogeneous Systems These are equations of the form where we wish to solve for the unknown vector x ∈Rn and A ∈Rm×n and b ∈Rm are constants."
+31.1,F.1 Linear Problems,seccion,Cierre,628,"Solving systems of linear and nonlinear equations, particularly over-constrained systems, is a common problem in robotics and computer vision."
+31.2,F.1.2 Homogeneous Systems,seccion,Cierre,629,"where R is an unknown rotation matrix in SO(n), and P = {p1  pm} ∈Rn×m and Q = {q1 qm} ∈Rn×m comprise column vectors for which qi= Rpi."
+32,G Gaussian Random Variables,capitulo,Cierre,637,"is described by the position of its peak μ and its width σ. The total area under the curve is unity and g(x) > 0, ∀x. The function can be plotted using the Toolbox function gaussfunc >> x = linspace(-6, 6, 500); >> plot(x, gaussfunc(0, 1, x), 'r' ) >> hold on >> plot(x, gaussfunc(0, 2^2, x), '--b' ) and Fig."
+32.1,Ideas clave,seccion,Cierre,,
+33,H Kalman Filter,capitulo,Cierre,640,"The physical robot is a “black box” which has a true state or pose x that evolves over time according to the applied inputs. We cannot directly measure the state, but sensors on the robot have outputs which are a function of that true state."
+33.1,H.1 Linear Systems – Kalman Filter,seccion,Cierre,641,"In general terms, the problem we wish to solve is: given a model of the system f(·), h(·), Í and Ñ; the known inputs applied to the system u; and some noisy sensor measurements z, fi nd an estimate ' of the system…"
+33.2,H.2 Nonlinear Systems – Extended Kalman Filter,seccion,Cierre,643,"The diagonal elements Ïii are the variance, or uncertainty, in the state xi. The off-diagonal elements Ïij are the correlations between states xi and xj and indicate that the errors are not independent."
+34,I Graphs,capitulo,Cierre,646,"A graph is an abstract representation of a set of objects connected by links and depicted graphically as shown in Fig. Mathematically a graph is denoted G(V, E) where V are the vertices or nodes, and E are the links that connect pairs of vertices and are called edges or arcs."
+34.1,Ideas clave,seccion,Cierre,,
+35,J Peak Finding,capitulo,Cierre,649,"A commonly encountered problem is estimating the position of the peak of some discrete 1-dimensional signal y(k), k ∈Z, see for example Fig."
+35.1,Appendix,seccion,Cierre,649,"A commonly encountered problem is estimating the position of the peak of some discrete 1-dimensional signal y(k), k ∈Z, see for example Fig."
+35.2,Symbols,seccion,Cierre,673,"absorption 289, 309 –, coeffi cient 290 –, color change 308 –, light, differential 290 –, shock 277 –, spectrum 290, 309 –, water 289, 309 acceleration 81, 82, 87, 120, 251, 275 –, angular 68 –, centripetal 70 –,…"
+vision,Vision,concepto,,,"The connection between robotics and vision has been, for over two decades, the central thread of Peter Corke’s productive investigations and successful developments and implementations."
+robotics,Robotics,concepto,,,"The connection between robotics and vision has been, for over two decades, the central thread of Peter Corke’s productive investigations and successful developments and implementations."
+data,Data,concepto,,,"They acquire data, process it and take action based on it."
+notes_exercises,Notes exercises,concepto,,,
+wrapping,Wrapping,concepto,,,
+reading_exercises,Reading exercises,concepto,,,
+edition,Edition,concepto,,,"After a false start in 2004, the fi rst edition of this book was written in 2009–2010."
+reading_resources,Reading resources,concepto,,,
+nomenclature,Nomenclature,concepto,,,Nomenclature The notation used in robotics and computer vision varies considerably across books and research papers.
+column,Column,concepto,,,
+image,Image,concepto,,,
+service_robots,Service robots,concepto,,,"Further Reading The Handbook of Robotics (Siciliano and Khatib 2016) provides encyclopedic coverage of the fi eld of robotics today, covering theory, technology and the different types of robot such as telerobots, service robots, fi eld robots, fl ying robots, underwater robots and so on."
+human_operator,Human operator,concepto,,,The various Mars rovers autonomously navigate the surface of Mars but human operators provide the high-level goals.
+george_devol,George devol,concepto,,,Universal automation. a A plan view of the machine from Devol’s patent; b the fi rst Unimation robot working at a General Motors factory (photo courtesy of George C.
+cleve_moler,Cleve Moler,concepto,,,"Cleve Moler, then at the University of New Mexico, contributed to both projects and wrote the fi rst version of MATLAB in the late 1970s."
+students,Students,concepto,,,MATLAB is a popular package and one that is very likely to be familiar to engineering students as well as researchers.
+representing_position,Representing Position,concepto,,,"Chapter 2 · Representing Position and Orientation displaced by the vector t = (x, y, z) and then rotated in some complex fashion."
+coordinate_frame,Coordinate frame,concepto,,,The direction of the z-axis obeys the right-hand rule and forms a right-handed coordinate frame .
+rotation_matrix,Rotation matrix,concepto,,,If we consider that the rotation matrix represents a pose then the corresponding coordinate frame can be displayed graphically >> trplot(R) which is shown in Fig. 2.13a.
+unit_twist,Unit twist,concepto,,,"For a nonunit rotational twist, that is ω ≠1, then θ = ω."
+rotation_matrices,Rotation matrices,concepto,,,"Mathematicians have developed many ways to represent rotation and we will discuss several of them in the remainder of this section: orthonormal rotation matrices, Euler and Cardan angles, rotation axis and angle, exponential coordinates, and unit quaternions."
+task_space,Task space,concepto,,,Any point in the confi guration space can be mapped to a point in the task space q ∈C  τ ∈T but the inverse is not necessarily true.
+relative_pose,Relative pose,concepto,,,A relative pose describes the pose of one coordinate frame with respect to another and is denoted by an algebraic variable ξ. 6.
+acceleration,Acceleration,concepto,,,"lApplication: Inertial Navigation An inertial navigation system or INS is a “black box” that estimates its velocity, orientation and position by measuring accelerations and angular velocities and integrating them over time."
+inertial_navigation,Inertial navigation,concepto,,,"lApplication: Inertial Navigation An inertial navigation system or INS is a “black box” that estimates its velocity, orientation and position by measuring accelerations and angular velocities and integrating them over time."
+angular_velocity,Angular velocity,concepto,,,"Section 3.1 introduces the derivative of time-varying position, orientation and pose and relates that to concepts from mechanics such as velocity and angular velocity."
+reference_frame,Reference frame,concepto,,,Chapter 3 · Time and Motion frame {B} is not an inertial reference frame.
+inertial_reference,Inertial reference,concepto,,,An INS estimates its pose with respect to an inertial reference frame which is typically denoted {0} and fi xed to some point on the Earth’s surface – the world coordinate frame .◁ The frame typically has its z-axis upward or downward and the x- and y-axes establish a local tangent plane.
+inertial_frame,Inertial frame,concepto,,,An INS estimates its pose with respect to an inertial reference frame which is typically denoted {0} and fi xed to some point on the Earth’s surface – the world coordinate frame .◁ The frame typically has its z-axis upward or downward and the x- and y-axes establish a local tangent plane.
+trajectory,Trajectory,concepto,,,"For example there is a path from A to B, but there is a trajectory from A to B in 10 s or at 2 m s−1."
+mobile_robots,Mobile robots,concepto,,,"Part II Mobile Robots In this part we discuss mobile robots, a class of robots that are able to move through the environment."
+photo_courtesy,Photo courtesy,concepto,,,Now in the collection of the Smithsonian Institution but not on display (photo courtesy Reuben Hoggett collection). b Shakey.
+autonomous,Autonomous,concepto,,,"Stone Aerospace/CMU (2007) (photo by David Wettergreen, © Carnegie-Mellon University). d Autonomous Surface Vehicle (photo by Matthew Dunbabin) Fig."
+robot_vehicles,Robot Vehicles,concepto,,,Chapter Mobile Robot Vehicles into important issues of under-actuation and nonholonomy. lWheeled Mobile Robots Wheeled locomotion is one of humanity’s great innovations.
+wheel,Wheel,concepto,,,Chapter Mobile Robot Vehicles into important issues of under-actuation and nonholonomy. lWheeled Mobile Robots Wheeled locomotion is one of humanity’s great innovations.
+rotor_speeds,Rotor speeds,concepto,,,"We can write this in terms of rotor speeds by substituting Eq. 4.10 and similarly for the y-axis, the pitching torque is The torque applied to each propeller by the motor is opposed by aerodynamic drag where k depends on the same factors as b."
+thrust,Thrust,concepto,,,To achieve this requires appropriate pitch and roll angles so that a component of the vehicle’s thrust acts in the horizontal plane and generates a force to accelerate the vehicle.◁ As it approaches its goal the airframe must be rotated in the opposite direction so that a component of thrust decelerates the motion.
+turn_rate,Turn rate,concepto,,,"The rate of change of heading Ë is referred to as turn rate, heading rate or yaw rate and can be measured by a gyroscope."
+confi_guration,Confi guration,concepto,,,This indirection from translational motion to rotational motion is a consequence of the vehicle being under-actuated – we have just four rotor speeds to adjust but the vehicle’s confi guration space is 6-dimensional.
+quadrotor,Quadrotor,concepto,,,"Rotorcraft UAVs have a variety of confi gurations that include conventional helicopter design with a main and tail rotor, a coax with counter-rotating coaxial rotors and quadrotors."
+occupancy_grid,Occupancy grid,concepto,,,A simpler and very computerfriendly representation is the occupancy grid which is widely used in robotics.
+distance_transform,Distance transform,concepto,,,"These parameters can be varied, and the occupancy grid changed using the tools described above. lDistance Transform Consider a matrix of zeros with just a single nonzero element representing the goal."
+free_space,Free space,concepto,,,We use zero to indicate an unoccupied cell or free space where the robot can drive.
+goal,Goal,concepto,,,"Recalling our earlier defi nition of a robot as a goal oriented machine that can sense, plan and act, this section concentrates on planning."
+planner,Planner,concepto,,,"A more sophisticated planner might also consider the size of the robot, the kinematics and dynamics of the vehicle and avoid paths that involve turns that are tighter than the vehicle can execute."
+query_place,Query place,concepto,,,"We can display the robot’s environment by >> bug.plot(); The simulation is run using the query method >> bug.query(place.br3, place.kitchen, 'animate'); whose arguments are the start and goal positions of the robot within the house."
+place_kitchen,Place kitchen,concepto,,,"This command also loads a list of named places within the house, as elements of a structure >> place place = kitchen: [320 190] garage: [500 150] br1: [50 220] . ."
+landmark,Landmark,concepto,,,In the examples that follow we will use a map that contains N fi xed but randomly located landmarks whose positions are known.
+covariance,Covariance,concepto,,,Chapter 6 · Localization Note that we have used the odometry covariance matrix V twice.
+data_association,Data association,concepto,,,"SLAM techniques are critically dependent on accurate data association between observations and mapped landmarks, and a review of data association techniques is given by Neira and Tardós (2001)."
+laser_rangefi,Laser rangefi,concepto,,,"There are many variations on the particle fi lter in the shape of the likelihood function and the resampling strategy. lApplication: Scanning Laser Rangefinder As we have seen, robot localization is informed by measurements of range and bearing to landmarks."
+pose_graph,Pose graph,concepto,,,Figure 6.15 shows the notation associated with two poses in the graph.
+state_vector,State vector,concepto,,,For this problem the state vector comprises the estimated coordinates of the M landmarks that have been observed so far The corresponding estimated covariance Ï will be a 2M × 2M matrix.
+odometry,Odometry,concepto,,,"The direction of travel can be measured using an electronic compass, or the change in heading can be measured using a gyroscope or differential odometry.◁ These sensors are imperfect due to systematic errors such an incorrect wheel radius or gyroscope bias, and random errors such as slip between wheels and the ground."
+robot_manipulators,Robot manipulators,concepto,,,Part III Arm-Type Robots Arm-type robots or robot manipulators are a very common and familiar type of robot.
+serial_link_manipulators,Serial-link manipulators,concepto,,,The chapters in this part cover the fundamentals of serial-link manipulators.
+arm_type_robots,Arm-Type Robots,concepto,,,Part III Arm-Type Robots Arm-type robots or robot manipulators are a very common and familiar type of robot.
+joint_coordinates,Joint coordinates,concepto,,,>> T(4) 1.0000 0 0 0.382 0 -1 0 0.15 0 0 -1.0000 2.132 0 0 0 1 Creating trajectories will be covered in Sect. 7.3. lInverse Kinematics We have shown how to determine the pose of the end-effector given the joint coordinates and optional tool and base transforms.
+inverse_kinematics,Inverse kinematics,concepto,,,>> T(4) 1.0000 0 0 0.382 0 -1 0 0.15 0 0 -1.0000 2.132 0 0 0 1 Creating trajectories will be covered in Sect. 7.3. lInverse Kinematics We have shown how to determine the pose of the end-effector given the joint coordinates and optional tool and base transforms.
+forward_kinematics,Forward kinematics,concepto,,,"The remainder of the chapter covers advanced topics and two complex applications: writing on a plane surface and a fourlegged walking robot whose legs are simple robotic arms. lForward Kinematics Forward kinematics is the mapping from joint coordinates, or robot confi guration, to end-effector pose ."
+end_effector_pose,End-effector pose,concepto,,,Chebyshev to Sylvester 1873 position of each joint given the end-effector pose.
+denavit_hartenberg_parameters,Denavit-Hartenberg parameters,concepto,,,Determining the Denavit-Hartenberg parameters and link coordinate frames for a completely new mechanism is therefore more diffi cult than it should be – even for an experienced roboticist.
+puma_robot,Puma robot,concepto,,,It was developed at the Stanford AI Lab in 1972 by robotics pioneer Victor Scheinman who went on to design the PUMA robot arms .
+link,Link,concepto,,,"A robot arm, more formally a serial-link manipulator, comprises a chain of rigid links and joints."
+end_effector,End-effector,concepto,,,Chapter Manipulator Velocity strates how the Jacobian transpose is used to transform forces from the end-effector to the joints and between coordinate frames.
+spatial_velocity,Spatial velocity,concepto,,,In this chapter we introduce the relationship between the velocity of the joints and the spatial velocity of the end-effector.
+manipulator_velocity,Manipulator Velocity,concepto,,,Chapter Manipulator Velocity strates how the Jacobian transpose is used to transform forces from the end-effector to the joints and between coordinate frames.
+joint_velocity,Joint velocity,concepto,,,"The Jacobian is a 6 × N matrix, the joint velocity is an N-vector, and ν is a 6-vector."
+cartesian_velocity,Cartesian velocity,concepto,,,Chapter 8 · Manipulator Velocity lJacobian Condition and Manipulability We have discussed how the Jacobian matrix maps joint rates to end-effector Cartesian velocity but the inverse problem has strong practical use – what joint velocities are needed to achieve a required end-effector Cartesian velocity?
+motor,Motor,concepto,,,"Section 9.5 covers an important application of what we have learned about joint control – series-elastic actuators for human-safe robots. lIndependent Joint Control A robot drive train comprises an actuator or motor, and a transmission to connect it to the link."
+torque,Torque,concepto,,,"The motion of the end-effector is the composition of the motion of each link, and the links are ultimately moved by forces and torques exerted by the joints."
+joint,Joint,concepto,,,"The motion of the end-effector is the composition of the motion of each link, and the links are ultimately moved by forces and torques exerted by the joints."
+velocity_loop,Velocity loop,concepto,,,The outer loop is responsible for maintaining position and determines the velocity of the joint that will minimize position error .
+gravity_load,Gravity load,concepto,,,In the previous section we used the rne method to compute the gravity load by setting the joint velocity and acceleration to zero.
+friction,Friction,concepto,,,"Section 9.1 describes the key elements of a robot joint control system that enables a single joint to follow a desired trajectory ; and the challenges involved such as friction, gravity load and varying inertia."
+inertia,Inertia,concepto,,,"Section 9.1 describes the key elements of a robot joint control system that enables a single joint to follow a desired trajectory ; and the challenges involved such as friction, gravity load and varying inertia."
+eyes,Eyes,concepto,,,David Marr Almost all animal species use eyes – in fact evolution has invented the eye many times over.
+evolved,Evolved,concepto,,,It is believed that all animal eyes share a common ancestor in a proto-eye that evolved 540 million years ago.
+cameras,Cameras,concepto,,,Cameras mimic the function of an eye and we wish to use cameras to create vision-based competencies for robots – to use digital images to recognize objects and navigate within the world.
+tristimulus_values,Tristimulus values,concepto,,,"We reconcile this by adding some white light (R = G = B = w, see Sect. 10.2.8) so that the tristimulus values are all positive."
+color,Color,concepto,,,"Troland, Report of Optical Society of America Committee on Colorimetry 1920–1921 We have described the spectra of light in terms of power as a function of wavelength, but our own perception of light is in terms of subjective quantities such as brightness and color."
+primaries,Primaries,concepto,,,These are the three primary colors we learned about as children. There is no unique set of primaries – any three will do so long as none of them can be matched by a combination of the others.
+lambda,Lambda,concepto,,,"The refl ectivity of the brick is >> R = loadspectrum(lambda, 'redbrick'); and the light refl ected from the brick is >> L = E .* R; >> plot(lambda, L); which is shown in Fig. 10.5."
+chromaticity,Chromaticity,concepto,,,To understand this more fully we need to consider chromaticity spaces.
+light,Light,concepto,,,"The refl ectivity of the brick is >> R = loadspectrum(lambda, 'redbrick'); and the light refl ected from the brick is >> L = E .* R; >> plot(lambda, L); which is shown in Fig. 10.5."
+spectral,Spectral,concepto,,,"The spectral response of rods and cones has been extensively studied and the response of human cone cells can be loaded >> cones = loadspectrum(lambda, 'cones'); >> plot(lambda, cones) Opsins are the photoreceptor molecules used in the visual systems of all animals."
+image_plane,Image plane,concepto,,,"The image plane is at a distance f in front of the camera’s origin, and on which a noninverted image is formed."
+camera,Camera,concepto,,,"Some marine mollusks, for example the Nautilus, have pin-hole camera eyes."
+image_formation,Image Formation,concepto,,,"Chapter Image Formation Everything we see is a perspective, not the truth."
+lens,Lens,concepto,,,"All vertebrates have a lens that forms an inverted image on the retina where the light-sensitive cells rod and cone cells, shown previously in Fig. 10.6, are arranged."
+principal_point,Principal point,concepto,,,The z-axis intersects the image plane at the principal point which is the origin of the 2D image coordinate frame.
+calibration_target,Calibration target,concepto,,,State-of-the-art techniques such as Bouguet’s Calibration Toolbox for MATLAB (Bouguet 2010) simply require a number of images of a planar chessboard target such as shown in Fig. 11.12.
+image_plane_coordinates,Image-plane coordinates,concepto,,,"For the case where f = 1 the coordinates are referred to as the normalized, retinal or canonical image-plane coordinates."
+structuring_element,Structuring element,concepto,,,This mask matrix is very similar to a structuring element which we will meet in the next section. lMathematical Morphology Mathematical morphology is a class of nonlinear spatial operators shown schematically in Fig. 12.25.
+input_image,Input image,concepto,,,The result mxn is the maximum of the eight neighbors of each corresponding pixel in the input image.
+pixel,Pixel,concepto,,,An image is a rectangular array of picture elements (pixels) so we will use a MATLAB® matrix to represent an image in the workspace.
+image_processing,Image Processing,concepto,,,Chapter Image processing is a computational process that transforms one or more input images into an output image.
+images,Images,concepto,,,Chapter Image processing is a computational process that transforms one or more input images into an output image.
+kernel,Kernel,concepto,,,The following section covers a large and important class of nonlinear spatial operators known as mathematical morphology. lLinear Spatial Filtering A very important linear spatial operator is correlation where K ∈Rw×w is the kernel and the elements are referred to as the fi lter coeffi cients .
+spatial_operations,Spatial Operations,concepto,,,Of course where the cars are stationary for long enough they will become part of the background. lSpatial Operations Spatial operations are shown schematically in Fig. 12.12.
+classifi_cation,Classifi cation,concepto,,,The fi rst is classifi cation which is a decision process applied to each pixel that assigns the pixel to one of C classes c ∈{0  C −1}.
+cent_theta,Cent theta,concepto,,,"These values are available as object properties, for example >> f.uc >> f.theta -0.5414 >> f.aspect along with the zeroth- and fi rst-order moments and the second-order central moments >> f.moments.m00 >> f.moments.u11 -2.9169e+06 Table 13.1."
+area_cent,Area cent,concepto,,,"We have determined its area, a box that entirely contains it, its position (the location of its centroid), its orientation and its shape ( aspect ratio)."
+pixels,Pixels,concepto,,,The aim is to segment or separate those pixels that represent objects of interest from all other pixels in the scene.
+touch_parent,Touch parent,concepto,,,Region 1 has a parent of 0 indicating that it touches the edge of the image and is not enclosed by any region.
+label_touch,Label touch,concepto,,,
+theta_color,Theta color,concepto,,,
+disparity,Disparity,concepto,,,If we probed more points we would see that disparity decreases for points that are further from the camera.
+epipolar_lines,Epipolar lines,concepto,,,"The world point P and the two camera centers form the epipolar plane, and the intersection of this plane with the image-planes form epipolar lines Simulation of two cameras and a target point."
+corresponding_points,Corresponding points,concepto,,,"We can discern a pattern in the lines joining the corresponding points, they are slightly converging and sloping down to the right."
+fundamental_matrix,Fundamental matrix,concepto,,,The fundamental matrix has some interesting properties.
+stereo,Stereo,concepto,,,lStereo Vision Stereo vision is the technique of estimating the 3-dimensional structure of the world from two images taken from different viewpoints as for example shown in Fig. 14.15.
+essential_matrix,Essential matrix,concepto,,,"The essential matrix is singular, has a rank of two, and has two equal nonzero singular values and one of zero."
+bundle_adjustment,Bundle adjustment,concepto,,,The distances between the back projections and observations across both cameras is >> e = colnorm( [p1-m2.p1 p2-m2.p2] ); with statistics >> mean(e) >> max(e) 14.4 · Bundle Adjustment Dense stereo disparity image for the courtyard.
+vision_based_control,Vision-based control,concepto,,,This is what humans call hand-eye coordination and what we will call vision-based control or visual servo control – the use of information from one or more cameras to guide a robot in order to achieve a task.
+visual_servoing,Visual servoing,concepto,,,Chapter 15 discusses the two classical approaches to visual servoing which are known as positionbased and image-based visual servoing.
+target,Target,concepto,,,The pose of the target does not need to be known a priori; the robot moves toward the observed target wherever it might be in the workspace.
+image_jacobian,image Jacobian,concepto,,,However in the visual servoing world it is more commonly called an image Jacobian or a feature sensitivity matrix.
+camera_velocity,Camera velocity,concepto,,,"We can plot the path of the goal features in the image, the Cartesian velocity versus time or Cartesian position versus time >> pbvs.plot_p(); >> pbvs.plot_vel(); >> pbvs.plot_camera(); which are shown in Fig. 15.5."
+camera_motion,Camera motion,concepto,,,The sensitivity of image motion to camera motion is >> ( px - p0 ) / 0.1 -160 which is an approximation to the derivative ∂p/∂x.
+visual_servo,Visual servo,concepto,,,Another form of distinction is the control structure: Position-Based Visual Servo (PBVS) and Image-Based Visual Servo (IBVS).
+camera_pose,Camera pose,concepto,,,"The object constructor takes a CentralCamera object as its argument, and contains the control algorithm required to drive this camera to achieve the desired pose relative to the goal specifi ed by the 'posef' option."
+feature_error,Feature error,concepto,,,"The output image features are used to compute a Jacobian with an assumed Z value for every point, and also to determine the feature error in image space."
+advanced_visual,Advanced Visual,concepto,,,Chapter Advanced Visual Servoing This chapter builds on the previous one and introduces some advanced visual servo techniques and applications.
+spherical_camera,Spherical camera,concepto,,,"Firstly, a spherical camera eliminates the need to explicitly keep features in the fi eld of view which is a problem with both position-based visual servoing and some hybrid schemes."
+feature_points,Feature points,concepto,,,"This phenomenon can be explained intuitively by the fact that our IBVS control law causes feature points to move in straight lines on the image plane, but for a rotating camera the points will naturally move along circular arcs."
+goal_points,Goal points,concepto,,,"The camera block has one parameter which is a CentralCamera object, and its inputs are the camera pose world and the coordinates of the goal points which are the corners of a square in the yz-plane."
+appendix,Appendix,concepto,,,
+mltbx,Mltbx,concepto,,,"Toolboxes can be installed from .zip or .mltbx format fi les, with details below."
+machine_vision,Machine Vision,concepto,,,Downloading and Installing Two toolboxes support this book: the Robotics Toolbox (RTB) and the Machine Vision Toolbox (MVTB).
+installed,Installed,concepto,,,"Toolboxes can be installed from .zip or .mltbx format fi les, with details below."
+algebra_refresher,Algebra Refresher,concepto,,,"Appendix B · Linear Algebra Refresher where ' is a unit-vector parallel to the x-axis etc., [·]× is a skew-symmetric matrix as described in the next section, and % is a unit-vector normal to the plane containing a and b."
+appendix_linear,Appendix linear,concepto,,,"Appendix B · Linear Algebra Refresher where ' is a unit-vector parallel to the x-axis etc., [·]× is a skew-symmetric matrix as described in the next section, and % is a unit-vector normal to the plane containing a and b."
+square_matrix,Square matrix,concepto,,,"Appendix B · Linear Algebra Refresher B.2.1 lSquare Matrices A square matrix may have an inverse A−1 in which case where is the identity matrix, a unit diagonal matrix."
+appendix_geometry,Appendix geometry,concepto,,,"Geometry Appendix C · Geometry C.1.2.2 lLines in 3D and Plücker Coordinates We can defi ne a line by two points, p and q, as shown in Fig."
+ellipse,Ellipse,concepto,,,Appendix C · Geometry It is clear that which we can rearrange as which transforms a point on the unit circle to a point on an ellipse.
+coordinate_vector,Coordinate vector,concepto,,,"C.2 lHomogeneous Coordinates A point in homogeneous coordinates, or the projective space Pn, is represented by a coordinate vector x = (21, 22 2n+1)."
+plucker_line,Plücker line,concepto,,,"Appendix C · Geometry C.1.2.2 lLines in 3D and Plücker Coordinates We can defi ne a line by two points, p and q, as shown in Fig."
+intersection_point,Intersection point,concepto,,,The intersection point of two lines is which has no solution if the lines are parallel – the left-most term is singular.
+tangent_space,Tangent space,concepto,,,The set of all tangent vectors at that point form a vector space – the tangent space .
+basis_matrices,Basis matrices,concepto,,,We will start simply by considering the set of all real 2 × 2 matrices A ∈R2×2 which we could write as a linear combination of basis matrices where each basis matrix represents a direction in a 4-dimensional space of 2 × 2 matrices.
+rigid_body_motions,Rigid-body motions,concepto,,,"He is buried in the Vår Frelsers gravlund in Oslo. (Photograph by Ludwik Szacinski) Appendix D · Lie Groups and Algebras Invoking mathematical formalism we say that rotations SO(2) and SO(3), and rigid-body motions SE(2) and SE(3) are matrix Lie groups and this has two implications."
+linearization_jacobians,Linearization jacobians,concepto,,,"Vector Function of a Vector The vector fi eld f(x): Rn Rm can be expressed as a Taylor series which can also be written as Appendix E · Linearization, Jacobians and Hessians where fi:Rm→R for i ∈{1, 2,  n}."
+second_order_approximation,Second-order approximation,concepto,,,"The nonlinear function f(x) (black) is approximated (red) at the point x = x0 by a a line – a linear or fi rst-order approximation, b a parabola – a second-order approximation."
+second_derivatives,Second derivatives,concepto,,,The Hessian is an n × n symmetric matrix of second derivatives The function is at a critical point when the Jacobian is not full rank.
+appendix_solving,Appendix solving,concepto,,,"Appendix F Solving systems of linear and nonlinear equations, particularly over-constrained systems, is a common problem in robotics and computer vision."
+solving_systems,Solving Systems,concepto,,,"Appendix F · Solving Systems of Equations For the problem where R is an unknown rotation matrix in SO(n), and P = {p1  pm} ∈Rn×m and Q = {q1 qm} ∈Rn×m comprise column vectors for which qi= Rpi."
+pose_graph_slam,pose-graph SLAM,concepto,,,"Levenberg-Marquardt algorithm , c is typically chosen in the range 2 to 10 Appendix F · Solving Systems of Equations Another example is pose-graph optimization as used for pose-graph SLAM and bundle adjustment."
+probability_density,Probability density,concepto,,,If the Gaussian is considered to be a probability density function (PDF) then this is the well known normal distribution and the peak position μ is the mean value and the width σ is the standard deviation.
+normal_distribution,Normal distribution,concepto,,,If the Gaussian is considered to be a probability density function (PDF) then this is the well known normal distribution and the peak position μ is the mean value and the width σ is the standard deviation.
+dence_interval,Dence interval,concepto,,,G.1 at μ ± 1σ delimit the 1σ confi dence interval.
+kalman_filter,Kalman Filter,concepto,,,Appendix H · Kalman Filter The covariance matrix Ï is rich in information.
+true_state,True state,concepto,,,The physical robot is a “black box” which has a true state or pose x that evolves over time according to the applied inputs.
+appendix_kalman,Appendix kalman,concepto,,,"Appendix H · Kalman Filter In general terms, the problem we wish to solve is: given a model of the system f(·), h(·), Í and Ñ; the known inputs applied to the system u; and some noisy sensor measurements z, fi nd an estimate ' of the system state and our uncertainty Ï in that estimate."
+node_rand,Node rand,concepto,,,"We can add nodes to the graph >> g.add_node( rand(2,1) ); >> g.add_node( rand(2,1) ); >> g.add_node( rand(2,1) ); >> g.add_node( rand(2,1) ); >> g.add_node( rand(2,1) ); and each has a random coordinate."
+edges,Edges,concepto,,,"Mathematically a graph is denoted G(V, E) where V are the vertices or nodes, and E are the links that connect pairs of vertices and are called edges or arcs."
+vertex,Vertex,concepto,,,Edges can have an associated weight or cost associated with moving from one vertex to another.
+international_conference,International Conference,concepto,,,"In: Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). pp 866–872 Andersen N, Ravn O, Sørensen A (1993) Real-time vision based control of servomechanical systems."
+ieee_international,IEEE International,concepto,,,"In: Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). pp 866–872 Andersen N, Ravn O, Sørensen A (1993) Real-time vision based control of servomechanical systems."
+automation_icra,Automation icra,concepto,,,"In: Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). pp 866–872 Andersen N, Ravn O, Sørensen A (1993) Real-time vision based control of servomechanical systems."
+robotic_autom,Robotic Autom,concepto,,,"In: Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). pp 866–872 Andersen N, Ravn O, Sørensen A (1993) Real-time vision based control of servomechanical systems."
+ieee_robotic,Ieee robotic,concepto,,,"In: Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). pp 866–872 Andersen N, Ravn O, Sørensen A (1993) Real-time vision based control of servomechanical systems."
+berlin_heidelberg,Berlin Heidelberg,concepto,,,"Springer-Verlag, Berlin Heidelberg, pp 102–115 Albertos P, Mareels I (2010) Feedback and control for everyone."
+springer_verlag_berlin,Springer-verlag berlin,concepto,,,"Springer-Verlag, Berlin Heidelberg, pp 102–115 Albertos P, Mareels I (2010) Feedback and control for everyone."

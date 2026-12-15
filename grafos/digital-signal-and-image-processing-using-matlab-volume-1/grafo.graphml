@@ -1,0 +1,1384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Foreword</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">13</data>
+      <data key="resumen">Simulation is an essential tool in any field related to engineering techniques, whether it is used for teaching purposes or in research and development. When teaching technical subjects, lab works play an important role, as important as exercise sessions in helping students assimilate theory.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Basic concepts of DSIP</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">13</data>
+      <data key="resumen">The recent technical evolutions, along with their successions of technological feats and price drops have allowed systems based on micro-controllers and microprocessors to dominate the field of signal and image…</data>
+    </node>
+    <node id="1.2">
+      <data key="label">As a Conclusion</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">16</data>
+      <data key="resumen">One of the issues raised by many of those who use signal processing has to do with the artificial aspect introduced by simulation.</data>
+    </node>
+    <node id="2">
+      <data key="label">Notations and Abbreviations</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">17</data>
+      <data key="resumen">(a, b] t5(t) Re(z) Im(z) i or j x(t) ;=: XU) (x*y)(t) when o otherwise sin( 7fX) 1TX when x E A o otherwise {x: a &lt; x :::; b} It I &lt; T/2 (indicator function of A) Dirac distribution when t E IR Kronecker symbol when t E Z real part of z imaginary part of z V-I Fourier transform continuous time convolution 1. x(u)y(t…</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">Introduction to MATLAB</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">21</data>
+      <data key="resumen">In this book the name MATLAB® (short for Matrix Laboratory) will refer to: the program launched by using the command matlab in Dos or Unix environments, or by clicking on its icon in a graphic environment such as xU, Windows, MacOS, etc. or the language defined by a vocabulary and syntax rules.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">1 Variables and constants</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">24</data>
+      <data key="resumen">Current Folder !Itl ~ Users ~ blanchet ~ Documents ~ MATLAB II N;l~ '" calculTFO.ai t:I calculTFD.m t) essaLm €I hyst2.m €I mafonc.m €I myfunc.m €I myfunc2.m t:I myprog.m .JJ. myprog.mt) myprog2.m ~ myprog2.m- €I…</data>
+    </node>
+    <node id="3.2">
+      <data key="label">2 Operations and functions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">31</data>
+      <data key="resumen">The third parameter (2) that is part of the instruction ce1l2struct indicates the dimension of langcell that needs to be taken into account to define the number of fields.</data>
+    </node>
+    <node id="3.3">
+      <data key="label">3 Programming structures</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">39</data>
+      <data key="resumen">In this example, the values of the complex roots of the polynomial a(x) = x 2 + X + 1 are obtained with roots (a) .</data>
+    </node>
+    <node id="3.4">
+      <data key="label">4 Graphically displaying results</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">41</data>
+      <data key="resumen">tic "starts the clock", toe stops it and displays the time duration since tic. The instruction e=a . ~ 2 returns a matrix e identical to the matrix b.</data>
+    </node>
+    <node id="3.5">
+      <data key="label">6 Input/output</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">49</data>
+      <data key="resumen">As an example, let us consider the text (x, y, 'text') command. It allows the user to add text to a graph, placed at coordinates (x, y).</data>
+    </node>
+    <node id="3.6">
+      <data key="label">7 Program writing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Cierre</data>
+      <data key="pagina">50</data>
+      <data key="resumen">- load, save to load or save parts of the variables in a file, or all of them, in a format specific to MATLAB®. It is recommended that the MATLAB® version is checked using the backup data.</data>
+    </node>
+    <node id="4">
+      <data key="label">Chapter 1: Signal Fundamentals</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">57</data>
+      <data key="resumen">Although this work is mainly focused on discrete-time signals, a discussion of continuous-time signals cannot be avoided, for at least two reasons: - the first reason is that the quantities we will be using - taken from numeric sequences - are taken from continuous-time signal sampling.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">1.1 The concept of signal</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">57</data>
+      <data key="resumen">A deterministic continuous-time signal is defined as a function of the real time variable t : Signal = function x(t), t E lR The space made up of these functions is completed by the Dirac pulse distribution, or J (t)…</data>
+    </node>
+    <node id="4.2">
+      <data key="label">1. 2 The concept of system</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">62</data>
+      <data key="resumen">In the literature, the transformation that associates the output signal y(t) of the complex gain filter -jsign(J) with the real signal x(t) is called the Hilbert transform.</data>
+    </node>
+    <node id="4.3">
+      <data key="label">1.3 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">64</data>
+      <data key="resumen">The following table contains some definitions and properties that will be used throughout the next lessons. The properties corresponding to the discrete time are also shown.</data>
+    </node>
+    <node id="5">
+      <data key="label">Chapter 2: Discrete Time Signals and Sampling</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">67</data>
+      <data key="resumen">Signal processing consists of handling data in order to extract information considered relevant, or to modify them so as to give them useful properties: extracting, for example, information on a plane's speed or distance from a RADAR signal, making an old and decayed sound recording clearer, synthesizing a sentence…</data>
+    </node>
+    <node id="5.1">
+      <data key="label">2.1 Fundamentals of sampling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">68</data>
+      <data key="resumen">converter, or ADC, which samples the value of the input voltage at regular intervals - every Ts seconds - and provides a coded representation at the output.</data>
+    </node>
+    <node id="5.2">
+      <data key="label">2.2 Plotting a signal as a function of time</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">82</data>
+      <data key="resumen">The sampling theorem makes it possible to go from a continuous-time signal to a sequence of values obtained by using a filter with a gain equal to 1 in the band (-Fs/2,Fs/2), followed by a sampling procedure at a…</data>
+    </node>
+    <node id="5.3">
+      <data key="label">2.3 Spectral representation</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">84</data>
+      <data key="resumen">The main goal in the spectral study of a signal is to find out how to decompose this signal as a sum of sines.</data>
+    </node>
+    <node id="6">
+      <data key="label">Chapter 3: Spectral Observation</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">97</data>
+      <data key="resumen">The purpose of this chapter is to introduce the reader to the two following fundamental concepts: - the accuracy of the frequency measurement when the DFT is used to evaluate a signal's DTFT.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">3.1 Spectral accuracy and resolution</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">97</data>
+      <data key="resumen">The purpose of this chapter is to introduce the reader to the two following fundamental concepts: - the accuracy of the frequency measurement when the DFT is used to evaluate a signal's DTFT.</data>
+    </node>
+    <node id="6.2">
+      <data key="label">3.2 Short term Fourier transform</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">106</data>
+      <data key="resumen">Consider, for n E {O, .. . , N - 1}, the two following expressions of the Hamming window: ( 2Kn) ( 2Kn ) wp(n) = 0.54 - 0.46 cos Nand ws(n) = 0.54 - 0.46 cos N _ 1 The first one, indexed with a P, is periodic with…</data>
+    </node>
+    <node id="6.3">
+      <data key="label">3.3 Summing up</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">110</data>
+      <data key="resumen">The following exercise illustrates on one hand the sampling effects with the possible presence of aliasing and on the other hand the effects of truncation with the presence of ripples.</data>
+    </node>
+    <node id="6.4">
+      <data key="label">3.4 Application examples and exercises</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">112</data>
+      <data key="resumen">Consider a B band, continuous-time real signal m(t), that is to say a signal whose Fourier transform M(F) is equal to zero for IFI &gt; B.</data>
+    </node>
+    <node id="7">
+      <data key="label">Chapter 4: Linear Filters</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">117</data>
+      <data key="resumen">When building a model to describe the behavior of some of the most commonly used systems, we often rely on the superposition principle. It amounts to assuming linearity (the use of Kirchoff's laws are an example) .</data>
+    </node>
+    <node id="7.1">
+      <data key="label">4.1 Definitions and properties</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">117</data>
+      <data key="resumen">When building a model to describe the behavior of some of the most commonly used systems, we often rely on the superposition principle.</data>
+    </node>
+    <node id="7.2">
+      <data key="label">4.2 The z-transform</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">122</data>
+      <data key="resumen">An important tool used in discrete-time linear-filtering is the z-transform for which we will give the definition, the main properties and a description of how it is used in a filtering context.</data>
+    </node>
+    <node id="7.3">
+      <data key="label">4.3 Transforms and linear filtering</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">125</data>
+      <data key="resumen">We will refer to the transforms of the sequences {x(n)}, {yen)} and {hen)} as Xz(z), Yz(z) and Hz(z) respectively, and to their DTFTs as X(f), Y(f) and H(f) (we will assume that all these functions exist, and in…</data>
+    </node>
+    <node id="7.4">
+      <data key="label">4.4 Difference equations and rational TF filters</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">127</data>
+      <data key="resumen">Consider this difference equation (d. e.): Yn + alYn-l + ... + apYn-P = boxn + b1xn-l + ... + bQxn-Q We will assume that the x( n) are known (n E Z) and that we want to calculate the y(n).</data>
+    </node>
+    <node id="7.5">
+      <data key="label">4.5 Connection between gain and poles/zeros</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">137</data>
+      <data key="resumen">conditions can then be expressed: A(l) &gt; 0, A( -1) &lt; ° A(-l) &gt; ° when n odd when n even ao&gt; lanl Ibol &gt; Ibn-II Exercise 4.2 (Purely recursive first order filter) (see p. 417) Consider the purely recursive first order…</data>
+    </node>
+    <node id="7.6">
+      <data key="label">4.6 Minimum phase filters</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">146</data>
+      <data key="resumen">Minimum phase filters have some optimality properties, particularly in terms of response time. Before studying these properties the reader must first be introduced to the concept of all-pass filters.</data>
+    </node>
+    <node id="7.7">
+      <data key="label">4.7 Filter design methods</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">151</data>
+      <data key="resumen">The methods explained in this paragraph make it relatively easy to design the most common filters. We will only be using the window method and the methods taken from "discrete-time" to "continuous-time" transformations.</data>
+    </node>
+    <node id="7.8">
+      <data key="label">4.8 Oversampling and undersampling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">169</data>
+      <data key="resumen">The oversampling and undersampling operations play an important role in digital signal processing.</data>
+    </node>
+    <node id="8">
+      <data key="label">Chapter 5: An Introduction to Image Processing</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">177</data>
+      <data key="resumen">This chapter provides the reader with a few elements on image processing with MATLAB@, which comes equipped with 2D (two dimension) functions, necessary when working in this field, a field not too different from 1D signal processing.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">5.1 Introduction</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">177</data>
+      <data key="resumen">This chapter provides the reader with a few elements on image processing with MATLAB@, which comes equipped with 2D (two dimension) functions, necessary when working in this field, a field not too different from 1D…</data>
+    </node>
+    <node id="8.2">
+      <data key="label">5.2 Color spaces</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">185</data>
+      <data key="resumen">SYNOPSIS: pixr=ANDLOG(pix1,pix2) (UINT8) pix1 first image (gray palette) pix2 = second image (gray palette) (UINT8) pixr = image result (UINT8) %!===============================================! if (nargin&lt;2),…</data>
+    </node>
+    <node id="8.3">
+      <data key="label">5.3 Geometric transformations of an image</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">194</data>
+      <data key="resumen">The simple geometric transformations, such as translations, rotations and torsions are problematic because of the "integer" nature of the pixels' position in an image (Figure 5.11).</data>
+    </node>
+    <node id="8.4">
+      <data key="label">5.4 Frequential content of an image</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">200</data>
+      <data key="resumen">Just as it was done for 1D discrete-time signals, we are going to define the Fourier transform X(v, /.1) of an image, referred to as the 2D-DTFT.</data>
+    </node>
+    <node id="8.5">
+      <data key="label">5.5 Linear filtering</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">206</data>
+      <data key="resumen">The filter2 function, used for 2D filtering, is available in the basic version of MATLAB®. This function uses the 2D-convolution function, the command line of which is, in MATLAB®, c=conv2 Ca, b).</data>
+    </node>
+    <node id="8.6">
+      <data key="label">5.6 Other operations on images</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">215</data>
+      <data key="resumen">As it was the case with one dimension signals, the undersampling has to meet some conditions to avoid the aliasing phenomenon.</data>
+    </node>
+    <node id="8.7">
+      <data key="label">5.7 JPEG lossy compression</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I: Deterministic Signals</data>
+      <data key="pagina">235</data>
+      <data key="resumen">The JPEG format (Joint Photographic Experts Group) for coding image files is widely used because of the compression rates it can achieve without significant Figure 5.40 - Effects of erosion and dilation: original,…</data>
+    </node>
+    <node id="9">
+      <data key="label">Chapter 6: Random Variables</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">245</data>
+      <data key="resumen">In many practical circumstances, the phenomena observed show important variations, when in fact the relevant information itself has not changed.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">6.1 Random phenomena in signal processing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">245</data>
+      <data key="resumen">In many practical circumstances, the phenomena observed show important variations, when in fact the relevant information itself has not changed.</data>
+    </node>
+    <node id="9.2">
+      <data key="label">6.2 Basic concepts of random variables</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">246</data>
+      <data key="resumen">They will be studied in Chapter 7, but we will first give a quick overview of the main properties of random variables.</data>
+    </node>
+    <node id="9.3">
+      <data key="label">6.3 Common probability distributions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">255</data>
+      <data key="resumen">Definition 6.15 A random variable X is said to be uniformly distributed on (a, b) with b &gt; a if its probability density function has the expression: Px(x) = (b _ a)-ll(x E (a, b)) = { (b - a)-l for x E (a, b) otherwise…</data>
+    </node>
+    <node id="9.4">
+      <data key="label">6.4 Generating an r. v. with any type of p.d</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">264</data>
+      <data key="resumen">called the 100a % confidence ellipse of the variable X. By making the variable change Y = C - l / 2 (X - rn) , show that s -2Iog(1- a); [ ] T [ 2.3659 2. we assume rn = 0 0 ,C = -0.3787 -0.3787] and a = 0.95.</data>
+    </node>
+    <node id="9.5">
+      <data key="label">6.5 Uniform quantization</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">270</data>
+      <data key="resumen">Quantization provides a non-trivial example using the concepts explained in this chapter. The practical implications of the results are fundamental.</data>
+    </node>
+    <node id="10">
+      <data key="label">Chapter 7: Random Processes</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">273</data>
+      <data key="resumen">At the beginning of Chapter 6, we pointed out that the concept of random variable was needed to describe with a model the variability of certain phenomena said to be random. Speech signal observed at a microphone's output is an example.</data>
+    </node>
+    <node id="10.1">
+      <data key="label">7.1 Introduction</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">273</data>
+      <data key="resumen">At the beginning of Chapter 6, we pointed out that the concept of random variable was needed to describe with a model the variability of certain phenomena said to be random.</data>
+    </node>
+    <node id="10.2">
+      <data key="label">7.2 Wide-sense stationary processes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">274</data>
+      <data key="resumen">In some processings involving random processes, particularly in linear filtering, the signals are assumed to be stationary, and only the first and second order Chapter 7 - Random Processes 273 moments are taken into…</data>
+    </node>
+    <node id="10.3">
+      <data key="label">7.3 Estimating the covariance</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">290</data>
+      <data key="resumen">In practice, the covariance functions are not known, and we are faced with the problem of estimating them.</data>
+    </node>
+    <node id="10.4">
+      <data key="label">7 .4 Filtering formulae for WSS random processes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">298</data>
+      <data key="resumen">COMMENT: in the correlation calculation, each of the terms can be interpreted as a convolution, hence the idea to use the DFT for calculating the sequence of the covariance.</data>
+    </node>
+    <node id="10.5">
+      <data key="label">7.5 MA, AR and ARMA time series</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">304</data>
+      <data key="resumen">The search for models to describe random processes is at the core of signal processing, and the applications cover most of the applied fields.</data>
+    </node>
+    <node id="11">
+      <data key="label">Chapter 8: Spectra Estimation</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">315</data>
+      <data key="resumen">The object of this chapter is mainly a discussion of the power spectral density's (psd) estimation. In this field, it is customary to separate two cases: - when the statistical properties of the observation depend on a finite, and usually small number of parameters, the model is said to be parametric.</data>
+    </node>
+    <node id="11.1">
+      <data key="label">8.1 Non-parametric estimation of the psd</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">315</data>
+      <data key="resumen">The object of this chapter is mainly a discussion of the power spectral density's (psd) estimation.</data>
+    </node>
+    <node id="11.2">
+      <data key="label">8.2 AR estimation</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">327</data>
+      <data key="resumen">The object of this section is to study methods for estimating the coefficients of an AR-model from the observed data X(O) , . .. , X(N - 1), and correlatively for estimating the dsp of this sample.</data>
+    </node>
+    <node id="11.3">
+      <data key="label">8.3 Estimating the amplitudes and the frequencies</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">332</data>
+      <data key="resumen">This formula is obtained by replacing the model's parameters with the estimated parameters in expression 7.58. This spectral estimation method is sometimes called the high-resolution method.</data>
+    </node>
+    <node id="11.4">
+      <data key="label">8.4 Periodograms and the resolution limit</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">338</data>
+      <data key="resumen">When P is greater than 1, it becomes difficult to maximize the function K(h, ... ,jp) with respect to the frequencies h, ... , jp, whether in the real case with expression 8.22, or in the complex case with expression…</data>
+    </node>
+    <node id="12">
+      <data key="label">Chapter 9: The Least Squares Method</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">351</data>
+      <data key="resumen">In this chapter, we are going to present a series of techniques based on minimizing mean square criteria to solve linear problems. But first we are going to state a fundamental theorem, called the projection theorem.</data>
+    </node>
+    <node id="12.1">
+      <data key="label">9.1 The projection theorem</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">351</data>
+      <data key="resumen">In this chapter, we are going to present a series of techniques based on minimizing mean square criteria to solve linear problems. But first we are going to state a fundamental theorem, called the projection theorem.</data>
+    </node>
+    <node id="12.2">
+      <data key="label">9.2 The least squares method</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">355</data>
+      <data key="resumen">Gauss came up with the idea of the "least squares" method and used it to study the movement of the planetsl .</data>
+    </node>
+    <node id="12.3">
+      <data key="label">9.3 Linear predictions of the WSS processes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">364</data>
+      <data key="resumen">The Yule-Walker equations, laid down on page 307, relate the parameters (aI, ... , ap, (}"2) of an AR process defined by the recursive equation 7.54 to its covariance coefficients.</data>
+    </node>
+    <node id="12.4">
+      <data key="label">9.4 Wiener filtering</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">368</data>
+      <data key="resumen">Consider the diagram in Figure 9.6. y(n) ~'(n) ~(n) ~g(n) + x(n) t - Figure 9.6 - The Wiener filter Let y(n) be the observation signal and x(n) the desired signal. x(n) and y(n) are assumed to be zero-mean, WSS, real…</data>
+    </node>
+    <node id="12.5">
+      <data key="label">9.5 The LMS (least mean square) algorithm</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II: Random Signals</data>
+      <data key="pagina">381</data>
+      <data key="resumen">We now come back to equation 9.33, which gives us the Wiener filter.</data>
+    </node>
+    <node id="13">
+      <data key="label">Chapter 10: Hints and Solutions</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">401</data>
+      <data key="resumen">Because Fs = 500 Hz is greater than twice the signal's frequency (that is, 2 x 200 Hz), the sampling makes it possible to perfectly reconstruct the signal. Hence we end up with the same sine at the 200 Hz frequency; 2. because Fs = 250 Hz is smaller than twice the signal's frequency, the sampling introduces aliasing.</data>
+    </node>
+    <node id="13.1">
+      <data key="label">H2 Discrete time signals and sampling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">401</data>
+      <data key="resumen">Because Fs = 500 Hz is greater than twice the signal's frequency (that is, 2 x 200 Hz), the sampling makes it possible to perfectly reconstruct the signal.</data>
+    </node>
+    <node id="13.2">
+      <data key="label">H3 Spectral observation</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">407</data>
+      <data key="resumen">The expression of X (f) is: 2. let us assume that fo » liN, h » l i N and Ifo - h i » liN.</data>
+    </node>
+    <node id="13.3">
+      <data key="label">H4 Linear filters</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">417</data>
+      <data key="resumen">This filter calculates the mean of the last M values of the input signal. This operation smooths the signal and eliminates the rapid fluctuations corresponding to the high frequencies.</data>
+    </node>
+    <node id="13.4">
+      <data key="label">H5 An introduction to image processing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">439</data>
+      <data key="resumen">Logical functions: function pixr=FoncLog(pix1,ffl,pix2) %!==================================================! %!</data>
+    </node>
+    <node id="13.5">
+      <data key="label">H6 Random variables</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">462</data>
+      <data key="resumen">By using the indicated variable change Y = C - 1/ 2 (X - m ), then by changing over to the polar coordinates, we successively get: hence s = -2 log(1 - a); II %===== cellconf . m N=200; alpha=0.95; s=-2*log(1-alpha);…</data>
+    </node>
+    <node id="13.6">
+      <data key="label">H7 Random processes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">468</data>
+      <data key="resumen">1. {B (n)} is a sequence of N Gaussian, centered random variables, uncorrelated, and is therefore independent.</data>
+    </node>
+    <node id="13.7">
+      <data key="label">H8 Spectra estimation</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">474</data>
+      <data key="resumen">1. welch function: function [sf,gamma]=welch(x,lnwin,wtype ,Lfft ,beta) %!=====================================================! %!</data>
+    </node>
+    <node id="13.8">
+      <data key="label">H9 The least squares method</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">477</data>
+      <data key="resumen">The following program allows us to test the LMS algorithm: II %===== identlms. m %===== channel identification h=[l 0.6 0 .3]'; P=length(h); % theoretical channel N=4000; % number of steps %===== signal generation…</data>
+    </node>
+    <node id="14">
+      <data key="label">Chapter 11: Appendix</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">481</data>
+      <data key="resumen">Property 11.1 The main properties of the DFT are listed below: - X (J) is bounded, continuous, tends towards 0 at infinity and belongs to L2 (JR); - the Fourier transform is linear; - expansion/compression of time: the Fourier transform of x(at) is I;IX(J/a); - delay: the Fourier transform of x(t - to) is X(J)…</data>
+    </node>
+    <node id="14.1">
+      <data key="label">A1 Fourier transform</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">481</data>
+      <data key="resumen">Property 11.1 The main properties of the DFT are listed below: - X (J) is bounded, continuous, tends towards 0 at infinity and belongs to L2 (JR); - the Fourier transform is linear; - expansion/compression of time: the…</data>
+    </node>
+    <node id="14.2">
+      <data key="label">A2 Discrete time Fourier transform</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">482</data>
+      <data key="resumen">Property 11.2 Let X(f) and Y(f) be the DTFTs of the sequences {x(n)} and {y(n)} respectively.</data>
+    </node>
+    <node id="14.3">
+      <data key="label">A3 Discrete Fourier transform</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">483</data>
+      <data key="resumen">Property 11.3 The main properties of the DFT are listed below: 1. linearity: ax(n) + by(n) ~ aX(k) + bY(k),- 2. time-shift: x((n - p) mod N) ~ X(k)e-2j7rpk/N,- 3. time reversal: x( ( -n) mod N) ~ X (( - k) mod N),- 4.…</data>
+    </node>
+    <node id="14.4">
+      <data key="label">A4 z-Transform</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part III: Appendices</data>
+      <data key="pagina">484</data>
+      <data key="resumen">P rop erty 11.4 Let XI(z) and X 2(z) be the z-transforms of the sequences {Xl (n)} and {X2 (n)} respectively, and VI and V 2 their convergence areas.</data>
+    </node>
+    <node id="exercise_sessions">
+      <data key="label">Exercise sessions</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When teaching technical subjects, lab works play an important role, as important as exercise sessions in helping students assimilate theory.</data>
+    </node>
+    <node id="linear_filtering">
+      <data key="label">Linear filtering</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Filtering and Elements of Filter Design Linear filtering was originally used to extract relevant signals from noise.</data>
+    </node>
+    <node id="image_processing">
+      <data key="label">Image processing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Basic concepts of DSIP The recent technical evolutions, along with their successions of technological feats and price drops have allowed systems based on micro-controllers and microprocessors to dominate the field of signal and image processing, at the expense of analog processing.</data>
+    </node>
+    <node id="fourier_transform">
+      <data key="label">Fourier Transform</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="discrete">
+      <data key="label">Discrete</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="function">
+      <data key="label">Function</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="command_window">
+      <data key="label">Command window</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">With Windows, the userpath command can also be used, unless the Start in field in the Properties dialog box window is already initialized with an access path.</data>
+    </node>
+    <node id="character_string">
+      <data key="label">Character string</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Character strings can also be assigned to the elements of a matrix.</data>
+    </node>
+    <node id="users_blanchet">
+      <data key="label">Users blanchet</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The answer is shown in Figure 2. ('\ n ('\ MATlAB 7.12.0 (R20 11a) ~ 0 el d' ... ~ .., c:'" .. 00 ~ [{Users/ blanchet/Docur:.:J D Ii!ll ~ Shortcuts (fI How to Add (fI What', New ~ Q) New to MArLAR?</data>
+    </node>
+    <node id="line_vector">
+      <data key="label">Line vector</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A scalar is a 1 x 1 matrix, a column vector is a matrix with only one column, and a line vector a matrix with only one line.</data>
+    </node>
+    <node id="matrix">
+      <data key="label">Matrix</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Operations and functions Matrix operations The main matrix operations are the following: - the (+, x) operations, sum and multiplication of two matrices.</data>
+    </node>
+    <node id="signal_fundamentals">
+      <data key="label">Signal Fundamentals</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Fourier transform The spectral contents X(f) of the function x (t) ELl (IR) n L 2 (IR) can be represented by an integral that uses complex exponentials, an integral we will call Fourier transform: Chapter 1 - Signal Fundamentals 59 IX(j)1 is called spectrum of x(t).</data>
+    </node>
+    <node id="complex_exponentials">
+      <data key="label">Complex exponentials</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Fourier transform The spectral contents X(f) of the function x (t) ELl (IR) n L 2 (IR) can be represented by an integral that uses complex exponentials, an integral we will call Fourier transform: Chapter 1 - Signal Fundamentals 59 IX(j)1 is called spectrum of x(t).</data>
+    </node>
+    <node id="vector_space">
+      <data key="label">Vector space</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="fmax_fmin">
+      <data key="label">Fmax - Fmin</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The following example illustrates the case of a real band-pass signal, therefore (B = [-Fmax , -Fmin]U[Fmin, Fmax]) band-limited.</data>
+    </node>
+    <node id="imaginary_parts">
+      <data key="label">Imaginary parts</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Using the FFT, digitally verify hermitian symmetry properties by plotting: 1. the modulus and the phase of its DTFT for P = 10, 2. and the imaginary and real parts of the DTFT.</data>
+    </node>
+    <node id="sampling_frequency">
+      <data key="label">Sampling frequency</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ts is called the sampling period and Fs = 11Ts the sampling frequency.</data>
+    </node>
+    <node id="discrete_time_fourier">
+      <data key="label">discrete-time Fourier</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It is exactly what the Discrete- Time Fourier Transform (definition 2.2) does, as well, in fact, as the Fourier transform for continuous-time functions. 2.3.1 Discrete-time Fourier transform (DTFT) The sampling period Ts appears in the DTFT's expression in definition 2.4.</data>
+    </node>
+    <node id="sample_sequence">
+      <data key="label">Sample sequence</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The sample sequence measured at the frequency Fs = 11Ts is denoted by xs(n) = x(nTs).</data>
+    </node>
+    <node id="spectral_observation">
+      <data key="label">Spectral Observation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 3 Spectral Observation The purpose of this chapter is to introduce the reader to the two following fundamental concepts: - the accuracy of the frequency measurement when the DFT is used to evaluate a signal's DTFT.</data>
+    </node>
+    <node id="plot_freq">
+      <data key="label">Plot freq</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This program plots the spectrum of a signal modulated in frequency by a sine with a frequency of Fm = 5 kHz and for a carrier frequency Fa = 2 MHz.</data>
+    </node>
+    <node id="modulation_index">
+      <data key="label">Modulation index</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We call amplitude modulation (AM)l the operation that generates: x(t) = (1 + km(t)) cos(27rFot) Fa is called the carrier frequency. k refers to a positive constant called the modulation index, and is chosen so as to have Ikm(t)1 &lt; 1.</data>
+    </node>
+    <node id="frequency_deviation">
+      <data key="label">Frequency deviation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This is why t::.F is called the frequency deviation.</data>
+    </node>
+    <node id="frequency_resolution">
+      <data key="label">Frequency resolution</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For signals sampled at a frequency of Fs (in Hz), this leads to a accuracy of Fs/ L Hz. 3.1.3 Frequency resolution Accuracy must not be confused with the ability to distinguish (or separate) two close frequencies in a signal.</data>
+    </node>
+    <node id="impulse_response">
+      <data key="label">Impulse response</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Going from the continuous-time filter to the discrete-time filter Consider a filter whose impulse response is h(t) with the continuous-time input signal x(t).</data>
+    </node>
+    <node id="unit_circle">
+      <data key="label">Unit circle</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Under these conditions, the poles are inside the unit circle.</data>
+    </node>
+    <node id="filter">
+      <data key="label">Filter</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">4.7 Filter design methods The methods explained in this paragraph make it relatively easy to design the most common filters.</data>
+    </node>
+    <node id="transfer_function">
+      <data key="label">Transfer function</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Using the delay property, we get: which leads us to: The system relating the sequence y(n) to the sequence x(n) is therefore a linear filter with the transfer function Hz(z).</data>
+    </node>
+    <node id="complex_plane">
+      <data key="label">Complex plane</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Connection between gain and poles/zeros The positions of the poles and zeros in the complex plane can easily be used to determine the shape of the gain.</data>
+    </node>
+    <node id="convergence_area">
+      <data key="label">Convergence area</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We write the successive expressions: y( -1) y( -2) -y(O)/a + x( -l)/a y(0)/a2 - x( -1)/a2 + x( -2)/a y( -p) (-l)Py(O)/aP + (-1)p-1 X ( -l)/aP + ... + x( -p)/a In an equivalent way, we can define the convergence area of the z-transform of the sequence {y( n)} we wish to determine.</data>
+    </node>
+    <node id="bibo_stable">
+      <data key="label">BIBO stable</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Theorem 4.2 A linear filter is BIBO stable if and only if its impulse response {h( n)} verifies: LnEZ Ih(n)1 &lt; +00 HINTS: let us first assume that Lk Ih(k)1 = M &lt; +00.</data>
+    </node>
+    <node id="pixc">
+      <data key="label">Pixc</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Image on the right: oversampling by a factor of 4 in both directions function pixcR=bilintrimg(pixc,Rintx,Rinty) %!==============================================! %!</data>
+    </node>
+    <node id="axis_image">
+      <data key="label">Axis image</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">One way of avoiding this phenomenon is by completing the image with K zeros along the horizontal axis, and L zeros along the vertical axis.</data>
+    </node>
+    <node id="subplot_imagesc">
+      <data key="label">Subplot imagesc</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="color">
+      <data key="label">Color</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Color spaces There is considerable literature - [25], [24], [14], etc. - on aspects related to representations of color images.</data>
+    </node>
+    <node id="derivative_filter">
+      <data key="label">Derivative filter</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Thus, to perform a 2D-derivative, you can use a first derivative filter along the horizontal direction, and a second one along the vertical direction.</data>
+    </node>
+    <node id="test_image">
+      <data key="label">Test image</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Exercise 5.4 (The rectangular filter) (see p. 442) Consider the rectangular filter defined by: h =~ 1 [11111] Write a program that: 1. performs the filtering of the test image; 2. performs the same filtering using two separate ID filterings.</data>
+    </node>
+    <node id="gray">
+      <data key="label">Gray</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The entire image is covered, and for each pixel (n, m) with a level of gray k, the entry for h(k) in the array H is incremented.</data>
+    </node>
+    <node id="random_variable">
+      <data key="label">Random variable</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">They will be studied in Chapter 7, but we will first give a quick overview of the main properties of random variables.</data>
+    </node>
+    <node id="probability_distribution">
+      <data key="label">Probability distribution</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If a i- 0, it can be shown that the probability distribution has a probability density function with the expression: ((x-m)2) px(x) = aV2ii exp - 2a2 We also check that its mean is equal to m and its variance to a 2 .</data>
+    </node>
+    <node id="probability_density">
+      <data key="label">Probability density</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Its probability density function is shown in Figure 6.2.</data>
+    </node>
+    <node id="discrete_random">
+      <data key="label">Discrete random</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">From a practical point of view, it is often enough to distinguish two situations, that is whether the set of possible values of the random experiment is discrete or continuous.</data>
+    </node>
+    <node id="marginal_probability">
+      <data key="label">Marginal probability</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Property 6.1 (Marginal probability distribution) Let X and Y be two discrete random variables, with possible values {ao, ... , an, ... } and {bo, ... , bk, ... } respectively, and with their joint probability distribution characterized by pxy(n, k).</data>
+    </node>
+    <node id="random_process">
+      <data key="label">Random process</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">7.2 Wide-sense stationary processes In some processings involving random processes, particularly in linear filtering, the signals are assumed to be stationary, and only the first and second order Chapter 7 - Random Processes 273 moments are taken into account.</data>
+    </node>
+    <node id="covariance_function">
+      <data key="label">Covariance function</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This quantity, which depends on the time t, is a deterministic function of t, which will be denoted by: mx(t) = lE {X(t)} Definition 7.3 (Autocovariance function) Let X(t) be a random process.</data>
+    </node>
+    <node id="order_stationary">
+      <data key="label">Order stationary</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">W(n.:....) -----3,~~ X(n) Figure 7.8 - Generating an AR process It can be shown [4] that the recursive equation 7.52 has a single solution X(n), second order stationary if and only if the denominator polynomial 7.53 is different from 0 for Izl = 1 (no poles on the unit circle).</data>
+    </node>
+    <node id="auto_covariance">
+      <data key="label">Auto covariance</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This quantity, which depends on the time t, is a deterministic function of t, which will be denoted by: mx(t) = lE {X(t)} Definition 7.3 (Autocovariance function) Let X(t) be a random process.</data>
+    </node>
+    <node id="covariance_matrix">
+      <data key="label">Covariance matrix</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We are going to determine the covariance matrix at any K consecutive times of the process.</data>
+    </node>
+    <node id="zero_mean">
+      <data key="label">Zero-mean</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We will often be dealing with zero-mean processes.</data>
+    </node>
+    <node id="processes">
+      <data key="label">Processes</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">7.2 Wide-sense stationary processes In some processings involving random processes, particularly in linear filtering, the signals are assumed to be stationary, and only the first and second order Chapter 7 - Random Processes 273 moments are taken into account.</data>
+    </node>
+    <node id="spectra_estimation">
+      <data key="label">Spectra Estimation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 8 Spectra Estimation The object of this chapter is mainly a discussion of the power spectral density's (psd) estimation.</data>
+    </node>
+    <node id="periodogram">
+      <data key="label">Periodogram</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">However, if the differences between the frequencies are greater than 2/ N, the method whereby the P maxima of the periodogram are determined is a quite efficient method.</data>
+    </node>
+    <node id="lbloc">
+      <data key="label">Lbloc</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="bartlett_window">
+      <data key="label">Bartlett window</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Any of the rectangular, Hamming or Bartlett, windows may be used by assigning to fentype one of the three values I r I, I h I or I b I .</data>
+    </node>
+    <node id="maxima">
+      <data key="label">Maxima</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">However, if the differences between the frequencies are greater than 2/ N, the method whereby the P maxima of the periodogram are determined is a quite efficient method.</data>
+    </node>
+    <node id="covariance_coefficients">
+      <data key="label">Covariance coefficients</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Knowing the spectrum requires the estimation of an infinity of parameters, that is the set of covariance coefficients.</data>
+    </node>
+    <node id="estimate">
+      <data key="label">Estimate</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Non-parametric estimation of the psd Estimation from the autocovariance function We have seen that expressions 7.33 can be used to estimate R(k) from a series of N observations X(1), .. . , X(N).</data>
+    </node>
+    <node id="wiener_filter">
+      <data key="label">Wiener filter</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">9.4 Wiener filtering Consider the diagram in Figure 9.6. y(n) ~'(n) ~(n) ~g(n) + x(n) t - Figure 9.6 - The Wiener filter Let y(n) be the observation signal and x(n) the desired signal. x(n) and y(n) are assumed to be zero-mean, WSS, real random processes with stationary covariances.</data>
+    </node>
+    <node id="gradient_algorithm">
+      <data key="label">Gradient algorithm</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It can however be avoided by implementing the gradient algorithm.</data>
+    </node>
+    <node id="square_deviation">
+      <data key="label">Square deviation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Once the value of f.L is set, the results are presented by displaying the evolution, in dB, of the square of the instantaneous square deviation p( n) = e2(n).</data>
+    </node>
+    <node id="projection_theorem">
+      <data key="label">Projection theorem</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">But first we are going to state a fundamental theorem, called the projection theorem.</data>
+    </node>
+    <node id="initial_value">
+      <data key="label">Initial value</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Study of equation 9.37 We are going to determine the expression of the solution g(n) to equation 9.37 as a function of the initial value g(O) and of the matrix A = 1 - pR.</data>
+    </node>
+    <node id="squares_estimator">
+      <data key="label">Squares estimator</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Based on the N observations {y(1), .. . , y(N)}, the least squares estimator is the value of h that minimizes the square deviation: J(h) = L Iy(n) - s(n;hW = (y - S(hO))H(y - s(ho)) n = l where y = [y(1), ... , y(N)]T and s(ho) = [s(1 ; ho), . . . , s(N; hO)]T.</data>
+    </node>
+    <node id="wiener_solution">
+      <data key="label">Wiener solution</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Comments The criterion J(g) is shaped like a bowl, the bottom of which corresponds to the Wiener solution we wish to reach.</data>
+    </node>
+    <node id="colormap_cmap">
+      <data key="label">Colormap cmap</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="xcolor_ycolor">
+      <data key="label">Xcolor ycolor</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="imagesc_pixc">
+      <data key="label">Imagesc pixc</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="pixr">
+      <data key="label">Pixr</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Logical functions: function pixr=FoncLog(pix1,ffl,pix2) %!==================================================! %!</data>
+    </node>
+    <node id="subplot_plot">
+      <data key="label">Subplot plot</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Type: %===== cpablim.m Fs=10000; Fc=1000; fcr=Fc/Fs; T=1000; w=sqrt(10)*randn(1,T); B=rif(50,fcr); x=filter(B,l,w); subplot(211); plot(w); grid; subplot(212); plot(x); grid The trajectory of x is less "chaotic" than that of w.</data>
+    </node>
+    <node id="nfft">
+      <data key="label">Nfft</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="freq">
+      <data key="label">Freq</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This operation smooths the signal and eliminates the rapid fluctuations corresponding to the high frequencies.</data>
+    </node>
+    <node id="telecommunication_ellipses">
+      <data key="label">Telecommunication ellipses</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="collection_pedagogique">
+      <data key="label">Collection Pedagogique</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="transform_property">
+      <data key="label">transform Property</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A2 Discrete time Fourier transform Property 11.2 Let X(f) and Y(f) be the DTFTs of the sequences {x(n)} and {y(n)} respectively.</data>
+    </node>
+    <node id="stochastic_processes">
+      <data key="label">Stochastic Processes</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Stochastic Processes in Information and Dynamical Systems.</data>
+    </node>
+    <node id="prentice_hall">
+      <data key="label">Prentice Hall</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Prentice Hall, Englewood Cliffs, NJ, USA, 2nd edition, 1991. [18] P.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="exercise_sessions"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="linear_filtering"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="image_processing"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1" target="1.2"><data key="relacion">contiene</data></edge>
+    <edge id="e5" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e6" source="2.1" target="fourier_transform"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="2.1" target="discrete"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2.1" target="function"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e10" source="3.1" target="command_window"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="3.1" target="character_string"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="3.1" target="users_blanchet"><data key="relacion">presenta</data></edge>
+    <edge id="e13" source="3.1" target="line_vector"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="3" target="3.2"><data key="relacion">contiene</data></edge>
+    <edge id="e15" source="3.2" target="matrix"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="3" target="3.3"><data key="relacion">contiene</data></edge>
+    <edge id="e17" source="3" target="3.4"><data key="relacion">contiene</data></edge>
+    <edge id="e18" source="3" target="3.5"><data key="relacion">contiene</data></edge>
+    <edge id="e19" source="3" target="3.6"><data key="relacion">contiene</data></edge>
+    <edge id="e20" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e21" source="4.1" target="signal_fundamentals"><data key="relacion">presenta</data></edge>
+    <edge id="e22" source="4.1" target="complex_exponentials"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="4.1" target="vector_space"><data key="relacion">presenta</data></edge>
+    <edge id="e24" source="4" target="4.2"><data key="relacion">contiene</data></edge>
+    <edge id="e25" source="4" target="4.3"><data key="relacion">contiene</data></edge>
+    <edge id="e26" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e27" source="5.1" target="fmax_fmin"><data key="relacion">presenta</data></edge>
+    <edge id="e28" source="5.1" target="sampling_frequency"><data key="relacion">presenta</data></edge>
+    <edge id="e29" source="5.1" target="sample_sequence"><data key="relacion">presenta</data></edge>
+    <edge id="e30" source="5" target="5.2"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="5" target="5.3"><data key="relacion">contiene</data></edge>
+    <edge id="e32" source="5.3" target="imaginary_parts"><data key="relacion">presenta</data></edge>
+    <edge id="e33" source="5.3" target="discrete_time_fourier"><data key="relacion">presenta</data></edge>
+    <edge id="e34" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e35" source="6.1" target="spectral_observation"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="6.1" target="plot_freq"><data key="relacion">presenta</data></edge>
+    <edge id="e37" source="6.1" target="frequency_resolution"><data key="relacion">presenta</data></edge>
+    <edge id="e38" source="6" target="6.2"><data key="relacion">contiene</data></edge>
+    <edge id="e39" source="6" target="6.3"><data key="relacion">contiene</data></edge>
+    <edge id="e40" source="6" target="6.4"><data key="relacion">contiene</data></edge>
+    <edge id="e41" source="6.4" target="modulation_index"><data key="relacion">presenta</data></edge>
+    <edge id="e42" source="6.4" target="frequency_deviation"><data key="relacion">presenta</data></edge>
+    <edge id="e43" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e44" source="7.1" target="bibo_stable"><data key="relacion">presenta</data></edge>
+    <edge id="e45" source="7" target="7.2"><data key="relacion">contiene</data></edge>
+    <edge id="e46" source="7" target="7.3"><data key="relacion">contiene</data></edge>
+    <edge id="e47" source="7" target="7.4"><data key="relacion">contiene</data></edge>
+    <edge id="e48" source="7.4" target="transfer_function"><data key="relacion">presenta</data></edge>
+    <edge id="e49" source="7.4" target="convergence_area"><data key="relacion">presenta</data></edge>
+    <edge id="e50" source="7" target="7.5"><data key="relacion">contiene</data></edge>
+    <edge id="e51" source="7.5" target="unit_circle"><data key="relacion">presenta</data></edge>
+    <edge id="e52" source="7.5" target="complex_plane"><data key="relacion">presenta</data></edge>
+    <edge id="e53" source="7" target="7.6"><data key="relacion">contiene</data></edge>
+    <edge id="e54" source="7" target="7.7"><data key="relacion">contiene</data></edge>
+    <edge id="e55" source="7.7" target="impulse_response"><data key="relacion">presenta</data></edge>
+    <edge id="e56" source="7.7" target="filter"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="7" target="7.8"><data key="relacion">contiene</data></edge>
+    <edge id="e58" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e59" source="8.1" target="axis_image"><data key="relacion">presenta</data></edge>
+    <edge id="e60" source="8.1" target="subplot_imagesc"><data key="relacion">presenta</data></edge>
+    <edge id="e61" source="8" target="8.2"><data key="relacion">contiene</data></edge>
+    <edge id="e62" source="8.2" target="color"><data key="relacion">presenta</data></edge>
+    <edge id="e63" source="8" target="8.3"><data key="relacion">contiene</data></edge>
+    <edge id="e64" source="8" target="8.4"><data key="relacion">contiene</data></edge>
+    <edge id="e65" source="8" target="8.5"><data key="relacion">contiene</data></edge>
+    <edge id="e66" source="8.5" target="derivative_filter"><data key="relacion">presenta</data></edge>
+    <edge id="e67" source="8.5" target="test_image"><data key="relacion">presenta</data></edge>
+    <edge id="e68" source="8" target="8.6"><data key="relacion">contiene</data></edge>
+    <edge id="e69" source="8.6" target="pixc"><data key="relacion">presenta</data></edge>
+    <edge id="e70" source="8.6" target="gray"><data key="relacion">presenta</data></edge>
+    <edge id="e71" source="8" target="8.7"><data key="relacion">contiene</data></edge>
+    <edge id="e72" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e73" source="9" target="9.2"><data key="relacion">contiene</data></edge>
+    <edge id="e74" source="9.2" target="random_variable"><data key="relacion">presenta</data></edge>
+    <edge id="e75" source="9.2" target="discrete_random"><data key="relacion">presenta</data></edge>
+    <edge id="e76" source="9.2" target="marginal_probability"><data key="relacion">presenta</data></edge>
+    <edge id="e77" source="9" target="9.3"><data key="relacion">contiene</data></edge>
+    <edge id="e78" source="9.3" target="probability_distribution"><data key="relacion">presenta</data></edge>
+    <edge id="e79" source="9.3" target="probability_density"><data key="relacion">presenta</data></edge>
+    <edge id="e80" source="9" target="9.4"><data key="relacion">contiene</data></edge>
+    <edge id="e81" source="9" target="9.5"><data key="relacion">contiene</data></edge>
+    <edge id="e82" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e83" source="10" target="10.2"><data key="relacion">contiene</data></edge>
+    <edge id="e84" source="10.2" target="random_process"><data key="relacion">presenta</data></edge>
+    <edge id="e85" source="10.2" target="covariance_function"><data key="relacion">presenta</data></edge>
+    <edge id="e86" source="10.2" target="auto_covariance"><data key="relacion">presenta</data></edge>
+    <edge id="e87" source="10.2" target="covariance_matrix"><data key="relacion">presenta</data></edge>
+    <edge id="e88" source="10.2" target="zero_mean"><data key="relacion">presenta</data></edge>
+    <edge id="e89" source="10.2" target="processes"><data key="relacion">presenta</data></edge>
+    <edge id="e90" source="10" target="10.3"><data key="relacion">contiene</data></edge>
+    <edge id="e91" source="10" target="10.4"><data key="relacion">contiene</data></edge>
+    <edge id="e92" source="10" target="10.5"><data key="relacion">contiene</data></edge>
+    <edge id="e93" source="10.5" target="order_stationary"><data key="relacion">presenta</data></edge>
+    <edge id="e94" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e95" source="11.1" target="spectra_estimation"><data key="relacion">presenta</data></edge>
+    <edge id="e96" source="11.1" target="bartlett_window"><data key="relacion">presenta</data></edge>
+    <edge id="e97" source="11.1" target="covariance_coefficients"><data key="relacion">presenta</data></edge>
+    <edge id="e98" source="11.1" target="estimate"><data key="relacion">presenta</data></edge>
+    <edge id="e99" source="11" target="11.2"><data key="relacion">contiene</data></edge>
+    <edge id="e100" source="11" target="11.3"><data key="relacion">contiene</data></edge>
+    <edge id="e101" source="11" target="11.4"><data key="relacion">contiene</data></edge>
+    <edge id="e102" source="11.4" target="periodogram"><data key="relacion">presenta</data></edge>
+    <edge id="e103" source="11.4" target="lbloc"><data key="relacion">presenta</data></edge>
+    <edge id="e104" source="11.4" target="maxima"><data key="relacion">presenta</data></edge>
+    <edge id="e105" source="12" target="12.1"><data key="relacion">contiene</data></edge>
+    <edge id="e106" source="12.1" target="projection_theorem"><data key="relacion">presenta</data></edge>
+    <edge id="e107" source="12" target="12.2"><data key="relacion">contiene</data></edge>
+    <edge id="e108" source="12.2" target="squares_estimator"><data key="relacion">presenta</data></edge>
+    <edge id="e109" source="12" target="12.3"><data key="relacion">contiene</data></edge>
+    <edge id="e110" source="12" target="12.4"><data key="relacion">contiene</data></edge>
+    <edge id="e111" source="12.4" target="wiener_filter"><data key="relacion">presenta</data></edge>
+    <edge id="e112" source="12.4" target="gradient_algorithm"><data key="relacion">presenta</data></edge>
+    <edge id="e113" source="12.4" target="initial_value"><data key="relacion">presenta</data></edge>
+    <edge id="e114" source="12.4" target="wiener_solution"><data key="relacion">presenta</data></edge>
+    <edge id="e115" source="12" target="12.5"><data key="relacion">contiene</data></edge>
+    <edge id="e116" source="12.5" target="square_deviation"><data key="relacion">presenta</data></edge>
+    <edge id="e117" source="13" target="13.1"><data key="relacion">contiene</data></edge>
+    <edge id="e118" source="13.1" target="colormap_cmap"><data key="relacion">presenta</data></edge>
+    <edge id="e119" source="13.1" target="xcolor_ycolor"><data key="relacion">presenta</data></edge>
+    <edge id="e120" source="13.1" target="imagesc_pixc"><data key="relacion">presenta</data></edge>
+    <edge id="e121" source="13.1" target="subplot_plot"><data key="relacion">presenta</data></edge>
+    <edge id="e122" source="13" target="13.2"><data key="relacion">contiene</data></edge>
+    <edge id="e123" source="13" target="13.3"><data key="relacion">contiene</data></edge>
+    <edge id="e124" source="13.3" target="nfft"><data key="relacion">presenta</data></edge>
+    <edge id="e125" source="13.3" target="freq"><data key="relacion">presenta</data></edge>
+    <edge id="e126" source="13" target="13.4"><data key="relacion">contiene</data></edge>
+    <edge id="e127" source="13.4" target="pixr"><data key="relacion">presenta</data></edge>
+    <edge id="e128" source="13" target="13.5"><data key="relacion">contiene</data></edge>
+    <edge id="e129" source="13" target="13.6"><data key="relacion">contiene</data></edge>
+    <edge id="e130" source="13" target="13.7"><data key="relacion">contiene</data></edge>
+    <edge id="e131" source="13" target="13.8"><data key="relacion">contiene</data></edge>
+    <edge id="e132" source="14" target="14.1"><data key="relacion">contiene</data></edge>
+    <edge id="e133" source="14.1" target="telecommunication_ellipses"><data key="relacion">presenta</data></edge>
+    <edge id="e134" source="14.1" target="transform_property"><data key="relacion">presenta</data></edge>
+    <edge id="e135" source="14" target="14.2"><data key="relacion">contiene</data></edge>
+    <edge id="e136" source="14" target="14.3"><data key="relacion">contiene</data></edge>
+    <edge id="e137" source="14" target="14.4"><data key="relacion">contiene</data></edge>
+    <edge id="e138" source="14.4" target="collection_pedagogique"><data key="relacion">presenta</data></edge>
+    <edge id="e139" source="14.4" target="stochastic_processes"><data key="relacion">presenta</data></edge>
+    <edge id="e140" source="14.4" target="prentice_hall"><data key="relacion">presenta</data></edge>
+    <edge id="e141" source="2" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e142" source="1" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e143" source="2" target="4"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e144" source="2" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e145" source="2" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e146" source="5" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e147" source="2" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e148" source="1" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e149" source="2" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e150" source="7" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e151" source="2" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e152" source="3" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e153" source="7" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e154" source="2" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e155" source="10" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e156" source="7" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e157" source="10" target="12"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e158" source="7" target="12"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e159" source="8" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e160" source="7" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e161" source="7" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e162" source="2" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e163" source="image_processing" target="command_window"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e164" source="function" target="command_window"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e165" source="image_processing" target="character_string"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e166" source="function" target="character_string"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e167" source="image_processing" target="users_blanchet"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e168" source="function" target="users_blanchet"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e169" source="image_processing" target="line_vector"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e170" source="function" target="line_vector"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e171" source="function" target="matrix"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e172" source="function" target="signal_fundamentals"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e173" source="fourier_transform" target="signal_fundamentals"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e174" source="function" target="complex_exponentials"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e175" source="fourier_transform" target="complex_exponentials"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e176" source="function" target="vector_space"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e177" source="fourier_transform" target="vector_space"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e178" source="function" target="fmax_fmin"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e179" source="fourier_transform" target="fmax_fmin"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e180" source="function" target="imaginary_parts"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e181" source="discrete" target="imaginary_parts"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e182" source="function" target="sampling_frequency"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e183" source="fourier_transform" target="sampling_frequency"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e184" source="function" target="discrete_time_fourier"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e185" source="discrete" target="discrete_time_fourier"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e186" source="function" target="sample_sequence"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e187" source="fourier_transform" target="sample_sequence"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e188" source="function" target="modulation_index"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e189" source="function" target="frequency_deviation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e190" source="function" target="impulse_response"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e191" source="discrete" target="impulse_response"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e192" source="function" target="unit_circle"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e193" source="function" target="filter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e194" source="discrete" target="filter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e195" source="function" target="transfer_function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e196" source="function" target="complex_plane"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e197" source="function" target="convergence_area"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e198" source="function" target="bibo_stable"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e199" source="discrete" target="bibo_stable"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e200" source="function" target="pixc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e201" source="filter" target="pixc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e202" source="function" target="axis_image"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e203" source="image_processing" target="axis_image"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e204" source="function" target="subplot_imagesc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e205" source="image_processing" target="subplot_imagesc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e206" source="function" target="color"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e207" source="matrix" target="color"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e208" source="filter" target="derivative_filter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e209" source="function" target="derivative_filter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e210" source="filter" target="test_image"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e211" source="function" target="test_image"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e212" source="function" target="gray"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e213" source="filter" target="gray"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e214" source="function" target="random_variable"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e215" source="matrix" target="random_variable"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e216" source="function" target="probability_distribution"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e217" source="matrix" target="probability_distribution"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e218" source="function" target="probability_density"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e219" source="matrix" target="probability_density"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e220" source="function" target="discrete_random"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e221" source="matrix" target="discrete_random"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e222" source="function" target="marginal_probability"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e223" source="matrix" target="marginal_probability"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e224" source="function" target="random_process"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e225" source="matrix" target="random_process"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e226" source="function" target="covariance_function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e227" source="matrix" target="covariance_function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e228" source="function" target="order_stationary"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e229" source="filter" target="order_stationary"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e230" source="function" target="auto_covariance"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e231" source="matrix" target="auto_covariance"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e232" source="function" target="covariance_matrix"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e233" source="matrix" target="covariance_matrix"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e234" source="function" target="zero_mean"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e235" source="matrix" target="zero_mean"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e236" source="function" target="processes"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e237" source="matrix" target="processes"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e238" source="function" target="spectra_estimation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e239" source="filter" target="spectra_estimation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e240" source="function" target="periodogram"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e241" source="complex_exponentials" target="periodogram"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e242" source="function" target="lbloc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e243" source="complex_exponentials" target="lbloc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e244" source="function" target="bartlett_window"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e245" source="filter" target="bartlett_window"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e246" source="function" target="maxima"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e247" source="complex_exponentials" target="maxima"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e248" source="function" target="covariance_coefficients"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e249" source="filter" target="covariance_coefficients"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e250" source="function" target="estimate"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e251" source="filter" target="estimate"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e252" source="filter" target="wiener_filter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e253" source="matrix" target="wiener_filter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e254" source="filter" target="gradient_algorithm"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e255" source="matrix" target="gradient_algorithm"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e256" source="filter" target="square_deviation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e257" source="matrix" target="square_deviation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e258" source="zero_mean" target="projection_theorem"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e259" source="random_variable" target="projection_theorem"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e260" source="filter" target="initial_value"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e261" source="matrix" target="initial_value"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e262" source="matrix" target="squares_estimator"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e263" source="function" target="squares_estimator"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e264" source="filter" target="wiener_solution"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e265" source="matrix" target="wiener_solution"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e266" source="function" target="colormap_cmap"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e267" source="filter" target="colormap_cmap"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e268" source="function" target="xcolor_ycolor"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e269" source="filter" target="xcolor_ycolor"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e270" source="function" target="imagesc_pixc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e271" source="filter" target="imagesc_pixc"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e272" source="pixc" target="pixr"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e273" source="filter" target="pixr"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e274" source="function" target="subplot_plot"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e275" source="filter" target="subplot_plot"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e276" source="filter" target="nfft"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e277" source="function" target="nfft"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e278" source="filter" target="freq"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e279" source="function" target="freq"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e280" source="fourier_transform" target="telecommunication_ellipses"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e281" source="function" target="collection_pedagogique"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e282" source="filter" target="collection_pedagogique"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e283" source="fourier_transform" target="transform_property"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e284" source="function" target="stochastic_processes"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e285" source="filter" target="stochastic_processes"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e286" source="function" target="prentice_hall"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e287" source="filter" target="prentice_hall"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

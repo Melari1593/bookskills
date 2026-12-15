@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1 (pág. 1): Regular Expression</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–3: Table perl, Public static</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Beijing • Cambridge • Farnham • Köln • Paris • Sebastopol • Taipei • Tokyo Regular Expression Pocket Reference, Second Edition by Tony Stubblebine Copyright © 2007, 2003 Tony Stubblebine. Portions of this book are based on Mastering Regular Expressions, by Jeffrey E.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–3: Table perl, Public static</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Parte 2 (pág. 43): char charAt(int index)</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–3: Table perl, Public static</data>
+      <data key="pagina">43</data>
+      <data key="resumen">Return the character at the zero-based position index. int length( ) Return the number of characters in the sequence. CharSequence subSequence(int start, int end) Return a subsequence, including the start index, and excluding the end index.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–3: Table perl, Public static</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">Parte 3 (pág. 83): select([index]*) =&gt; array</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–3: Table perl, Public static</data>
+      <data key="pagina">83</data>
+      <data key="resumen">of the corresponding values. string =&gt; original_string Return a copy of the string passed in to match. to_a =&gt; anArray Return the array of matches. to_s =&gt; string Return the entire matched string.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–3: Table perl, Public static</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="table_perl">
+      <data key="label">Table perl</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A number of new features will be introduced in Perl 5.10; these are covered in Table 8.</data>
+    </node>
+    <node id="table_java">
+      <data key="label">Table java</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For an explanation of the rules behind a Traditional NFA engine, see “Introduction to Regexes and Pattern Matching.” This section covers regular expressions in Java 1.5 and 1.6. java.util.regex supports the metacharacters and metasequences listed in Table 11 through Table 15.</data>
+    </node>
+    <node id="regular_expression">
+      <data key="label">Regular expression</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Regular Expression Pocket Reference Regular Expression Pocket Reference SECOND EDITION Tony Stubblebine Beijing • Cambridge • Farnham • Köln • Paris • Sebastopol • Taipei • Tokyo Regular Expression Pocket Reference, Second Edition by Tony Stubblebine Copyright © 2007, 2003 Tony Stubblebine.</data>
+    </node>
+    <node id="substrings_surrounding">
+      <data key="label">Substrings surrounding</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Each /e causes an evaluation of REPLACEMENT as Perl code. split split /PATTERN/, EXPR, LIMIT split /PATTERN/, EXPR split /PATTERN/ split Return a list of substrings surrounding matches of PATTERN in EXPR.</data>
+    </node>
+    <node id="pocket_reference">
+      <data key="label">Pocket Reference</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Regular Expression Pocket Reference Regular Expression Pocket Reference SECOND EDITION Tony Stubblebine Beijing • Cambridge • Farnham • Köln • Paris • Sebastopol • Taipei • Tokyo Regular Expression Pocket Reference, Second Edition by Tony Stubblebine Copyright © 2007, 2003 Tony Stubblebine.</data>
+    </node>
+    <node id="public_static">
+      <data key="label">Public static</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Simple substitution // Convert &lt;br&gt; to &lt;br /&gt; for XHTML compliance import java.util.regex.*; public class SimpleSubstitutionTest { public static void main(String[] args) { String text = "Hello world. &lt;br&gt;"; Example 5.</data>
+    </node>
+    <node id="string_input">
+      <data key="label">String input</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Captured submatches. ${name} Matched text of a named capture group. $' Text before match. $&amp; Text of match. $` Text after match. $+ Last parenthesized match. $_ Copy of original input string.</data>
+    </node>
+    <node id="static_void">
+      <data key="label">Static void</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Simple substitution // Convert &lt;br&gt; to &lt;br /&gt; for XHTML compliance import java.util.regex.*; public class SimpleSubstitutionTest { public static void main(String[] args) { String text = "Hello world. &lt;br&gt;"; Example 5.</data>
+    </node>
+    <node id="replace_string">
+      <data key="label">Replace string</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In a regular expression, match what was matched by the nth earlier submatch. $n In a replacement string, contains the nth earlier submatch. (?&lt;name&gt;...) Captures matched substring into group, name.</data>
+    </node>
+    <node id="match">
+      <data key="label">Match</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Microsoft’s .NET uses a Traditional NFA match engine.</data>
+    </node>
+    <node id="const_char">
+      <data key="label">Const char</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">JavaScript character classes and class-like constructs A single character listed, or contained within a listed range.</data>
+    </node>
+    <node id="table_apache">
+      <data key="label">Table apache</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Apache supports the metacharacters and metasequences listed in Table 48 through Table 52.</data>
+    </node>
+    <node id="pcre_info">
+      <data key="label">Pcre info</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Optional parameters options contain mode modifiers, and pcre_extra contains the results of a call to pcre_study( ). pcre_extra *pcre_study(const pcre *code, int options, const char **errptr) Return information to speed up calls to pcre_exec( ) with code.</data>
+    </node>
+    <node id="egrep">
+      <data key="label">Egrep</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Shell character representations (continued) Tool Shell Tools Matchesacharacterthatis not an ASCII word character, [^a-zA-Z0- 9_]. egrep, sed [:prop:] Matches any character in the POSIX character class. awk, sed [^[:prop:]] Matches any character not in the POSIX character class. awk, sed Table 63.</data>
+    </node>
+    <node id="pcre_exec">
+      <data key="label">Pcre exec</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Most functionality is contained in the functions pcre_ compile(), which prepares a regular expression data structure, and pcre_exec(), which performs the pattern matching.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="table_perl"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="table_java"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="regular_expression"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1.1" target="substrings_surrounding"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.1" target="pocket_reference"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e7" source="2.1" target="public_static"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2.1" target="string_input"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2.1" target="static_void"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="2.1" target="replace_string"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="2.1" target="match"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e13" source="3.1" target="const_char"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="3.1" target="table_apache"><data key="relacion">presenta</data></edge>
+    <edge id="e15" source="3.1" target="pcre_info"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="3.1" target="egrep"><data key="relacion">presenta</data></edge>
+    <edge id="e17" source="3.1" target="pcre_exec"><data key="relacion">presenta</data></edge>
+    <edge id="e18" source="1" target="2"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e19" source="2" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e20" source="1" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e21" source="regular_expression" target="public_static"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e22" source="regular_expression" target="string_input"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e23" source="regular_expression" target="static_void"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e24" source="regular_expression" target="replace_string"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e25" source="regular_expression" target="match"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e26" source="match" target="const_char"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e27" source="regular_expression" target="const_char"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e28" source="match" target="table_apache"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e29" source="regular_expression" target="table_apache"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e30" source="match" target="pcre_info"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e31" source="regular_expression" target="pcre_info"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e32" source="match" target="egrep"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e33" source="regular_expression" target="egrep"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e34" source="match" target="pcre_exec"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e35" source="regular_expression" target="pcre_exec"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

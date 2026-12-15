@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Idiot Brain — grafo", "subtitle": "Dean Burnett, 11 capítulos, 19 secciones y 62 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Brain, Science"}, "b2": {"name": "Capítulos 5–8: Phobias, Intelligence"}, "b3": {"name": "Capítulos 9–11: Facial expressions, Nervous breakdown"}}, "chapters": [{"num": 1, "title": "Landing Page", "summary": "It’s not an easy thing to put up with, so well done.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["brain"]}], "block": "b1"}, {"num": 2, "title": "Introduction", "summary": "This book begins the same way as nearly all my social interactions; with a series of detailed and thorough apologies. Firstly, if you end up reading this book and not liking it, I’m sorry. It’s impossible to produce something that will be liked by everyone.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["science", "human"]}], "block": "b1"}, {"num": 3, "title": "1: Mind controls", "summary": "The mechanics that allow us to think and reason and contemplate didn’t exist millions of years ago. The first fish to crawl onto land aeons ago wasn’t racked with self-doubt, thinking, ‘Why am I doing this?", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["sleep", "nrem_stage", "motion_sickness", "sympathetic_nervous", "reptile_brain"]}], "block": "b1"}, {"num": 4, "title": "2: The gift of memory (keep the receipt)", "summary": "The word ‘memory’ is often heard these days, but in the technological sense. Computer ‘memory’ is an everyday concept that we all understand – a storage space for information. Phone memory, iPod memory, even a USB flash drive is referred to as a ‘memory stick’.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["short_term_memory", "long_term_memory", "long_term_memories", "human_memory", "memory_loss", "false_memories", "alcohol"]}], "block": "b1"}, {"num": 5, "title": "3: Fear: nothing to be scared of", "summary": "Have you got everything you need for your child’s upcoming birthday party? Is the big work project going as well as it could be? That ache in your hip hasn’t gone away; are you sure it’s not arthritis?", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["phobias", "conspiracy_theories", "panic_disorder", "fight_or_flight_response", "supernatural_believers", "sensation_seeking", "social_learning"]}], "block": "b2"}, {"num": 6, "title": "4: Think you’re clever, do you?", "summary": "The baffling science of intelligence What makes the human brain special or unique? There are numerous possible answers, but the most likely is that it provides us with superior intelligence.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["intelligence", "intelligent", "white_matter", "factor_analysis", "tests", "crystallised", "less_confident"]}], "block": "b2"}, {"num": 7, "title": "5: Did you see this chapter coming?", "summary": "The haphazard properties of the brain’s observational systems One of the more intriguing and (apparently) uniquely human abilities granted us by our mighty brains is the ability to look ‘inwards’.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["smell", "attention", "eyes", "visual_information", "wine_tasters", "bottleneck_models", "retina"]}], "block": "b2"}, {"num": 8, "title": "6: Personality: a testing concept", "summary": "Everybody has one (except maybe those who enter politics). Roughly, it’s a combination of an individual’s tendencies, beliefs, ways of thinking and behaving.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["laughter", "humour", "anger", "personality_traits", "motivation", "threat_detection_system", "personality_tests"]}], "block": "b2"}, {"num": 9, "title": "7: Group hug!", "summary": "How the brain is influenced by other people Many claim to not care what anyone thinks of them. They will say this often, and loudly, going to great lengths to behave in ways that make it absolutely clear to anyone who’ll listen.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["facial_expressions", "request", "wrong_answer", "agree", "social_brain", "romantic_relationships", "linguistic_relativity"]}], "block": "b3"}, {"num": 10, "title": "8: When the brain breaks down …", "summary": "Mental health problems, and how they come about What have we learned so far about the human brain?", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["nervous_breakdown", "mental_disorder", "drug", "depression", "stress", "reward_pathway", "hallucinations"]}], "block": "b3"}, {"num": 11, "title": "Afterword", "summary": "Acknowledgements To my wife, Vanita, for supporting me in yet another ridiculous endeavour with only a bare minimum of eye-rolling. To my children, Millen and Kavita, for giving me reason to want to try writing a book, and being too young to care if I succeed or not.", "sections": [{"num": "11.1", "title": "A, B, C", "summary": "Adolf Hitler: My Part in His Downfall (Milligan) 1 adrenalin 1, 2, 3, 4, 5 junkies 1 (see also fear: love of) alcohol: and depression 1 and memory 1 and social anxieties 1 Alzheimer’s disease 1, 2, 3n (see also…", "items": ["cortex_frontal", "mental_health", "cingulate_gyrus", "transcranial_direct_current", "stimulation_tcds"]}, {"num": "11.2", "title": "D, E, F", "summary": "dementia 1, 2, 3, 4, 5n, 6 (see also mental health) and depression 1 dichotic listening 1 diet and eating 1 and appetite 1 for comfort 1 cooked vs raw 1 disorders concerning 1 habits 1 and learned associations 1 and…", "items": []}, {"num": "11.3", "title": "G, H, I", "summary": "Hawking, Stephen 1 hedonic principle 1 hibernation 1 hippocampus 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 hormone-regulating areas 1 hypothalamic–pituitary–adrenal (HPA) axis 1, 2, 3 hypothalamus 1 ‘In the…", "items": []}, {"num": "11.4", "title": "J, K, L", "summary": "Kingston, Miles 1 Koontz, Dean 1 Kpelle tribe 1 leptin 1 limbic system 1, 2 lingual gyrus 1", "items": []}, {"num": "11.5", "title": "M, N, O", "summary": "memory 1 alcohol as aid to 1 brain edits 1 computer memory contrasted with 1 and ego-bias 1 and encoding 1 episodic/autobiographical 1 of faces vs names 1 false 1 ‘flashbulb’, after trauma 1, 2 going wrong 1 and…", "items": []}, {"num": "11.6", "title": "P, Q, R", "summary": "Patient X 1 Pavlov’s dogs 1 periaqueductal grey 1 personality 1 and anger 1 persistence of 1 as threat response 1 (see also fight-or-flight response) usefulness of 1 Big 5 traits of 1, 2 and factor analysis 1 and brain…", "items": []}, {"num": "11.7", "title": "S, T, U", "summary": "‘seeing stars’ 1 (see also vision) self-awareness 1 self-confidence 1 self-determination 1 self-discrepancy theory 1 self-image 1, 2, 3 self-worth 1, 2 senses 1 (see also individual senses) mechanical 1 sensory cortex…", "items": []}, {"num": "11.8", "title": "V, W, X", "summary": "vision 1 and attention 1 and creationism 1n and extra-ocular muscles 1 and motion sickness 1 peripheral 1 and saccades 1 and ‘seeing stars’ 1 vs taste 1 visual cortex 1, 2 walking: as exercise 1 and lack of motion…", "items": []}, {"num": "11.9", "title": "Y, Z", "summary": "About the Author Dr Dean Burnett is a neuroscientist working as a tutor and lecturer based at Cardiff University’s Institute of Psychological Medicine and Clinical Neurosciences.", "items": []}], "block": "b3"}], "items": {"brain": {"title": "Brain", "summary": "The Idiot Brain A Neuroscientist Explains What Your Head is Really Up To DEAN BURNETT Dedicated to every human with a brain."}, "science": {"title": "Science", "summary": "Secondly, while this is technically a science book, if you were expecting a sober discussion of the brain and its workings, then I apologise."}, "human": {"title": "Human", "summary": "By and large, humans are messy, chaotic and illogical creatures (due largely to the workings of the human brain) and much of science reflects this."}, "sleep": {"title": "Sleep", "summary": "This may explain why an unconscious person can still wander about, as we’ll see in the phenomenon of sleepwalking later in this chapter."}, "nrem_stage": {"title": "NREM Stage", "summary": "Briefly, there are currently four stages of sleep: rapid-eye-movement sleep (REM) and three non-rapid-eye-movement (NREM) stages (NREM Stage 1, NREM Stage 2 and NREM Stage 3, in a rare example of neuroscientists keeping things simple for the lay person)."}, "motion_sickness": {"title": "Motion sickness", "summary": "Stop the book, I want to get off! (How the brain causes motion sickness) Modern humans spend a lot more time sitting down than ever before."}, "sympathetic_nervous": {"title": "Sympathetic nervous", "summary": "It does this by getting the sympathetic nervous system to put the body effectively at ‘battle stations’."}, "reptile_brain": {"title": "Reptile brain", "summary": "So you might hope that these parts – the reptile brain and the neocortex – would work together harmoniously, or at least ignore each other."}, "short_term_memory": {"title": "Short-term memory", "summary": "Why did I just come in here? (The divide between long-term and short-term memory) We’ve all done it, at some time or other."}, "long_term_memory": {"title": "Long-term memory", "summary": "Why did I just come in here? (The divide between long-term and short-term memory) We’ve all done it, at some time or other."}, "long_term_memories": {"title": "Long-term memories", "summary": "Both are appropriately named; short-term memories last about a minute max., whereas long-term memories can and do stay with you your whole life."}, "human_memory": {"title": "Human memory", "summary": "The gift of memory (keep the receipt) The human memory system, and its strange features The word ‘memory’ is often heard these days, but in the technological sense."}, "memory_loss": {"title": "Memory loss", "summary": "Alzheimer’s (and other forms of dementia) is the result of widespread cell death throughout the brain, causing many symptoms, but the best known is unpredictable memory loss and disruption."}, "false_memories": {"title": "False memories", "summary": "False memories can be very dangerous, especially if they’re a false memory of something awful."}, "alcohol": {"title": "Alcohol", "summary": "A glass of wine to refresh your memory (How alcohol can actually help you remember things) People like alcohol."}, "phobias": {"title": "Phobias", "summary": "Or the brain can create phobias – we get distressed about something that we understand is harmless but we are massively afraid of nonetheless."}, "conspiracy_theories": {"title": "Conspiracy theories", "summary": "Equally, we can get sucked into conspiracy theories, getting worked up and paranoid about things that are technically possible but incredibly unlikely."}, "panic_disorder": {"title": "Panic disorder", "summary": "Agoraphobia is strongly associated with panic disorder."}, "fight_or_flight_response": {"title": "Fight-or-flight response", "summary": "We end up with apophenia, and add to that the brain’s fight-or-flight response and our tendency to leap to a worst-case-scenario conclusion and suddenly we have a lot on our minds."}, "supernatural_believers": {"title": "Supernatural believers", "summary": "Supernatural believers reported seeing hints and signs of how their personal situation would resolve in the image; if imagining a relationship breakdown, they would feel it would be all right because the two cherries bound together signified firm ties and commitment."}, "sensation_seeking": {"title": "Sensation seeking", "summary": "The previous paragraphs argued that a certain amount of control over events is required to enjoy thrills properly, but it’s possible that sensation-seeking tendencies cloud the ability to assess or recognise risk and control accurately."}, "social_learning": {"title": "Social learning", "summary": "Cook, ‘Social learning and the acquisition of snake fear in monkeys’, Social Learning: Psychological and Biological Perspectives, 1988, pp. 51–73 14 K."}, "intelligence": {"title": "Intelligence", "summary": "The baffling science of intelligence What makes the human brain special or unique?"}, "intelligent": {"title": "Intelligent", "summary": "Our brains make us intelligent enough to recognise that we are intelligent, observant enough to realise this isn’t typical in the world, and curious enough to wonder why this is the case."}, "white_matter": {"title": "White matter", "summary": "This is backed up by studies showing that the integrity and density of white matter in a person’s brain is a reliable indicator of intelligence."}, "factor_analysis": {"title": "Factor analysis", "summary": "Named after Charles Spearmen, a scientist who did a great service for intelligence research and science in general in the 1920s by developing factor analysis."}, "tests": {"title": "Tests", "summary": "At this point, you might think that something major has been missed here, because we do have a way of measuring intelligence: IQ tests."}, "crystallised": {"title": "Crystallised", "summary": "Raymond Cattell (a former student of Charles Spearman) and his student John Horn devised newer methods of factor analysis and identified two types of intelligence in studies spanning the 1940s to 1960s; fluid intelligence and crystallised intelligence."}, "less_confident": {"title": "Less confident", "summary": "But as counterintuitive as it may seem, the smarter a person is, the greater the odds of them being less confident in their views, and the less confident they come across as being, the less they’re trusted."}, "smell": {"title": "Smell", "summary": "A rose by any other name ... (Why smell is more powerful than taste) As everyone knows, the brain has access to five senses."}, "attention": {"title": "Attention", "summary": "The manner in which the brain perceives the world around us, and which parts it deems important enough to warrant attention, is something that illustrates both the awesome power of the human brain, and also its many imperfections."}, "eyes": {"title": "Eyes", "summary": "Literally, what with the nose being right below the eyes."}, "visual_information": {"title": "Visual information", "summary": "The most convincing Photoshopped image is little more than a crude sketch in yellow crayon compared to the polishing the brain does with our visual information."}, "wine_tasters": {"title": "Wine tasters", "summary": "Professional wine tasters are typically very inconsistent with their judgements; one professional taster might declare that a certain wine is the greatest ever, while another with identical experience declares it’s basically pond water.3 Surely a good wine will be recognised by everyone?"}, "bottleneck_models": {"title": "Bottleneck models", "summary": "These and similar findings resulted in ‘bottleneck’ models of attention, which argued that all the sensory information that is presented to the brain is filtered through the narrow space offered by attention."}, "retina": {"title": "Retina", "summary": "The eyes take in light through the pupils and lenses at the front, which lands on the retina at the back."}, "laughter": {"title": "Laughter", "summary": "What’s going on in the brain to make us respond to certain occurrences with involuntary laughter?"}, "humour": {"title": "Humour", "summary": "Critics suggest the Big 5 are more indicative of ‘outward’ personality; all those traits can be observed by another person, whereas much of personality is internal (humour, beliefs, prejudices and so on), taking place largely inside your head and not necessarily being reflected in behaviour."}, "anger": {"title": "Anger", "summary": "So what chance does anyone have of predicting and measuring the personalities of two total strangers from the general population?"}, "personality_traits": {"title": "Personality traits", "summary": "Gillard said in 1959,2 ‘An individual’s personality, then, is his unique pattern of traits.’ Note how it says ‘his’; this was the 1950s, and of course, women were allowed to have personalities only from the mid-1970s."}, "motivation": {"title": "Motivation", "summary": "These regions are associated with producing motivation and responsive behaviour."}, "threat_detection_system": {"title": "Threat-detection system", "summary": "In a strictly neurological sense, anger is often the response to a threat, and the ‘threat-detection system’ is strongly implicated in anger."}, "personality_tests": {"title": "Personality tests", "summary": "Nothing personal (The questionable use of personality tests) My sister Katie was born when I was three, when my own puny brain was still relatively fresh."}, "facial_expressions": {"title": "Facial expressions", "summary": "Facial expressions mean other people can tell what someone is thinking or feeling."}, "request": {"title": "Request", "summary": "If this so-called friend had said, ‘Buy me dinner and drinks and pay for me to get home in a convenient manner’, you’d have said no, because it’s a ridiculous request."}, "wrong_answer": {"title": "Wrong answer", "summary": "A 1951 study by Solomon Asch put subjects in small groups and asked them very basic questions; for instance, showing them three different lines and asking, ‘Which is longest?’29 It might surprise you to hear that most participants gave completely the wrong answer."}, "agree": {"title": "Agree", "summary": "The first time he helped me buy a car I was braced for confident negotiating, but his tactic was largely swearing at the salesmen and calling them criminals until they agreed to lower the price."}, "social_brain": {"title": "Social brain", "summary": "Actually, according to some scientists, this isn’t just a convenient coincidence; we may have big powerful brains because we formed complicated social relationships."}, "romantic_relationships": {"title": "Romantic relationships", "summary": "It’s because other people have a major influence over our brain’s (and therefore our) well-being, and seldom is this more true than in romantic relationships."}, "linguistic_relativity": {"title": "Linguistic relativity", "summary": "Still, there are many theories about linguistic relativity, the most famous of which is the Sapir–Whorf hypothesis.* Some go further, claiming that changing the language someone uses can change how they think."}, "nervous_breakdown": {"title": "Nervous breakdown", "summary": "Emergency shutdown (Nervous breakdowns, and how they come about) If you go out in the cold weather without a coat, you’ll catch a cold."}, "mental_disorder": {"title": "Mental disorder", "summary": "That’s when we can end up with a neurological or mental disorder."}, "drug": {"title": "Drug", "summary": "We stop seeing friends and pursuing interests, maybe turn to alcohol and drugs."}, "depression": {"title": "Depression", "summary": "Dealing with the black dog (Depression and the misconceptions around it) Depression, the clinical condition, could use a different name. ‘Depressed’ presently applies both to people who are a bit miserable and to those with a genuine debilitating mood disorder."}, "stress": {"title": "Stress", "summary": "The hypothalamic axis that regulates responses to stress is also a focus of study.6 But other theories suggest that the mechanism of depression is more of a widespread process than being isolated in specific brain areas."}, "reward_pathway": {"title": "Reward pathway", "summary": "It’s often called the ‘reward’ pathway or similar, because its function is refreshingly clear: it rewards us for actions perceived as being positive, by causing the sensation of pleasure."}, "hallucinations": {"title": "Hallucinations", "summary": "Some experience bleak depression, others crippling anxiety and panic attacks, some even hallucinations and psychosis."}, "cortex_frontal": {"title": "Cortex frontal", "summary": ""}, "mental_health": {"title": "Mental health", "summary": ""}, "cingulate_gyrus": {"title": "Cingulate gyrus", "summary": ""}, "transcranial_direct_current": {"title": "Transcranial direct-current", "summary": ""}, "stimulation_tcds": {"title": "Stimulation tcds", "summary": ""}}, "requires": {"chapters": {"2": [1], "3": [2, 1], "4": [2, 1], "5": [2, 1], "6": [2, 1], "7": [2, 1], "8": [6, 2], "9": [2, 8], "10": [4, 3], "11": [10, 3]}, "items": {"science": ["brain"], "human": ["brain"], "sleep": ["brain", "human"], "nrem_stage": ["brain", "human"], "motion_sickness": ["brain", "human"], "sympathetic_nervous": ["brain", "human"], "reptile_brain": ["brain", "human"], "short_term_memory": ["brain", "human"], "long_term_memory": ["brain", "human"], "long_term_memories": ["brain", "human"], "human_memory": ["brain", "human"], "memory_loss": ["brain", "human"], "false_memories": ["brain", "human"], "alcohol": ["brain", "human"], "phobias": ["brain", "human"], "conspiracy_theories": ["brain", "human"], "panic_disorder": ["brain", "human"], "fight_or_flight_response": ["brain", "human"], "supernatural_believers": ["brain", "human"], "sensation_seeking": ["brain", "human"], "social_learning": ["brain", "human"], "intelligence": ["brain", "human"], "intelligent": ["brain", "human"], "white_matter": ["brain", "human"], "factor_analysis": ["brain", "human"], "tests": ["brain", "human"], "crystallised": ["brain", "human"], "less_confident": ["brain", "human"], "smell": ["brain", "human"], "attention": ["brain", "human"], "eyes": ["brain", "human"], "visual_information": ["brain", "human"], "wine_tasters": ["brain", "human"], "bottleneck_models": ["brain", "human"], "retina": ["brain", "human"], "laughter": ["brain", "tests"], "humour": ["brain", "tests"], "anger": ["brain", "tests"], "personality_traits": ["brain", "tests"], "motivation": ["brain", "tests"], "threat_detection_system": ["brain", "tests"], "personality_tests": ["brain", "tests"], "facial_expressions": ["brain", "human"], "request": ["brain", "human"], "wrong_answer": ["brain", "human"], "agree": ["brain", "human"], "social_brain": ["brain", "human"], "romantic_relationships": ["brain", "human"], "linguistic_relativity": ["brain", "human"], "nervous_breakdown": ["brain", "sleep"], "mental_disorder": ["brain", "sleep"], "drug": ["brain", "sleep"], "depression": ["brain", "sleep"], "stress": ["brain", "sleep"], "reward_pathway": ["brain", "sleep"], "hallucinations": ["brain", "sleep"], "cortex_frontal": ["sleep", "intelligence"], "mental_health": ["sleep", "intelligence"], "cingulate_gyrus": ["sleep", "intelligence"], "transcranial_direct_current": ["sleep", "intelligence"], "stimulation_tcds": ["sleep", "intelligence"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

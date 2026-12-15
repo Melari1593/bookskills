@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Learn Python Visually: An Accelerated Method Which Uses Science and Creativity to Teach the Right Brain Non-Coders (Learn Visually) — grafo", "subtitle": "Ivelin Demirov, 27 capítulos, 38 secciones y 60 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Ivelin Demirov, Building blocks"}, "b2": {"name": "Capítulos 6–10: World hello, Exercises Problem"}, "b3": {"name": "Capítulos 11–15: Distance, True False"}, "b4": {"name": "Capítulos 16–20: List, Loop"}, "b5": {"name": "Capítulos 21–25: Path, Lorem text"}, "b6": {"name": "Capítulos 26–27: Nose, Flask"}}, "chapters": [{"num": 1, "title": "Thank You!", "summary": "A book takes many people working together to make it a reality. So, to all the Kickstarter backers that helped me complete this project I wish to express a big ‘Thank You’ and I hope we can do more great things in the future.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["ivelin_demirov", "file_operations"]}], "block": "b1"}, {"num": 2, "title": "About this book", "summary": "People cannot be blamed for thinking programming is hard when trying it out for the first time. Learning to program is like learning a new language. A number of rules and grammar syntax guidelines exist to follow.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["building_blocks", "programming"]}], "block": "b1"}, {"num": 3, "title": "Why Python?", "summary": "When you embark on your computer science journey at college, you’ll probably start by learning Python. So why choose Python over any other programming language? It’s simple: Regardless of your operating system, Python is easy to set up.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 4, "title": "Installation", "summary": "There are pre-compiled packages made for easy installation on multiple operating systems such as Windows, Linux, UNIX and Mac OS to name but a few. If you head over to https://www.python.org/downloads/ you can select the right installation method for your operating system.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 5, "title": "Hello World!", "summary": "Most of the time that you write Python code, you will be writing the script in the IDLE or any other IDE like Eclipse or rich text editor like Sublime text or Notepad++.", "sections": [{"num": "5.1", "title": "Terminal way", "summary": "Launch the interpreter from command line using Python command as it was described in the previous chapter. Type the following: print(“Hello world!”) and hit “Enter”.", "items": ["interpreter", "command"]}, {"num": "5.2", "title": "Scripting Way", "summary": "One of the main principles of software engineering is reusability. Let’s make the code that was just tested in the interpreter reusable.", "items": ["hello_world"]}], "block": "b1"}, {"num": 6, "title": "Variables", "summary": "In Python, a variable can be used to store the output of a statement in the computer’s memory. The equals sign is used to assign a value to a variable.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["world_hello", "variable_names"]}], "block": "b2"}, {"num": 7, "title": "Data types", "summary": "The following table provides an overview of the most frequently used data types in Python.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b2"}, {"num": 8, "title": "Basic Math", "summary": "Python has a bunch of built-in arithmetic operators. The table below provides a brief comparison of the short notations and their longer equivalents. Assume that initially the following is true: a = 3.", "sections": [{"num": "8.1", "title": "Operators precedence", "summary": "The order of execution of mathematical operations in Python is similar to the order used in conventional mathematics.", "items": ["exercises_problem", "returns", "order"]}], "block": "b2"}, {"num": 9, "title": "String operations", "summary": "Words and sentences are collections of characters, and so are Python strings. You can access any character in a Python string using its index, either counting from the beginning or the end of the string.", "sections": [{"num": "9.1", "title": "Slicing", "summary": "You can take shorter substrings from inside a longer string.", "items": ["name"]}, {"num": "9.2", "title": "Concatenation", "summary": "In Python it’s possible to combine two strings into one: The operation is called concatenation. >>> boo = “cone” + “cat” + “ten” + “ate” >>> print(boo) conecattenate >>> foo = “one” >>> bar = “two” >>> full = foo + “ “…", "items": ["operation", "strings"]}], "block": "b2"}, {"num": 10, "title": "Comments", "summary": "There are two ways to write Python comments, single line comments, and multiple line comments. Comments are intended to help the user to understand the code, and are ignored by the interpreter.", "sections": [{"num": "10.1", "title": "Multi-line Comments", "summary": "Rather than chaining several single line comments together, for larger comments, you can use three consecutive quotation marks on the first and last line.", "items": ["comments", "single_line"]}], "block": "b2"}, {"num": 11, "title": "Functions", "summary": "We talked before about how reusability is a key principle of software engineering. Once you’ve written some code, you’ll want to store it so you can use it again without having to copy and paste.", "sections": [{"num": "11.1", "title": "Basic functions", "summary": "In the code snippet above you can see the keyword “def”. This defines a code block that represents the function. Function names have to follow the same rules as variable names.", "items": ["print_hello"]}, {"num": "11.2", "title": "Functions with parameters", "summary": "Sometimes, you’ll want functions to alter their behaviour in different conditions. You’ll have to edit the original hi() function to look like this: def hi(name): print(“Hello “ + name + “!", "items": ["today"]}, {"num": "11.3", "title": "Default values", "summary": "To avoid these errors, you can give your arguments default values, which can be overridden if needed. def hi(name=”sir”): print(“Hello “ + name + “!", "items": []}, {"num": "11.4", "title": "Return values", "summary": "Lets have a look at one of the code snippets that was covered previously in the exercises: N = 10 distance_in_kilometers = 100 * N distance_in_meters = distance_in_kilometers * 1000 What if you want to encapsulate this…", "items": ["distance"]}], "block": "b3"}, {"num": 12, "title": "If/Else and conditional statements", "summary": "There are a lot of uses for the simple statements and operations we have covered so far in this book. However, the main purpose of any programming is to implement some kind of logic. If/else blocks are a core syntax element in Python.", "sections": [{"num": "12.1", "title": "Boolean expressions", "summary": "print(greenApple == redApple) #test if 100 and 135 are equal #False print(greenApple < redApple) #test if 100 is less than 135 #True print(greenApple != redApple) #test if not equal #True >>> bool(1) True >>> bool(“”)…", "items": ["true_false", "elif_print"]}, {"num": "12.2", "title": "Alternative branches", "summary": "In many cases the logic can be more sophisticated than just two conditions.", "items": ["speed_limit"]}], "block": "b3"}, {"num": 13, "title": "Classes and objects", "summary": "One of the key principles of object-oriented programming is encapsulation - hiding the details of the inner workings of the system, so that the user doesn’t need to know how it works in order to use it.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["self_speed", "speed_difference", "difference_self"]}], "block": "b3"}, {"num": 14, "title": "Collections", "summary": "In many cases, you want to perform the same action on a lot of very similar objects. For example, in real life, you might want to iron your socks. It wouldn’t make sense for you to consider each one individually as a unique object requiring special treatment.", "sections": [{"num": "14.1", "title": "Ideas clave", "summary": "", "items": ["lockers"]}], "block": "b3"}, {"num": 15, "title": "Tuples", "summary": "You can access the elements of tuples in the following way: >>> my_tuple = (“apple”, “pear”, “banana”) >>> my_tuple[1:] # from second to the end ‘pear’, ‘banana’ >>> my_tuple[2][2] # 3rd character of 3rd item ‘n’ “Immutable” means that once you define a tuple, you can’t change it. >>> my_tuple[2] = “mango” # replace…", "sections": [{"num": "15.1", "title": "Ideas clave", "summary": "", "items": ["tuple"]}], "block": "b3"}, {"num": 16, "title": "Lists", "summary": "Lists are like tuples that you can change after you’ve created them.", "sections": [{"num": "16.1", "title": "Dictionaries", "summary": "A dictionary is a collection of keys and values, which works much the same as a list or a tuple. Instead of an integer index, dictionary values can be addressed by indices of almost any type.", "items": ["list", "dictionary", "ages_john"]}], "block": "b4"}, {"num": 17, "title": "Loops", "summary": "Collections can be used to store data in, but you can also go through them and do something to each item individually. In Python there are two types of loop that you can use: while and for. A while loop carries on repeating as long as a certain condition is true.", "sections": [{"num": "17.1", "title": "While", "summary": "Python provides break and continue statements to have even better control on your loop. while <test1>: <statement1> if <test2>: break #loop exit, skip else if <test3>: continue #go to the top <test1> else: <statement2>…", "items": []}, {"num": "17.2", "title": "Loops", "summary": "You can use a “for” loop to iterate though a collection.", "items": ["loop", "oldest_person", "looking"]}], "block": "b4"}, {"num": 18, "title": "File operations", "summary": "Most file operations boil down to: opening files, reading files, writing data into files, and closing files. Usually the data you write into a file will be textual. Let’s say you want to write a list of integers into a file so that every integer is on a separate line.", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": ["file", "close", "lines"]}], "block": "b4"}, {"num": 19, "title": "Exceptions", "summary": "Sometimes something unexpected happens that stops a program from executing as it should.", "sections": [{"num": "19.1", "title": "Custom exceptions", "summary": "You can define your own exception classes to further on notify that something extraordinary happend inside your code: class YourException(Exception): pass All custom exceptions must have a built-in Python exception as…", "items": ["exception", "human_readable_message", "traceback"]}], "block": "b4"}, {"num": 20, "title": "Import statement and Python modules and packages", "summary": "All source code in Python, as you may have noticed, is stored in various files called modules. Different modules are logically combined together into collections called packages. A package is a plain folder with __init__.py file.", "sections": [{"num": "20.1", "title": "Import statement", "summary": "If you want to use functionality stored in another package you must use an import statement.", "items": ["package", "import_statement"]}], "block": "b4"}, {"num": 21, "title": "File operations using os module", "summary": "Even though it is possible to work with files using builtin Python functions and methods they do not cover all the scenarios that you may face when manipulating computer file system.", "sections": [{"num": "21.1", "title": "File operations using os module", "summary": "As you may have noticed, in order to get rid of the file you must pass its name to the function and in order to rename the file apart from supplying the original name you are also supposed to pass the string that will…", "items": ["path", "current_directory", "rename"]}], "block": "b5"}, {"num": 22, "title": "Regular Expressions", "summary": "Although you can use the “in” operator to check if a substring is present within a string, it doesn’t tell you where the substring is located, nor does it let you match the substring non-precisely.", "sections": [{"num": "22.1", "title": "Regular Expressions", "summary": "This table shows the most frequently-used symbols.", "items": ["lorem_text", "found", "regular_expression"]}], "block": "b5"}, {"num": 23, "title": "Math module", "summary": "This chapter provides an overview of the math module from the Python standard library. The module contains implementations of common mathematical operations, such as square root, that aren’t inclcuded in the standard function set.", "sections": [{"num": "23.1", "title": "Ideas clave", "summary": "", "items": ["math", "radians"]}], "block": "b5"}, {"num": 24, "title": "JSON", "summary": "In software engineering there is a process called serialization. The main purpose of it is to transform arbitrary object’s state into something that could be transfered over the wire and/or stored in such a manner that the original object could be reconstructed later on.", "sections": [{"num": "24.1", "title": "Ideas clave", "summary": "", "items": ["json_dumps", "already_json", "print_jsonize"]}], "block": "b5"}, {"num": 25, "title": "SQL: sqlite3", "summary": "One of the main principles of software development is reusability. The principle can be rephrased as DRY - Don’t Repeat Yourself. The best way to achieve it is to avoid reinventing the wheel and apply the solutions that were implemented before you.", "sections": [{"num": "25.1", "title": "Python sqlite3", "summary": "Python has a built-in database module called sqlite3. It is a full stack Python implementation of a relational database and SQL. Here we will briefly go through major SQL statements and database constructs.", "items": ["cursor_execute"]}, {"num": "25.2", "title": "sqlite3", "summary": "Note, when creating cars we passed value 1 for the owner. We knew that user John Smith was the first one created in the database.", "items": ["database", "cars"]}], "block": "b5"}, {"num": 26, "title": "3rd party packages", "summary": "Aside from the default Python packages, there are a variety of 3rd party solutions. In order to use them in a similar fashion as the standard library they must be placed under PYTHONPATH. PYTHONPATH is an environment variable that tells the interpreter where to look for Python source files.", "sections": [{"num": "26.1", "title": "Ideas clave", "summary": "", "items": ["nose"]}], "block": "b6"}, {"num": 27, "title": "Web Development with Flask", "summary": "Python can be a great choice when it comes to creating websites, and there are a lot of frameworks out there to help you with this task. This chapter provides an overview of one of them, Flask (http://flask.pocoo.org/), which is very easy to get started with.", "sections": [{"num": "27.1", "title": "Hello World", "summary": "Create a file name hello.py with the following code: pip install flask from flask import Flask app = Flask(__name__) @app.route(“/”) def hello(): return “Hello World!” if __name__ == “__main__”: app.run(debug = True)…", "items": ["flask", "response", "route"]}, {"num": "27.2", "title": "Files and Directories", "summary": "Working with files and directories can rapidly grow into a tedious and time consuming task. Python offers convenient methods to help you easily walk directories and perform operations on files.", "items": []}, {"num": "27.3", "title": "Image Processing", "summary": "The Python Imaging Library (PIL) adds image processing capabilities to Python. You can use this library to create thumbnails, convert between file formats, print images, etc.", "items": []}, {"num": "27.4", "title": "Directory cleanup", "summary": "Let’s imagine that you need to clean up a directory and remove all files from before 2002.", "items": []}], "block": "b6"}], "items": {"ivelin_demirov": {"title": "Ivelin Demirov", "summary": ""}, "file_operations": {"title": "File operations", "summary": ""}, "building_blocks": {"title": "Building blocks", "summary": "I start with a set of basic building blocks that are easy to learn through illustrations and metaphors."}, "programming": {"title": "Programming", "summary": "About this book The Problem People cannot be blamed for thinking programming is hard when trying it out for the first time."}, "hello_world": {"title": "Hello World", "summary": "To do so, create a file called “hello_world.py” and type the following text inside: print(“Hello World!”) What you placed into the file is exactly the line that was previously executed via the interpreter."}, "interpreter": {"title": "Interpreter", "summary": "Terminal way Launch the interpreter from command line using Python command as it was described in the previous chapter."}, "command": {"title": "Command", "summary": "Terminal way Launch the interpreter from command line using Python command as it was described in the previous chapter."}, "world_hello": {"title": "World hello", "summary": "The name of the variable is called its identifier >>> a is b True >>> print (id(a)) 123123123 >>> print (id(b)) 123123123 You may assign the same value to multiple variables using the following syntax: >>> a = b = c = d = f = “Hello World!” >>> a Hello World! >>> c Hello World! >>> f Hello World!"}, "variable_names": {"title": "Variable names", "summary": ""}, "exercises_problem": {"title": "Exercises Problem", "summary": "Answer: N = 10 distance_in_kilometers = 100 * N distance_in_meters = distance_in_kilometers * 1000 Exercises Problem: Rewrite the code using short notations N = N * J i = i + j * 18 f = f - k / 2 Answer: N *= J i += j * 18 f -= k / 2 Exercises Problem: Given that f(x) = |x^3 - 20|, find f(-3)."}, "returns": {"title": "Returns", "summary": "For example, the statement: 2 + 3 * 4 - 1 returns 13."}, "order": {"title": "Order", "summary": "Operators precedence The order of execution of mathematical operations in Python is similar to the order used in conventional mathematics."}, "operation": {"title": "Operation", "summary": "The last character defined by slicing operation is not included. 0 Exercises Problem: There are two strings: one = “John is strong” two = “Tea is not warm”."}, "strings": {"title": "Strings", "summary": "The last character defined by slicing operation is not included. 0 Exercises Problem: There are two strings: one = “John is strong” two = “Tea is not warm”."}, "name": {"title": "Name", "summary": "In Python integer indices are zero based. >>> name = “My Name is Mike” >>> name[0] ‘M’ >>> name[1] ‘y’ >>> name[9] ‘s’ >>> name[-1] ‘e’ >>> name[-15] ‘M’ >>> name[7] ‘ ‘s Slicing You can take shorter substrings from inside a longer string."}, "comments": {"title": "Comments", "summary": "Multi-line Comments Rather than chaining several single line comments together, for larger comments, you can use three consecutive quotation marks on the first and last line."}, "single_line": {"title": "Single line", "summary": "Multi-line Comments Rather than chaining several single line comments together, for larger comments, you can use three consecutive quotation marks on the first and last line."}, "distance": {"title": "Distance", "summary": "This logic could be implemented using the following function: def get_distance(speed, duration): distance_in_kilometers = speed * duration distance_in_meters = distance_in_kilometers * 1000 return distance_in_meters The function’s last line contains a return statement."}, "print_hello": {"title": "Print hello", "summary": "This code would not work: <non-indented example> def hi(): print(“Hello Mr."}, "today": {"title": "Today", "summary": "How are you today?”) The function now accepts a single argument, which is a variable called “name”."}, "true_false": {"title": "True False", "summary": "You may check if the value is True or False by converting the value to a boolean type: Also there are several built-in comparison operators like > return True or False when called.The table below provides an overview of these operators."}, "elif_print": {"title": "Elif print", "summary": "For example: a = 10 if a > 1: print(“Big”) elif a > 5: print(“Really big”) elif a == 10: print(“Approaching enormity“) elif a > 10: print(“Enormous!”) This code will only ever print “Big”, and the other statements will be ignored."}, "speed_limit": {"title": "Speed limit", "summary": "If you are exceeding 100 km/h, the function will print “Too fast!” If you drive below the speed limit, the function will print “You are driving below the speed limit."}, "self_speed": {"title": "Self speed", "summary": "In order to implement this support you must introduce an __init__ method: class Car: def __init__(self, model, max_speed): self.model = model self.max_speed = max_speed self.speed = 0 ..."}, "speed_difference": {"title": "Speed difference", "summary": ""}, "difference_self": {"title": "Difference self", "summary": ""}, "lockers": {"title": "Lockers", "summary": "A good analogy for collections is a set of lockers."}, "tuple": {"title": "Tuple", "summary": "You can slice, index, concatenate, and multiply tuples in the same way that you can with strings."}, "list": {"title": "List", "summary": "Dictionaries A dictionary is a collection of keys and values, which works much the same as a list or a tuple."}, "dictionary": {"title": "Dictionary", "summary": "Dictionaries A dictionary is a collection of keys and values, which works much the same as a list or a tuple."}, "ages_john": {"title": "Ages john", "summary": "Lets create a dictionary with people names as keys and their ages as values: ages = { “John”: 34, “Matt”: 23, “Natasha”: 27, “Gabriella”: 33 } The key-value pairs must be enclosed in curly brackets and separated by commas."}, "loop": {"title": "Loop", "summary": "Loops You can use a “for” loop to iterate though a collection."}, "oldest_person": {"title": "Oldest person", "summary": "Exercises Problem: Write some code to print out the name of the oldest person inside the ages dictionary."}, "looking": {"title": "Looking", "summary": ""}, "file": {"title": "File", "summary": "File operations Most file operations boil down to: opening files, reading files, writing data into files, and closing files."}, "close": {"title": "Close", "summary": "When you’re finished with the file, you have to close it: the_file.close() You can also read data from a file."}, "lines": {"title": "Lines", "summary": "First, open the file without using the “w” flag: the_file = open(“integers.txt”) Get all the lines from the file: lines = the_file.readlines() The readlines() functions returns all of the lines in the file as a list of strings."}, "exception": {"title": "Exception", "summary": "Custom exceptions You can define your own exception classes to further on notify that something extraordinary happend inside your code: class YourException(Exception): pass All custom exceptions must have a built-in Python exception as a superclass."}, "human_readable_message": {"title": "Human-readable message", "summary": "In order to throw an exception you should use the raise keyword: raise YourException(“Human-readable message”) Once you execute the code above, you shall see a traceback with “Human-readable message” string as an extra detail."}, "traceback": {"title": "Traceback", "summary": "In order to throw an exception you should use the raise keyword: raise YourException(“Human-readable message”) Once you execute the code above, you shall see a traceback with “Human-readable message” string as an extra detail."}, "package": {"title": "Package", "summary": "Import statement If you want to use functionality stored in another package you must use an import statement."}, "import_statement": {"title": "Import statement", "summary": "Import statement If you want to use functionality stored in another package you must use an import statement."}, "path": {"title": "Path", "summary": "Note, when supplying the name of the file you must give either a relative or an absolute path to the file."}, "current_directory": {"title": "Current directory", "summary": "The absolute path could look the following way on UNIX and Windows respectively: /Blah/Blah/foo/one.txt C:\\Blah\\Blah\\foo\\one.txt Relative paths are calculated with your current directory."}, "rename": {"title": "Rename", "summary": "Due to the fact that different delimiters are used on *nix and Windows the remove/rename code snippet above has a serious flaw."}, "lorem_text": {"title": "Lorem text", "summary": "Replace dolor BLA BLA BLA amet with foobar the following way: re.sub(“dolor .*amet”, “foobar”, lorem_text) Quiz Problem: What is the escape sequence for a new line character?"}, "found": {"title": "Found", "summary": "What does the re.search function return if the pattern could not be found?"}, "regular_expression": {"title": "Regular expression", "summary": "Regular Expressions This table shows the most frequently-used symbols."}, "math": {"title": "Math", "summary": "Math module This chapter provides an overview of the math module from the Python standard library."}, "radians": {"title": "Radians", "summary": "Using the math module you can perform regular trigonometric operations: >>> math.sin(math.radians(30)) 0.49999999999999994 >>> math.cos(math.radians(60)) 0.5000000000000001 >>> math.tan(math.radians(45)) 0.9999999999999999 Note, the argument is a value of the angle in radians not degrees."}, "json_dumps": {"title": "Json dumps", "summary": "Dumps expects Python data structure as the input and returns JSON string as the output."}, "already_json": {"title": "Already json", "summary": ""}, "print_jsonize": {"title": "Print jsonize", "summary": ""}, "cursor_execute": {"title": "Cursor execute", "summary": "To begin with, open your Python interpreter and import sqlite3 import sqlite3 Initialize database connection: conn = sqlite3.connect(‘example.db’) Get a cursor: cursor = conn.cursor() cursor.execute(“PRAGMA foreign_keys = ON”) Cursor is just a Python object used to execute SQL statements."}, "database": {"title": "Database", "summary": "We knew that user John Smith was the first one created in the database."}, "cars": {"title": "Cars", "summary": "sqlite3 Note, when creating cars we passed value 1 for the owner."}, "nose": {"title": "Nose", "summary": ""}, "flask": {"title": "Flask", "summary": "First, the Flask class is imported from the flask module."}, "response": {"title": "Response", "summary": "Flask would automatically transform this string into an HTTP response, and would give it the mimetype “text/html” along with a status code 200."}, "route": {"title": "Route", "summary": "Then, an instance of the Flask class called app is created. @app.route(“/”) tells Flask the URL that will trigger the method below it."}}, "requires": {"chapters": {"6": [5], "9": [8], "11": [9, 8], "12": [8], "13": [9, 8], "14": [9], "15": [9], "16": [15], "17": [9], "21": [8, 18], "22": [8], "24": [8, 5], "25": [9, 5], "26": [20], "27": [18, 21]}, "items": {"world_hello": ["hello_world"], "variable_names": ["hello_world"], "exercises_problem": ["interpreter"], "returns": ["interpreter"], "order": ["interpreter"], "operation": ["exercises_problem"], "strings": ["exercises_problem"], "distance": ["exercises_problem", "name"], "today": ["name"], "speed_limit": ["exercises_problem"], "self_speed": ["name", "exercises_problem"], "speed_difference": ["name", "exercises_problem"], "difference_self": ["name", "exercises_problem"], "lockers": ["name"], "tuple": ["strings"], "list": ["tuple", "exercises_problem"], "dictionary": ["tuple", "exercises_problem"], "ages_john": ["tuple", "exercises_problem"], "loop": ["name"], "oldest_person": ["name"], "looking": ["name"], "file": ["strings", "returns"], "close": ["strings", "returns"], "lines": ["strings", "returns"], "package": ["name"], "import_statement": ["name"], "path": ["file", "name"], "current_directory": ["file", "name"], "rename": ["file", "name"], "lorem_text": ["exercises_problem"], "found": ["exercises_problem"], "regular_expression": ["exercises_problem"], "json_dumps": ["command", "traceback"], "already_json": ["command", "traceback"], "print_jsonize": ["command", "traceback"], "cursor_execute": ["name"], "database": ["command", "list"], "cars": ["command", "list"], "nose": ["package"], "flask": ["path", "hello_world"], "response": ["path", "hello_world"], "route": ["path", "hello_world"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

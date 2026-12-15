@@ -1,0 +1,765 @@
+{
+ "meta": {
+  "title": "[Manga guide] Mana Takahashi, Shoko Azuma, Trend-pro Co. - The Manga guide to databases (2009, No Starch Press) — grafo",
+  "subtitle": "9 capítulos, 55 secciones y 33 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–5: Learn, Dept business"
+  },
+  "b2": {
+   "name": "Capítulos 6–9: Lock, Server"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Preface",
+   "page": 11,
+   "summary": "Databases are a crucial part of nearly all computer-based business systems. Some readers of this book may be considering introducing databases into their routine work. Others may have to actually develop real database-based business systems.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "learn",
+      "databases"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Chapter 1: What Is a Database?",
+   "page": 13,
+   "summary": "Why Do We Need Databases? buzz buzz hustle bustle clatter clatter new strawberry K in gd om o f K o d But, I just have so much to do! of kod— \"the country of fruit\" This year's harvest should be bountiful!",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Why Do We Need Databases?",
+     "page": 14,
+     "summary": "Why Do We Need Databases? buzz buzz hustle bustle clatter clatter new strawberry K in gd om o f K o d But, I just have so much to do! of kod— \"the country of fruit\" This year's harvest should be bountiful!",
+     "items": [
+      "dept_business"
+     ]
+    },
+    {
+     "num": "2.2",
+     "title": "What’s Up in the Kingdom?",
+     "page": 28,
+     "summary": "The Kingdom of Kod currently uses a file-based system to manage its data. But it seems that the current system has a few problems.",
+     "items": [
+      "department",
+      "current_system"
+     ]
+    },
+    {
+     "num": "2.3",
+     "title": "A Database—That’s Our Solution!",
+     "page": 31,
+     "summary": "The problems all stem from separate and independent data management. They must unify the management of data for the entire Kingdom. I will show you how to do this in the next chapter.",
+     "items": []
+    },
+    {
+     "num": "2.4",
+     "title": "Summary",
+     "page": 33,
+     "summary": "File-based management can create conflicting data and data duplication. A database allows you to share data easily and prevents conflicting and duplicated data.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Chapter 2: What Is a Relational Database?",
+   "page": 35,
+   "summary": "Both my father and mother are away from the castle, so I'm very busy! You can't mean your aide is more dependable than a prince! But Raminess is the prince of the neighboring country. You can't design a database without any knowledge.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Database Terms",
+     "page": 36,
+     "summary": "Both my father and mother are away from the castle, so I'm very busy! You can't mean your aide is more dependable than a prince! But Raminess is the prince of the neighboring country.",
+     "items": [
+      "dest_code"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "Relational Databases",
+     "page": 46,
+     "summary": "Record Row Column Field Heading Heading Heading Heading Heading Heading Heading Heading Boink! In addition, a field is sometimes given an important role in the This special field is called a key.",
+     "items": []
+    },
+    {
+     "num": "3.3",
+     "title": "Types of Data Models",
+     "page": 51,
+     "summary": "When you use the term database, what kind of database do you mean? There are many types available for data management. The data association and operation methods that a database uses is called its data model.",
+     "items": [
+      "data_model"
+     ]
+    },
+    {
+     "num": "3.4",
+     "title": "Data Extraction Operations",
+     "page": 51,
+     "summary": "You can process and extract data in a relational database by performing stringently defined mathematical operations.",
+     "items": []
+    },
+    {
+     "num": "3.5",
+     "title": "Questions",
+     "page": 57,
+     "summary": "What do you call the key referring to a column in a different table in a relational database? The following table displays information about books.",
+     "items": [
+      "export_dest"
+     ]
+    },
+    {
+     "num": "3.6",
+     "title": "The Relational Database Prevails!",
+     "page": 59,
+     "summary": "In a relational database, you can use eight different operations to extract data. If you combine the operations explained in this section, you can extract data for any purpose.",
+     "items": []
+    },
+    {
+     "num": "3.7",
+     "title": "Summary",
+     "page": 60,
+     "summary": "One row of data is called a record, and each column is called a field. A column that can be used to identify data is called a primary key.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Chapter 3: Let’s Design a Database!",
+   "page": 61,
+   "summary": "You look weird if you talk to her in front of other people. I hardly know where to begin when creating a database. First of all, we considered that we could easily create a database... Tico says it's appropriate to create a model and analyze the current export management based on it.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "The E-R Model",
+     "page": 62,
+     "summary": "You look weird if you talk to her in front of other people. I hardly know where to begin when creating a database. First of all, we considered that we could easily create a database...",
+     "items": []
+    },
+    {
+     "num": "4.2",
+     "title": "Normalizing a Table",
+     "page": 68,
+     "summary": "Now that you know about the actual condition of the Kingdom of Kod...",
+     "items": [
+      "normal_form",
+      "export_destination",
+      "second_normal",
+      "third_normal"
+     ]
+    },
+    {
+     "num": "4.3",
+     "title": "What Is the E-R Model?",
+     "page": 86,
+     "summary": "Princess Ruruna and Cain have figured out the actual condition of the Kingdom of Kod using an E-R (entity-relationship) model.",
+     "items": []
+    },
+    {
+     "num": "4.4",
+     "title": "How to Analyze the E-R Model",
+     "page": 86,
+     "summary": "How would you perform analyses in the cases below? Case 1: One-to-One Relationship One export destination manages one piece of export history information.",
+     "items": []
+    },
+    {
+     "num": "4.5",
+     "title": "Normalizing a Table",
+     "page": 90,
+     "summary": "Princess Ruruna and Cain learned about normalization, the process of tabulating data from the real world for a relational database. It is necessary to normalize data in order to properly manage a relational database.",
+     "items": [
+      "staff_member"
+     ]
+    },
+    {
+     "num": "4.6",
+     "title": "Steps for Designing a Database",
+     "page": 93,
+     "summary": "You need to design a detailed file structure inside the database and devise methods for importing and exporting data.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Chapter 4: Let's Learn About SQL!",
+   "page": 97,
+   "summary": "Walking through town makes me remember my childhood. You often skipped class and snuck out of the castle. You can’t just leave the castle whenever you want! Clatter Huff Huff Huff Pant Pant Pant You know what, Cain?",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Using SQL",
+     "page": 98,
+     "summary": "Clatter Huff Huff Huff Pant Pant Pant You know what, Cain? You should just stay in the castle if all you’re going to do is yell at me!",
+     "items": []
+    },
+    {
+     "num": "5.2",
+     "title": "Searching for Data Using a SELECT Statement",
+     "page": 105,
+     "summary": "Please, SELECT product_name FROM product; These groups of words are called phrases. This allows you to retrieve all product names from the Product Table.",
+     "items": []
+    },
+    {
+     "num": "5.3",
+     "title": "Using Aggregate Functions",
+     "page": 110,
+     "summary": "To sort products in order of ascending price, add a statement like ORDER BY unit price. You can find out information about products by doing this.",
+     "items": []
+    },
+    {
+     "num": "5.4",
+     "title": "Joining Tables",
+     "page": 113,
+     "summary": "Statement Destination Destination Statement SELECT sales.report_code, date, sales.export_destination_code, export_destination_name, sales_statement.product_code, product_name, unit_price, quantity FROM sales,…",
+     "items": []
+    },
+    {
+     "num": "5.5",
+     "title": "Creating a Table",
+     "page": 115,
+     "summary": "CREATE TABLE product ( product_code int NOT NULL, product_name varchar(255), unit_price int, PRIMARY KEY(product_code) ); Like this... * See page 115 for a complete explanation of create table statements.",
+     "items": []
+    },
+    {
+     "num": "5.6",
+     "title": "SQL Overview",
+     "page": 118,
+     "summary": "In this chapter, Princess Ruruna and Cain learned about SQL, or Structured Query Language, a language used to operate a relational database.",
+     "items": []
+    },
+    {
+     "num": "5.7",
+     "title": "Searching for Data Using a SELECT Statement",
+     "page": 118,
+     "summary": "Princess Ruruna and Cain started learning SQL by using a basic data search function. SQL searches for data when one statement (a combination of phrases) is input.",
+     "items": []
+    },
+    {
+     "num": "5.8",
+     "title": "Creating Conditions",
+     "page": 119,
+     "summary": "Cain said earlier, “Now we need to learn how to make conditions.” Let’s look at some ways to create conditions using SQL. Comparison Operators One way to express conditions is by using comparison operators like >= and =.",
+     "items": [
+      "unit_price",
+      "product_code"
+     ]
+    },
+    {
+     "num": "5.9",
+     "title": "Aggregate Functions",
+     "page": 122,
+     "summary": "Princess Ruruna and Cain have learned about various aggregate functions. Aggregate functions are also known as set functions.",
+     "items": []
+    },
+    {
+     "num": "5.10",
+     "title": "Searching for Data",
+     "page": 124,
+     "summary": "There are more complicated query methods available in SQL, in addition to the ones we’ve already discussed. Using a Subquery For example, you can embed one query in another query.",
+     "items": [
+      "sales_statement"
+     ]
+    },
+    {
+     "num": "5.11",
+     "title": "Joining Tables",
+     "page": 126,
+     "summary": "After conducting an SQL-based search, Princess Ruruna and Cain created a sales report by combining tables. Joining tables by combining columns with the same names is called an equi join.",
+     "items": []
+    },
+    {
+     "num": "5.12",
+     "title": "Creating a Table",
+     "page": 127,
+     "summary": "Finally, Princess Ruruna and Cain learned about the statement syntax that creates a table, CREATE TABLE. The statement syntax inside a CREATE TABLE statement often depends on the particular kind of database you use.",
+     "items": [
+      "destination"
+     ]
+    },
+    {
+     "num": "5.13",
+     "title": "Summary",
+     "page": 131,
+     "summary": "You can use SQL functions to define, operate, and control data. To insert, update, and delete data, use INSERT, UPDATE, and DELETE statements.",
+     "items": [
+      "population"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 6,
+   "title": "Chapter 5: Let's Operate a Database!",
+   "page": 137,
+   "summary": "We’re finally learning to use a database, aren't we? Beep Beep Click, click, clack, click... *Hop! * Gee! Actually, I should thank you... but we still have so much to learn. For example, I wonder why a database can still operate when so many users are accessing it at the same time.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "What Is a Transaction?",
+     "page": 138,
+     "summary": "Actually, I should thank you... but we still have so much to learn. For example, I wonder why a database can still operate when so many users are accessing it at the same time.",
+     "items": []
+    },
+    {
+     "num": "6.2",
+     "title": "What Is a Lock?",
+     "page": 143,
+     "summary": "Flip Flip Andy locks the data before performing a series of operations. When Becky tries to perform her operations, she must wait until Andy is finished.",
+     "items": [
+      "apples_apples"
+     ]
+    },
+    {
+     "num": "6.3",
+     "title": "Database Security",
+     "page": 150,
+     "summary": "The figures in the Unit price column are all messed up! How come?! 10,000G 12,500G 8,000G 6,000G 9,000G 12,400G 5,000G 6,000G Peach Kiwi That’s one expensive melon!!",
+     "items": []
+    },
+    {
+     "num": "6.4",
+     "title": "Speeding Things Up with Indexing",
+     "page": 155,
+     "summary": "Suppose we are going to find the meaning of the term transaction by consulting this book on databases. A blind search for the term would be painstaking, so we would check the index, instead.",
+     "items": []
+    },
+    {
+     "num": "6.5",
+     "title": "Disaster Recovery",
+     "page": 160,
+     "summary": "When a problem has occurred in the system, first you restart the system. Then you utilize logs to recover the The recovery method varies depending on whether or not the transaction has been committed.",
+     "items": []
+    },
+    {
+     "num": "6.6",
+     "title": "Properties of Transactions",
+     "page": 165,
+     "summary": "Cain’s research showed that users of a database can search for, insert, update, and delete data. A set of successful operations performed by a single user is called a transaction.",
+     "items": [
+      "lock",
+      "transaction",
+      "read"
+     ]
+    },
+    {
+     "num": "6.7",
+     "title": "When Disaster Strikes",
+     "page": 173,
+     "summary": "A database needs to have a mechanism that can protect data in the system in the event of a failure. To ensure durability of transactions, it is mandatory that no failure can create incorrect or faulty data.",
+     "items": []
+    },
+    {
+     "num": "6.8",
+     "title": "Indexes",
+     "page": 174,
+     "summary": "A database manages massive amounts of data, so searching for specific data can be very time consuming. An index is a tool that allows you to speedily access the location of the target data.",
+     "items": [
+      "index"
+     ]
+    },
+    {
+     "num": "6.9",
+     "title": "Optimizing a Query",
+     "page": 176,
+     "summary": "When you query a database, the database analyzes the SQL query and considers whether to use an index so it can process the query more quickly.",
+     "items": []
+    },
+    {
+     "num": "6.10",
+     "title": "Summary",
+     "page": 179,
+     "summary": "Locking ensures consistency when a database has multiple users.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Chapter 6: Databases Are Everywhere!",
+   "page": 181,
+   "summary": "Father, munching on fruit is all you have done since you have returned. But I admit, Ruruna kept a tight rein while I was away. Really, a database is a convenient thing! * * Om nom nom! But you must have come for some other business, right?",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Databases in Use",
+     "page": 187,
+     "summary": "That's the function needed to enable a lot of people to make reservations from different stations at the same time without double booking.",
+     "items": []
+    },
+    {
+     "num": "7.2",
+     "title": "Databases and the Web",
+     "page": 189,
+     "summary": "On an errand for the King Let me see, what's next? When you look for a certain book you have in mind, Enter a keyword in a web browser.",
+     "items": [
+      "server"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "Distributed Databases",
+     "page": 195,
+     "summary": "That means the entire database system won’t go down, even if failure occurs on some servers in the system. But keep this in mind: It takes some care to handle your database in this way.",
+     "items": []
+    },
+    {
+     "num": "7.4",
+     "title": "Stored Procedures and Triggers",
+     "page": 197,
+     "summary": "We can store operations that are likely to be used frequently as procedures in the database beforehand!",
+     "items": []
+    },
+    {
+     "num": "7.5",
+     "title": "Databases on the Web",
+     "page": 206,
+     "summary": "Databases are used for many different purposes, such as train seat reservation systems and bank deposit systems. They are indispensable in daily life and in business operations.",
+     "items": [
+      "presentation_layer",
+      "router_router",
+      "data_layer"
+     ]
+    },
+    {
+     "num": "7.6",
+     "title": "What Is a Distributed Database?",
+     "page": 209,
+     "summary": "In a Web-based system, processing is distributed among a database server, a web server, and a web browser, with different tasks assigned to each.",
+     "items": [
+      "distributed_database"
+     ]
+    },
+    {
+     "num": "7.7",
+     "title": "Partitioning Data",
+     "page": 210,
+     "summary": "In a distributed database, data is spread across servers for storage. You should carefully consider how to divide up the data. Horizontal Partitioning A horizontal partition divides data into units of rows.",
+     "items": []
+    },
+    {
+     "num": "7.8",
+     "title": "Preventing Inconsistencies with a Two-Phase Commit",
+     "page": 211,
+     "summary": "Databases on different servers in a distributed database system can be configured to act as a single database in the eyes of users.",
+     "items": []
+    },
+    {
+     "num": "7.9",
+     "title": "Database Replication",
+     "page": 213,
+     "summary": "Some distributed databases have a duplicated, or replica, database that reduces the load on the network. The primary database is referred to as the master database, and the copy is called the replica.",
+     "items": []
+    },
+    {
+     "num": "7.10",
+     "title": "Further Application of Databases",
+     "page": 214,
+     "summary": "This final section introduces applied technologies related to databases. XML Extensible Markup Language (XML) is becoming increasingly popular as a data storage method.",
+     "items": []
+    },
+    {
+     "num": "7.11",
+     "title": "Summary",
+     "page": 217,
+     "summary": "The three-tier client/server system is a method of Web-based system configuration. A distributed database system handles databases that are dispersed.",
+     "items": []
+    },
+    {
+     "num": "7.12",
+     "title": "Closing Remarks",
+     "page": 217,
+     "summary": "You will need to learn even more before you can manage all the aspects of operating a database, but the fundamentals of databases always stay the same.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Frequently Used SQLStatements",
+   "page": 219,
+   "summary": "FROM table_name; Conditional Query SELECT column_name, ... FROM table_name WHERE condition; Pattern Matching SELECT column_name, ... FROM table_name WHERE column_name LIKE 'pattern'; Sorted Search SELECT column_name, ...",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "table_name",
+      "column_name",
+      "select_column"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "More Manga Guides",
+   "page": 226,
+   "summary": "Find more Manga Guides at your favorite bookstore, and learn more about the series at http://www.edumanga.me/. 5 1 9 9 5 9 7 81 5 93 2 71 90 9 ISBN: 978-1-59327-190-9 6 89 1 45 7 19 05 5 Princess Ruruna and Cain have a problem: Their fruit-selling empire is a tangle of conflicting and duplicated data, and sorting the…",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "manga_guides",
+      "database"
+     ]
+    }
+   ],
+   "block": "b2"
+  }
+ ],
+ "items": {
+  "learn": {
+   "title": "Learn",
+   "summary": "This book is designed so that readers will be able to learn the basics about databases through a manga story."
+  },
+  "databases": {
+   "title": "Databases",
+   "summary": "Preface Databases are a crucial part of nearly all computer-based business systems."
+  },
+  "dept_business": {
+   "title": "Dept business",
+   "summary": ""
+  },
+  "department": {
+   "title": "Department",
+   "summary": "The Kingdom currently has three departments: the Merchandise Department, the Overseas Business Department, and the Export Department."
+  },
+  "current_system": {
+   "title": "Current system",
+   "summary": "The Kingdom of Kod currently uses a file-based system to manage its data."
+  },
+  "export_dest": {
+   "title": "Export dest",
+   "summary": "Export dest. code Export dest. name Export dest. code Export dest. name The Kingdom of Sazanna What do you call the operation used here to extract data?"
+  },
+  "data_model": {
+   "title": "Data model",
+   "summary": "Types of Data Models When you use the term database, what kind of database do you mean?"
+  },
+  "dest_code": {
+   "title": "Dest code",
+   "summary": "Export Destination Table Export dest. code Export dest. name rows Cartesian Product Export dest. code Export dest. name 3 x 3 = 9 rows Relational Operations A relational database is designed so that data can be extracted by set operations and relational operations."
+  },
+  "normal_form": {
+   "title": "Normal form",
+   "summary": "Sales Table (First Normal Form (1)) Sales Table (First Normal Form (2)) dest. name The table that results from a division like this is called the first normal form."
+  },
+  "export_destination": {
+   "title": "Export destination",
+   "summary": "So, I'll divide it into... one table with Date, Export destination code, and Export destination name... and another table with Product code, Product name, Unit price, and Quantity."
+  },
+  "second_normal": {
+   "title": "Second Normal",
+   "summary": "Divide First normal form These are the \"first normal forms.\" Does that mean there are the \"second\" and \"third\" normal forms, too?"
+  },
+  "third_normal": {
+   "title": "Third normal",
+   "summary": "Divide First normal form These are the \"first normal forms.\" Does that mean there are the \"second\" and \"third\" normal forms, too?"
+  },
+  "staff_member": {
+   "title": "Staff member",
+   "summary": "Lending code Student code Student code Student name Student address Department Entrance year ISBN Book name Author name Publication date Total page count Lending code ISBN The following table shows monthly sales for each staff member."
+  },
+  "population": {
+   "title": "Population",
+   "summary": "Let’s use the Export Destination Table below (assuming the unit for population is 10,000)."
+  },
+  "destination": {
+   "title": "Destination",
+   "summary": "The following Export Destination Table was created using a CREATE TABLE statement."
+  },
+  "sales_statement": {
+   "title": "Sales Statement",
+   "summary": "Sales Statement Table Report You can use these two tables to search for the names of products for which the sales volume is greater than or equal to 1,000."
+  },
+  "unit_price": {
+   "title": "Unit price",
+   "summary": "Comparison Operators Comparison operator Description Example Description of example A = B A is equal to B. unit_price=200 Unit price is 200G."
+  },
+  "product_code": {
+   "title": "Product code",
+   "summary": "Logical Operators Logical operator Description Example Description of example AND A and B Product code >= 200 AND unit price = 100 The product code is greater than or equal to 200 and the unit price is 100G."
+  },
+  "lock": {
+   "title": "Lock",
+   "summary": "The most commonly used method for this purpose is the lock-based control."
+  },
+  "transaction": {
+   "title": "Transaction",
+   "summary": "Properties of Transactions Cain’s research showed that users of a database can search for, insert, update, and delete data."
+  },
+  "read": {
+   "title": "Read",
+   "summary": "Read Write Transaction In some cases, a commit or rollback is performed automatically."
+  },
+  "apples_apples": {
+   "title": "Apples apples",
+   "summary": "Cain, I'm impressed. add 10. apples 40 apples apples Waiting for Andy to finish processing. apples add 10. 50 apples 50 apples I’m waiting in a queue!"
+  },
+  "index": {
+   "title": "Index",
+   "summary": "Indexes A database manages massive amounts of data, so searching for specific data can be very time consuming."
+  },
+  "server": {
+   "title": "Server",
+   "summary": "A computer that receives a request and processes it is a server."
+  },
+  "distributed_database": {
+   "title": "Distributed database",
+   "summary": "In a Web-based system, processing is distributed among a database server, a web server, and a web browser, with different tasks assigned to each."
+  },
+  "presentation_layer": {
+   "title": "Presentation layer",
+   "summary": "A three-tier client/server system consists of a presentation layer, a logic layer, and a data layer."
+  },
+  "router_router": {
+   "title": "Router Router",
+   "summary": "Web client HtTP request HtTP response Web server Web page Logic Layer Data Layer Server Router Router Internet Presentation Layer Client The presentation layer receives user input, such as search conditions, that needs to be passed on to the database."
+  },
+  "data_layer": {
+   "title": "Data layer",
+   "summary": "A three-tier client/server system consists of a presentation layer, a logic layer, and a data layer."
+  },
+  "table_name": {
+   "title": "Table name",
+   "summary": "FROM table_name; Conditional Query SELECT column_name, ..."
+  },
+  "column_name": {
+   "title": "Column name",
+   "summary": "Frequently Used SQL Statements Basic Query SELECT column_name, ..."
+  },
+  "select_column": {
+   "title": "Select column",
+   "summary": "Frequently Used SQL Statements Basic Query SELECT column_name, ..."
+  },
+  "manga_guides": {
+   "title": "Manga Guides",
+   "summary": "Find more Manga Guides at www.edumanga.me $19.95 ($19.95 CDN) shelve in: Computers/Databases THE FINEST IN GEEK ENTERTAINMENTTM www.nostarch.com"
+  },
+  "database": {
+   "title": "Database",
+   "summary": "Why, build a relational database of course, with the help of Tico, the magical database fairy."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "2": [
+    1
+   ],
+   "3": [
+    1
+   ],
+   "4": [
+    2
+   ],
+   "5": [
+    1,
+    4
+   ],
+   "6": [
+    5,
+    2
+   ],
+   "7": [
+    5,
+    1
+   ],
+   "8": [
+    6,
+    1
+   ],
+   "9": [
+    1
+   ]
+  },
+  "items": {
+   "dept_business": [
+    "databases"
+   ],
+   "staff_member": [
+    "department"
+   ],
+   "population": [
+    "export_destination"
+   ],
+   "destination": [
+    "export_destination"
+   ],
+   "unit_price": [
+    "export_destination"
+   ],
+   "product_code": [
+    "export_destination"
+   ],
+   "lock": [
+    "department"
+   ],
+   "transaction": [
+    "department"
+   ],
+   "read": [
+    "department"
+   ],
+   "distributed_database": [
+    "department"
+   ],
+   "presentation_layer": [
+    "databases"
+   ],
+   "router_router": [
+    "databases"
+   ],
+   "data_layer": [
+    "databases"
+   ],
+   "table_name": [
+    "read",
+    "databases"
+   ],
+   "column_name": [
+    "read",
+    "databases"
+   ],
+   "select_column": [
+    "read",
+    "databases"
+   ],
+   "manga_guides": [
+    "learn",
+    "databases"
+   ],
+   "database": [
+    "learn",
+    "databases"
+   ]
+  }
+ }
+}

@@ -1,0 +1,813 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Preface</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">11</data>
+      <data key="resumen">Databases are a crucial part of nearly all computer-based business systems. Some readers of this book may be considering introducing databases into their routine work. Others may have to actually develop real database-based business systems.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Chapter 1: What Is a Database?</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">13</data>
+      <data key="resumen">Why Do We Need Databases? buzz buzz hustle bustle clatter clatter new strawberry K in gd om o f K o d But, I just have so much to do! of kod— "the country of fruit" This year's harvest should be bountiful!</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Why Do We Need Databases?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">14</data>
+      <data key="resumen">Why Do We Need Databases? buzz buzz hustle bustle clatter clatter new strawberry K in gd om o f K o d But, I just have so much to do! of kod— "the country of fruit" This year's harvest should be bountiful!</data>
+    </node>
+    <node id="2.2">
+      <data key="label">What’s Up in the Kingdom?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">28</data>
+      <data key="resumen">The Kingdom of Kod currently uses a file-based system to manage its data. But it seems that the current system has a few problems.</data>
+    </node>
+    <node id="2.3">
+      <data key="label">A Database—That’s Our Solution!</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">31</data>
+      <data key="resumen">The problems all stem from separate and independent data management. They must unify the management of data for the entire Kingdom. I will show you how to do this in the next chapter.</data>
+    </node>
+    <node id="2.4">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">33</data>
+      <data key="resumen">File-based management can create conflicting data and data duplication. A database allows you to share data easily and prevents conflicting and duplicated data.</data>
+    </node>
+    <node id="3">
+      <data key="label">Chapter 2: What Is a Relational Database?</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">35</data>
+      <data key="resumen">Both my father and mother are away from the castle, so I'm very busy! You can't mean your aide is more dependable than a prince! But Raminess is the prince of the neighboring country. You can't design a database without any knowledge.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Database Terms</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">36</data>
+      <data key="resumen">Both my father and mother are away from the castle, so I'm very busy! You can't mean your aide is more dependable than a prince! But Raminess is the prince of the neighboring country.</data>
+    </node>
+    <node id="3.2">
+      <data key="label">Relational Databases</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">46</data>
+      <data key="resumen">Record Row Column Field Heading Heading Heading Heading Heading Heading Heading Heading Boink! In addition, a field is sometimes given an important role in the This special field is called a key.</data>
+    </node>
+    <node id="3.3">
+      <data key="label">Types of Data Models</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">51</data>
+      <data key="resumen">When you use the term database, what kind of database do you mean? There are many types available for data management. The data association and operation methods that a database uses is called its data model.</data>
+    </node>
+    <node id="3.4">
+      <data key="label">Data Extraction Operations</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">51</data>
+      <data key="resumen">You can process and extract data in a relational database by performing stringently defined mathematical operations.</data>
+    </node>
+    <node id="3.5">
+      <data key="label">Questions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">57</data>
+      <data key="resumen">What do you call the key referring to a column in a different table in a relational database? The following table displays information about books.</data>
+    </node>
+    <node id="3.6">
+      <data key="label">The Relational Database Prevails!</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">59</data>
+      <data key="resumen">In a relational database, you can use eight different operations to extract data. If you combine the operations explained in this section, you can extract data for any purpose.</data>
+    </node>
+    <node id="3.7">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">60</data>
+      <data key="resumen">One row of data is called a record, and each column is called a field. A column that can be used to identify data is called a primary key.</data>
+    </node>
+    <node id="4">
+      <data key="label">Chapter 3: Let’s Design a Database!</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">61</data>
+      <data key="resumen">You look weird if you talk to her in front of other people. I hardly know where to begin when creating a database. First of all, we considered that we could easily create a database... Tico says it's appropriate to create a model and analyze the current export management based on it.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">The E-R Model</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">62</data>
+      <data key="resumen">You look weird if you talk to her in front of other people. I hardly know where to begin when creating a database. First of all, we considered that we could easily create a database...</data>
+    </node>
+    <node id="4.2">
+      <data key="label">Normalizing a Table</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">68</data>
+      <data key="resumen">Now that you know about the actual condition of the Kingdom of Kod...</data>
+    </node>
+    <node id="4.3">
+      <data key="label">What Is the E-R Model?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">86</data>
+      <data key="resumen">Princess Ruruna and Cain have figured out the actual condition of the Kingdom of Kod using an E-R (entity-relationship) model.</data>
+    </node>
+    <node id="4.4">
+      <data key="label">How to Analyze the E-R Model</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">86</data>
+      <data key="resumen">How would you perform analyses in the cases below? Case 1: One-to-One Relationship One export destination manages one piece of export history information.</data>
+    </node>
+    <node id="4.5">
+      <data key="label">Normalizing a Table</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">90</data>
+      <data key="resumen">Princess Ruruna and Cain learned about normalization, the process of tabulating data from the real world for a relational database. It is necessary to normalize data in order to properly manage a relational database.</data>
+    </node>
+    <node id="4.6">
+      <data key="label">Steps for Designing a Database</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">93</data>
+      <data key="resumen">You need to design a detailed file structure inside the database and devise methods for importing and exporting data.</data>
+    </node>
+    <node id="5">
+      <data key="label">Chapter 4: Let's Learn About SQL!</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">97</data>
+      <data key="resumen">Walking through town makes me remember my childhood. You often skipped class and snuck out of the castle. You can’t just leave the castle whenever you want! Clatter Huff Huff Huff Pant Pant Pant You know what, Cain?</data>
+    </node>
+    <node id="5.1">
+      <data key="label">Using SQL</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">98</data>
+      <data key="resumen">Clatter Huff Huff Huff Pant Pant Pant You know what, Cain? You should just stay in the castle if all you’re going to do is yell at me!</data>
+    </node>
+    <node id="5.2">
+      <data key="label">Searching for Data Using a SELECT Statement</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">105</data>
+      <data key="resumen">Please, SELECT product_name FROM product; These groups of words are called phrases. This allows you to retrieve all product names from the Product Table.</data>
+    </node>
+    <node id="5.3">
+      <data key="label">Using Aggregate Functions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">110</data>
+      <data key="resumen">To sort products in order of ascending price, add a statement like ORDER BY unit price. You can find out information about products by doing this.</data>
+    </node>
+    <node id="5.4">
+      <data key="label">Joining Tables</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">113</data>
+      <data key="resumen">Statement Destination Destination Statement SELECT sales.report_code, date, sales.export_destination_code, export_destination_name, sales_statement.product_code, product_name, unit_price, quantity FROM sales,…</data>
+    </node>
+    <node id="5.5">
+      <data key="label">Creating a Table</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">115</data>
+      <data key="resumen">CREATE TABLE product ( product_code int NOT NULL, product_name varchar(255), unit_price int, PRIMARY KEY(product_code) ); Like this... * See page 115 for a complete explanation of create table statements.</data>
+    </node>
+    <node id="5.6">
+      <data key="label">SQL Overview</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">118</data>
+      <data key="resumen">In this chapter, Princess Ruruna and Cain learned about SQL, or Structured Query Language, a language used to operate a relational database.</data>
+    </node>
+    <node id="5.7">
+      <data key="label">Searching for Data Using a SELECT Statement</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">118</data>
+      <data key="resumen">Princess Ruruna and Cain started learning SQL by using a basic data search function. SQL searches for data when one statement (a combination of phrases) is input.</data>
+    </node>
+    <node id="5.8">
+      <data key="label">Creating Conditions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">119</data>
+      <data key="resumen">Cain said earlier, “Now we need to learn how to make conditions.” Let’s look at some ways to create conditions using SQL. Comparison Operators One way to express conditions is by using comparison operators like &gt;= and =.</data>
+    </node>
+    <node id="5.9">
+      <data key="label">Aggregate Functions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">122</data>
+      <data key="resumen">Princess Ruruna and Cain have learned about various aggregate functions. Aggregate functions are also known as set functions.</data>
+    </node>
+    <node id="5.10">
+      <data key="label">Searching for Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">124</data>
+      <data key="resumen">There are more complicated query methods available in SQL, in addition to the ones we’ve already discussed. Using a Subquery For example, you can embed one query in another query.</data>
+    </node>
+    <node id="5.11">
+      <data key="label">Joining Tables</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">126</data>
+      <data key="resumen">After conducting an SQL-based search, Princess Ruruna and Cain created a sales report by combining tables. Joining tables by combining columns with the same names is called an equi join.</data>
+    </node>
+    <node id="5.12">
+      <data key="label">Creating a Table</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">127</data>
+      <data key="resumen">Finally, Princess Ruruna and Cain learned about the statement syntax that creates a table, CREATE TABLE. The statement syntax inside a CREATE TABLE statement often depends on the particular kind of database you use.</data>
+    </node>
+    <node id="5.13">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Learn, Dept business</data>
+      <data key="pagina">131</data>
+      <data key="resumen">You can use SQL functions to define, operate, and control data. To insert, update, and delete data, use INSERT, UPDATE, and DELETE statements.</data>
+    </node>
+    <node id="6">
+      <data key="label">Chapter 5: Let's Operate a Database!</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">137</data>
+      <data key="resumen">We’re finally learning to use a database, aren't we? Beep Beep Click, click, clack, click... *Hop! * Gee! Actually, I should thank you... but we still have so much to learn. For example, I wonder why a database can still operate when so many users are accessing it at the same time.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">What Is a Transaction?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">138</data>
+      <data key="resumen">Actually, I should thank you... but we still have so much to learn. For example, I wonder why a database can still operate when so many users are accessing it at the same time.</data>
+    </node>
+    <node id="6.2">
+      <data key="label">What Is a Lock?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">143</data>
+      <data key="resumen">Flip Flip Andy locks the data before performing a series of operations. When Becky tries to perform her operations, she must wait until Andy is finished.</data>
+    </node>
+    <node id="6.3">
+      <data key="label">Database Security</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">150</data>
+      <data key="resumen">The figures in the Unit price column are all messed up! How come?! 10,000G 12,500G 8,000G 6,000G 9,000G 12,400G 5,000G 6,000G Peach Kiwi That’s one expensive melon!!</data>
+    </node>
+    <node id="6.4">
+      <data key="label">Speeding Things Up with Indexing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">155</data>
+      <data key="resumen">Suppose we are going to find the meaning of the term transaction by consulting this book on databases. A blind search for the term would be painstaking, so we would check the index, instead.</data>
+    </node>
+    <node id="6.5">
+      <data key="label">Disaster Recovery</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">160</data>
+      <data key="resumen">When a problem has occurred in the system, first you restart the system. Then you utilize logs to recover the The recovery method varies depending on whether or not the transaction has been committed.</data>
+    </node>
+    <node id="6.6">
+      <data key="label">Properties of Transactions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">165</data>
+      <data key="resumen">Cain’s research showed that users of a database can search for, insert, update, and delete data. A set of successful operations performed by a single user is called a transaction.</data>
+    </node>
+    <node id="6.7">
+      <data key="label">When Disaster Strikes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">173</data>
+      <data key="resumen">A database needs to have a mechanism that can protect data in the system in the event of a failure. To ensure durability of transactions, it is mandatory that no failure can create incorrect or faulty data.</data>
+    </node>
+    <node id="6.8">
+      <data key="label">Indexes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">174</data>
+      <data key="resumen">A database manages massive amounts of data, so searching for specific data can be very time consuming. An index is a tool that allows you to speedily access the location of the target data.</data>
+    </node>
+    <node id="6.9">
+      <data key="label">Optimizing a Query</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">176</data>
+      <data key="resumen">When you query a database, the database analyzes the SQL query and considers whether to use an index so it can process the query more quickly.</data>
+    </node>
+    <node id="6.10">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">179</data>
+      <data key="resumen">Locking ensures consistency when a database has multiple users.</data>
+    </node>
+    <node id="7">
+      <data key="label">Chapter 6: Databases Are Everywhere!</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">181</data>
+      <data key="resumen">Father, munching on fruit is all you have done since you have returned. But I admit, Ruruna kept a tight rein while I was away. Really, a database is a convenient thing! * * Om nom nom! But you must have come for some other business, right?</data>
+    </node>
+    <node id="7.1">
+      <data key="label">Databases in Use</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">187</data>
+      <data key="resumen">That's the function needed to enable a lot of people to make reservations from different stations at the same time without double booking.</data>
+    </node>
+    <node id="7.2">
+      <data key="label">Databases and the Web</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">189</data>
+      <data key="resumen">On an errand for the King Let me see, what's next? When you look for a certain book you have in mind, Enter a keyword in a web browser.</data>
+    </node>
+    <node id="7.3">
+      <data key="label">Distributed Databases</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">195</data>
+      <data key="resumen">That means the entire database system won’t go down, even if failure occurs on some servers in the system. But keep this in mind: It takes some care to handle your database in this way.</data>
+    </node>
+    <node id="7.4">
+      <data key="label">Stored Procedures and Triggers</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">197</data>
+      <data key="resumen">We can store operations that are likely to be used frequently as procedures in the database beforehand!</data>
+    </node>
+    <node id="7.5">
+      <data key="label">Databases on the Web</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">206</data>
+      <data key="resumen">Databases are used for many different purposes, such as train seat reservation systems and bank deposit systems. They are indispensable in daily life and in business operations.</data>
+    </node>
+    <node id="7.6">
+      <data key="label">What Is a Distributed Database?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">209</data>
+      <data key="resumen">In a Web-based system, processing is distributed among a database server, a web server, and a web browser, with different tasks assigned to each.</data>
+    </node>
+    <node id="7.7">
+      <data key="label">Partitioning Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">210</data>
+      <data key="resumen">In a distributed database, data is spread across servers for storage. You should carefully consider how to divide up the data. Horizontal Partitioning A horizontal partition divides data into units of rows.</data>
+    </node>
+    <node id="7.8">
+      <data key="label">Preventing Inconsistencies with a Two-Phase Commit</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">211</data>
+      <data key="resumen">Databases on different servers in a distributed database system can be configured to act as a single database in the eyes of users.</data>
+    </node>
+    <node id="7.9">
+      <data key="label">Database Replication</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">213</data>
+      <data key="resumen">Some distributed databases have a duplicated, or replica, database that reduces the load on the network. The primary database is referred to as the master database, and the copy is called the replica.</data>
+    </node>
+    <node id="7.10">
+      <data key="label">Further Application of Databases</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">214</data>
+      <data key="resumen">This final section introduces applied technologies related to databases. XML Extensible Markup Language (XML) is becoming increasingly popular as a data storage method.</data>
+    </node>
+    <node id="7.11">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">217</data>
+      <data key="resumen">The three-tier client/server system is a method of Web-based system configuration. A distributed database system handles databases that are dispersed.</data>
+    </node>
+    <node id="7.12">
+      <data key="label">Closing Remarks</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">217</data>
+      <data key="resumen">You will need to learn even more before you can manage all the aspects of operating a database, but the fundamentals of databases always stay the same.</data>
+    </node>
+    <node id="8">
+      <data key="label">Frequently Used SQLStatements</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">219</data>
+      <data key="resumen">FROM table_name; Conditional Query SELECT column_name, ... FROM table_name WHERE condition; Pattern Matching SELECT column_name, ... FROM table_name WHERE column_name LIKE 'pattern'; Sorted Search SELECT column_name, ...</data>
+    </node>
+    <node id="8.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="9">
+      <data key="label">More Manga Guides</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina">226</data>
+      <data key="resumen">Find more Manga Guides at your favorite bookstore, and learn more about the series at http://www.edumanga.me/. 5 1 9 9 5 9 7 81 5 93 2 71 90 9 ISBN: 978-1-59327-190-9 6 89 1 45 7 19 05 5 Princess Ruruna and Cain have a problem: Their fruit-selling empire is a tangle of conflicting and duplicated data, and sorting the…</data>
+    </node>
+    <node id="9.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–9: Lock, Server</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="learn">
+      <data key="label">Learn</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This book is designed so that readers will be able to learn the basics about databases through a manga story.</data>
+    </node>
+    <node id="databases">
+      <data key="label">Databases</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Preface Databases are a crucial part of nearly all computer-based business systems.</data>
+    </node>
+    <node id="dept_business">
+      <data key="label">Dept business</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="department">
+      <data key="label">Department</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Kingdom currently has three departments: the Merchandise Department, the Overseas Business Department, and the Export Department.</data>
+    </node>
+    <node id="current_system">
+      <data key="label">Current system</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Kingdom of Kod currently uses a file-based system to manage its data.</data>
+    </node>
+    <node id="export_dest">
+      <data key="label">Export dest</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Export dest. code Export dest. name Export dest. code Export dest. name The Kingdom of Sazanna What do you call the operation used here to extract data?</data>
+    </node>
+    <node id="data_model">
+      <data key="label">Data model</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Types of Data Models When you use the term database, what kind of database do you mean?</data>
+    </node>
+    <node id="dest_code">
+      <data key="label">Dest code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Export Destination Table Export dest. code Export dest. name rows Cartesian Product Export dest. code Export dest. name 3 x 3 = 9 rows Relational Operations A relational database is designed so that data can be extracted by set operations and relational operations.</data>
+    </node>
+    <node id="normal_form">
+      <data key="label">Normal form</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Sales Table (First Normal Form (1)) Sales Table (First Normal Form (2)) dest. name The table that results from a division like this is called the first normal form.</data>
+    </node>
+    <node id="export_destination">
+      <data key="label">Export destination</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">So, I'll divide it into... one table with Date, Export destination code, and Export destination name... and another table with Product code, Product name, Unit price, and Quantity.</data>
+    </node>
+    <node id="second_normal">
+      <data key="label">Second Normal</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Divide First normal form These are the "first normal forms." Does that mean there are the "second" and "third" normal forms, too?</data>
+    </node>
+    <node id="third_normal">
+      <data key="label">Third normal</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Divide First normal form These are the "first normal forms." Does that mean there are the "second" and "third" normal forms, too?</data>
+    </node>
+    <node id="staff_member">
+      <data key="label">Staff member</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Lending code Student code Student code Student name Student address Department Entrance year ISBN Book name Author name Publication date Total page count Lending code ISBN The following table shows monthly sales for each staff member.</data>
+    </node>
+    <node id="population">
+      <data key="label">Population</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s use the Export Destination Table below (assuming the unit for population is 10,000).</data>
+    </node>
+    <node id="destination">
+      <data key="label">Destination</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The following Export Destination Table was created using a CREATE TABLE statement.</data>
+    </node>
+    <node id="sales_statement">
+      <data key="label">Sales Statement</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Sales Statement Table Report You can use these two tables to search for the names of products for which the sales volume is greater than or equal to 1,000.</data>
+    </node>
+    <node id="unit_price">
+      <data key="label">Unit price</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Comparison Operators Comparison operator Description Example Description of example A = B A is equal to B. unit_price=200 Unit price is 200G.</data>
+    </node>
+    <node id="product_code">
+      <data key="label">Product code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Logical Operators Logical operator Description Example Description of example AND A and B Product code &gt;= 200 AND unit price = 100 The product code is greater than or equal to 200 and the unit price is 100G.</data>
+    </node>
+    <node id="lock">
+      <data key="label">Lock</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The most commonly used method for this purpose is the lock-based control.</data>
+    </node>
+    <node id="transaction">
+      <data key="label">Transaction</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Properties of Transactions Cain’s research showed that users of a database can search for, insert, update, and delete data.</data>
+    </node>
+    <node id="read">
+      <data key="label">Read</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Read Write Transaction In some cases, a commit or rollback is performed automatically.</data>
+    </node>
+    <node id="apples_apples">
+      <data key="label">Apples apples</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Cain, I'm impressed. add 10. apples 40 apples apples Waiting for Andy to finish processing. apples add 10. 50 apples 50 apples I’m waiting in a queue!</data>
+    </node>
+    <node id="index">
+      <data key="label">Index</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Indexes A database manages massive amounts of data, so searching for specific data can be very time consuming.</data>
+    </node>
+    <node id="server">
+      <data key="label">Server</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A computer that receives a request and processes it is a server.</data>
+    </node>
+    <node id="distributed_database">
+      <data key="label">Distributed database</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In a Web-based system, processing is distributed among a database server, a web server, and a web browser, with different tasks assigned to each.</data>
+    </node>
+    <node id="presentation_layer">
+      <data key="label">Presentation layer</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A three-tier client/server system consists of a presentation layer, a logic layer, and a data layer.</data>
+    </node>
+    <node id="router_router">
+      <data key="label">Router Router</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Web client HtTP request HtTP response Web server Web page Logic Layer Data Layer Server Router Router Internet Presentation Layer Client The presentation layer receives user input, such as search conditions, that needs to be passed on to the database.</data>
+    </node>
+    <node id="data_layer">
+      <data key="label">Data layer</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A three-tier client/server system consists of a presentation layer, a logic layer, and a data layer.</data>
+    </node>
+    <node id="table_name">
+      <data key="label">Table name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">FROM table_name; Conditional Query SELECT column_name, ...</data>
+    </node>
+    <node id="column_name">
+      <data key="label">Column name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Frequently Used SQL Statements Basic Query SELECT column_name, ...</data>
+    </node>
+    <node id="select_column">
+      <data key="label">Select column</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Frequently Used SQL Statements Basic Query SELECT column_name, ...</data>
+    </node>
+    <node id="manga_guides">
+      <data key="label">Manga Guides</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Find more Manga Guides at www.edumanga.me $19.95 ($19.95 CDN) shelve in: Computers/Databases THE FINEST IN GEEK ENTERTAINMENTTM www.nostarch.com</data>
+    </node>
+    <node id="database">
+      <data key="label">Database</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Why, build a relational database of course, with the help of Tico, the magical database fairy.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="learn"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="databases"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e4" source="2.1" target="dept_business"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="2" target="2.2"><data key="relacion">contiene</data></edge>
+    <edge id="e6" source="2.2" target="department"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="2.2" target="current_system"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2" target="2.3"><data key="relacion">contiene</data></edge>
+    <edge id="e9" source="2" target="2.4"><data key="relacion">contiene</data></edge>
+    <edge id="e10" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e11" source="3.1" target="dest_code"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="3" target="3.2"><data key="relacion">contiene</data></edge>
+    <edge id="e13" source="3" target="3.3"><data key="relacion">contiene</data></edge>
+    <edge id="e14" source="3.3" target="data_model"><data key="relacion">presenta</data></edge>
+    <edge id="e15" source="3" target="3.4"><data key="relacion">contiene</data></edge>
+    <edge id="e16" source="3" target="3.5"><data key="relacion">contiene</data></edge>
+    <edge id="e17" source="3.5" target="export_dest"><data key="relacion">presenta</data></edge>
+    <edge id="e18" source="3" target="3.6"><data key="relacion">contiene</data></edge>
+    <edge id="e19" source="3" target="3.7"><data key="relacion">contiene</data></edge>
+    <edge id="e20" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e21" source="4" target="4.2"><data key="relacion">contiene</data></edge>
+    <edge id="e22" source="4.2" target="normal_form"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="4.2" target="export_destination"><data key="relacion">presenta</data></edge>
+    <edge id="e24" source="4.2" target="second_normal"><data key="relacion">presenta</data></edge>
+    <edge id="e25" source="4.2" target="third_normal"><data key="relacion">presenta</data></edge>
+    <edge id="e26" source="4" target="4.3"><data key="relacion">contiene</data></edge>
+    <edge id="e27" source="4" target="4.4"><data key="relacion">contiene</data></edge>
+    <edge id="e28" source="4" target="4.5"><data key="relacion">contiene</data></edge>
+    <edge id="e29" source="4.5" target="staff_member"><data key="relacion">presenta</data></edge>
+    <edge id="e30" source="4" target="4.6"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e32" source="5" target="5.2"><data key="relacion">contiene</data></edge>
+    <edge id="e33" source="5" target="5.3"><data key="relacion">contiene</data></edge>
+    <edge id="e34" source="5" target="5.4"><data key="relacion">contiene</data></edge>
+    <edge id="e35" source="5" target="5.5"><data key="relacion">contiene</data></edge>
+    <edge id="e36" source="5" target="5.6"><data key="relacion">contiene</data></edge>
+    <edge id="e37" source="5" target="5.7"><data key="relacion">contiene</data></edge>
+    <edge id="e38" source="5" target="5.8"><data key="relacion">contiene</data></edge>
+    <edge id="e39" source="5.8" target="unit_price"><data key="relacion">presenta</data></edge>
+    <edge id="e40" source="5.8" target="product_code"><data key="relacion">presenta</data></edge>
+    <edge id="e41" source="5" target="5.9"><data key="relacion">contiene</data></edge>
+    <edge id="e42" source="5" target="5.10"><data key="relacion">contiene</data></edge>
+    <edge id="e43" source="5.10" target="sales_statement"><data key="relacion">presenta</data></edge>
+    <edge id="e44" source="5" target="5.11"><data key="relacion">contiene</data></edge>
+    <edge id="e45" source="5" target="5.12"><data key="relacion">contiene</data></edge>
+    <edge id="e46" source="5.12" target="destination"><data key="relacion">presenta</data></edge>
+    <edge id="e47" source="5" target="5.13"><data key="relacion">contiene</data></edge>
+    <edge id="e48" source="5.13" target="population"><data key="relacion">presenta</data></edge>
+    <edge id="e49" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e50" source="6" target="6.2"><data key="relacion">contiene</data></edge>
+    <edge id="e51" source="6.2" target="apples_apples"><data key="relacion">presenta</data></edge>
+    <edge id="e52" source="6" target="6.3"><data key="relacion">contiene</data></edge>
+    <edge id="e53" source="6" target="6.4"><data key="relacion">contiene</data></edge>
+    <edge id="e54" source="6" target="6.5"><data key="relacion">contiene</data></edge>
+    <edge id="e55" source="6" target="6.6"><data key="relacion">contiene</data></edge>
+    <edge id="e56" source="6.6" target="lock"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="6.6" target="transaction"><data key="relacion">presenta</data></edge>
+    <edge id="e58" source="6.6" target="read"><data key="relacion">presenta</data></edge>
+    <edge id="e59" source="6" target="6.7"><data key="relacion">contiene</data></edge>
+    <edge id="e60" source="6" target="6.8"><data key="relacion">contiene</data></edge>
+    <edge id="e61" source="6.8" target="index"><data key="relacion">presenta</data></edge>
+    <edge id="e62" source="6" target="6.9"><data key="relacion">contiene</data></edge>
+    <edge id="e63" source="6" target="6.10"><data key="relacion">contiene</data></edge>
+    <edge id="e64" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e65" source="7" target="7.2"><data key="relacion">contiene</data></edge>
+    <edge id="e66" source="7.2" target="server"><data key="relacion">presenta</data></edge>
+    <edge id="e67" source="7" target="7.3"><data key="relacion">contiene</data></edge>
+    <edge id="e68" source="7" target="7.4"><data key="relacion">contiene</data></edge>
+    <edge id="e69" source="7" target="7.5"><data key="relacion">contiene</data></edge>
+    <edge id="e70" source="7.5" target="presentation_layer"><data key="relacion">presenta</data></edge>
+    <edge id="e71" source="7.5" target="router_router"><data key="relacion">presenta</data></edge>
+    <edge id="e72" source="7.5" target="data_layer"><data key="relacion">presenta</data></edge>
+    <edge id="e73" source="7" target="7.6"><data key="relacion">contiene</data></edge>
+    <edge id="e74" source="7.6" target="distributed_database"><data key="relacion">presenta</data></edge>
+    <edge id="e75" source="7" target="7.7"><data key="relacion">contiene</data></edge>
+    <edge id="e76" source="7" target="7.8"><data key="relacion">contiene</data></edge>
+    <edge id="e77" source="7" target="7.9"><data key="relacion">contiene</data></edge>
+    <edge id="e78" source="7" target="7.10"><data key="relacion">contiene</data></edge>
+    <edge id="e79" source="7" target="7.11"><data key="relacion">contiene</data></edge>
+    <edge id="e80" source="7" target="7.12"><data key="relacion">contiene</data></edge>
+    <edge id="e81" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e82" source="8.1" target="table_name"><data key="relacion">presenta</data></edge>
+    <edge id="e83" source="8.1" target="column_name"><data key="relacion">presenta</data></edge>
+    <edge id="e84" source="8.1" target="select_column"><data key="relacion">presenta</data></edge>
+    <edge id="e85" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e86" source="9.1" target="manga_guides"><data key="relacion">presenta</data></edge>
+    <edge id="e87" source="9.1" target="database"><data key="relacion">presenta</data></edge>
+    <edge id="e88" source="1" target="2"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e89" source="1" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e90" source="2" target="4"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e91" source="1" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e92" source="4" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e93" source="5" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e94" source="2" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e95" source="5" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e96" source="1" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e97" source="6" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e98" source="1" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e99" source="1" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e100" source="databases" target="dept_business"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e101" source="department" target="staff_member"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e102" source="export_destination" target="population"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e103" source="export_destination" target="destination"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e104" source="export_destination" target="unit_price"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e105" source="export_destination" target="product_code"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e106" source="department" target="lock"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e107" source="department" target="transaction"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e108" source="department" target="read"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e109" source="department" target="distributed_database"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e110" source="databases" target="presentation_layer"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e111" source="databases" target="router_router"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e112" source="databases" target="data_layer"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e113" source="read" target="table_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e114" source="databases" target="table_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e115" source="read" target="column_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e116" source="databases" target="column_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e117" source="read" target="select_column"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e118" source="databases" target="select_column"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e119" source="learn" target="manga_guides"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e120" source="databases" target="manga_guides"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e121" source="learn" target="database"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e122" source="databases" target="database"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

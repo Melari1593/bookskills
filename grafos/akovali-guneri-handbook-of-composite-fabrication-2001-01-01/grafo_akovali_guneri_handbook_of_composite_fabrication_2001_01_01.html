@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Akovali, Güneri - Handbook of Composite Fabrication (2001-01-01, iSmithers Rapra Publishing) — grafo", "subtitle": "Steve Barnfield, 13 capítulos, 13 secciones y 47 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Reinforcing component, Reinforcing agents"}, "b2": {"name": "Capítulos 6–10: Compression moulding, Winding"}, "b3": {"name": "Capítulos 11–13: Moulding, Main Index"}}, "chapters": [{"num": 1, "title": "Preface", "page": 8, "summary": "This book is designed as a handbook with some basic information on polymeric composite fabrication. It is prepared by considering beginners as well as technical personnel already working in this area.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 2, "title": "Acknowledgement", "page": 9, "summary": "Ti ́gmur Akgül would like to thank Marcel Dekker Incorporated for permission to reprint material from M.K. Mallick, Fiber Reinforced Composites, Materials Manufacturing, and Design, 1988, p.332-335, ©1988, which appears on p.78-80 of this book.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 3, "title": "1 Introduction", "page": 10, "summary": "A composite, in general, is defined as a combination of two or more components differing in form or composition on a macroscale [1], with two or more distinct phases having recognisable interfaces between them [1, 2].", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["reinforcing_component", "particles", "application_temperature", "main_load", "composite_systems"]}], "block": "b1"}, {"num": 4, "title": "2 Constituent Materials", "page": 28, "summary": "A composite, as described in the previous chapter, is anisotropic and is composed of at least two constituent materials that are properly bonded together: one constituent serving as a matrix surrounding the reinforcing particles or fibres of the other(s).", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["reinforcing_agents", "fibres", "weave", "acid", "yarns", "woven_rovings", "thermoplastic_polyimides"]}], "block": "b1"}, {"num": 5, "title": "3 Open Mould Processes", "page": 64, "summary": "Only one mould surface is used in open mould process. This single mould represents either the positive (male plug) or negative (female cavity) surface as shown in Figure 3.1 [1]. In order to produce large components and structures, (for instance swimming pools, boat hulls, etc.) very large moulds are usually used.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["open_mould", "hand_lay_up", "mould_surface", "mould_processes", "excess_resin"]}], "block": "b1"}, {"num": 6, "title": "4 Closed Mould (Matched Die) Processes", "page": 94, "summary": "Closed mould or matched-die processes are widely used in the composites industry for the fabrication and manufacturing of three-dimensional components and products.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["compression_moulding", "injection_moulding", "squeezing_flow", "fabrication_methods", "heated_mould"]}], "block": "b2"}, {"num": 7, "title": "5 Filament Winding", "page": 110, "summary": "Filament winding is a relatively simple process in which a band of continuous reinforcements (fibres) or mono-filaments is wrapped around a rotating mandrel and cured to produce closed-form hollow parts.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["winding", "resin_systems", "mandrel", "filament_wound", "machines"]}], "block": "b2"}, {"num": 8, "title": "6 Pultrusion and Other Shaping Processes", "page": 134, "summary": "The manufacture of composite materials is based on technologies where the incidence of labour on the total cost is very high. This is one of the limiting factors in the expansion of the composite market in low-cost/high-volume industrial sectors such as electrical, construction and automotive.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["pulling_speed", "pulling_force", "thermoplastic_pultrusion", "cross_section", "pultrusion_process", "matrix_flow", "wall"]}], "block": "b2"}, {"num": 9, "title": "7 Machining and Joining Process", "page": 170, "summary": "The recent introduction of composite materials in aircraft structures has resulted in lower weight and improved performance. These improvements require the development of new design concepts and specialised manufacturing techniques.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["mechanical_joints", "hole", "drilling", "llir", "surface_preparation"]}], "block": "b2"}, {"num": 10, "title": "Abbreviations and Acronyms", "page": 190, "summary": "American society for testing and materials BMC Bulk moulding compound BPO Benzoyl peroxide C/C Carbon/carbon CMC Carbon matrix composite CNC Computer numerically controlled CTE Coefficient of thermal expansion CVD Chemical vapour disposition DICY Dicyanodiamine DMA Dynamic mechanical analysis DMC Dough moulding…", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["ankara_turkey", "technical_university", "university_ankara"]}], "block": "b2"}, {"num": 11, "title": "Name Index", "page": 194, "summary": "Åström, B.T. 148-150, 161 Aylward, L. 160 Babbington, D. 100 Baker, R.T.K. 55 Barone, M.R. 101 Barrett, G.F.C. 158 Barron, J. 100 Bascom, W.D. 55, 124 Batch, G.L. 160 Bauer, R.S. 55 Bechtold, G. 151, 161 Bennado, C.A. 55 Bhatt, R.T. 19 Bibbo, M.A. 161 Bird, R.B. 97, 101 Boldt, J.A. 181 Bowman, R.R. 19 Brosius, D. 101…", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["moulding", "matrix"]}], "block": "b3"}, {"num": 12, "title": "Main Index", "page": 198, "summary": "fillers 93 formulations 94 glass fibres 94 materials 93 modelling 97 post curing 92 resins 93 thickeners 94 Computerised numerical control 113, 172 Curing 66, 89 agents 26 crosslinking 66 heating techniques 67 kinetics 89 pressure 78, 79 temperature 78, 79 Cutting 172 laser 173, 174 water-jet 172 Darcy’s Law 91…", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["main_index", "transfer_moulding", "resin_transfer"]}], "block": "b3"}, {"num": 13, "title": "Back Cover", "page": 205, "summary": "consultancy on all aspects of rubbers and plastics. The company has extensive processing, analytical and testing laboratory facilities and expertise, and produces a range of engineering and data management software products, and computerised knowledge-based systems.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b3"}], "items": {"reinforcing_component": {"title": "Reinforcing component", "summary": "If the size of reinforcing component of a microcomposite is in the form of ‘quantum dots’ (i.e., being much smaller than 25 nm) then a new specific term is assigned to it by calling it a nanocomposite."}, "particles": {"title": "Particles", "summary": "In these, the function of each component can be different: in particle-strengthened composites, the matrix bears the main load and small dispersed particles obstruct the motion of dislocations in the matrix; and the load is distributed between the matrix and particles."}, "application_temperature": {"title": "Application temperature", "summary": "MMC and CMC structures are developed to provide rather high temperature applications (> 316 oC), where PMC are usually inadequate."}, "main_load": {"title": "Main load", "summary": "In these, the function of each component can be different: in particle-strengthened composites, the matrix bears the main load and small dispersed particles obstruct the motion of dislocations in the matrix; and the load is distributed between the matrix and particles."}, "composite_systems": {"title": "Composite systems", "summary": "Silicone nitride matrices are specifically used for the production of ceramic matrix composite systems where strong, tough, oxidation resistant and very high temperature/ high heat flux resistant materials are needed, e.g., for advanced heat engines."}, "reinforcing_agents": {"title": "Reinforcing agents", "summary": "Chapter 2 will provide more detailed information on matrix polymers, as well as for reinforcing agents commonly used with their composites. 2.2 Matrix polymers The matrix in a composite is the continuous phase providing uniform load distribution to the reinforcing constituent(s)."}, "fibres": {"title": "Fibres", "summary": "Kaynak 2.1 Introduction A composite, as described in the previous chapter, is anisotropic and is composed of at least two constituent materials that are properly bonded together: one constituent serving as a matrix surrounding the reinforcing particles or fibres of the other(s)."}, "weave": {"title": "Weave", "summary": "The most familiar forms of continuous fibres are woven rovings and woven yarns, i.e., fabrics of rovings and yarns with various weave patterns."}, "acid": {"title": "Acid", "summary": "The first type of curing agents are polyfunctional and can be basic (primary/secondary amines, polyaminoamides) or acidic (anhydrides, polyphenols, polymeric thiols)."}, "yarns": {"title": "Yarns", "summary": "Alumina silicate ceramic fibres with significant quantities of boria as continuous filament yarns are produced in braided and woven forms."}, "woven_rovings": {"title": "Woven rovings", "summary": "The most familiar forms of continuous fibres are woven rovings and woven yarns, i.e., fabrics of rovings and yarns with various weave patterns."}, "thermoplastic_polyimides": {"title": "Thermoplastic polyimides", "summary": "Polyimides are (a) condensation polyimides, (b) addition polyimides or (c) thermoplastic polyimides."}, "open_mould": {"title": "Open mould", "summary": "Akgül 3.1 Introduction Only one mould surface is used in open mould process."}, "hand_lay_up": {"title": "Hand lay-up", "summary": "If the matrix and reinforcement is applied by hand, then it is named hand lay-up, if it is by a spray gun, then it is called spray-up."}, "mould_surface": {"title": "Mould surface", "summary": "Akgül 3.1 Introduction Only one mould surface is used in open mould process."}, "mould_processes": {"title": "Mould processes", "summary": "Open mould processes have several advantages over closed mould composite manufacturing processes."}, "excess_resin": {"title": "Excess resin", "summary": "This gap is important for the determination of the resin amount desired, and when the material passes through the rollers, excess resin is also removed."}, "compression_moulding": {"title": "Compression moulding", "summary": "By this technique pre-placed layers of fabrics in the closed mould are processed where, in a subsequent stage, resin is introduced into the mould by pressure and/or vacuum. b) Compression moulding - where a pre-weighted amount of premixed compound is placed in a heated three-dimensional mould."}, "injection_moulding": {"title": "Injection moulding", "summary": "Injection moulding - in this process, a thermoplastic or a thermoset system is injected under high pressure into a closed three-dimensional cavity, which is held at low or high temperature, respectively."}, "squeezing_flow": {"title": "Squeezing flow", "summary": "This type of flow is often called ‘squeezing flow’."}, "fabrication_methods": {"title": "Fabrication methods", "summary": "This chapter will survey the various fabrication methods used in closed mould processes comprising the material systems and associated process conditions, the resultant properties as affected by the process parameters and materials composition."}, "heated_mould": {"title": "Heated mould", "summary": "Among the various techniques used in closed mould processes are: a) Transfer moulding - in which a resin is transferred from a reservoir into a threedimensional closed heated mould, with curing taking place due to the temperature of the resin and the mould."}, "winding": {"title": "Winding", "summary": "Ardıç 5.1 Introduction Filament winding is a relatively simple process in which a band of continuous reinforcements (fibres) or mono-filaments is wrapped around a rotating mandrel and cured to produce closed-form hollow parts."}, "resin_systems": {"title": "Resin systems", "summary": "Thermoset (and on rare occasions, thermoplastic) resin systems are used to bind the reinforcements."}, "mandrel": {"title": "Mandrel", "summary": "Ardıç 5.1 Introduction Filament winding is a relatively simple process in which a band of continuous reinforcements (fibres) or mono-filaments is wrapped around a rotating mandrel and cured to produce closed-form hollow parts."}, "filament_wound": {"title": "Filament wound", "summary": "Instead of bands of filaments, tapes can be wound for large products in order to shorten the winding time."}, "machines": {"title": "Machines", "summary": "The winding operation is achieved by the use of specially designed machines."}, "pulling_speed": {"title": "Pulling speed", "summary": "Usually, different heating zones are present along the die, and these are dependent on several factors, such as the type of resin, the pulling speed, and the length of the die."}, "pulling_force": {"title": "Pulling force", "summary": "The process consists of several successive units: the reinforcement supplier, the impregnation of the reinforcement with liquid resin, the preforming, the consolidation die, the pulling system and the sawing unit."}, "thermoplastic_pultrusion": {"title": "Thermoplastic pultrusion", "summary": "The high viscosity of thermoplastic polymers is the main reason for the much narrower processing window that is possible for thermoplastics than for thermosets pultrusion."}, "cross_section": {"title": "Cross section", "summary": "Pullshaping and pullforming expanded the market with the production of non-linear and non-constant cross section parts."}, "pultrusion_process": {"title": "Pultrusion process", "summary": "Pultrusion is the only continuous, highly-automated composite manufacturing process offering high-volume and good-quality production."}, "matrix_flow": {"title": "Matrix flow", "summary": "However, an analysis of the latter does not include modelling of crosslinking kinetics, but instead adds difficulties such as non-Newtonian matrix flow, matrix melting and solidification, and possibly multiple dies."}, "wall": {"title": "Wall", "summary": "The chemical and physical transformations set the force interactions with the die walls."}, "mechanical_joints": {"title": "Mechanical joints", "summary": "They are referred to as mechanical and adhesively bonded joints."}, "hole": {"title": "Hole", "summary": "Together with the very high mechanical properties of composite materials, tooling, part removal, cutting, drilling and joining processes begin to become important during the whole manufacturing process."}, "drilling": {"title": "Drilling", "summary": "Together with the very high mechanical properties of composite materials, tooling, part removal, cutting, drilling and joining processes begin to become important during the whole manufacturing process."}, "llir": {"title": "Llir", "summary": "When cutting composites, the fibre orientation etis irt itt ,l ett fr gia st lai llir ai ri illi )I & slli slli ilt rrI )el ts( ai ti llir vis -c vis rr ,r ef vis vis & /eti & ; ti ls ef .g etf st rf rr ;e tc rts in the surface ply should be considered to prevent surface splintering."}, "surface_preparation": {"title": "Surface preparation", "summary": "Mechanical joints have the advantage that no special surface preparation is needed, they are easy to disassemble, and have no particular inspection requirement."}, "ankara_turkey": {"title": "Ankara Turkey", "summary": ""}, "technical_university": {"title": "Technical University", "summary": ""}, "university_ankara": {"title": "University ankara", "summary": ""}, "moulding": {"title": "Moulding", "summary": ""}, "matrix": {"title": "Matrix", "summary": ""}, "main_index": {"title": "Main Index", "summary": ""}, "transfer_moulding": {"title": "Transfer moulding", "summary": "See Rovings Transfer moulding 87, 88 materials 88 processes 88 resin 88 Tube rolling 155 Vacuum bag 77 lay-up 76 moulding 66 Weaves 45 biaxial 45 patterns 47 triaxial 45 Whisker 18 Yarn 18"}, "resin_transfer": {"title": "Resin transfer", "summary": "See Rovings Transfer moulding 87, 88 materials 88 processes 88 resin 88 Tube rolling 155 Vacuum bag 77 lay-up 76 moulding 66 Weaves 45 biaxial 45 patterns 47 triaxial 45 Whisker 18 Yarn 18"}}, "requires": {"chapters": {"4": [3], "5": [4], "6": [4, 5], "7": [4], "8": [7, 4], "9": [4], "10": [4], "12": [11, 7]}, "items": {"reinforcing_agents": ["application_temperature"], "fibres": ["application_temperature"], "weave": ["application_temperature"], "acid": ["application_temperature"], "yarns": ["application_temperature"], "woven_rovings": ["application_temperature"], "thermoplastic_polyimides": ["application_temperature"], "open_mould": ["fibres", "yarns"], "hand_lay_up": ["fibres", "yarns"], "mould_surface": ["fibres", "yarns"], "mould_processes": ["fibres", "yarns"], "excess_resin": ["fibres", "yarns"], "compression_moulding": ["fibres", "mould_processes"], "injection_moulding": ["fibres", "mould_processes"], "squeezing_flow": ["fibres", "mould_processes"], "fabrication_methods": ["fibres", "mould_processes"], "heated_mould": ["fibres", "mould_processes"], "winding": ["fibres", "composite_systems"], "resin_systems": ["fibres", "composite_systems"], "mandrel": ["fibres", "composite_systems"], "filament_wound": ["fibres", "composite_systems"], "machines": ["fibres", "composite_systems"], "pulling_speed": ["fibres", "winding"], "pulling_force": ["fibres", "winding"], "thermoplastic_pultrusion": ["fibres", "winding"], "cross_section": ["fibres", "winding"], "pultrusion_process": ["fibres", "winding"], "matrix_flow": ["fibres", "winding"], "wall": ["fibres", "winding"], "mechanical_joints": ["fibres"], "hole": ["fibres"], "drilling": ["fibres"], "llir": ["fibres"], "surface_preparation": ["fibres"], "ankara_turkey": ["acid"], "technical_university": ["acid"], "university_ankara": ["acid"], "main_index": ["fibres", "moulding"], "transfer_moulding": ["fibres", "moulding"], "resin_transfer": ["fibres", "moulding"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "How to be a Productivity Ninja — grafo", "subtitle": "Graham Allcott, 14 capítulos, 16 secciones y 61 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Productivity Ninja, Pushing boundaries"}, "b2": {"name": "Capítulos 6–10: CORD model, Collection points"}, "b3": {"name": "Capítulos 11–14: Meeting, Resistance"}}, "chapters": [{"num": 1, "title": "Dear Human Being", "summary": "Do you want to do everything and change the world, yet also find yourself feeling quite lazy from time to time? We humans are hunting animals that have evolved to such an extent that we no longer need to hunt, so we perhaps have a right and an excuse to be lazy.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["productivity_ninja"]}], "block": "b1"}, {"num": 2, "title": "1. THE WAY OF THE PRODUCTIVITY NINJA", "summary": "The object of all work is production or accomplishment and to either of these ends there must be forethought, system, planning, intelligence and honest purpose, as well as perspiration. Seeming to do is not doing.’ – Thomas Edison Ever thought you should get better at managing your time?", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["pushing_boundaries", "lizard_brain", "thinking_tools", "stealth_delegation", "response_able"]}], "block": "b1"}, {"num": 3, "title": "2. WHY WE GET STRESSED", "summary": "‘The greatest weapon against stress is our ability to choose one thought over another.’ – William James Chances are, if you’ve bought this book, you’re feeling stressed. A Productivity Ninja knows that stress in some form or another is inevitable if you’re ambitious and you want to get things done that really matter.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["stress_agents", "psychological_contract", "looking_foolish", "recognizing_stress", "overload_panic"]}], "block": "b1"}, {"num": 4, "title": "3. ATTENTION MANAGEMENT", "summary": "We’re all dragged at increasing speed towards the grave. Any picture we don’t make will not be made by somebody else. So we don’t need to go shopping, we don’t have to cook.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["attention", "boss_mode", "cake_factory", "early_adopter", "conveyor_belt"]}], "block": "b1"}, {"num": 5, "title": "4. NINJA EMAIL", "summary": "In the last chapter we looked at how managing our attention is the new key to Ninja-level productivity. The reason this is so crucial these days is simple: information overload.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["processing_folders", "reference_folders", "read_folder", "action_folder", "hacking"]}], "block": "b1"}, {"num": 6, "title": "5. NINJA PRODUCTIVITY: THE CORD PRODUCTIVITY MODEL", "summary": "As we discussed at the beginning of this book, the old time management techniques are no longer sufficient to ensure we have a good grasp of all the various tasks and projects we’re managing, let alone sufficient to help us react quickly and responsibly to the myriad of information inputs we’re being bombarded with…", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["cord_model", "unconscious_competence", "second_brain", "unconscious_incompetence", "next_four"]}], "block": "b2"}, {"num": 7, "title": "6. THE CAPTURE AND COLLECT HABIT", "summary": "In this chapter I’m going to show you the first stage of the CORD model: the art of capturing and collecting. This means bringing together every stress, nag or creative idea that tells you that something needs to be done.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["collection_points", "capture", "nags", "computer_desktop", "feel_stressed"]}], "block": "b2"}, {"num": 8, "title": "7. THE ORGANIZE HABIT", "summary": "‘In my youth I stressed freedom, and in my old age I stress order. I have made the great discovery that liberty is a product of order.’ – Will Durant By now, you’ve captured and collected everything that you have.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["master_actions", "actions_list", "projects_list", "ideas_park", "daily_to_do", "paper_reference", "lists"]}], "block": "b2"}, {"num": 9, "title": "8. THE REVIEW HABIT", "summary": "‘To make knowledge productive, we will have to learn to see both forest and tree. We will have to learn to connect.’ – Peter Drucker The sense of momentum when you get on a roll makes the Doing part of the CORD process seem effortless.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["weekly_checklist", "daily_checklist", "next_week", "project_management", "think_ahead"]}], "block": "b2"}, {"num": 10, "title": "9. THE DO HABIT", "summary": "‘The realisation of the self is only possible if one is productive, if one can give birth to one’s potentialities.’ – Johann Wolfgang von Goethe This is where things start to get very interesting.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["power_hour", "rocks", "pebbles", "monotasking", "three_essays"]}], "block": "b2"}, {"num": 11, "title": "10. NINJA PROJECT AND MEETING MANAGEMENT", "summary": "So, you’ve got your inbox down to zero, organized all of your information, cleared the decks, prepared your to-do lists and checklists, and are ready to start putting some cherries on some cakes.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["meeting", "opening_round", "huddle", "desk_hijacking", "capture_email"]}], "block": "b3"}, {"num": 12, "title": "11. MOMENTUM", "summary": "Suddenly I was nearly two seconds faster than anybody else, including my teammate with the same car. And suddenly I realized that I was no longer driving the car consciously. I was driving it by a kind of instinct, only I was in a different dimension.", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["resistance", "positive_momentum", "productivity_ninjas", "perfection", "productive_momentum"]}], "block": "b3"}, {"num": 13, "title": "APPENDIX", "summary": "The Seven Habits of Highly Effective People, Stephen Covey Getting Things Done, David Allen The War of Art, Stephen Pressfield Meeting Together, Lois Graessle, George Gawlinski and Martin Farrell Linchpin, Seth Godin A word about products and perceived endorsements in this book While I think it’s by far the most…", "sections": [{"num": "13.1", "title": "Five other books you need to read", "summary": "The Seven Habits of Highly Effective People, Stephen Covey Getting Things Done, David Allen The War of Art, Stephen Pressfield Meeting Together, Lois Graessle, George Gawlinski and Martin Farrell Linchpin, Seth Godin A…", "items": ["martin_farrell"]}, {"num": "13.2", "title": "Buy a book, change a life", "summary": "In reading How to be a Productivity Ninja, you are hopefully aware of the impact a good book can have. But have you considered the impact a million books can have?", "items": ["read_international", "east_africa"]}, {"num": "13.3", "title": "Bring a project ninja to your office!", "summary": "So you’ve become a Productivity Ninja, but what about Dave from accounts?! If you want to boost productivity in your organization, Think Productive runs a full range of in-house workshops to do exactly that.", "items": []}], "block": "b3"}, {"num": 14, "title": "Contact information", "summary": "Think Productive – The Productivity Ninjas Follow us on Twitter @grahamallcott @thinkproductive To find out about bringing our workshops to your company, email us: hello@thinkproductive.co.uk", "sections": [{"num": "14.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b3"}], "items": {"productivity_ninja": {"title": "Productivity Ninja", "summary": "By choosing to read How to be a Productivity Ninja you’ve already shown a desire to make things happen, make an impact and find easier and better ways to do what you do."}, "pushing_boundaries": {"title": "Pushing boundaries", "summary": "But this isn’t about chasing glory (although we’ll reluctantly and graciously accept it when it comes along); it’s about doing things in a better way and the satisfaction that comes from pushing boundaries to improve the process and increase productivity."}, "lizard_brain": {"title": "Lizard brain", "summary": "LISTENING TO THE ‘LIZARD BRAIN’ & OUR OWN RESISTANCE Our brains have evolved a lot since we were monkeys, but one thing has hardly changed: the lizard brain."}, "thinking_tools": {"title": "Thinking tools", "summary": "There are two broad types of tools that the Productivity Ninja needs to have in their armoury: thinking tools and organizing tools."}, "stealth_delegation": {"title": "Stealth delegation", "summary": "STEALTH DELEGATION Finding other people to do your work for you is a great way to get more done."}, "response_able": {"title": "Response-able", "summary": "To be response-able, therefore, means you have the ability to define in the moment the actions you need to take to overcome and enjoy any new challenge."}, "stress_agents": {"title": "Stress agents", "summary": "However, there are potential stress agents at every level of every organization."}, "psychological_contract": {"title": "Psychological contract", "summary": "THE PSYCHOLOGICAL CONTRACT Sometime in the weeks before or just after starting a new job, employee and employer sign a contract."}, "looking_foolish": {"title": "Looking foolish", "summary": "THE FEAR OF LOOKING FOOLISH Perfectly intelligent, reasonable people get caught up in wanting to present an image of success at all times to impress their bosses, colleagues and peers."}, "recognizing_stress": {"title": "RECOGNIZING STRESS", "summary": "RECOGNIZING STRESS TRIGGERS ‘I am an old man and have known a great many troubles, but most of them never happened.’ – Mark Twain Recognizing stress itself is important and while not easy when you’re ‘in the trenches’, there are obvious tell-tale signs you can use to diagnose it."}, "overload_panic": {"title": "Overload panic", "summary": "OVERLOAD PANIC Emails, phone calls, reading list, paperwork, social media ... the volume of new inputs is in itself a significant stress agent."}, "attention": {"title": "Attention", "summary": "It feels like a desert in front of us, panning out, which we can do something with.’ – George Passmore, Gilbert and George A lot of books have been written on the topic of ‘time management’ but precious little is ever written about a more subtle skill: ‘attention management’."}, "boss_mode": {"title": "Boss-mode", "summary": "Naturally, the grass is always greener: the time you spend in boss-mode may remind you of all the things that you need to be doing in the trenches."}, "cake_factory": {"title": "Cake factory", "summary": "You worked behind the bar somewhere, or in a cake factory."}, "early_adopter": {"title": "Early adopter", "summary": "DON’T BE AN ‘EARLY ADOPTER’ It’s considered cool to be an early adopter."}, "conveyor_belt": {"title": "Conveyor belt", "summary": "These are the types of jobs where you have a big box of cherries, and down the conveyor belt comes a line of cakes with icing on them."}, "processing_folders": {"title": "Processing folders", "summary": "We’re going to separate the inbox into three main spaces: The processing folders – where ‘live’ work is kept The reference library – where old emails we’ve dealt with are kept in case we need them in future The main inbox space – where new emails land."}, "reference_folders": {"title": "Reference folders", "summary": "Secondly, use filing into reference folders as a substitute for deleting."}, "read_folder": {"title": "Read folder", "summary": "The @Read folder therefore provides a vital function."}, "action_folder": {"title": "Action folder", "summary": "Very quickly, using this system you will shift your attention, making the @Action folder your main hangout."}, "hacking": {"title": "Hacking", "summary": "To get this back to zero, you’ll need to: Hack most of them Process the rest, one by one HACKING: BULK FILING AND BULK DELETING To keep your inbox at zero, you’ll need to be comfortable with using the delete button more regularly, cheating where possible and being ruthless."}, "cord_model": {"title": "CORD model", "summary": "Over the next four chapters I will introduce you to four distinct habits – Capture and Collect, Organize, Review and Do – that are the cornerstone of achieving relaxed control: the CORD Productivity Model."}, "unconscious_competence": {"title": "Unconscious competence", "summary": "FROM UNCONSCIOUS INCOMPETENCE TO UNCONSCIOUS COMPETENCE In thinking about the question ‘how strong is your CORD’, what you’re really being asked to do is think about your habits."}, "second_brain": {"title": "Second brain", "summary": "If your brain is rubbish at retaining information, maintaining focus and providing the structure to analyze a wide variety of projects and actions (and remember, we’re all human after all!), the answer is pretty simple: get a second brain!"}, "unconscious_incompetence": {"title": "UNCONSCIOUS INCOMPETENCE", "summary": "FROM UNCONSCIOUS INCOMPETENCE TO UNCONSCIOUS COMPETENCE In thinking about the question ‘how strong is your CORD’, what you’re really being asked to do is think about your habits."}, "next_four": {"title": "Next four", "summary": "Over the next four chapters I will introduce you to four distinct habits – Capture and Collect, Organize, Review and Do – that are the cornerstone of achieving relaxed control: the CORD Productivity Model."}, "collection_points": {"title": "Collection points", "summary": "All of us have a pretty consistent set of ‘collection points’ where inputs will be landing regularly and automatically."}, "capture": {"title": "Capture", "summary": "Each of these items are captured and collected so that we can apply sharp, focused thinking and use our second brain as the ‘memory’ that will keep hold of each of these things and remind us again when the time is right."}, "nags": {"title": "Nags", "summary": "NAGS NAGS I’m sure you know what I mean when I use the hugely technical term ‘nag’."}, "computer_desktop": {"title": "Computer desktop", "summary": "COMPUTER DESKTOP Do you have a million little icons of old Word documents on your desktop screen, or just a beautiful image of a peaceful lake and a mountain range?"}, "feel_stressed": {"title": "Feel stressed", "summary": "The winner is the person with the most items in their in-tray, so don’t feel inhibited, try not to feel stressed and ... write."}, "master_actions": {"title": "Master Actions", "summary": "We’re going to set up three different levels of list, as the cornerstones of our second brain: PROJECTS LIST MASTER ACTIONS LIST DAILY TO-DO LIST In this chapter we’re going to focus on these three lists and other key components of the Organize habit."}, "actions_list": {"title": "Actions List", "summary": "A standard to-do list just isn’t enough to give us the agility to manage the various levels of complexity we encounter in our knowledge work – from immediate actions through to those things we could be doing, through to the wider, project-level tasks."}, "projects_list": {"title": "Projects List", "summary": "We’re going to set up three different levels of list, as the cornerstones of our second brain: PROJECTS LIST MASTER ACTIONS LIST DAILY TO-DO LIST In this chapter we’re going to focus on these three lists and other key components of the Organize habit."}, "ideas_park": {"title": "Ideas Park", "summary": "These are: Waiting For Tray Digital and paper reference systems Good Ideas Park Calendar Checklists (which I will show you how to make in the next chapter) A large rubbish bin."}, "daily_to_do": {"title": "Daily To-Do", "summary": "We’re going to set up three different levels of list, as the cornerstones of our second brain: PROJECTS LIST MASTER ACTIONS LIST DAILY TO-DO LIST In this chapter we’re going to focus on these three lists and other key components of the Organize habit."}, "paper_reference": {"title": "Paper reference", "summary": "These are: Waiting For Tray Digital and paper reference systems Good Ideas Park Calendar Checklists (which I will show you how to make in the next chapter) A large rubbish bin."}, "lists": {"title": "Lists", "summary": "THE THREE LEVELS OF LISTS The Organize phase is a boss-mode phase, so of course the Productivity Ninja has one eye on their worker-self (in Do-mode) and will therefore prepare everything here to be as conducive as possible to playful, productive momentum and control."}, "weekly_checklist": {"title": "Weekly Checklist", "summary": "So, as discussed in the previous chapter, we’re going to create two checklists to provide the structure and consistency to aid your Review habit: Weekly and Daily."}, "daily_checklist": {"title": "Daily Checklist", "summary": "So, as discussed in the previous chapter, we’re going to create two checklists to provide the structure and consistency to aid your Review habit: Weekly and Daily."}, "next_week": {"title": "Next week", "summary": "What are the new things that need to happen with each of these projects over the next week or so?"}, "project_management": {"title": "Project management", "summary": "PALATABLE PROJECT MANAGEMENT Some of the Weekly Checklist items we’ll talk about are just common sense, old-fashioned project management."}, "think_ahead": {"title": "THINK AHEAD", "summary": "At the end of this chapter we’ll go through these stages in more detail and build your personalized weekly checklist, but for now the five key stages are as follows: Get all of your inputs back to zero Get your second brain up to date Think ahead Get ready Questions Let’s look at each of these elements in turn. 1."}, "power_hour": {"title": "Power Hour", "summary": "POWER HOURS The Power Hour is something I developed for myself a couple of years ago and I use it if avoiding a particular important activity."}, "rocks": {"title": "Rocks", "summary": "BIG ROCKS In his book The Seven Habits of Highly Effective People, Stephen Covey tells a story he had heard many years earlier of a teacher in a classroom who pulls out a large jar and several big rocks from underneath a table."}, "pebbles": {"title": "Pebbles", "summary": "He fills the jar with the big rocks, screws the lid back on the jar and asks his students, ‘Is the jar now full?’ ‘Of course,’ say the students, ‘you’ve just filled it with those big rocks.’ The teacher then reaches back underneath the table and pulls out a bag of small pebbles."}, "monotasking": {"title": "Monotasking", "summary": "MONOTASKING DO TACTICS MONOTASKING ‘Action is eloquence.’ – William Shakespeare If there was a worse invention in old-school ‘time management’ babble than the idea of ‘multitasking’ I’d love to know."}, "three_essays": {"title": "Three essays", "summary": "If you think you have a week to do three essays, the three essays take a week."}, "meeting": {"title": "Meeting", "summary": "So in this chapter we’re going to look at techniques to manage this, first in terms of how it can affect your ability to complete group projects, and then, in more detail, at how you can harness the power of other people to have more productive, Ninja-like meetings that get results."}, "opening_round": {"title": "Opening round", "summary": "THE WELCOME AND THE OPENING ROUND For groups bigger than four or five people, where the group dynamic is going to take a bit longer to gel, the challenge is to make everyone feel as comfortable as possible."}, "huddle": {"title": "Huddle", "summary": "DAILY HUDDLE This one is cheating slightly, as although it’s very short, it is a meeting!"}, "desk_hijacking": {"title": "Desk hijacking", "summary": "Desk hijacking is done in two ways, planned or unplanned."}, "capture_email": {"title": "Capture email", "summary": "THE CAPTURE EMAIL The chair should ensure that either they or someone delegated to do this task sends a ‘capture’ email which includes, either within the text or as an attachment, a complete and clear list of action points."}, "resistance": {"title": "Resistance", "summary": "As Ninjas, we have yet another enemy to fight: our own resistance."}, "positive_momentum": {"title": "Positive momentum", "summary": "POSITIVE MOMENTUM HABITS Resistance is eventually beaten by momentum."}, "productivity_ninjas": {"title": "Productivity Ninjas", "summary": "We’re not superheroes, we’re just Productivity Ninjas, doing our best."}, "perfection": {"title": "Perfection", "summary": "Your resistance will rattle around its perfectionist nonsense for as long as you let it, but the fear of looking foolish and losing status is a powerful one, and it unites you and your resistance in a battle to ship on time."}, "productive_momentum": {"title": "Productive momentum", "summary": "TIME TO DEVELOP YOUR OWN PLAYFUL, PRODUCTIVE MOMENTUM ..."}, "read_international": {"title": "READ International", "summary": "Graham was the first Chairman of READ International and is now a founding ambassador for the charity."}, "east_africa": {"title": "East Africa", "summary": "READ International provides empowerment through education by collecting and donating high quality UK secondary school textbooks that regularly become out-of-date, and shipping them to East Africa, where the curriculum is almost identical but where the ratio of pupils to textbooks is 5:1."}, "martin_farrell": {"title": "Martin Farrell", "summary": "Martin Farrell, Think Productive’s ‘Meetings Magician’, is someone I’m proud to call a colleague and friend."}}, "requires": {"chapters": {"2": [1], "3": [1], "4": [1], "5": [4], "6": [4], "7": [6, 4], "8": [4, 7], "9": [8, 4], "10": [8, 7], "11": [8, 9], "12": [11, 8], "13": [1, 11]}, "items": {"pushing_boundaries": ["productivity_ninja"], "lizard_brain": ["productivity_ninja"], "thinking_tools": ["productivity_ninja"], "stealth_delegation": ["productivity_ninja"], "response_able": ["productivity_ninja"], "stress_agents": ["productivity_ninja"], "psychological_contract": ["productivity_ninja"], "looking_foolish": ["productivity_ninja"], "recognizing_stress": ["productivity_ninja"], "overload_panic": ["productivity_ninja"], "attention": ["productivity_ninja"], "boss_mode": ["productivity_ninja"], "cake_factory": ["productivity_ninja"], "early_adopter": ["productivity_ninja"], "conveyor_belt": ["productivity_ninja"], "processing_folders": ["attention"], "reference_folders": ["attention"], "read_folder": ["attention"], "action_folder": ["attention"], "hacking": ["attention"], "cord_model": ["attention"], "unconscious_competence": ["attention"], "second_brain": ["attention"], "unconscious_incompetence": ["attention"], "next_four": ["attention"], "collection_points": ["second_brain", "attention"], "capture": ["second_brain", "attention"], "nags": ["second_brain", "attention"], "computer_desktop": ["second_brain", "attention"], "feel_stressed": ["second_brain", "attention"], "master_actions": ["attention", "second_brain"], "actions_list": ["attention", "second_brain"], "projects_list": ["attention", "second_brain"], "ideas_park": ["attention", "second_brain"], "daily_to_do": ["attention", "second_brain"], "paper_reference": ["attention", "second_brain"], "lists": ["attention", "second_brain"], "weekly_checklist": ["master_actions", "actions_list"], "daily_checklist": ["master_actions", "actions_list"], "next_week": ["master_actions", "actions_list"], "project_management": ["master_actions", "actions_list"], "think_ahead": ["master_actions", "actions_list"], "power_hour": ["attention", "master_actions"], "rocks": ["attention", "master_actions"], "pebbles": ["attention", "master_actions"], "monotasking": ["attention", "master_actions"], "three_essays": ["attention", "master_actions"], "meeting": ["attention", "capture"], "opening_round": ["attention", "capture"], "huddle": ["attention", "capture"], "desk_hijacking": ["attention", "capture"], "capture_email": ["attention", "capture"], "resistance": ["meeting", "lizard_brain"], "positive_momentum": ["meeting", "lizard_brain"], "productivity_ninjas": ["meeting", "lizard_brain"], "perfection": ["meeting", "lizard_brain"], "productive_momentum": ["meeting", "lizard_brain"], "read_international": ["productivity_ninja"], "east_africa": ["productivity_ninja"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

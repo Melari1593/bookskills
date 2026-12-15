@@ -1,0 +1,126 @@
+id,label,tipo,bloque,pagina,resumen
+1,Thank You!,capitulo,"Capítulos 1–5: Ivelin Demirov, Building blocks",,"A book takes many people working together to make it a reality. So, to all the Kickstarter backers that helped me complete this project I wish to express a big ‘Thank You’ and I hope we can do more great things in the future."
+1.1,Ideas clave,seccion,"Capítulos 1–5: Ivelin Demirov, Building blocks",,
+2,About this book,capitulo,"Capítulos 1–5: Ivelin Demirov, Building blocks",,People cannot be blamed for thinking programming is hard when trying it out for the first time. Learning to program is like learning a new language. A number of rules and grammar syntax guidelines exist to follow.
+2.1,Ideas clave,seccion,"Capítulos 1–5: Ivelin Demirov, Building blocks",,
+3,Why Python?,capitulo,"Capítulos 1–5: Ivelin Demirov, Building blocks",,"When you embark on your computer science journey at college, you’ll probably start by learning Python. So why choose Python over any other programming language? It’s simple: Regardless of your operating system, Python is easy to set up."
+3.1,Ideas clave,seccion,"Capítulos 1–5: Ivelin Demirov, Building blocks",,
+4,Installation,capitulo,"Capítulos 1–5: Ivelin Demirov, Building blocks",,"There are pre-compiled packages made for easy installation on multiple operating systems such as Windows, Linux, UNIX and Mac OS to name but a few. If you head over to https://www.python.org/downloads/ you can select the right installation method for your operating system."
+4.1,Ideas clave,seccion,"Capítulos 1–5: Ivelin Demirov, Building blocks",,
+5,Hello World!,capitulo,"Capítulos 1–5: Ivelin Demirov, Building blocks",,"Most of the time that you write Python code, you will be writing the script in the IDLE or any other IDE like Eclipse or rich text editor like Sublime text or Notepad++."
+5.1,Terminal way,seccion,"Capítulos 1–5: Ivelin Demirov, Building blocks",,Launch the interpreter from command line using Python command as it was described in the previous chapter. Type the following: print(“Hello world!”) and hit “Enter”.
+5.2,Scripting Way,seccion,"Capítulos 1–5: Ivelin Demirov, Building blocks",,One of the main principles of software engineering is reusability. Let’s make the code that was just tested in the interpreter reusable.
+6,Variables,capitulo,"Capítulos 6–10: World hello, Exercises Problem",,"In Python, a variable can be used to store the output of a statement in the computer’s memory. The equals sign is used to assign a value to a variable."
+6.1,Ideas clave,seccion,"Capítulos 6–10: World hello, Exercises Problem",,
+7,Data types,capitulo,"Capítulos 6–10: World hello, Exercises Problem",,The following table provides an overview of the most frequently used data types in Python.
+7.1,Ideas clave,seccion,"Capítulos 6–10: World hello, Exercises Problem",,
+8,Basic Math,capitulo,"Capítulos 6–10: World hello, Exercises Problem",,Python has a bunch of built-in arithmetic operators. The table below provides a brief comparison of the short notations and their longer equivalents. Assume that initially the following is true: a = 3.
+8.1,Operators precedence,seccion,"Capítulos 6–10: World hello, Exercises Problem",,The order of execution of mathematical operations in Python is similar to the order used in conventional mathematics.
+9,String operations,capitulo,"Capítulos 6–10: World hello, Exercises Problem",,"Words and sentences are collections of characters, and so are Python strings. You can access any character in a Python string using its index, either counting from the beginning or the end of the string."
+9.1,Slicing,seccion,"Capítulos 6–10: World hello, Exercises Problem",,You can take shorter substrings from inside a longer string.
+9.2,Concatenation,seccion,"Capítulos 6–10: World hello, Exercises Problem",,In Python it’s possible to combine two strings into one: The operation is called concatenation. >>> boo = “cone” + “cat” + “ten” + “ate” >>> print(boo) conecattenate >>> foo = “one” >>> bar = “two” >>> full = foo + “ “…
+10,Comments,capitulo,"Capítulos 6–10: World hello, Exercises Problem",,"There are two ways to write Python comments, single line comments, and multiple line comments. Comments are intended to help the user to understand the code, and are ignored by the interpreter."
+10.1,Multi-line Comments,seccion,"Capítulos 6–10: World hello, Exercises Problem",,"Rather than chaining several single line comments together, for larger comments, you can use three consecutive quotation marks on the first and last line."
+11,Functions,capitulo,"Capítulos 11–15: Distance, True False",,"We talked before about how reusability is a key principle of software engineering. Once you’ve written some code, you’ll want to store it so you can use it again without having to copy and paste."
+11.1,Basic functions,seccion,"Capítulos 11–15: Distance, True False",,In the code snippet above you can see the keyword “def”. This defines a code block that represents the function. Function names have to follow the same rules as variable names.
+11.2,Functions with parameters,seccion,"Capítulos 11–15: Distance, True False",,"Sometimes, you’ll want functions to alter their behaviour in different conditions. You’ll have to edit the original hi() function to look like this: def hi(name): print(“Hello “ + name + “!"
+11.3,Default values,seccion,"Capítulos 11–15: Distance, True False",,"To avoid these errors, you can give your arguments default values, which can be overridden if needed. def hi(name=”sir”): print(“Hello “ + name + “!"
+11.4,Return values,seccion,"Capítulos 11–15: Distance, True False",,Lets have a look at one of the code snippets that was covered previously in the exercises: N = 10 distance_in_kilometers = 100 * N distance_in_meters = distance_in_kilometers * 1000 What if you want to encapsulate this…
+12,If/Else and conditional statements,capitulo,"Capítulos 11–15: Distance, True False",,"There are a lot of uses for the simple statements and operations we have covered so far in this book. However, the main purpose of any programming is to implement some kind of logic. If/else blocks are a core syntax element in Python."
+12.1,Boolean expressions,seccion,"Capítulos 11–15: Distance, True False",,print(greenApple == redApple) #test if 100 and 135 are equal #False print(greenApple < redApple) #test if 100 is less than 135 #True print(greenApple != redApple) #test if not equal #True >>> bool(1) True >>> bool(“”)…
+12.2,Alternative branches,seccion,"Capítulos 11–15: Distance, True False",,In many cases the logic can be more sophisticated than just two conditions.
+13,Classes and objects,capitulo,"Capítulos 11–15: Distance, True False",,"One of the key principles of object-oriented programming is encapsulation - hiding the details of the inner workings of the system, so that the user doesn’t need to know how it works in order to use it."
+13.1,Ideas clave,seccion,"Capítulos 11–15: Distance, True False",,
+14,Collections,capitulo,"Capítulos 11–15: Distance, True False",,"In many cases, you want to perform the same action on a lot of very similar objects. For example, in real life, you might want to iron your socks. It wouldn’t make sense for you to consider each one individually as a unique object requiring special treatment."
+14.1,Ideas clave,seccion,"Capítulos 11–15: Distance, True False",,
+15,Tuples,capitulo,"Capítulos 11–15: Distance, True False",,"You can access the elements of tuples in the following way: >>> my_tuple = (“apple”, “pear”, “banana”) >>> my_tuple[1:] # from second to the end ‘pear’, ‘banana’ >>> my_tuple[2][2] # 3rd character of 3rd item ‘n’ “Immutable” means that once you define a tuple, you can’t change it. >>> my_tuple[2] = “mango” # replace…"
+15.1,Ideas clave,seccion,"Capítulos 11–15: Distance, True False",,
+16,Lists,capitulo,"Capítulos 16–20: List, Loop",,Lists are like tuples that you can change after you’ve created them.
+16.1,Dictionaries,seccion,"Capítulos 16–20: List, Loop",,"A dictionary is a collection of keys and values, which works much the same as a list or a tuple. Instead of an integer index, dictionary values can be addressed by indices of almost any type."
+17,Loops,capitulo,"Capítulos 16–20: List, Loop",,"Collections can be used to store data in, but you can also go through them and do something to each item individually. In Python there are two types of loop that you can use: while and for. A while loop carries on repeating as long as a certain condition is true."
+17.1,While,seccion,"Capítulos 16–20: List, Loop",,"Python provides break and continue statements to have even better control on your loop. while <test1>: <statement1> if <test2>: break #loop exit, skip else if <test3>: continue #go to the top <test1> else: <statement2>…"
+17.2,Loops,seccion,"Capítulos 16–20: List, Loop",,You can use a “for” loop to iterate though a collection.
+18,File operations,capitulo,"Capítulos 16–20: List, Loop",,"Most file operations boil down to: opening files, reading files, writing data into files, and closing files. Usually the data you write into a file will be textual. Let’s say you want to write a list of integers into a file so that every integer is on a separate line."
+18.1,Ideas clave,seccion,"Capítulos 16–20: List, Loop",,
+19,Exceptions,capitulo,"Capítulos 16–20: List, Loop",,Sometimes something unexpected happens that stops a program from executing as it should.
+19.1,Custom exceptions,seccion,"Capítulos 16–20: List, Loop",,You can define your own exception classes to further on notify that something extraordinary happend inside your code: class YourException(Exception): pass All custom exceptions must have a built-in Python exception as…
+20,Import statement and Python modules and packages,capitulo,"Capítulos 16–20: List, Loop",,"All source code in Python, as you may have noticed, is stored in various files called modules. Different modules are logically combined together into collections called packages. A package is a plain folder with __init__.py file."
+20.1,Import statement,seccion,"Capítulos 16–20: List, Loop",,If you want to use functionality stored in another package you must use an import statement.
+21,File operations using os module,capitulo,"Capítulos 21–25: Path, Lorem text",,Even though it is possible to work with files using builtin Python functions and methods they do not cover all the scenarios that you may face when manipulating computer file system.
+21.1,File operations using os module,seccion,"Capítulos 21–25: Path, Lorem text",,"As you may have noticed, in order to get rid of the file you must pass its name to the function and in order to rename the file apart from supplying the original name you are also supposed to pass the string that will…"
+22,Regular Expressions,capitulo,"Capítulos 21–25: Path, Lorem text",,"Although you can use the “in” operator to check if a substring is present within a string, it doesn’t tell you where the substring is located, nor does it let you match the substring non-precisely."
+22.1,Regular Expressions,seccion,"Capítulos 21–25: Path, Lorem text",,This table shows the most frequently-used symbols.
+23,Math module,capitulo,"Capítulos 21–25: Path, Lorem text",,"This chapter provides an overview of the math module from the Python standard library. The module contains implementations of common mathematical operations, such as square root, that aren’t inclcuded in the standard function set."
+23.1,Ideas clave,seccion,"Capítulos 21–25: Path, Lorem text",,
+24,JSON,capitulo,"Capítulos 21–25: Path, Lorem text",,In software engineering there is a process called serialization. The main purpose of it is to transform arbitrary object’s state into something that could be transfered over the wire and/or stored in such a manner that the original object could be reconstructed later on.
+24.1,Ideas clave,seccion,"Capítulos 21–25: Path, Lorem text",,
+25,SQL: sqlite3,capitulo,"Capítulos 21–25: Path, Lorem text",,One of the main principles of software development is reusability. The principle can be rephrased as DRY - Don’t Repeat Yourself. The best way to achieve it is to avoid reinventing the wheel and apply the solutions that were implemented before you.
+25.1,Python sqlite3,seccion,"Capítulos 21–25: Path, Lorem text",,Python has a built-in database module called sqlite3. It is a full stack Python implementation of a relational database and SQL. Here we will briefly go through major SQL statements and database constructs.
+25.2,sqlite3,seccion,"Capítulos 21–25: Path, Lorem text",,"Note, when creating cars we passed value 1 for the owner. We knew that user John Smith was the first one created in the database."
+26,3rd party packages,capitulo,"Capítulos 26–27: Nose, Flask",,"Aside from the default Python packages, there are a variety of 3rd party solutions. In order to use them in a similar fashion as the standard library they must be placed under PYTHONPATH. PYTHONPATH is an environment variable that tells the interpreter where to look for Python source files."
+26.1,Ideas clave,seccion,"Capítulos 26–27: Nose, Flask",,
+27,Web Development with Flask,capitulo,"Capítulos 26–27: Nose, Flask",,"Python can be a great choice when it comes to creating websites, and there are a lot of frameworks out there to help you with this task. This chapter provides an overview of one of them, Flask (http://flask.pocoo.org/), which is very easy to get started with."
+27.1,Hello World,seccion,"Capítulos 26–27: Nose, Flask",,Create a file name hello.py with the following code: pip install flask from flask import Flask app = Flask(__name__) @app.route(“/”) def hello(): return “Hello World!” if __name__ == “__main__”: app.run(debug = True)…
+27.2,Files and Directories,seccion,"Capítulos 26–27: Nose, Flask",,Working with files and directories can rapidly grow into a tedious and time consuming task. Python offers convenient methods to help you easily walk directories and perform operations on files.
+27.3,Image Processing,seccion,"Capítulos 26–27: Nose, Flask",,"The Python Imaging Library (PIL) adds image processing capabilities to Python. You can use this library to create thumbnails, convert between file formats, print images, etc."
+27.4,Directory cleanup,seccion,"Capítulos 26–27: Nose, Flask",,Let’s imagine that you need to clean up a directory and remove all files from before 2002.
+ivelin_demirov,Ivelin Demirov,concepto,,,
+file_operations,File operations,concepto,,,
+building_blocks,Building blocks,concepto,,,I start with a set of basic building blocks that are easy to learn through illustrations and metaphors.
+programming,Programming,concepto,,,About this book The Problem People cannot be blamed for thinking programming is hard when trying it out for the first time.
+hello_world,Hello World,concepto,,,"To do so, create a file called “hello_world.py” and type the following text inside: print(“Hello World!”) What you placed into the file is exactly the line that was previously executed via the interpreter."
+interpreter,Interpreter,concepto,,,Terminal way Launch the interpreter from command line using Python command as it was described in the previous chapter.
+command,Command,concepto,,,Terminal way Launch the interpreter from command line using Python command as it was described in the previous chapter.
+world_hello,World hello,concepto,,,The name of the variable is called its identifier >>> a is b True >>> print (id(a)) 123123123 >>> print (id(b)) 123123123 You may assign the same value to multiple variables using the following syntax: >>> a = b = c = d = f = “Hello World!” >>> a Hello World! >>> c Hello World! >>> f Hello World!
+variable_names,Variable names,concepto,,,
+exercises_problem,Exercises Problem,concepto,,,"Answer: N = 10 distance_in_kilometers = 100 * N distance_in_meters = distance_in_kilometers * 1000 Exercises Problem: Rewrite the code using short notations N = N * J i = i + j * 18 f = f - k / 2 Answer: N *= J i += j * 18 f -= k / 2 Exercises Problem: Given that f(x) = |x^3 - 20|, find f(-3)."
+returns,Returns,concepto,,,"For example, the statement: 2 + 3 * 4 - 1 returns 13."
+order,Order,concepto,,,Operators precedence The order of execution of mathematical operations in Python is similar to the order used in conventional mathematics.
+operation,Operation,concepto,,,The last character defined by slicing operation is not included. 0 Exercises Problem: There are two strings: one = “John is strong” two = “Tea is not warm”.
+strings,Strings,concepto,,,The last character defined by slicing operation is not included. 0 Exercises Problem: There are two strings: one = “John is strong” two = “Tea is not warm”.
+name,Name,concepto,,,In Python integer indices are zero based. >>> name = “My Name is Mike” >>> name[0] ‘M’ >>> name[1] ‘y’ >>> name[9] ‘s’ >>> name[-1] ‘e’ >>> name[-15] ‘M’ >>> name[7] ‘ ‘s Slicing You can take shorter substrings from inside a longer string.
+comments,Comments,concepto,,,"Multi-line Comments Rather than chaining several single line comments together, for larger comments, you can use three consecutive quotation marks on the first and last line."
+single_line,Single line,concepto,,,"Multi-line Comments Rather than chaining several single line comments together, for larger comments, you can use three consecutive quotation marks on the first and last line."
+distance,Distance,concepto,,,"This logic could be implemented using the following function: def get_distance(speed, duration): distance_in_kilometers = speed * duration distance_in_meters = distance_in_kilometers * 1000 return distance_in_meters The function’s last line contains a return statement."
+print_hello,Print hello,concepto,,,This code would not work: <non-indented example> def hi(): print(“Hello Mr.
+today,Today,concepto,,,"How are you today?”) The function now accepts a single argument, which is a variable called “name”."
+true_false,True False,concepto,,,You may check if the value is True or False by converting the value to a boolean type: Also there are several built-in comparison operators like > return True or False when called.The table below provides an overview of these operators.
+elif_print,Elif print,concepto,,,"For example: a = 10 if a > 1: print(“Big”) elif a > 5: print(“Really big”) elif a == 10: print(“Approaching enormity“) elif a > 10: print(“Enormous!”) This code will only ever print “Big”, and the other statements will be ignored."
+speed_limit,Speed limit,concepto,,,"If you are exceeding 100 km/h, the function will print “Too fast!” If you drive below the speed limit, the function will print “You are driving below the speed limit."
+self_speed,Self speed,concepto,,,"In order to implement this support you must introduce an __init__ method: class Car: def __init__(self, model, max_speed): self.model = model self.max_speed = max_speed self.speed = 0 ..."
+speed_difference,Speed difference,concepto,,,
+difference_self,Difference self,concepto,,,
+lockers,Lockers,concepto,,,A good analogy for collections is a set of lockers.
+tuple,Tuple,concepto,,,"You can slice, index, concatenate, and multiply tuples in the same way that you can with strings."
+list,List,concepto,,,"Dictionaries A dictionary is a collection of keys and values, which works much the same as a list or a tuple."
+dictionary,Dictionary,concepto,,,"Dictionaries A dictionary is a collection of keys and values, which works much the same as a list or a tuple."
+ages_john,Ages john,concepto,,,"Lets create a dictionary with people names as keys and their ages as values: ages = { “John”: 34, “Matt”: 23, “Natasha”: 27, “Gabriella”: 33 } The key-value pairs must be enclosed in curly brackets and separated by commas."
+loop,Loop,concepto,,,Loops You can use a “for” loop to iterate though a collection.
+oldest_person,Oldest person,concepto,,,Exercises Problem: Write some code to print out the name of the oldest person inside the ages dictionary.
+looking,Looking,concepto,,,
+file,File,concepto,,,"File operations Most file operations boil down to: opening files, reading files, writing data into files, and closing files."
+close,Close,concepto,,,"When you’re finished with the file, you have to close it: the_file.close() You can also read data from a file."
+lines,Lines,concepto,,,"First, open the file without using the “w” flag: the_file = open(“integers.txt”) Get all the lines from the file: lines = the_file.readlines() The readlines() functions returns all of the lines in the file as a list of strings."
+exception,Exception,concepto,,,Custom exceptions You can define your own exception classes to further on notify that something extraordinary happend inside your code: class YourException(Exception): pass All custom exceptions must have a built-in Python exception as a superclass.
+human_readable_message,Human-readable message,concepto,,,"In order to throw an exception you should use the raise keyword: raise YourException(“Human-readable message”) Once you execute the code above, you shall see a traceback with “Human-readable message” string as an extra detail."
+traceback,Traceback,concepto,,,"In order to throw an exception you should use the raise keyword: raise YourException(“Human-readable message”) Once you execute the code above, you shall see a traceback with “Human-readable message” string as an extra detail."
+package,Package,concepto,,,Import statement If you want to use functionality stored in another package you must use an import statement.
+import_statement,Import statement,concepto,,,Import statement If you want to use functionality stored in another package you must use an import statement.
+path,Path,concepto,,,"Note, when supplying the name of the file you must give either a relative or an absolute path to the file."
+current_directory,Current directory,concepto,,,The absolute path could look the following way on UNIX and Windows respectively: /Blah/Blah/foo/one.txt C:\Blah\Blah\foo\one.txt Relative paths are calculated with your current directory.
+rename,Rename,concepto,,,Due to the fact that different delimiters are used on *nix and Windows the remove/rename code snippet above has a serious flaw.
+lorem_text,Lorem text,concepto,,,"Replace dolor BLA BLA BLA amet with foobar the following way: re.sub(“dolor .*amet”, “foobar”, lorem_text) Quiz Problem: What is the escape sequence for a new line character?"
+found,Found,concepto,,,What does the re.search function return if the pattern could not be found?
+regular_expression,Regular expression,concepto,,,Regular Expressions This table shows the most frequently-used symbols.
+math,Math,concepto,,,Math module This chapter provides an overview of the math module from the Python standard library.
+radians,Radians,concepto,,,"Using the math module you can perform regular trigonometric operations: >>> math.sin(math.radians(30)) 0.49999999999999994 >>> math.cos(math.radians(60)) 0.5000000000000001 >>> math.tan(math.radians(45)) 0.9999999999999999 Note, the argument is a value of the angle in radians not degrees."
+json_dumps,Json dumps,concepto,,,Dumps expects Python data structure as the input and returns JSON string as the output.
+already_json,Already json,concepto,,,
+print_jsonize,Print jsonize,concepto,,,
+cursor_execute,Cursor execute,concepto,,,"To begin with, open your Python interpreter and import sqlite3 import sqlite3 Initialize database connection: conn = sqlite3.connect(‘example.db’) Get a cursor: cursor = conn.cursor() cursor.execute(“PRAGMA foreign_keys = ON”) Cursor is just a Python object used to execute SQL statements."
+database,Database,concepto,,,We knew that user John Smith was the first one created in the database.
+cars,Cars,concepto,,,"sqlite3 Note, when creating cars we passed value 1 for the owner."
+nose,Nose,concepto,,,
+flask,Flask,concepto,,,"First, the Flask class is imported from the flask module."
+response,Response,concepto,,,"Flask would automatically transform this string into an HTTP response, and would give it the mimetype “text/html” along with a status code 200."
+route,Route,concepto,,,"Then, an instance of the Flask class called app is created. @app.route(“/”) tells Flask the URL that will trigger the method below it."

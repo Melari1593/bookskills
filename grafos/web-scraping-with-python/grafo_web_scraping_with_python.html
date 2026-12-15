@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Web Scraping with Python — grafo", "subtitle": "Ryan Mitchell, 19 capítulos, 85 secciones y 95 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"introduccion": {"name": "Introducción"}, "part_i_building_scrapers": {"name": "Part I. Building Scrapers"}, "part_ii_advanced_scrapin": {"name": "Part II. Advanced Scraping"}}, "chapters": [{"num": 1, "title": "Preface", "page": 11, "summary": "To those who have not developed the skill, computer programming can seem like a kind of magic. If programming is magic, web scraping is wizardry: the application of magic for particularly impressive and useful—yet surprisingly effortless—feats.", "sections": [{"num": "1.1", "title": "What Is Web Scraping?", "page": 11, "summary": "The automated gathering of data from the internet is nearly as old as the internet itself.", "items": []}, {"num": "1.2", "title": "Why Web Scraping?", "page": 12, "summary": "If the only way you access the internet is through a browser, you’re missing out on a huge range of possibilities.", "items": []}, {"num": "1.3", "title": "About This Book", "page": 13, "summary": "This book is designed to serve not only as an introduction to web scraping, but as a comprehensive guide to collecting, transforming, and using data from uncooperative sources.", "items": []}, {"num": "1.4", "title": "Conventions Used in This Book", "page": 14, "summary": "The following typographical conventions are used in this book: Italic Indicates new terms, URLs, email addresses, filenames, and file extensions.", "items": ["constant_width"]}, {"num": "1.5", "title": "Using Code Examples", "page": 15, "summary": "Supplemental material (code examples, exercises, etc.) is available for download at https://github.com/REMitchell/python-scraping.", "items": ["require_permission", "code_samples", "example_code"]}, {"num": "1.6", "title": "O’Reilly Safari", "page": 16, "summary": "Members have access to thousands of books, training videos, Learning Paths, interac‐ tive tutorials, and curated playlists from over 250 publishers, including O’Reilly Media, Harvard Business Review, Prentice Hall…", "items": []}, {"num": "1.7", "title": "How to Contact Us", "page": 16, "summary": "Please address comments and questions concerning this book to the publisher: O’Reilly Media, Inc. 1005 Gravenstein Highway North Sebastopol, CA 95472 800-998-9938 (in the United States or Canada) xiv Preface…", "items": ["preface"]}], "block": "introduccion"}, {"num": 2, "title": "Chapter 1. Your First Web Scraper", "page": 21, "summary": "Once you start web scraping, you start to appreciate all the little things that browsers do for you.", "sections": [{"num": "2.1", "title": "Connecting", "page": 21, "summary": "If you haven’t spent much time in networking or network security, the mechanics of the internet might seem a little mysterious.", "items": ["html_read", "beautifulsoup_html", "urllib_error"]}, {"num": "2.2", "title": "An Introduction to BeautifulSoup", "page": 24, "summary": "The BeautifulSoup library was named after a Lewis Carroll poem of the same name in Alice’s Adventures in Wonderland.", "items": ["none_object", "virtual_environment"]}], "block": "part_i_building_scrapers"}, {"num": 3, "title": "Chapter 2. Advanced HTML Parsing", "page": 33, "summary": "When Michelangelo was asked how he could sculpt a work of art as masterful as his David, he is famously reported to have said, “It is easy.", "sections": [{"num": "3.1", "title": "You Don’t Always Need a Hammer", "page": 33, "summary": "It can be tempting, when faced with a Gordian knot of tags, to dive right in and use multiline statements to try to extract your information.", "items": ["class_green"]}, {"num": "3.2", "title": "Another Serving of BeautifulSoup", "page": 34, "summary": "In Chapter 1, you took a quick look at installing and running BeautifulSoup, as well as selecting objects one at a time.", "items": ["html_parsing", "advanced_html", "span_class"]}, {"num": "3.3", "title": "Regular Expressions", "page": 43, "summary": "As the old computer science joke goes: “Let’s say you have a problem, and you decide to solve it with regular expressions.", "items": ["regular_expressions"]}, {"num": "3.4", "title": "Regular Expressions and BeautifulSoup", "page": 47, "summary": "If the previous section on regular expressions seemed a little disjointed from the mis‐ sion of this book, here’s where it all ties together.", "items": []}, {"num": "3.5", "title": "Accessing Attributes", "page": 48, "summary": "So far, you’ve looked at how to access and filter tags and access content within them. However, often in web scraping you’re not looking for the content of a tag; you’re looking for its attributes.", "items": []}, {"num": "3.6", "title": "Lambda Expressions", "page": 49, "summary": "If you have a formal education in computer science, you probably learned about lambda expressions once in school and then never used them again.", "items": []}], "block": "part_i_building_scrapers"}, {"num": 4, "title": "Chapter 3. Writing Web Crawlers", "page": 51, "summary": "1 Thanks to The Oracle of Bacon for satisfying my curiosity about this particular chain. Writing Web Crawlers So far, you’ve seen single static pages with somewhat artificial canned examples. In this chapter, you’ll start looking at real-world problems, with scrapers traversing mul‐ tiple pages and even multiple sites.", "sections": [{"num": "4.1", "title": "Traversing a Single Domain", "page": 51, "summary": "Even if you haven’t heard of Six Degrees of Wikipedia, you’ve almost certainly heard of its namesake, Six Degrees of Kevin Bacon.", "items": ["link_attrs", "attrs_href", "random_numbers"]}, {"num": "4.2", "title": "Crawling an Entire Site", "page": 55, "summary": "In the previous section, you took a random walk through a website, going from link to link. But what if you need to systematically catalog or search every page on a site?", "items": ["entire_site", "internal_links"]}, {"num": "4.3", "title": "Crawling Across the Internet", "page": 60, "summary": "Whenever I give a talk on web scraping, someone inevitably asks, “How do you build Google?” My answer is always twofold: “First, you get many billions of dollars so that you can buy the world’s largest data warehouses…", "items": []}], "block": "part_i_building_scrapers"}, {"num": 5, "title": "Chapter 4. Web Crawling Models", "page": 67, "summary": "Writing clean and scalable code is difficult enough when you have control over your data and your inputs. Writing code for web crawlers, which may need to scrape and store a variety of data from diverse sets of websites that the programmer has no con‐ trol over, often presents unique organizational challenges.", "sections": [{"num": "5.1", "title": "Planning and Defining Objects", "page": 68, "summary": "One common trap of web scraping is defining the data that you want to collect based entirely on what’s available in front of your eyes.", "items": ["title_body"]}, {"num": "5.2", "title": "Dealing with Different Website Layouts", "page": 71, "summary": "One of the most impressive feats of a search engine such as Google is that it manages to extract relevant and useful data from a variety of websites, having no upfront knowledge about the website structure itself.", "items": []}, {"num": "5.3", "title": "Structuring Crawlers", "page": 76, "summary": "Creating flexible and modifiable website layout types doesn’t do much good if you still have to locate each link you want to scrape by hand.", "items": ["self", "titletag", "crawling_models", "bodytag"]}, {"num": "5.4", "title": "Thinking About Web Crawler Models", "page": 83, "summary": "Collecting information from the internet can be like drinking from a fire hose. There’s a lot of stuff out there, and it’s not always clear what you need or how you need it.", "items": []}], "block": "part_i_building_scrapers"}, {"num": 6, "title": "Chapter 5. Scrapy", "page": 85, "summary": "The previous chapter presented some techniques and patterns for building large, scal‐ able, and (most important!) maintainable web crawlers. Although this is easy enough to do by hand, many libraries, frameworks, and even GUI-based tools will do this for you, or at least try to make your life a little easier.", "sections": [{"num": "6.1", "title": "Installing Scrapy", "page": 85, "summary": "Scrapy offers the tool for download from its website, as well as instructions for instal‐ ling Scrapy with third-party installation managers such as pip.", "items": ["parse_items", "text_extract"]}, {"num": "6.2", "title": "Writing a Simple Scraper", "page": 87, "summary": "To create a crawler, you will add a new file inside the spiders directory at wikiSpider/ wikiSpider/spiders/article.py.", "items": []}, {"num": "6.3", "title": "Spidering with Rules", "page": 88, "summary": "The spider in the previous section isn’t much of a crawler, confined to scraping only the list of URLs it’s provided. To turn it into a fully fledged crawler, you need to use the CrawlSpider class provided by Scrapy.", "items": []}, {"num": "6.4", "title": "Creating Items", "page": 92, "summary": "So far, you’ve looked at many ways of finding, parsing, and crawling websites with Scrapy, but Scrapy also provides useful tools to keep your collected items organized and stored in custom objects with well-defined…", "items": []}, {"num": "6.5", "title": "Outputting Items", "page": 94, "summary": "Scrapy uses the Item objects to determine which pieces of information it should save from the pages it visits.", "items": ["benevolent_dictator"]}, {"num": "6.6", "title": "The Item Pipeline", "page": 95, "summary": "Although Scrapy is single threaded, it is capable of making and handling many requests asynchronously.", "items": ["lastupdated", "wikispider"]}, {"num": "6.7", "title": "Logging with Scrapy", "page": 98, "summary": "The debug information generated by Scrapy can be useful, but, as you’ve likely noticed, it is often too verbose.", "items": []}, {"num": "6.8", "title": "More Resources", "page": 98, "summary": "Scrapy is a powerful tool that handles many problems associated with crawling the web.", "items": []}], "block": "part_i_building_scrapers"}, {"num": 7, "title": "Chapter 6. Storing Data", "page": 101, "summary": "Although printing to the terminal is a lot of fun, it’s not incredibly useful when it comes to data aggregation and analysis. To make the majority of web scrapers remotely useful, you need to be able to save the information that they scrape.", "sections": [{"num": "7.1", "title": "Media Files", "page": 101, "summary": "You can store media files in two main ways: by reference and by downloading the file itself. You can store a file by reference by storing the URL where the file is located.", "items": ["null_auto", "auto_increment", "title_content"]}, {"num": "7.2", "title": "Storing Data to CSV", "page": 104, "summary": "CSV, or comma-separated values, is one of the most popular file formats in which to store spreadsheet data. It is supported by Microsoft Excel and many other applica‐ tions because of its simplicity.", "items": []}, {"num": "7.3", "title": "MySQL", "page": 106, "summary": "MySQL with Go Code”, PCWorld, December 15, 2012. 2 Jeremy Cole and Davi Arnaut, “MySQL at Twitter”, The Twitter Engineering Blog, April 9, 2012. 3 “MySQL and Database Engineering: Mark Callaghan”, Facebook Engineering,…", "items": ["storing_data", "create_table"]}, {"num": "7.4", "title": "Email", "page": 121, "summary": "Just as web pages are sent over HTTP, email is sent over SMTP (Simple Mail Transfer Protocol).", "items": []}], "block": "part_i_building_scrapers"}, {"num": 8, "title": "Chapter 7. Reading Documents", "page": 125, "summary": "It is tempting to think of the internet primarily as a collection of text-based websites interspersed with newfangled web 2.0 multimedia content that can mostly be ignored for the purposes of web scraping.", "sections": [{"num": "8.1", "title": "Document Encoding", "page": 125, "summary": "A document’s encoding tells applications—whether they are your computer’s operat‐ ing system or your own Python code—how to read it.", "items": ["http_schemas", "office_word"]}, {"num": "8.2", "title": "Text", "page": 126, "summary": "file, and an image file is how their 0s and 1s are interpreted. This chapter covers sev‐ eral commonly encountered types of files: text, CSV, PDFs, and Word documents.", "items": ["reading_documents"]}, {"num": "8.3", "title": "CSV", "page": 131, "summary": "When web scraping, you are likely to encounter either a CSV file or a coworker who likes data formatted in this way. Fortunately, Python has a fantastic library for both reading and writing CSV files.", "items": []}, {"num": "8.4", "title": "PDF", "page": 133, "summary": "As a Linux user, I know the pain of being sent a .docx file that my non-Microsoft soft‐ ware mangles and struggling trying to find the codecs to interpret some new Apple media format.", "items": ["word_document", "schemas_microsoft"]}], "block": "part_ii_advanced_scrapin"}, {"num": 9, "title": "Chapter 8. Cleaning Your Dirty Data", "page": 139, "summary": "So far in this book, you’ve ignored the problem of badly formatted data by using gen‐ erally well-formatted data sources, dropping data entirely if it deviated from what you were expecting. But often, in web scraping, you can’t be too picky about where you get your data from, or what it looks like.", "sections": [{"num": "9.1", "title": "Cleaning in Code", "page": 139, "summary": "Just as you write code to handle overt exceptions, you should practice defensive cod‐ ing to handle the unexpected. In linguistics, an n-gram is a sequence of n words used in text or speech.", "items": ["content_content", "sentence", "grams", "python_software"]}, {"num": "9.2", "title": "Cleaning After the Fact", "page": 144, "summary": "There is only so much you can (or want to) do in code. In addition, you might be dealing with a dataset that you didn’t create, or a dataset that would be a challenge to even know how to clean without seeing it first.", "items": ["dirty_data"]}], "block": "part_ii_advanced_scrapin"}, {"num": 10, "title": "Chapter 9. Reading and Writing Natural Languages", "page": 149, "summary": "1 Although many of the techniques described in this chapter can be applied to all or most languages, it’s okay for now to focus on natural language processing in English only. Tools such as Python’s Natural Language Toolkit, for example, focus on English.", "sections": [{"num": "10.1", "title": "Summarizing Data", "page": 150, "summary": "In Chapter 8, you looked at breaking up text content into n-grams, or sets of phrases that are n words in length.", "items": []}, {"num": "10.2", "title": "Markov Models", "page": 153, "summary": "They’ve become popular for enter‐ tainment purposes, as in the “That can be my next tweet!” app, as well as their use for generating real-sounding spam emails to fool detection systems.", "items": ["word"]}, {"num": "10.3", "title": "Natural Language Toolkit", "page": 160, "summary": "So far, this chapter has focused primarily on the statistical analysis of words in bodies of text. Which words are likely to come after which other words?", "items": ["nltk", "writing_natural", "natural_languages", "language_toolkit"]}, {"num": "10.4", "title": "Additional Resources", "page": 167, "summary": "Processing, analyzing, and understanding natural language by machine is one of the most difficult tasks in computer science, and countless volumes and research papers have been written on the subject.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 11, "title": "Chapter 10. Crawling Through Forms and Logins", "page": 169, "summary": "One of the first questions that comes up when you start to move beyond the basics of web scraping is: “How do I access information behind a login screen?” The web is increasingly moving toward interaction, social media, and user-generated content.", "sections": [{"num": "11.1", "title": "Python Requests Library", "page": 169, "summary": "Although it’s possible to navigate web forms by using only the Python core libraries, sometimes a little syntactic sugar makes life a lot sweeter.", "items": ["pages_cookies", "hidden_value", "type_hidden", "print_text"]}, {"num": "11.2", "title": "Submitting a Basic Form", "page": 170, "summary": "Most web forms consist of a few HTML fields, a submit button, and an action page, where the actual form processing is done.", "items": ["input_type"]}, {"num": "11.3", "title": "Radio Buttons, Checkboxes, and Other Inputs", "page": 172, "summary": "Obviously, not all web forms are a collection of text fields followed by a submit but‐ ton.", "items": []}, {"num": "11.4", "title": "Submitting Files and Images", "page": 173, "summary": "Although file uploads are common on the internet, file uploads are not something often used in web scraping. It is possible, however, that you might want to write a test for your own site that involves a file upload.", "items": []}, {"num": "11.5", "title": "Handling Logins and Cookies", "page": 174, "summary": "So far, we’ve mostly discussed forms that allow you to submit information to a site or let you view needed information on the page immediately after the form.", "items": []}, {"num": "11.6", "title": "Other Form Problems", "page": 176, "summary": "Web forms are a hot point of entry for malicious bots. You don’t want bots creating user accounts, taking up valuable server processing time, or submitting spam com‐ ments on a blog.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 12, "title": "Chapter 11. Scraping JavaScript", "page": 179, "summary": "Client-side scripting languages are languages that are run in the browser itself, rather than on a web server.", "sections": [{"num": "12.1", "title": "A Brief Introduction to JavaScript", "page": 180, "summary": "Having at least some idea of what is going on in the code you are scraping can be immensely helpful. With that in mind, it’s a good idea to familiarize yourself with JavaScript.", "items": ["fibonacci_sequence", "find_element", "pages_javascript"]}, {"num": "12.2", "title": "Ajax and Dynamic HTML", "page": 183, "summary": "Until now, the only way we’ve had of communicating with a web server is to send it some sort of HTTP request via the retrieval of a new page.", "items": ["scraping_javascript", "driver"]}, {"num": "12.3", "title": "Handling Redirects", "page": 189, "summary": "Client-side redirects are page redirects that are executed in your browser by Java‐ Script, rather than a redirect performed on the server, before the page content is sent.", "items": []}, {"num": "12.4", "title": "A Final Note on JavaScript", "page": 191, "summary": "Most sites today on the internet use JavaScript.3 Fortunately for us, this use of Java‐ Script will not affect how you scrape the page, in many cases.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 13, "title": "Chapter 12. Crawling Through APIs", "page": 193, "summary": "JavaScript has traditionally been the bane of web crawlers everywhere. At one point in the ancient history of the internet, you could be guaranteed that the request you made to the web server would fetch the same data that the user saw in their web browser when they made that same request.", "sections": [{"num": "13.1", "title": "A Brief Introduction to APIs", "page": 193, "summary": "Although countless books, talks, and guides have been written about the intricacies of REST, GraphQL, JSON, and XML APIs, at their core they are based on a simple con‐ cept.", "items": ["http_freegeoip"]}, {"num": "13.2", "title": "Parsing JSON", "page": 197, "summary": "In this chapter, you’ve looked at various types of APIs and how they function, and you’ve looked at sample JSON responses from these APIs.", "items": []}, {"num": "13.3", "title": "Undocumented APIs", "page": 199, "summary": "So far in this chapter, we’ve discussed only APIs that are documented. Their develop‐ ers intend them to be used by the public, publish information about them, and assume that the APIs will be used by other developers.", "items": ["search_term", "html_template", "undocumented_apis"]}, {"num": "13.4", "title": "Combining APIs with Other Data Sources", "page": 205, "summary": "Although the raison d'être of many modern web applications is to take existing data and format it in a more appealing way, I would argue that this isn’t an interesting thing to do in most instances.", "items": ["revision_history"]}, {"num": "13.5", "title": "More About APIs", "page": 208, "summary": "This chapter has shown a few ways that modern APIs are commonly used to access data on the web, and how those APIs can be used to build faster and more powerful web scrapers.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 14, "title": "Chapter 13. Image Processing and Text Recognition", "page": 211, "summary": "From Google’s self-driving cars to vending machines that recognize counterfeit cur‐ rency, machine vision is a huge field with far-reaching goals and implications.", "sections": [{"num": "14.1", "title": "Overview of Libraries", "page": 212, "summary": "Python is a fantastic language for image processing and reading, image-based machine-learning, and even image creation.", "items": ["threshold_confidence", "confidence_numchars", "numchars_threshold", "image_open", "pytesseract"]}, {"num": "14.2", "title": "Processing Well-Formatted Text", "page": 215, "summary": "With any luck, most of the text that you’ll need to process will be relatively clean and well formatted.", "items": []}, {"num": "14.3", "title": "Reading CAPTCHAs and Training Tesseract", "page": 224, "summary": "Although the word CAPTCHA is familiar to most, far fewer people know what it stands for: Completely Automated Public Turing Test to Tell Computers and Humans Apart.", "items": []}, {"num": "14.4", "title": "Retrieving CAPTCHAs and Submitting Solutions", "page": 229, "summary": "Many popular content management systems are frequently spammed with registra‐ tions by bots that are preprogrammed with the well-known location of these user reg‐ istration pages.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 15, "title": "Chapter 14. Avoiding Scraping Traps", "page": 233, "summary": "Few things are more frustrating than scraping a site, viewing the output, and not see‐ ing the data that’s so clearly visible in your browser. Or submitting a form that should be perfectly fine but gets denied by the web server.", "sections": [{"num": "15.1", "title": "A Note on Ethics", "page": 233, "summary": "In the first few chapters of this book, I discussed the legal gray area that web scraping inhabits, as well as some of the ethical guidelines to scrape by.", "items": []}, {"num": "15.2", "title": "Looking Like a Human", "page": 234, "summary": "The fundamental challenge for sites that do not want to be scraped is figuring out how to tell bots from humans.", "items": ["cookies", "second_webdriver", "scraping_traps", "avoiding_scraping"]}, {"num": "15.3", "title": "Common Form Security Features", "page": 239, "summary": "Many litmus tests have been used over the years, and continue to be used, with vary‐ ing degrees of success, to separate web scrapers from browser-using humans.", "items": ["hidden_fields"]}, {"num": "15.4", "title": "The Human Checklist", "page": 242, "summary": "There’s a lot of information in this chapter, and indeed in this book, about how to build a scraper that looks less like a scraper and more like a human.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 16, "title": "Chapter 15. Testing Your Website with Scrapers", "page": 245, "summary": "When working with web projects that have a large development stack, it’s often only the “back” of the stack that ever gets tested regularly.", "sections": [{"num": "16.1", "title": "An Introduction to Testing", "page": 245, "summary": "If you’ve never written tests for your code before, there’s no better time to start than now.", "items": ["unit_test", "tests", "send_keys", "name_main"]}, {"num": "16.2", "title": "Python unittest", "page": 246, "summary": "Python’s unit-testing module, unittest, comes packaged with all standard Python installations.", "items": ["unittest"]}, {"num": "16.3", "title": "Testing with Selenium", "page": 251, "summary": "As with Ajax scraping in Chapter 11, JavaScript presents particular challenges when doing website testing.", "items": []}, {"num": "16.4", "title": "unittest or Selenium?", "page": 254, "summary": "The syntactical rigor and verboseness of Python unittest might be desirable for most large test suites, while the flexibility and power of a Selenium test might be your only option for testing some website features.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 17, "title": "Chapter 16. Web Crawling in Parallel", "page": 257, "summary": "At least, it’s usually much faster than hiring a dozen interns to copy data from the internet by hand!", "sections": [{"num": "17.1", "title": "Processes versus Threads", "page": 257, "summary": "Python supports both multiprocessing and multithreading.", "items": ["scrape_article", "processes_append"]}, {"num": "17.2", "title": "Multithreaded Crawling", "page": 258, "summary": "Python 3.x uses the _thread module; the thread module is deprecated.", "items": ["thread", "queue"]}, {"num": "17.3", "title": "Multiprocess Crawling", "page": 265, "summary": "The Python Processing module creates new process objects that can be started and joined from the main process.", "items": ["getting_links"]}, {"num": "17.4", "title": "Multiprocess Crawling—Another Approach", "page": 271, "summary": "All of the approaches discussed for multithreaded and multiprocess crawling assume that you require some sort of “parental guidance” over the child threads and pro‐ cesses.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 18, "title": "Chapter 17. Scraping Remotely", "page": 273, "summary": "In the last chapter, you looked at running web scrapers across multiple threads and processes, where communication between them was somewhat limited or had to be carefully planned.", "sections": [{"num": "18.1", "title": "Why Use Remote Servers?", "page": 273, "summary": "Although using a remote server might seem like an obvious step when launching a web app intended for use by a wide audience, more often than not the tools we build for our own purposes are left running locally.", "items": ["scraping_remotely", "service_args", "http_icanhazip"]}, {"num": "18.2", "title": "Tor", "page": 275, "summary": "IP address is blocked, the only real solution is to scrape from a different IP address.", "items": []}, {"num": "18.3", "title": "Remote Hosting", "page": 277, "summary": "Although complete anonymity is lost after you pull out your credit card, hosting your web scrapers remotely may dramatically improve their speed.", "items": ["cloud_computing", "fast_computing"]}, {"num": "18.4", "title": "Additional Resources", "page": 280, "summary": "Many years ago, running “in the cloud” was mostly the domain of those who felt like slogging through the documentation and already had some server administration experience.", "items": []}], "block": "part_ii_advanced_scrapin"}, {"num": 19, "title": "Chapter 18. The Legalities and Ethics of Web Scraping", "page": 281, "summary": "In 2010, software engineer Pete Warden built a web crawler to gather data from Face‐ book. He collected data from approximately 200 million Facebook users—names, location information, friends, and interests.", "sections": [{"num": "19.1", "title": "Trademarks, Copyrights, Patents, Oh My!", "page": 281, "summary": "There are three basic types of IP: trade‐ marks (indicated by a TM or ® symbol), copyrights (the ubiquitous ©), and patents (sometimes indicated by text noting that the invention is patent protected or a patent number,…", "items": ["disallow_wiki", "copyrighted_material"]}, {"num": "19.2", "title": "Trespass to Chattels", "page": 284, "summary": "Trespass to chattels is fundamentally different from what we think of as “trespassing laws” in that it applies not to real estate or land but to movable property (such as a server).", "items": []}, {"num": "19.3", "title": "The Computer Fraud and Abuse Act", "page": 286, "summary": "In the early 1980s, computers started moving out of academia and into the business world.", "items": []}, {"num": "19.4", "title": "robots.txt and Terms of Service", "page": 287, "summary": "A website’s terms of service and robots.txt files are in interesting territory, legally speaking.", "items": ["search_disallow"]}, {"num": "19.5", "title": "Three Web Scrapers", "page": 290, "summary": "Because web scraping is such a limitless field, there are a staggering number of ways to land yourself in legal hot water.", "items": ["computer_fraud", "trespass"]}, {"num": "19.6", "title": "Moving Forward", "page": 294, "summary": "The technologies that bring us images, video, text, and other data files are constantly being updated and reinvented. To keep pace, the collection of technologies used to scrape data from the internet must also change.", "items": []}], "block": "part_ii_advanced_scrapin"}], "items": {"require_permission": {"title": "Require permission", "summary": "For example, writing a program that uses several chunks of code from this book does not require permission."}, "constant_width": {"title": "Constant width", "summary": "Constant width Used for program listings, as well as within paragraphs to refer to program ele‐ ments such as variable or function names, databases, data types, environment variables, statements, and keywords. xii Preface Constant width bold Shows commands or other text that should be typed by the user."}, "preface": {"title": "Preface", "summary": "Preface To those who have not developed the skill, computer programming can seem like a kind of magic."}, "code_samples": {"title": "Code samples", "summary": "With web scraping, this provides an additional challenge, as the many libraries and websites that the book ref‐ erences and that the code often depends on may occasionally be modified, and code samples may fail or produce unexpected results."}, "example_code": {"title": "Example code", "summary": "Using Code Examples Supplemental material (code examples, exercises, etc.) is available for download at https://github.com/REMitchell/python-scraping."}, "none_object": {"title": "None object", "summary": "If you attempt to access a tag that does not exist, BeautifulSoup will return a None object."}, "html_read": {"title": "Html read", "summary": "Because it is a fairly generic function (it can read HTML files, image files, or any other file stream with ease), we will be using it quite frequently throughout the book."}, "virtual_environment": {"title": "Virtual environment", "summary": "When you install a Python library without a virtual environment, you are installing it globally."}, "beautifulsoup_html": {"title": "Beautifulsoup html", "summary": "Like its Wonderland namesake, BeautifulSoup tries to make sense of the nonsensical; it helps format and organize the messy web by fixing bad HTML and presenting us with easily traversable Python objects representing XML structures."}, "urllib_error": {"title": "Urllib error", "summary": "You can handle this exception in the following way: from urllib.error import HTTPError Chapter 1: Your First Web Scraper html = urlopen('http://www.pythonscraping.com/pages/page1.html') except HTTPError as e: print(e) # return null, break, or do some other \"Plan B\" else: # program continues."}, "regular_expressions": {"title": "Regular expressions", "summary": "Regular Expressions As the old computer science joke goes: “Let’s say you have a problem, and you decide to solve it with regular expressions."}, "html_parsing": {"title": "HTML Parsing", "summary": "Some tags might look like this: <span class=\"green\"><\/span> Chapter 2: Advanced HTML Parsing Others look like this: <span class=\"red\"><\/span> Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text."}, "advanced_html": {"title": "Advanced HTML", "summary": "Some tags might look like this: <span class=\"green\"><\/span> Chapter 2: Advanced HTML Parsing Others look like this: <span class=\"red\"><\/span> Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text."}, "class_green": {"title": "Class green", "summary": "Some tags might look like this: <span class=\"green\"><\/span> Chapter 2: Advanced HTML Parsing Others look like this: <span class=\"red\"><\/span> Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text."}, "span_class": {"title": "Span class", "summary": "Some tags might look like this: <span class=\"green\"><\/span> Chapter 2: Advanced HTML Parsing Others look like this: <span class=\"red\"><\/span> Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text."}, "link_attrs": {"title": "Link attrs", "summary": ""}, "entire_site": {"title": "Entire Site", "summary": "Crawling an Entire Site In the previous section, you took a random walk through a website, going from link to link."}, "attrs_href": {"title": "Attrs href", "summary": ""}, "internal_links": {"title": "Internal links", "summary": "I was able to use a crawler to cover the entire site, gather all internal links, and organize the pages into the actual folder structure used on the site."}, "random_numbers": {"title": "Random numbers", "summary": "Pseudorandom Numbers and Random Seeds The previous example used Python’s random-number generator to select an article at random on each page in order to continue a random traversal of Wikipedia."}, "self": {"title": "Self", "summary": "One website’s h1 tag contains the title of the article, another’s h1 tag contains the title of the website itself, and the article title is in <span id=\"title\">."}, "titletag": {"title": "titleTag", "summary": ""}, "crawling_models": {"title": "Crawling Models", "summary": "Chapter 4: Web Crawling Models Let’s look at an implementation of this algorithm in code."}, "title_body": {"title": "Title body", "summary": "Each time that it successfully scrapes information about a page, it prints it to the console: New article found for topic: python URL: http://example.com/examplepage.html TITLE: Page Title Here BODY: Body content is here Note that it loops through all topics and then loops through all websites in the inner loop."}, "bodytag": {"title": "bodyTag", "summary": ""}, "parse_items": {"title": "Parse items", "summary": "All article pages (pages that start with /wiki/ and do not contain a colon) are passed to the parse_items function first with the default parameter is_arti cle=True."}, "text_extract": {"title": "Text extract", "summary": "The text content of each page is extracted using an XPath selector."}, "lastupdated": {"title": "lastUpdated", "summary": "In previous sections, you’ve been collecting two fields in a raw format, and these could use additional pro‐ cessing: lastUpdated (which is a badly formatted string object representing a date) and text (a messy array of string fragments)."}, "benevolent_dictator": {"title": "Benevolent dictator", "summary": ""}, "wikispider": {"title": "wikiSpider", "summary": "Inside this directory is the following file structure: • scrapy.cfg • wikiSpider — spiders — __init.py__ — items.py — middlewares.py — pipelines.py — settings.py Chapter 5: Scrapy — __init.py__ These Python files are initialized with stub code to provide a fast means of creating a new spider project."}, "null_auto": {"title": "Null auto", "summary": ""}, "auto_increment": {"title": "Auto increment", "summary": "That’s because the id column is autoincremented (MySQL automatically adds a 1 each time a new row is inserted) and generally can take care of itself."}, "storing_data": {"title": "Storing Data", "summary": "Later in this chapter, you’ll take a look at modeling different types of relations and storing data in MySQL (or any other relational database) effectively."}, "title_content": {"title": "Title content", "summary": "You can insert test data into the pages table by using the following line: > INSERT INTO pages (title, content) VALUES (\"Test page title\", \"This is some test page content."}, "create_table": {"title": "CREATE TABLE", "summary": "It must be similarly easy to create a table in the database, right?"}, "word_document": {"title": "Word document", "summary": "The Word document at http://pythonscraping.com/pages/AWordDocument.docx is shown in Figure 7-2."}, "http_schemas": {"title": "Http schemas", "summary": ""}, "office_word": {"title": "Office word", "summary": ""}, "schemas_microsoft": {"title": "Schemas-microsoft", "summary": ""}, "reading_documents": {"title": "Reading Documents", "summary": "Chapter 7: Reading Documents 1 This “padding” bit will come back to haunt us with the ISO standards a little later."}, "content_content": {"title": "Content content", "summary": "Then, escape characters are eliminated by encoding the content with UTF-8."}, "sentence": {"title": "Sentence", "summary": "For instance, a period followed by a space can be assumed to mean the end of a complete sentence or statement."}, "dirty_data": {"title": "Dirty Data", "summary": "In 2012, Google dropped support for Refine and Chapter 8: Cleaning Your Dirty Data changed the name again, to OpenRefine, and anyone is welcome to contribute to the development of the project."}, "grams": {"title": "Grams", "summary": "When doing natural language analysis, it can often be handy to break up a piece of text by looking for commonly used n-grams, or recurring sets of words that are often used together."}, "python_software": {"title": "Python Software", "summary": "Here are the results: Counter({'Python Software': 37, 'Software Foundation': 37, 'of the': 34, 'of Python': 28, 'in Python': 24, 'in the': 23, 'van Rossum': 20, 'to the': 20, 'such as': 19, 'Retrieved February': 19, 'is a': 16, 'from the': 16, 'Python Enhancement': 15,..."}, "word": {"title": "Word", "summary": "In our example text, the last word is a period (.), which is convenient because it has 215 other occurrences in the text and so does not represent a dead-end."}, "nltk": {"title": "NLTK", "summary": "The Natural Language Toolkit (NLTK) is a suite of Python libraries designed to iden‐ tify and tag parts of speech found in natural English text."}, "writing_natural": {"title": "Writing Natural", "summary": "Chapter 9: Reading and Writing Natural Languages Figure 9-2."}, "natural_languages": {"title": "Natural Languages", "summary": "Chapter 9: Reading and Writing Natural Languages Figure 9-2."}, "language_toolkit": {"title": "Language Toolkit", "summary": "Natural Language Toolkit So far, this chapter has focused primarily on the statistical analysis of words in bodies of text."}, "pages_cookies": {"title": "Pages cookies", "summary": "I’ve created a simple login form at http://pythonscraping.com/pages/cookies/login.html (the username can be anything, but the password must be “password”)."}, "input_type": {"title": "Input type", "summary": ""}, "hidden_value": {"title": "Hidden value", "summary": ""}, "type_hidden": {"title": "Type hidden", "summary": ""}, "print_text": {"title": "Print text", "summary": ""}, "scraping_javascript": {"title": "Scraping JavaScript", "summary": "Executing JavaScript in Python with Selenium Selenium is a powerful web scraping tool developed originally for website testing."}, "fibonacci_sequence": {"title": "Fibonacci sequence", "summary": "The value of its function returns a function that prints increasingly large Chapter 11: Scraping JavaScript 1 Dave Methvin’s blog post, \"The State of jQuery 2014,” January 13, 2014, contains a more detailed breakdown of the statistics. values in the Fibonacci sequence."}, "driver": {"title": "Driver", "summary": "The Selenium library is an API called on the object WebDriver."}, "find_element": {"title": "Find element", "summary": "The WebDriver is a bit like a browser in that it can load websites, but it can also be used like a Beauti fulSoup object to find page elements, interact with elements on the page (send text, click, etc.), and do other actions to drive the web scrapers."}, "pages_javascript": {"title": "Pages javascript", "summary": "At any rate, because there isn’t much demand for scraping Flash pages, this chapter instead focuses on the client-side language that’s ubiquitous in modern web pages: JavaScript."}, "http_freegeoip": {"title": "Http freegeoip", "summary": "You can request an XML or CSV response by changing this parameter accordingly: http://freegeoip.net/xml/50.78.253.58 http://freegeoip.net/csv/50.78.253.58 HTTP Methods and APIs In the previous section, you looked at APIs making a GET request to the server for information."}, "search_term": {"title": "Search term", "summary": "If you visit the link https://query.nytimes.com/search/sitesearch/#/python this will reveal recent news articles for the search term “python.” If you scrape this page using urllib or the Requests library, you won’t find any search results."}, "html_template": {"title": "HTML template", "summary": "The server might send a hardco‐ ded HTML template to the user’s browser, but separate Ajax requests would be made to load the content and place it in the correct slots in that HTML template."}, "undocumented_apis": {"title": "Undocumented APIs", "summary": "Undocumented APIs So far in this chapter, we’ve discussed only APIs that are documented."}, "revision_history": {"title": "Revision history", "summary": "The IP address of an anonymous editor on the revision history page for Wikipedia’s Python entry Combining APIs with Other Data Sources The IP address provided on the history page is 121.97.110.145."}, "threshold_confidence": {"title": "Threshold confidence", "summary": "Thresholds of both 140 and 145 give the maximum number of recognized characters (83), but a threshold of 145 gives the highest confidence for those found characters, so you may want to go with that result and return the text that was recognized at that threshold as the “best guess” for what text the image contains."}, "confidence_numchars": {"title": "Confidence numchars", "summary": ""}, "numchars_threshold": {"title": "Numchars threshold", "summary": ""}, "image_open": {"title": "Image open", "summary": "The following script accomplishes just this feat: it navigates to the large-print edition1 of Tolstoy’s The Death of Ivan Ilyich, opens the reader, collects image URLs, and then systematically downloads, reads, and prints the text from each one."}, "pytesseract": {"title": "Pytesseract", "summary": "This chapter uses both the command-line program Tesseract along with its thirdparty Python wrapper pytesseract."}, "hidden_fields": {"title": "Hidden fields", "summary": "Hidden Input Field Values “Hidden” fields in HTML forms allow the value contained in the field to be viewable by the browser but invisible to the user (unless they look at the site’s source code)."}, "cookies": {"title": "Cookies", "summary": "User-Agent:Mozilla/5.0 (iPhone; CPU iPhone OS 7_1_2 like Mac OS X) AppleWebKit/537.51.2 (KHTML, like Gecko) Version/7.0 Mobile/11D257 Safari/9537.53 Handling Cookies with JavaScript Handling cookies correctly can alleviate many scraping problems, although cookies can also be a double-edged sword."}, "second_webdriver": {"title": "Second webdriver", "summary": "The second webdriver loads the same web‐ site, deletes its own cookies, and adds the cookies from the first webdriver."}, "scraping_traps": {"title": "Scraping Traps", "summary": "Chapter 14: Avoiding Scraping Traps Adjust Your Headers Throughout the book, you’ve used the Python Requests library to create, send, and receive HTTP requests, such as handling forms on a website in Chapter 10."}, "avoiding_scraping": {"title": "Avoiding Scraping", "summary": "Chapter 14: Avoiding Scraping Traps Adjust Your Headers Throughout the book, you’ve used the Python Requests library to create, send, and receive HTTP requests, such as handling forms on a website in Chapter 10."}, "unit_test": {"title": "Unit test", "summary": "The words test and unit test are often used interchangeably."}, "unittest": {"title": "Unittest", "summary": "Python unittest Python’s unit-testing module, unittest, comes packaged with all standard Python installations."}, "tests": {"title": "Tests", "summary": "An Introduction to Testing If you’ve never written tests for your code before, there’s no better time to start than now."}, "send_keys": {"title": "Send keys", "summary": ""}, "name_main": {"title": "Name main", "summary": "Running unittest in Jupyter Notebooks The unit test scripts in this chapter are all kicked off with: if __name__ == '__main__': unittest.main() The line if __name__ == '__main__' is true only if the line is executed directly in Python, and not via an import statement."}, "thread": {"title": "Thread", "summary": "Multithreaded Crawling Python 3.x uses the _thread module; the thread module is deprecated."}, "scrape_article": {"title": "Scrape article", "summary": ""}, "queue": {"title": "Queue", "summary": "Race Conditions and Queues Although you can communicate between threads with lists, lists are not specifically designed for communication between threads, and their misuse can easily cause slow program execution or even errors resulting from race conditions."}, "getting_links": {"title": "Getting links", "summary": ""}, "processes_append": {"title": "Processes append", "summary": ""}, "scraping_remotely": {"title": "Scraping Remotely", "summary": "Chapter 17: Scraping Remotely Despite its drawbacks, IP address blocking remains an extremely common method for server administra"}, "service_args": {"title": "Service args", "summary": ""}, "cloud_computing": {"title": "Cloud computing", "summary": "Chapter 17: Scraping Remotely Running from the Cloud Back in the olden days of computing, programmers paid for or reserved time on computers in order to execute their code."}, "http_icanhazip": {"title": "Http icanhazip", "summary": ""}, "fast_computing": {"title": "Fast computing", "summary": "If you’re doing large amounts of natu‐ ral language processing, OCR work, or path finding (such as with the Six Degrees of Wikipedia problem), a fast computing instance might work well."}, "disallow_wiki": {"title": "Disallow wiki", "summary": ""}, "search_disallow": {"title": "Search Disallow", "summary": ""}, "computer_fraud": {"title": "Computer Fraud", "summary": "Auernheimer and The Computer Fraud and Abuse Act If information is readily accessible on the internet to a human using a web browser, it’s unlikely that accessing the same exact information in an automated fashion would land you in hot water with the Feds."}, "copyrighted_material": {"title": "Copyrighted material", "summary": "Contrary to popular belief, this is not true with copyrighted material."}, "trespass": {"title": "Trespass", "summary": "Finally, in December of 1999, eBay sued Bidder’s Edge under trespass to chattels."}}, "requires": {"chapters": {"6": [5], "10": [9], "14": [12, 10], "15": [12, 11], "16": [12, 5], "17": [5], "18": [12], "19": [15, 10]}, "items": {"self": ["internal_links"], "titletag": ["internal_links"], "crawling_models": ["internal_links"], "bodytag": ["internal_links"], "lastupdated": ["self"], "wikispider": ["self"], "word": ["grams"], "nltk": ["grams", "sentence"], "writing_natural": ["grams", "sentence"], "natural_languages": ["grams", "sentence"], "language_toolkit": ["grams", "sentence"], "threshold_confidence": ["code_samples"], "confidence_numchars": ["code_samples"], "numchars_threshold": ["code_samples"], "image_open": ["code_samples"], "pytesseract": ["code_samples"], "hidden_fields": ["input_type", "driver"], "cookies": ["driver"], "second_webdriver": ["driver"], "scraping_traps": ["driver"], "avoiding_scraping": ["driver"], "unittest": ["self"], "thread": ["self"], "queue": ["self"], "disallow_wiki": ["word"], "copyrighted_material": ["word"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

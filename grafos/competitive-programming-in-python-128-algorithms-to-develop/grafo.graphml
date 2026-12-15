@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1 (pág. 1): Competitive Programming in Python</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Want to kill it at your job interview in the tech industry? Learn all the algorithmic techniques and programming skills you need from two experienced coaches, problem-setters, and judges for coding competitions.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Parte 2 (pág. 26): from random import randint</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina">26</data>
+      <data key="resumen">def readint(): return int(stdin.readline()) def readarray(typ): return list(map(typ, stdin.readline().split())) def readmatrix(n): M = [] for _ in range(n): row = readarray(int) assert len(row) == n M.append(row) return M def mult(M, v): n = len(M) return [sum(M[i][j] * v[j] for j in range(n)) for i in range(n)] def…</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">Parte 3 (pág. 49): 1.8 A Problem: ‘Frosting on the Cake’</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina">49</data>
+      <data key="resumen">Take, for example, a program solving a graph problem whose input consists of the number of instances, followed by each instance, beginning with two integers: the number of vertices n and the number of edges m.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="4">
+      <data key="label">Parte 4 (pág. 76): Sequences</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina">76</data>
+      <data key="resumen">Another way to see the problem involves matchings, see Section 9.1 on page 139. We seek a maximum matching between equal letters of x and y such that the links between the matches do not cross each other, see Figure 3.3.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Http, Self heap</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="5">
+      <data key="label">Parte 5 (pág. 103): 6.4 Breadth-First Search—BFS</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina">103</data>
+      <data key="resumen">Rather than exploring as far as possible starting from the current node (depth-first search), we can enumerate the nodes of a graph by their increasing distance from an initial node (breadth-first search, abbreviated BFS).</data>
+    </node>
+    <node id="5.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="6">
+      <data key="label">Parte 6 (pág. 128): Cycles in Graphs</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina">128</data>
+      <data key="resumen">To see this, it suffices to make a few observations, beginning with the case λ = 0. We must show that the right-hand side of (7.1) is zero, or equivalently, min v max k=0,...,n−1 d[n][v] −d[k][v] = 0.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="7">
+      <data key="label">Parte 7 (pág. 153): Other Algorithms</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina">153</data>
+      <data key="resumen">An algorithm from Hopcroft and Karp (1972) allows the resolution of the maximum matching problem in a bipartite graph in time O(√|V | · |E|). Its principle is to discover several augmenting paths with the same traversal, and to privilege the short augmenting paths.</data>
+    </node>
+    <node id="7.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="8">
+      <data key="label">Parte 8 (pág. 175): corresponding faces are adjacent. The edge between the dual vertices h</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina">175</data>
+      <data key="resumen">The edge between the dual vertices has the same weight as the primal edge at the contact line between the faces. Every s′ −t′ path in the dual graph of length w corresponds to an s −t cut in the primal graph with the same value w, and vice-versa. s’ t’ Figure 9.9 On the left, the primal graph.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Seen node, Dist neighbor</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="9">
+      <data key="label">Parte 9 (pág. 202): 12.1 Convex Hull</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–11: Union intervals, Self self</data>
+      <data key="pagina">202</data>
+      <data key="resumen">The lower part bot of the convex hull is obtained in the same manner. The result is the concatenation of the two lists, reversing the list top in order to obtain the points of the convex hull in the ‘normal’ order.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Union intervals, Self self</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="10">
+      <data key="label">Parte 10 (pág. 231): 14.6 Evaluate an Arithmetical Expression</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–11: Union intervals, Self self</data>
+      <data key="pagina">231</data>
+      <data key="resumen">Then, as a function of the lexical tokens identified, we construct the syntax tree according to a grammar, using a tool known as a parser. However, if the syntax is similar to that of arithmetical expressions, an evaluation method using two stacks can be used, which is much simpler to implement.</data>
+    </node>
+    <node id="10.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Union intervals, Self self</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="11">
+      <data key="label">Parte 11 (pág. 260): References</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–11: Union intervals, Self self</data>
+      <data key="pagina">260</data>
+      <data key="resumen">Ahuja, Ravindra K., Magnanti, Thomas L., and Orlin, James B. 1993. Network Flows: Theory, Algorithms, and Applications. Alt, Helmut, Blum, Norbert, Mehlhorn, Kurt, and Paul, Markus. 1991. Computing a Maximum Cardinality Matching in a Bipartite Graph in Time O(n1.5√m/ log n).</data>
+    </node>
+    <node id="11.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Union intervals, Self self</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="http">
+      <data key="label">Http</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The website https://prologin.org includes complete archives of past problems, with the ability to submit algorithms online to test the solutions.</data>
+    </node>
+    <node id="university_press">
+      <data key="label">University Press</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without the written permission of Cambridge University Press.</data>
+    </node>
+    <node id="following_code">
+      <data key="label">Following code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The principal response codes are the following: 1.2 Python in a Few Words Accepted Your program provides the correct output in the allotted time.</data>
+    </node>
+    <node id="cambridge_university">
+      <data key="label">Cambridge University</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without the written permission of Cambridge University Press.</data>
+    </node>
+    <node id="online">
+      <data key="label">Online</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The website tryalgo.org, maintained by the authors, contains links to the code of this book, as well as to selected problems at various online contests.</data>
+    </node>
+    <node id="self_heap">
+      <data key="label">Self heap</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap.</data>
+    </node>
+    <node id="self_rank">
+      <data key="label">Self rank</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap.</data>
+    </node>
+    <node id="repr_self">
+      <data key="label">Repr self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="heap_order">
+      <data key="label">Heap order</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Priority Queues and Heaps A heap, also known as a tournament tree, is a tree verifying the heap property: each node has a key smaller than each of its children, for a certain order relation.</data>
+    </node>
+    <node id="heap_self">
+      <data key="label">Heap self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap.</data>
+    </node>
+    <node id="maximal_boundary">
+      <data key="label">Maximal boundary</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The maximal boundary of w is its longest boundary, and is denoted β(w).</data>
+    </node>
+    <node id="morris_pratt">
+      <data key="label">Morris pratt</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section.</data>
+    </node>
+    <node id="knuth_morris">
+      <data key="label">Knuth morris</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section.</data>
+    </node>
+    <node id="word">
+      <data key="label">Word</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Anagrams A word w is an anagram of a word v if a permutation of the letters transforming w into v exists.</data>
+    </node>
+    <node id="maximal_boundaries">
+      <data key="label">Maximal Boundaries</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section.</data>
+    </node>
+    <node id="self_name">
+      <data key="label">Self name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="intervals">
+      <data key="label">Intervals</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This section deals with classic problems on arrays, and presents data structures to perform operations on intervals of indices known as ranges, for example, the computation of a minimal value within a range.</data>
+    </node>
+    <node id="node_name">
+      <data key="label">Node name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Such a class would contain a dictionary name2node relating the name of a vertex to its index, and an array node2name providing the inverse function.</data>
+    </node>
+    <node id="name_node">
+      <data key="label">Name node</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Such a class would contain a dictionary name2node relating the name of a vertex to its index, and an array node2name providing the inverse function.</data>
+    </node>
+    <node id="increasing_subsequence">
+      <data key="label">Increasing Subsequence</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Longest Common Substring [spoj:LCS] Longest Common Subsequence [spoj:LCS0] Sequences Longest Increasing Subsequence Given a sequence of n integers x, find a strictly increasing subsequence of s of maximal length.</data>
+    </node>
+    <node id="seen_node">
+      <data key="label">Seen node</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="connected_component">
+      <data key="label">Connected component</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Connected Components A subset A ⊂V of a graph is called a connected component if for every pair of vertices u,v in A, there exists a path from u to v.</data>
+    </node>
+    <node id="strongly_connected">
+      <data key="label">Strongly connected</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The packages q which become accessible (whose 6.8 Strongly Connected Components counters become 0) are added to the set of their colour.</data>
+    </node>
+    <node id="cycle">
+      <data key="label">Cycle</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Formally, we are given a directed graph without cycles whose vertices are coloured white or black (white corresponds to packages on one of the DVDs, and black to those on the other).</data>
+    </node>
+    <node id="seen_child">
+      <data key="label">Seen child</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="dist_neighbor">
+      <data key="label">Dist neighbor</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="shortest_paths">
+      <data key="label">Shortest paths</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">There is also a variable prec which stores the predecessors on the shortest paths.</data>
+    </node>
+    <node id="source">
+      <data key="label">Source</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For each vertex v, a shortest path exists from the source s to v which is acyclic, and hence d[v] = min k=0,...,n−1 d[k][v].</data>
+    </node>
+    <node id="grey_vertices">
+      <data key="label">Grey vertices</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The black vertices are those with an already-identified shortest path from the source, the grey vertices are the direct neighbours of the black vertices and the white vertices are those currently without a known shortest path.</data>
+    </node>
+    <node id="dist_node">
+      <data key="label">Dist node</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="graph_capacity">
+      <data key="label">Graph capacity</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Without loss of generality, we can suppose that for each arc (u,v) the arc (v,u) is also present in the graph, since we can always add arcs of capacity zero without modifying the optimal solution.</data>
+    </node>
+    <node id="alternating_tree">
+      <data key="label">Alternating tree</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In this case, the construction of the alternating tree can be interrupted.</data>
+    </node>
+    <node id="level_graph">
+      <data key="label">Level graph</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This is due to the following observations: • Let Lf be the level graph of G, where s is at level 0, all the vertices reachable from s by a non-saturated arc4 form the level 1, and so on.</data>
+    </node>
+    <node id="flow">
+      <data key="label">Flow</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In fact, numerous problems can be modelled as a maximum flow in a graph.</data>
+    </node>
+    <node id="augmenting_path">
+      <data key="label">Augmenting path</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Its principle is to discover several augmenting paths with the same traversal, and to privilege the short augmenting paths.</data>
+    </node>
+    <node id="self_level">
+      <data key="label">Self level</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="succ_node">
+      <data key="label">Succ node</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="common_ancestor">
+      <data key="label">Common ancestor</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">At the end, u′ = v′, and this is the common ancestor we seek.</data>
+    </node>
+    <node id="lowest_common">
+      <data key="label">Lowest common</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We also suppose that a parent has a smaller index than its children, and that the root is the vertex 0. 10.2 Lowest Common Ancestor D E D E D E D E D E Letter Frequency Code D D Figure 10.1 Construction of a Huffman code.</data>
+    </node>
+    <node id="maximal_distance">
+      <data key="label">Maximal distance</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Some Observations Let r be an arbitrary vertex of the tree and u a vertex at the maximal distance from r.</data>
+    </node>
+    <node id="union_intervals">
+      <data key="label">Union intervals</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In this case, the one-dimensional analogue consists of computing the total length spanned by the union of a set of intervals.</data>
+    </node>
+    <node id="rectangles">
+      <data key="label">Rectangles</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Often, the rectangles are rectilinear, i.e. with their sides parallel to the axes, thus easing their handling.</data>
+    </node>
+    <node id="events">
+      <data key="label">Events</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The event list can be sorted in time O(n log n), before the events are processed.</data>
+    </node>
+    <node id="current_intervals">
+      <data key="label">Current intervals</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The algorithm maintains the set of these intervals in a variable current_intervals.</data>
+    </node>
+    <node id="area">
+      <data key="label">Area</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">On that same plane, the air blown by Jacques-Édouard follows a trajectory that can be described by a straight strip of width W, which comprises the area between two parallel lines at distance W, the lines themselves being included in that area.</data>
+    </node>
+    <node id="self_self">
+      <data key="label">Self self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Then opt(i,i) = 0 and for i &lt; j opt(i,j) = min i≤k&lt;j(opt(i,k) + opt(k + 1,j) + rickcj. (14.1) If we wish to compute both the cost of the optimal order and the order itself, we must store side by side with the matrix opt a matrix arg, containing the index k which realises the minimisation (14.1).</data>
+    </node>
+    <node id="expr">
+      <data key="label">Expr</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">14.6 Evaluate an Arithmetical Expression Then, as a function of the lexical tokens identified, we construct the syntax tree according to a grammar, using a tool known as a parser.</data>
+    </node>
+    <node id="verti_self">
+      <data key="label">Verti self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="next_permutation">
+      <data key="label">Next permutation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Given an array t of n elements, we want to determine the next permutation of t, in lexicographical order, or to signal that t is already maximal.</data>
+    </node>
+    <node id="last_last">
+      <data key="label">Last last</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If the diagonalisation terminates prematurely after k iterations, and the rows of S from k to m −1 are all zero, then the last column of these rows must be verified.</data>
+    </node>
+    <node id="processing_letters">
+      <data key="label">Processing Letters</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Information Processing Letters, 110(8-9), 279–281.</data>
+    </node>
+    <node id="information_processing">
+      <data key="label">Information Processing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Information Processing Letters, 110(8-9), 279–281.</data>
+    </node>
+    <node id="tarjan_robert">
+      <data key="label">Tarjan robert</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Aspvall, Bengt, Plass, Michael F., and Tarjan, Robert Endre. 1979.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="http"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="university_press"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="following_code"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1.1" target="cambridge_university"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.1" target="online"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e7" source="2.1" target="self_heap"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2.1" target="self_rank"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2.1" target="repr_self"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="2.1" target="heap_order"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="2.1" target="heap_self"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e13" source="3.1" target="maximal_boundary"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="3.1" target="morris_pratt"><data key="relacion">presenta</data></edge>
+    <edge id="e15" source="3.1" target="knuth_morris"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="3.1" target="word"><data key="relacion">presenta</data></edge>
+    <edge id="e17" source="3.1" target="maximal_boundaries"><data key="relacion">presenta</data></edge>
+    <edge id="e18" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e19" source="4.1" target="self_name"><data key="relacion">presenta</data></edge>
+    <edge id="e20" source="4.1" target="intervals"><data key="relacion">presenta</data></edge>
+    <edge id="e21" source="4.1" target="node_name"><data key="relacion">presenta</data></edge>
+    <edge id="e22" source="4.1" target="name_node"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="4.1" target="increasing_subsequence"><data key="relacion">presenta</data></edge>
+    <edge id="e24" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e25" source="5.1" target="seen_node"><data key="relacion">presenta</data></edge>
+    <edge id="e26" source="5.1" target="connected_component"><data key="relacion">presenta</data></edge>
+    <edge id="e27" source="5.1" target="strongly_connected"><data key="relacion">presenta</data></edge>
+    <edge id="e28" source="5.1" target="cycle"><data key="relacion">presenta</data></edge>
+    <edge id="e29" source="5.1" target="seen_child"><data key="relacion">presenta</data></edge>
+    <edge id="e30" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="6.1" target="dist_neighbor"><data key="relacion">presenta</data></edge>
+    <edge id="e32" source="6.1" target="shortest_paths"><data key="relacion">presenta</data></edge>
+    <edge id="e33" source="6.1" target="source"><data key="relacion">presenta</data></edge>
+    <edge id="e34" source="6.1" target="grey_vertices"><data key="relacion">presenta</data></edge>
+    <edge id="e35" source="6.1" target="dist_node"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e37" source="7.1" target="graph_capacity"><data key="relacion">presenta</data></edge>
+    <edge id="e38" source="7.1" target="alternating_tree"><data key="relacion">presenta</data></edge>
+    <edge id="e39" source="7.1" target="level_graph"><data key="relacion">presenta</data></edge>
+    <edge id="e40" source="7.1" target="flow"><data key="relacion">presenta</data></edge>
+    <edge id="e41" source="7.1" target="augmenting_path"><data key="relacion">presenta</data></edge>
+    <edge id="e42" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e43" source="8.1" target="self_level"><data key="relacion">presenta</data></edge>
+    <edge id="e44" source="8.1" target="succ_node"><data key="relacion">presenta</data></edge>
+    <edge id="e45" source="8.1" target="common_ancestor"><data key="relacion">presenta</data></edge>
+    <edge id="e46" source="8.1" target="lowest_common"><data key="relacion">presenta</data></edge>
+    <edge id="e47" source="8.1" target="maximal_distance"><data key="relacion">presenta</data></edge>
+    <edge id="e48" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e49" source="9.1" target="union_intervals"><data key="relacion">presenta</data></edge>
+    <edge id="e50" source="9.1" target="rectangles"><data key="relacion">presenta</data></edge>
+    <edge id="e51" source="9.1" target="events"><data key="relacion">presenta</data></edge>
+    <edge id="e52" source="9.1" target="current_intervals"><data key="relacion">presenta</data></edge>
+    <edge id="e53" source="9.1" target="area"><data key="relacion">presenta</data></edge>
+    <edge id="e54" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e55" source="10.1" target="self_self"><data key="relacion">presenta</data></edge>
+    <edge id="e56" source="10.1" target="expr"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="10.1" target="verti_self"><data key="relacion">presenta</data></edge>
+    <edge id="e58" source="10.1" target="next_permutation"><data key="relacion">presenta</data></edge>
+    <edge id="e59" source="10.1" target="last_last"><data key="relacion">presenta</data></edge>
+    <edge id="e60" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e61" source="11.1" target="processing_letters"><data key="relacion">presenta</data></edge>
+    <edge id="e62" source="11.1" target="information_processing"><data key="relacion">presenta</data></edge>
+    <edge id="e63" source="11.1" target="tarjan_robert"><data key="relacion">presenta</data></edge>
+    <edge id="e64" source="5" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e65" source="6" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e66" source="7" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e67" source="6" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e68" source="4" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e69" source="3" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e70" source="3" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e71" source="7" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e72" source="cycle" target="dist_neighbor"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e73" source="cycle" target="shortest_paths"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e74" source="cycle" target="source"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e75" source="cycle" target="grey_vertices"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e76" source="cycle" target="dist_node"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e77" source="source" target="graph_capacity"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e78" source="source" target="alternating_tree"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e79" source="source" target="level_graph"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e80" source="source" target="flow"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e81" source="source" target="augmenting_path"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e82" source="flow" target="self_level"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e83" source="word" target="self_level"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e84" source="flow" target="succ_node"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e85" source="word" target="succ_node"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e86" source="flow" target="common_ancestor"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e87" source="word" target="common_ancestor"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e88" source="flow" target="lowest_common"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e89" source="word" target="lowest_common"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e90" source="flow" target="maximal_distance"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e91" source="word" target="maximal_distance"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e92" source="intervals" target="union_intervals"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e93" source="intervals" target="rectangles"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e94" source="intervals" target="events"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e95" source="intervals" target="current_intervals"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e96" source="intervals" target="area"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e97" source="word" target="self_self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e98" source="word" target="expr"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e99" source="word" target="verti_self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e100" source="word" target="next_permutation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e101" source="word" target="last_last"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e102" source="flow" target="processing_letters"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e103" source="word" target="processing_letters"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e104" source="flow" target="information_processing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e105" source="word" target="information_processing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e106" source="flow" target="tarjan_robert"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e107" source="word" target="tarjan_robert"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

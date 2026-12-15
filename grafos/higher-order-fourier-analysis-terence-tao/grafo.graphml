@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Preface</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina">10</data>
+      <data key="resumen">Traditionally, Fourier analysis has been focused on the analysis of functions in terms of linear phase functions such as the sequence n →e(αn) := e2πiαn.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Chapter 1. Higher order Fourier analysis</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina">12</data>
+      <data key="resumen">(Linear) Fourier analysis can be viewed as a tool to study an arbitrary function f on (say) the integers Z, by looking at how such a function correlates with linear phases such as n →e(ξn), where e(x) := e2πix is the fundamental character, and ξ ∈R is a frequency.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">Chapter 2. Related articles</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina">140</data>
+      <data key="resumen">There is a close relationship between finitary (or “hard”, or “quantitative”) analysis, and infinitary (or “soft”, or “qualitative”) analysis; see e.g. [Ta2008, §1.3, 1.5] or [Ta2010b, §2.11].</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="4">
+      <data key="label">Back Cover</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina">202</data>
+      <data key="resumen">many contexts, uses linear phase functions to study functions. Some questions, such as problems involving arithmetic progressions, naturally lead to the use of quadratic or higher order phases.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Material, Asymptotically equidistributed</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="material">
+      <data key="label">Material</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In accordance with this complementary intention of this text, we also present certain approaches to the material that is not explicitly present in the literature, such as the abstract approach to Gowers-type norms (Section 2.2) or the ultrafilter approach to equidistribution (Section 1.1.3).</data>
+    </node>
+    <node id="fourier_analysis">
+      <data key="label">Fourier analysis</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Preface Traditionally, Fourier analysis has been focused on the analysis of functions in terms of linear phase functions such as the sequence n →e(αn) := e2πiαn.</data>
+    </node>
+    <node id="higher_order">
+      <data key="label">Higher order</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In recent years, though, applications have arisen—particularly in connection with problems involving linear patterns such as arithmetic progressions—in which it has been necessary to go beyond the linear phases, replacing them to higher order functions such as quadratic phases n →e(αn2).</data>
+    </node>
+    <node id="asymptotically_equidistributed">
+      <data key="label">Asymptotically equidistributed</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In particular, we say that the sequence x: N →X is asymptotically equidistributed on N with respect to a reference Borel probability measure μ on X if the μN converge in the vague topology to μ or, in other words, that En∈[N]f(x(n)) = f dμN → f dμ for all continuous scalar-valued functions f ∈C(X).</data>
+    </node>
+    <node id="polynomial">
+      <data key="label">Polynomial</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Equidistribution of polynomial sequences in tori (Linear) Fourier analysis can be viewed as a tool to study an arbitrary function f on (say) the integers Z, by looking at how such a function correlates with linear phases such as n →e(ξn), where e(x) := e2πix is the fundamental character, and ξ ∈R is a frequency.</data>
+    </node>
+    <node id="function">
+      <data key="label">Function</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Equidistribution of polynomial sequences in tori (Linear) Fourier analysis can be viewed as a tool to study an arbitrary function f on (say) the integers Z, by looking at how such a function correlates with linear phases such as n →e(ξn), where e(x) := e2πix is the fundamental character, and ξ ∈R is a frequency.</data>
+    </node>
+    <node id="show">
+      <data key="label">Show</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The two regimes are not directly equivalent, but are closely related: the single-scale theory can be usually used to derive analogous results in the asymptotic regime, and conversely the arguments in the asymptotic regime can serve as a simplified model to show the way to proceed in the single-scale regime.</data>
+    </node>
+    <node id="degree">
+      <data key="label">Degree</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let s ≥ 1 be an integer, and let P(n) = αsns + · · · + α0 be a polynomial of degree s with α0, . . . , αs ∈Td.</data>
+    </node>
+    <node id="fstr_fsml">
+      <data key="label">Fstr fsml</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Setting fstr := E(f|Bk), fsml := E(f|Bk+1)−E(f|Bk), fpsd := f −E(f|Bk+1), we obtain the claim.</data>
+    </node>
+    <node id="case">
+      <data key="label">Case</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The theory of equidistribution of polynomial orbits was developed in the linear case by Dirichlet and Kronecker, and in the polynomial case by Weyl.</data>
+    </node>
+    <node id="inner_product">
+      <data key="label">Inner product</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Higher order Hilbert spaces Recall that a (complex, semi-definite) inner product space is a complex vector space V equipped with a sesquilinear form ⟨, ⟩: V × V →C which is conjugate symmetric, in the sense that ⟨w, v⟩= ⟨v, w⟩for all v, w ∈V , and non-negative in the sense that ⟨v, v⟩≥0 for all v ∈V .</data>
+    </node>
+    <node id="space">
+      <data key="label">Space</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A key stage in any such compactness argument is the following: one has a sequence Xn of “quantitative” or “finitary” objects or spaces, and one has to somehow end up with a “qualitative” or “infinitary” limit object X or limit space.</data>
+    </node>
+    <node id="uncertainty_principle">
+      <data key="label">Uncertainty principle</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The fundamental connection between the two is the Fourier inversion formula. (xii) The uncertainty principle.</data>
+    </node>
+    <node id="limit">
+      <data key="label">Limit</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ultralimit analysis and quantitative algebraic geometry There is a close relationship between finitary (or “hard”, or “quantitative”) analysis, and infinitary (or “soft”, or “qualitative”) analysis; see e.g. [Ta2008, §1.3, 1.5] or [Ta2010b, §2.11].</data>
+    </node>
+    <node id="algebraic">
+      <data key="label">Algebraic</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ultralimit analysis and quantitative algebraic geometry There is a close relationship between finitary (or “hard”, or “quantitative”) analysis, and infinitary (or “soft”, or “qualitative”) analysis; see e.g. [Ta2008, §1.3, 1.5] or [Ta2010b, §2.11].</data>
+    </node>
+    <node id="fourier_transform">
+      <data key="label">Fourier transform</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A typical example is U 2(G) for a finite abelian G, which is the space of all functions f : G →C with the norm ∥f∥U2(G) = ∥ˆf∥l4( ˆG) where ˆG is the Pontraygin dual of G (i.e., the space of homomorphisms ξ : x →ξ · x from G to R/Z) and ˆf(ξ) := Ex∈Gf(x)e(−ξ · x) is the Fourier transform.</data>
+    </node>
+    <node id="standard">
+      <data key="label">Standard</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ultralimit analysis is very closely related to non-standard analysis; see [Ta2008, §1.5] for further discussion.</data>
+    </node>
+    <node id="theory">
+      <data key="label">Theory</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Gowers, in groundbreaking work, developed many of the basic concepts of this theory in order to give a new, quantitative proof of Szemerédi’s theorem on arithmetic progressions.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="material"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="fourier_analysis"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="higher_order"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e5" source="2.1" target="asymptotically_equidistributed"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="2.1" target="polynomial"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="2.1" target="function"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2.1" target="show"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2.1" target="degree"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="2.1" target="fstr_fsml"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="2.1" target="case"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e13" source="3.1" target="inner_product"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="3.1" target="space"><data key="relacion">presenta</data></edge>
+    <edge id="e15" source="3.1" target="uncertainty_principle"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="3.1" target="limit"><data key="relacion">presenta</data></edge>
+    <edge id="e17" source="3.1" target="algebraic"><data key="relacion">presenta</data></edge>
+    <edge id="e18" source="3.1" target="fourier_transform"><data key="relacion">presenta</data></edge>
+    <edge id="e19" source="3.1" target="standard"><data key="relacion">presenta</data></edge>
+    <edge id="e20" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e21" source="4.1" target="theory"><data key="relacion">presenta</data></edge>
+    <edge id="e22" source="1" target="2"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e23" source="2" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e24" source="1" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e25" source="1" target="4"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e26" source="fourier_analysis" target="asymptotically_equidistributed"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e27" source="higher_order" target="asymptotically_equidistributed"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e28" source="fourier_analysis" target="polynomial"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e29" source="higher_order" target="polynomial"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e30" source="fourier_analysis" target="function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e31" source="higher_order" target="function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e32" source="fourier_analysis" target="show"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e33" source="higher_order" target="show"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e34" source="fourier_analysis" target="degree"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e35" source="higher_order" target="degree"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e36" source="fourier_analysis" target="fstr_fsml"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e37" source="higher_order" target="fstr_fsml"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e38" source="fourier_analysis" target="case"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e39" source="higher_order" target="case"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e40" source="function" target="inner_product"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e41" source="case" target="inner_product"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e42" source="function" target="space"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e43" source="case" target="space"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e44" source="function" target="uncertainty_principle"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e45" source="case" target="uncertainty_principle"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e46" source="function" target="limit"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e47" source="case" target="limit"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e48" source="function" target="algebraic"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e49" source="case" target="algebraic"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e50" source="function" target="fourier_transform"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e51" source="case" target="fourier_transform"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e52" source="function" target="standard"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e53" source="case" target="standard"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e54" source="higher_order" target="theory"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e55" source="fourier_analysis" target="theory"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

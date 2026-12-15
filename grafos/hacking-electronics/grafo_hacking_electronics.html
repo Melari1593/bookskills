@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Hacking Electronics — grafo", "subtitle": "Simon Monk, 14 capítulos, 103 secciones y 64 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Tools, Joining Wires"}, "b2": {"name": "Capítulos 6–10: Solar panel, Relay"}, "b3": {"name": "Capítulos 11–14: Audio Hacks, Heating element"}}, "chapters": [{"num": 1, "title": "Introduction", "page": 22, "summary": "It is not a formal, theory-based book about electronics. Its sole aim is to equip the reader with the skills he or she needs to use electronics to make something, whether it’s starting from scratch, connecting together modules, or adapting existing electronic devices for some new use.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["tools", "learn", "modules"]}], "block": "b1"}, {"num": 2, "title": "CHAPTER 1 Getting Started", "page": 28, "summary": "n this first chapter, we will investigate some of the tools and techniques needed to hack electronics. We will start with a little soldering, and wire up an old computer fan to help keep the solder fumes out of our lungs.", "sections": [{"num": "2.1", "title": "Getting Stuff", "page": 28, "summary": "In addition to buying components and tools, there are lots of low-cost and interesting electronic consumer items that can be hacked and used for new purposes, or that can act as donors of interesting components.", "items": ["getting_started"]}, {"num": "2.2", "title": "Stripping Wire", "page": 32, "summary": "Wire to be stripped T9 or scrap Pliers T1 Snips T1 Whenever you hack electronics, there is likely to be some wire involved, so you need to know how to use it.", "items": ["multi_core_wire"]}, {"num": "2.3", "title": "Joining Wires Together by Twisting", "page": 34, "summary": "permanent, but sometimes this technique is good enough. One of the simplest ways of joining wires is to simply twist the bare ends together.", "items": []}, {"num": "2.4", "title": "Joining Wires by Soldering", "page": 35, "summary": "Soldering is the main skill necessary for hacking electronics. Safety I don’t want to put you off, but ... be aware that soldering involves melting metal at very high temperatures.", "items": ["joining_wires", "soldering_iron"]}, {"num": "2.5", "title": "Testing a Connection", "page": 39, "summary": "by Soldering,” it is fairly obvious that they are connected. However, especially with solid-core wire, it is not uncommon for the wire core to break somewhere under the insulation.", "items": []}, {"num": "2.6", "title": "Hacking a Computer Fan to Keep Soldering Fumes Away", "page": 41, "summary": "Okay, so it’s not going to win any awards for style, but at least the fumes are directed away from my face.", "items": ["power_supply"]}, {"num": "2.7", "title": "Summary", "page": 45, "summary": "", "items": []}], "block": "b1"}, {"num": 3, "title": "CHAPTER 2 Components", "page": 46, "summary": "here are a few fundamentals that will help us get the most out of our electronics. I have no intention of overloading you with theory, so you may find you come back to this chapter as and when you need to.", "sections": [{"num": "3.1", "title": "A Starter Kit of Components", "page": 46, "summary": "In Chapter 1, we assembled a few tools and did some soldering. The only thing we made used a scavenged computer fan, an off-the-shelf power supply, and a switch.", "items": ["figure_assorted", "across_resistor"]}, {"num": "3.2", "title": "Identifying Electronic Components", "page": 47, "summary": "Resistors Figure 2-1 shows an assortment of resistors. Resistors come in different sizes to be able to cope with different amounts of power.", "items": ["surface_mount"]}, {"num": "3.3", "title": "What Are Current, Resistance, and Voltage?", "page": 52, "summary": "Voltage, current, and resistance are three properties that are fundamental to almost everything you will do in electronics.", "items": ["river", "electrons"]}, {"num": "3.4", "title": "What Is Power?", "page": 54, "summary": "But, instead of being the amount of charge passing a point, it is the amount of energy transformed into heat per second when a current passes through something that resists the flow (like a resistor).", "items": []}, {"num": "3.5", "title": "Reading a Schematic Diagram", "page": 55, "summary": "Battery-powered FM radio (volume up) 500 mW Arduino Uno microcontroller board (9V supply) 200 mW Raspberry Pi Model 3 2 W Home WiFi router 10 W Compact fluorescent (low-power) light bulb 15 W Filament light bulb 60 W…", "items": []}, {"num": "3.6", "title": "Summary", "page": 58, "summary": "(bipolar NPN) Using a small current to control a larger current Transistor (MOSFET N-channel) Using a control voltage to control a larger current Diode Prevents current from flowing in the wrong direction LED…", "items": []}], "block": "b1"}, {"num": 4, "title": "CHAPTER 3 Basic Hacks", "page": 60, "summary": "his chapter contains a set of fairly basic “hacking” knowledge. You will also be carrying out a few experiments and coming to grips with transistors and LEDs for the first time. Making a Resistor Get Hot Sometimes things will get hot when you are hacking electronics.", "sections": [{"num": "4.1", "title": "Making a Resistor Get Hot", "page": 60, "summary": "Sometimes things will get hot when you are hacking electronics.", "items": []}, {"num": "4.2", "title": "Using Resistors to Divide a Voltage", "page": 61, "summary": "Another example might be when you have a sensor that produces a voltage between 0 and 10V but you want to connect it to an Arduino microcontroller that expects it to be between 0 and 5V.", "items": ["variable_resistor"]}, {"num": "4.3", "title": "Converting a Resistance to a Voltage (and Make a Light Meter)", "page": 64, "summary": "idea of converting a resistance to a voltage by using it as onehalf of a potential divider.", "items": []}, {"num": "4.4", "title": "Hacking a Push Light to Make It Light Sensing", "page": 66, "summary": "bargains you are likely to find in a dollar/euro/pound store. These are intended for use in cupboards and other dark locations where a bit of extra light would be useful.", "items": ["push_light", "basic_hacks", "light_figure"]}, {"num": "4.5", "title": "Using a Power MOSFET to Control a Motor", "page": 73, "summary": "This MOSFET is capable of controlling loads of up to 30A.", "items": ["gate"]}, {"num": "4.6", "title": "Selecting a Switch", "page": 76, "summary": "There are also switches that only make the contact while you are pressing them, or ones that latch in one position. There are many options to choose from and in this section we will attempt to explain the options.", "items": []}, {"num": "4.7", "title": "Summary", "page": 79, "summary": "You might see a switch described as “DPDT, On-Off-Mom.” Well, we know what the DPDT bit means. The “On-Off-Mom” part means that it also has a center position, where the common connection is not made to anything.", "items": []}], "block": "b1"}, {"num": 5, "title": "CHAPTER 4 LEDs", "page": 80, "summary": "EDs (light-emitting diodes) are diodes that emit light when a current passes through them. Well on the way to completely replacing filament light bulbs in almost all applications, they can be used as indicators and, with the very high brightness types of LED, can provide illumination.", "sections": [{"num": "5.1", "title": "Preventing an LED from Burning Out", "page": 80, "summary": "LEDs are delicate little things and quite easy to destroy accidentally. One of the quickest ways of destroying an LED is to attach it to a battery without using a resistor to limit the current.", "items": ["forward_voltage"]}, {"num": "5.2", "title": "Selecting the Right LED for the Job", "page": 84, "summary": "Brightness and Angle When selecting an LED, they may simply be described as “standard” or “high brightness” or “ultra-bright.” These terms are subjective and open to abuse by unscrupulous vendors.", "items": []}, {"num": "5.3", "title": "Experimenting with RGB LEDs", "page": 86, "summary": "Appendix Code D1 RGB common cathode LED K1, S4 R1–R3 270Ω resistor Male-to-male jumper wire or solid core wire 4 × AA battery holder H1 AA batteries Build up the breadboard as shown in Figure 4-8 and power up the…", "items": []}, {"num": "5.4", "title": "Making a Constant Current Driver", "page": 87, "summary": "Using a resistor to limit the current is all right for small LEDs. For high-power LEDs, you can use a series resistor (it will need to be quite high power), but a better way is to use a constant current driver.", "items": ["current_driver"]}, {"num": "5.5", "title": "Powering Large Numbers of LEDs", "page": 91, "summary": "So, if you have fairly standard LEDs that have a forward voltage of 2V, then you could just put six of them in series. However, it will not be terribly easy to predict how much current the LEDs will take.", "items": []}, {"num": "5.6", "title": "Making LEDs Flash", "page": 93, "summary": "We are going to make this design on breadboard and then transfer it to a more permanent home on a bit of stripboard.", "items": []}, {"num": "5.7", "title": "How to Use Protoboard (LED Flasher)", "page": 95, "summary": "The easiest way to transfer a breadboard design onto something more permanent is to use “Protoboard,” that is, a PCB with the same layout as a breadboard.", "items": []}, {"num": "5.8", "title": "Using Stripboard (LED Flasher)", "page": 96, "summary": "The board can be cut to the size you need and components and wires soldered onto it. Designing the Stripboard Layout Figure 4-22 shows the final stripboard layout for the LED flasher that we made in the previous section.", "items": ["stripboard_layout"]}, {"num": "5.9", "title": "Laser Diode Modules", "page": 102, "summary": "a drive circuit to control the current to the laser diode. If you buy a laser diode, you will have to do all this yourself.", "items": ["laser_diode"]}, {"num": "5.10", "title": "Hacking a Slot Car Racer", "page": 102, "summary": "headlights and working brake lights to the car (Figure 4-31). LEDs are just the right size to be fitted front and back into a slot car.", "items": ["water"]}, {"num": "5.11", "title": "Summary", "page": 106, "summary": "Figure 4-35 shows a wiring diagram for the arrangement that makes it easier to see what is going on.", "items": []}], "block": "b1"}, {"num": 6, "title": "CHAPTER 5 Batteries and Power", "page": 108, "summary": "verything that you make or adapt is going to need to get its power from somewhere. This might be from a household electricity adapter, solar panels, rechargeable batteries of various sorts, or just standard AA batteries.", "sections": [{"num": "6.1", "title": "Selecting the Right Battery", "page": 108, "summary": "So, to simplify things, in this chapter we will just look at the most common types of battery, those that are readily available and that will be used in most of the projects in this book.", "items": ["lead_acid", "battery_pack", "single_use_batteries"]}, {"num": "6.2", "title": "Charging Batteries (in General)", "page": 113, "summary": "C The letter C is used to denote the capacity of a battery in Ah or mAh. So, when people talk about charging a battery, they often talk about charging at 0.1C or C/10.", "items": ["charging"]}, {"num": "6.3", "title": "Charging a NiMH Battery", "page": 114, "summary": "If, on the other hand, you want to leave the batteries in place while you charge them, then you need to understand a little more about the best way to charge your NiMH batteries.", "items": []}, {"num": "6.4", "title": "Charging a Sealed Lead–Acid Battery", "page": 116, "summary": "Charging with a Variable Power Supply However, if you want to charge them faster, then it is best to charge them with a fixed voltage, with some current limiting (a resistor again).", "items": []}, {"num": "6.5", "title": "Charging a LiPo Battery", "page": 117, "summary": "For a LiPo cell, the voltage should be set to 4.2V and the current limited (usually to 0.5A) for a smallish cell, but currents up to C are sometimes used in radio-controlled vehicles.", "items": []}, {"num": "6.6", "title": "Hacking a Cell Phone Battery", "page": 118, "summary": "Figure 5-5a shows a fairly typical vintage cell phone battery. The battery is 3.7V (a single cell) and is 1600mAh (pretty good).", "items": []}, {"num": "6.7", "title": "Controlling the Voltage from a Battery", "page": 120, "summary": "For example, a 1.5V alkaline AA battery when brand new will be about 1.5V and will quickly fall to about 1.3V under load but still deliver useful amounts of power down to about 1V.", "items": []}, {"num": "6.8", "title": "Boosting Voltage", "page": 122, "summary": "about half a volt more on the input than the output.", "items": []}, {"num": "6.9", "title": "Calculating How Long a Battery Will Last", "page": 123, "summary": "It’s really just a matter of common sense, but nevertheless it’s easy to make false assumptions about what you need. As an example, I recently built an automated door for my chicken house.", "items": []}, {"num": "6.10", "title": "Battery Backup", "page": 124, "summary": "However, this brings its own disadvantages: The device is now tethered to a wire. If the household electricity fails, the device will stop working.", "items": []}, {"num": "6.11", "title": "Using Solar Cells", "page": 127, "summary": "On the face of it, solar cells seem like the perfect power source. They convert light into electricity, and so in theory you need never change a battery or be plugged into a wall outlet again!", "items": ["solar_panel"]}, {"num": "6.12", "title": "Summary", "page": 130, "summary": "be for a week or two, and then design it accordingly.", "items": []}], "block": "b2"}, {"num": 7, "title": "CHAPTER 6 Hacking with Arduino", "page": 132, "summary": "icrocontrollers are essentially low-powered computers on a chip. They have input/output pins to which you can attach electronics so the microcontroller can, well, control things. Using a microcontroller used to be quite a complex process, largely because the microcontroller needed to be programmed.", "sections": [{"num": "7.1", "title": "Blinking an LED", "page": 133, "summary": "Type B USB lead Setting Up Arduino The first step is to download the software for your computer type from the official Arduino web site here: http://arduino.cc/ en/Main/Software.", "items": ["sketch"]}, {"num": "7.2", "title": "Controlling a Relay Using an Arduino", "page": 139, "summary": "You’ll start by learning how to solder up a relay module of your own, but you will also learn how to use a ready-made relay module if you prefer.", "items": ["relay"]}, {"num": "7.3", "title": "Hacking a Toy for Arduino Control", "page": 143, "summary": "The toy that the author chose to hack is a little electric bug Figure 6-13 The hapless electric bug awaiting dissection Figure 6-11 Attaching leads to the relay contacts Figure 6-12 Connecting a readymade relay module…", "items": ["serial_monitor"]}, {"num": "7.4", "title": "Measuring Voltage with an Arduino", "page": 147, "summary": "If you skipped the section on voltage dividers in Chapter 3 Figure 6-17 A variable resistor and Arduino titled “Using Resistors to Divide a Voltage,” you probably should go back and have a quick look now.", "items": []}, {"num": "7.5", "title": "Controlling an LED with an Arduino", "page": 149, "summary": "To try this example, you will need the following items.", "items": []}, {"num": "7.6", "title": "Playing a Sound with an Arduino", "page": 152, "summary": "Figure 6-22 A simple Arduino tone generator To have your Arduino make sounds, you will need the following items.", "items": []}, {"num": "7.7", "title": "Using Arduino Shields", "page": 154, "summary": "making it possible to construct stacks of shields with an Arduino at the bottom. Shields that have, say, a display on them, will not normally pass through in this way.", "items": []}, {"num": "7.8", "title": "Controlling a Relay from a Web Page", "page": 155, "summary": "writing software for them is by no means straightforward.", "items": ["nodemcu_board"]}, {"num": "7.9", "title": "Switching with an Arduino and Transistor", "page": 162, "summary": "This makes them unsuitable for rapid on/ off switching. Back in Chapter 3, you saw how a MOSFET transistor could be used to switch a motor on and off by controlling the voltage to the transistor’s gate.", "items": []}, {"num": "7.10", "title": "Using an Alphanumeric LCD Shield with Arduino", "page": 165, "summary": "used here is DFRobot LCD Shield—widely available on eBay. Most other LCD boards will work with this example code, but you may have to change the pin allocations (discussed later).", "items": []}, {"num": "7.11", "title": "Controlling a Servo Motor with an Arduino", "page": 167, "summary": "Unless they are special-purpose servo motors, servo motors do not rotate continuously. They usually only rotate through about 180 degrees, but can be accurately set to any position by sending a stream of pulses.", "items": ["servo"]}, {"num": "7.12", "title": "Typing Passwords Automatically", "page": 170, "summary": "in this section you will need an Arduino Leonardo. Figure 6-36 shows the device we are going to construct.", "items": []}, {"num": "7.13", "title": "Summary", "page": 172, "summary": "“Keyboard.begin()”. pinMode(buttonPin, INPUT_PULLUP); Keyboard.begin(); In the main loop, the button is checked with a digital read. If the button is pressed, then the Leonardo uses “Keyboard.print” to send the password.", "items": []}], "block": "b2"}, {"num": 8, "title": "CHAPTER 7 Hacking with Raspberry Pi", "page": 174, "summary": "hereas the Arduino Uno is based around a 16MHz 8-bit microcontroller that just runs the program currently uploaded to its flash memory, the Raspberry Pi 3 (Figure 7-1) is a 900MHz single board computer running its own version of the Linux operating system.", "sections": [{"num": "8.1", "title": "Setting Up a Raspberry Pi", "page": 175, "summary": "You do not have to use a computer monitor, the Raspberry Pi will also connect to any TV that has an HDMI lead.", "items": ["second_computer", "template_home", "keyboard_mouse", "gpio_output"]}, {"num": "8.2", "title": "Blinking an LED", "page": 179, "summary": "Since there is no built-in LED that is controllable from one of the normal GPIO (general purpose input/output) pins on a Raspberry Pi, you need to attach an external LED and resistor using breadboard as shown in Figure…", "items": []}, {"num": "8.3", "title": "Controlling a Relay with Raspberry Pi", "page": 183, "summary": "The connections are as follows: GND on the relay module to GND on the Raspberry Pi VCC on the relay module to 5V on the Raspberry Pi IN on the relay module to GPIO18 on the Raspberry Pi As with the relay module…", "items": ["relay_module"]}, {"num": "8.4", "title": "Controlling a Relay from a Web Page", "page": 184, "summary": "The first step in doing this is to install the Bottle web framework using the commands: $ sudo apt-get update $ sudo apt-get install python-bottle With the relay module still connected just as it was in the previous…", "items": []}, {"num": "8.5", "title": "Summary", "page": 187, "summary": "", "items": []}], "block": "b2"}, {"num": 9, "title": "CHAPTER 8 Hacking with Modules", "page": 188, "summary": "here are many modules available that provide a great shortcut when hacking together a project. These modules are usually a tiny PCB with a few components on them and some convenient connection points.", "sections": [{"num": "9.1", "title": "Detecting Movement", "page": 188, "summary": "PIR motion sensors are used in intruder alarms and for automatic security alarms.", "items": ["rfid_read"]}, {"num": "9.2", "title": "Using Ultrasonic Rangefinder Modules", "page": 193, "summary": "hear) to measure the distance to a soundreflective object. They measure the time it takes for a pulse of sound to travel to the object and back.", "items": ["distance"]}, {"num": "9.3", "title": "Using a Wireless Remote Module", "page": 197, "summary": "The module shown can be easily found on eBay and has a handy little key-fob–sized remote with four buttons on it. These buttons can toggle four digital pins on and off on the corresponding receiver module.", "items": []}, {"num": "9.4", "title": "Using a Motor Control Module", "page": 201, "summary": "motor, you need to use something called an H-Bridge. To change the direction in which a motor turns, you have to reverse the direction in which the current flows.", "items": []}, {"num": "9.5", "title": "Making a Robot Rover with Raspberry Pi", "page": 206, "summary": "make a roving robot like the one shown in Figure 8-22. Figure 8-22 A Raspberry Pi robot To make this project, you will need the following items.", "items": ["raspirobot_board"]}, {"num": "9.6", "title": "Using a Seven-Segment Display with Arduino", "page": 212, "summary": "Seven-segment LED displays have a nice retro feel to them. LED displays made up of a number of LEDs contained in a single package can be a challenge to control.", "items": ["seven_segment_display", "common_cathode"]}, {"num": "9.7", "title": "Using a Seven-Segment Display with Raspberry Pi", "page": 216, "summary": "Since updating the display does not take much effort on the part of the Raspberry Pi, there is no reason why it shouldn’t also be doing other things, such as browsing the Internet or playing music while it is…", "items": []}, {"num": "9.8", "title": "Using RFID Modules", "page": 217, "summary": "This hardware is also capable of writing onto RFID cards and tags that have that capability, but don’t imagine that you will be able to top up your transport card for free.", "items": []}, {"num": "9.9", "title": "Summary", "page": 220, "summary": "finally: print(\"cleaning up\") GPIO.cleanup() The library function “read” waits until a tag is presented to a reader and then it reads its ID.", "items": []}], "block": "b2"}, {"num": 10, "title": "CHAPTER 9 Hacking with Sensors", "page": 222, "summary": "ensors are often used with an Arduino or Raspberry Pi to make physical measurements of temperature, light, or acceleration and can all be digitized into a form for use by the Arduino or Raspberry Pi, which can then do things like display the data or perform certain actions depending on the sensor readings.", "sections": [{"num": "10.1", "title": "Measuring Temperature with an Arduino", "page": 222, "summary": "A number of different sensor ICs are designed for measuring temperature. Perhaps the simplest to use is the TMP36 (Figure 9-1).", "items": ["light_false", "update_reading"]}, {"num": "10.2", "title": "Threshold Sensing with Raspberry Pi", "page": 225, "summary": "divider arrangement with a variable resistor and a digital input. To experiment with light sensing and a Raspberry Pi, you will need the following items.", "items": ["went_dark"]}, {"num": "10.3", "title": "Switching with a Sensor and Comparator Chip", "page": 228, "summary": "In this section, you will use a comparator IC (LM311) with a thermistor (temperature sensitive resistor).", "items": []}, {"num": "10.4", "title": "Using a Digital Temperature Sensor", "page": 230, "summary": "An alternative temperature sensing IC (the DS18B20) is much more accurate (±0.5°C) and can be connected directly to a Raspberry Pi.", "items": ["temperature_sensor"]}, {"num": "10.5", "title": "Arduino Egg and Spoon", "page": 234, "summary": "These modules are three axis accelerometers that measure the force applied to a tiny weight inside the chip. Two of the dimensions, X and Y, are parallel to the modules PCB.", "items": []}, {"num": "10.6", "title": "Measuring Something’s Color", "page": 238, "summary": "The easiest way to use the chip is to buy a module like the one shown in Figure 9-16.", "items": ["white_paper"]}, {"num": "10.7", "title": "Summary", "page": 242, "summary": "function is called to automatically adjust these values. void calibrate() { Serial.println(\"\u0007Hold white paper in front of sensor.\"); Serial.println(\"then press Reset\"); redFactor = 255.0 / readColor(LOW, LOW);…", "items": []}], "block": "b2"}, {"num": 11, "title": "CHAPTER 10 Audio Hacks", "page": 244, "summary": "n this chapter, you will look at audio electronics and find out how to make and amplify sounds so you can drive a loudspeaker. You will also discover how to hack an FM transmitter intended for use with MP3 players in the car, so that it works as a surveillance bug.", "sections": [{"num": "11.1", "title": "Hacking Audio Leads", "page": 244, "summary": "Ready-to-use audio leads are pretty cheap to buy unless you go for the high-end connectors.", "items": ["audio_hacks", "stereo"]}, {"num": "11.2", "title": "Using a Microphone Module", "page": 249, "summary": "While it is perfectly possible to make a little amplifier to boost the signal from your mic, you can also buy a mic module that has an amplifier built in.", "items": ["microphone_module"]}, {"num": "11.3", "title": "Making an FM Bug", "page": 251, "summary": "Figure 10-9 An FM radio bug CHAPTER 10: Audio Hacks To build the bug, you will need the following items.", "items": ["radio_receiver"]}, {"num": "11.4", "title": "Selecting Loudspeakers", "page": 254, "summary": "The cone (often still made of paper) has a light coil around the end that sits within a fixed magnet attached to the frame of the loudspeaker.", "items": []}, {"num": "11.5", "title": "Making a 1-Watt Audio Amplifier", "page": 255, "summary": "this section, you will make a little amplifier module on stripboard (Figure 10-13).", "items": ["amplifier_module"]}, {"num": "11.6", "title": "Generating Tones with a 555 Timer", "page": 258, "summary": "oscillating at much higher frequencies to generate audio tones. The pitch will be controlled using a photoresistor so that as you wave your hand over the light sensor, the pitch will change in a theremin-like manner.", "items": []}, {"num": "11.7", "title": "Making a USB Music Controller", "page": 260, "summary": "emulation features of the Arduino Leonardo with an accelerometer so that tilting the board produces a key press of a number between 0 and 8, with 4 being pressed if the board is level, 0 if tilted almost vertically to…", "items": []}, {"num": "11.8", "title": "Summary", "page": 263, "summary": "are available from eBay and suppliers like SparkFun and Adafruit. You can also buy ultra-low-cost amplified speakers intended for computers and reuse them in your projects.", "items": []}], "block": "b3"}, {"num": 12, "title": "CHAPTER 11 Mending and Breaking Electronics", "page": 264, "summary": "n this chapter, we will look at taking things apart and putting them back together again, or just taking them apart to salvage components. In today’s throw-away society, many consumer electronics items that stop working go directly into the garbage.", "sections": [{"num": "12.1", "title": "Avoiding Electrocution", "page": 264, "summary": "When working on something that is powered by household electricity, NEVER work on it when it is plugged into the outlet.", "items": []}, {"num": "12.2", "title": "Taking Something Apart AND Putting It Back Together Again", "page": 265, "summary": "CHAPTER 11: Mending and Breaking Electronics Just remember that taking things apart usually voids their warranty. By following a few simple rules, you shouldn’t have any problems.", "items": ["breaking_electronics"]}, {"num": "12.3", "title": "Checking a Fuse", "page": 266, "summary": "The most convenient problem to fix in an appliance is the fuse. It’s convenient because it is easy to test and easy to fix.", "items": []}, {"num": "12.4", "title": "Testing a Battery", "page": 268, "summary": "During testing, if a 1.5V battery like an AA or AAA is showing less than 1.2V, or a 9V battery is showing less than 8V, it is probably time to throw it away.", "items": []}, {"num": "12.5", "title": "Testing a Heating Element", "page": 269, "summary": "It’s a good idea to roughly work out what you think the resistance should be before you measure it.", "items": ["heating_element"]}, {"num": "12.6", "title": "Finding and Replacing Failed Components", "page": 269, "summary": "Testing Components Resistors are easy to test with a multimeter set to its resistance range. Although the results can be misleading, you can test them without removing them.", "items": ["desoldering_braid"]}, {"num": "12.7", "title": "Scavenging Useful Components", "page": 271, "summary": "Dead consumer electronics are a good source of components. But be selective, because some components are really not worth saving. Resistors are so cheap that it is really not worth the effort of removing them.", "items": []}, {"num": "12.8", "title": "Reusing a Cell Phone Power Adapter", "page": 272, "summary": "convenient to power the device from your household electricity. Given that most of us have drawers stuffed with obsolete mobile phones and their charges, it makes sense to be able to reuse an old mobile phone charger.", "items": []}, {"num": "12.9", "title": "Summary", "page": 273, "summary": "Figure 11-7 shows the steps involved in putting a different type of connector, such as a 2.1mm barrel jack, on the end of an old cell phone charger.", "items": []}], "block": "b3"}, {"num": 13, "title": "CHAPTER 12 Tools", "page": 274, "summary": "You have already met some of the techniques described here while working your way through the book. Using a Multimeter (General) Figure 12-1 shows a close-up of the range selector of my multimeter.", "sections": [{"num": "13.1", "title": "Using a Multimeter (General)", "page": 274, "summary": "Figure 12-1 shows a close-up of the range selector of my multimeter. This is typical of a medium-range multimeter costing around USD 20.", "items": []}, {"num": "13.2", "title": "Using a Multimeter to Test a Transistor", "page": 279, "summary": "if the transistor is alive or dead, but also what its gain (Hfe) is. If your multimeter does not have such a feature, you can use the diode test feature to at least tell you if the transistor is undamaged.", "items": ["diode_test"]}, {"num": "13.3", "title": "Using a Lab Power Supply", "page": 280, "summary": "The power supply shown in Figure 12-7 is a simple-to-use basic design. In the figure, it is being used to charge a lead–acid battery.", "items": []}, {"num": "13.4", "title": "Introducing the Oscilloscope", "page": 281, "summary": "They are a relatively expensive bit of equipment (from USD 200 on up) and there are various kinds. One of the most cost-effective types does not have any display at all, but connects to your computer over USB.", "items": ["supply_figure", "oscilloscope"]}, {"num": "13.5", "title": "Software Tools", "page": 282, "summary": "Simulation If you like the idea of trying out electronic designs in a virtual world, you should try one of the online simulators like PartSim (www.partsim.com).", "items": []}, {"num": "13.6", "title": "Summary", "page": 285, "summary": "IC component calculator This is the last chapter in this book and I hope it will help you get started “hacking electronics.” There is much satisfaction in making something physical, or modifying a device so it does…", "items": []}], "block": "b3"}, {"num": 14, "title": "Appendix Parts", "page": 286, "summary": "rices of components vary enormously, so please treat the following lists as a guide and shop around. I know some people who buy almost everything on eBay. Though things are often very cheap there, occasionally they are much more expensive than at other suppliers.", "sections": [{"num": "14.1", "title": "Kits to Accompany This Book", "page": 286, "summary": "I have designed a kit to accompany this book, which includes a multimeter and many of the components used in this book. You can find out more about this kit at http://monkmakes.com/ hacking2.", "items": ["ebay_search", "controlling_relay"]}, {"num": "14.2", "title": "Components", "page": 287, "summary": "Also, parts with (K1) after them are also included in the MonkMakes Hacking Electronics Mega Kit. Components To get yourselves a basic stock of components, you are strongly recommended to buy a starter kit of components.", "items": ["digikey", "farnell", "mouser"]}], "block": "b3"}], "items": {"tools": {"title": "Tools", "summary": "You will also learn how to use the popular Arduino microcontroller board, which has become one of the most important tools available to the electronics hacker."}, "learn": {"title": "Learn", "summary": "You will learn how to experiment and get your ideas into some kind of order, so that what you make will work."}, "modules": {"title": "Modules", "summary": "Its sole aim is to equip the reader with the skills he or she needs to use electronics to make something, whether it’s starting from scratch, connecting together modules, or adapting existing electronic devices for some new use."}, "joining_wires": {"title": "Joining Wires", "summary": "Joining Wires by Soldering Soldering is the main skill necessary for hacking electronics."}, "multi_core_wire": {"title": "Multi-core wire", "summary": "Being made of a single strand of wire does mean it is much easier to push into sockets when prototyping since it doesn’t bunch up like multi-core wire."}, "getting_started": {"title": "Getting Started", "summary": "CHAPTER 1: Getting Started Sometimes these “dead” items may actually be candidates for straightforward resurrection."}, "power_supply": {"title": "Power supply", "summary": "Soldering kit T1 An old computer fan (two-lead) 12V power supply Toggle switch Figure 1-11 shows the schematic diagram for this mini-project."}, "soldering_iron": {"title": "Soldering iron", "summary": "So be careful and follow these safety tips: Always put the iron back in its stand when you are not actually soldering something."}, "surface_mount": {"title": "Surface mount", "summary": "Surface Mount Components Let’s touch a little on the subject of surface mount devices (SMDs)."}, "figure_assorted": {"title": "Figure assorted", "summary": "Figure 2-1 Assorted resistors CHAPTER 2: Components Color Value Black Brown Red Orange Yellow Green Blue Violet Gray White Gold 1/10 Silver 1/100 Figure 2-2 shows the arrangement of the colored bands."}, "across_resistor": {"title": "Across resistor", "summary": "So, the current flowing through a resistor, or any wire connecting to it, will be the voltage across the resistor divided by the resistance of the resistor."}, "river": {"title": "River", "summary": "Current, rather like the current in a river, is measured by counting how much charge passes you per second (Figure 2-11)."}, "electrons": {"title": "Electrons", "summary": "Current The problem with electrons is that you cannot see them, so you just have to imagine how they do things."}, "push_light": {"title": "Push light", "summary": "Hacking a Push Light to Make It Light Sensing Battery-powered push lights are one of the many glorious bargains you are likely to find in a dollar/euro/pound store."}, "basic_hacks": {"title": "Basic Hacks", "summary": "Figure 3-13 A bipolar transistor Figure 3-14 Using an LDR and transistor to switch an LED CHAPTER 3: Basic Hacks Case 2: When It’s Light When it is light, we have to consider the resistance of the photoresistor R1."}, "gate": {"title": "Gate", "summary": "The variable resistor will control the voltage at the gate of the MOSFET."}, "variable_resistor": {"title": "Variable resistor", "summary": "This is the moving slider connection of the variable resistor."}, "light_figure": {"title": "light Figure", "summary": "Figure 3-13 A bipolar transistor Figure 3-14 Using an LDR and transistor to switch an LED CHAPTER 3: Basic Hacks Case 2: When It’s Light When it is light, we have to consider the resistance of the photoresistor R1."}, "stripboard_layout": {"title": "Stripboard layout", "summary": "Designing the Stripboard Layout Figure 4-22 shows the final stripboard layout for the LED flasher that we made in the previous section."}, "forward_voltage": {"title": "Forward voltage", "summary": "If the anode is at a higher voltage than the cathode (it has to be greater by about half a volt), then it will conduct electricity and is said to be “forwardbiased.” If on the other hand the anode isn’t at least half a volt higher than the cathode, it is said to be “reverse-biased” and no current flows."}, "current_driver": {"title": "Current driver", "summary": "Making a Constant Current Driver Using a resistor to limit the current is all right for small LEDs."}, "laser_diode": {"title": "Laser diode", "summary": "Laser Diode Modules Lasers are best bought as laser modules."}, "water": {"title": "Water", "summary": "If you think back to the idea of electricity as water flowing in a river, then a capacitor is a bit like a tube containing an elastic membrane (think balloon material) that stretches with the water pressure."}, "solar_panel": {"title": "Solar panel", "summary": "Two solar projects I have developed are a solar-powered radio (the solar panel is as big as the radio and, yes, it needs to be next to the window), and a solar-operated chicken house door."}, "lead_acid": {"title": "Lead acid", "summary": "Sealed lead– acid battery 1200mAh 6/12V Easy to charge and use; heavy Intruder alarms; small electric vehicles/ wheelchairs Characteristics of Different Battery Technologies Table 5-4 summarizes the features of NiMH, LiPo, and lead–acid battery technologies."}, "charging": {"title": "Charging", "summary": "Charging Batteries (in General) Certain principals apply no matter what kind of battery you are charging."}, "battery_pack": {"title": "Battery pack", "summary": "However, rechargeable cells normally have a lower voltage, so you have to take this into account when calculating the overall voltage of your battery pack."}, "single_use_batteries": {"title": "Single-use batteries", "summary": "Battery Capacity Whether single-use or rechargeable, batteries have a capacity—that is, they hold a certain amount of electricity."}, "relay": {"title": "Relay", "summary": "Controlling a Relay Using an Arduino The USB connection of an Arduino can be used for more than just programming the Arduino."}, "serial_monitor": {"title": "Serial Monitor", "summary": "Then, open the Serial Monitor by clicking the button on the right-hand side of the Arduino IDE (circled in Figure 6-15)."}, "sketch": {"title": "Sketch", "summary": "In an attempt to make programming the Arduino sound less daunting to non-programmers, programs on the Arduino are referred to as “sketches.” Before we can send the Blink sketch to your Arduino, we need to tell the Arduino IDE what type of Arduino we are using."}, "nodemcu_board": {"title": "NodeMCU board", "summary": "Fortunately, a low-cost, easy-to-use solution is at hand in the form of a NodeMCU board as shown in Figure 6-25, where it is attached to a ready-made relay module."}, "servo": {"title": "Servo", "summary": "Controlling a Servo Motor with an Arduino Servo motors are a combination of motor, gearbox, and sensor that are often found in remote-controlled vehicles to control steering or the angles of surfaces on remote-controlled airplanes and helicopters."}, "relay_module": {"title": "Relay module", "summary": "CHAPTER 7: Hacking with Raspberry Pi If all is well, you will hear the relay module clicking on and off."}, "second_computer": {"title": "Second computer", "summary": "Setting Up a Raspberry Pi You can use a Raspberry Pi without a keyboard, mouse and monitor, but to be able to do that you first need them to set up the Raspberry Pi so that it can be accessed from a second computer over Wifi."}, "template_home": {"title": "Template home", "summary": "The first file (home.tpl) contains an HTML template."}, "keyboard_mouse": {"title": "Keyboard mouse", "summary": "Setting Up a Raspberry Pi You can use a Raspberry Pi without a keyboard, mouse and monitor, but to be able to do that you first need them to set up the Raspberry Pi so that it can be accessed from a second computer over Wifi."}, "gpio_output": {"title": "Gpio output", "summary": "Since there is no built-in LED that is controllable from one of the normal GPIO (general purpose input/output) pins on a Raspberry Pi, you need to attach an external LED and resistor using breadboard as shown in Figure 7-8."}, "raspirobot_board": {"title": "RasPiRobot Board", "summary": "Put the RasPiRobot Board V3 (Figure 8-24) on your Raspberry Pi GPIO connector so that you can be sure that the leads from the motors and battery box will reach to the RasPiRobot Board V3."}, "distance": {"title": "Distance", "summary": "Using Ultrasonic Rangefinder Modules Ultrasonic rangefinders use ultrasound (higher frequency than the human ear can hear) to measure the distance to a soundreflective object."}, "seven_segment_display": {"title": "Seven-segment display", "summary": "Using a Seven-Segment Display with Arduino Seven-segment LED displays have a nice retro feel to them."}, "common_cathode": {"title": "Common cathode", "summary": "But rather, multi-LED displays are organized as “common anode” or “common cathode,” with all the LED terminals of the anode or cathode connected together and then brought out through one pin."}, "rfid_read": {"title": "Rfid read", "summary": "Using RFID Modules If you’ve ever wanted to read a smartcard or RFID tag, then you can do so surprisingly easily with a $5 RFID reader/writer and Raspberry Pi, as shown in Figure 8-33."}, "temperature_sensor": {"title": "Temperature sensor", "summary": "Using a Digital Temperature Sensor As you may have discovered, when you used the TMP36 with an Arduino, the TMP36 is not terribly accurate."}, "white_paper": {"title": "White paper", "summary": "When you upload the sketch and open the Serial Monitor, you will see something like this: Hold white paper infront of sensor. then press Reset Hold a piece of white paper or card in front of the sensor and then press the Reset button on the Arduino."}, "went_dark": {"title": "Went dark", "summary": ""}, "light_false": {"title": "Light false", "summary": "Here the message “It got light” is only printed if it currently is light CHAPTER 9: Hacking with Sensors (sensor_pin is HIGH) and it was previously dark (was_light == False)."}, "update_reading": {"title": "Update reading", "summary": "The function update_reading uses the DS18B20 library’s read_temp_f function to get the temperature in degrees F and update the field."}, "audio_hacks": {"title": "Audio Hacks", "summary": "Figure 10-1 A variety of audio plugs Figure 10-2 A screened audio lead Outer connection Outer layer of insulation Inner connection to tip Mono plug Cable Screening Inner layer of insulation Inner core CHAPTER 10: Audio Hacks The exception to this is for leads to loudspeakers."}, "amplifier_module": {"title": "Amplifier module", "summary": "In this section, you will make a little amplifier module on stripboard (Figure 10-13)."}, "radio_receiver": {"title": "Radio receiver", "summary": "Making an FM Bug To make an FM transmitter that will broadcast sound picked up from a microphone to a nearby FM radio receiver would require a lot of effort."}, "stereo": {"title": "Stereo", "summary": "The audio signal itself (or two audio signals for stereo) is carried on insulated multi-core wires that are then enclosed in an outer conductive sheath of screening wire that carries the ground connection."}, "microphone_module": {"title": "Microphone Module", "summary": "Using a Microphone Module Microphones (mics) respond to sound waves, but sound waves are just small changes in air pressure, so it is not surprising that the signal you get from a mic is usually very faint."}, "heating_element": {"title": "Heating element", "summary": "Testing a Heating Element If you have a suspect heating element from an oven, hair dryer, or so on, you can check it by measuring its resistance."}, "breaking_electronics": {"title": "Breaking Electronics", "summary": "Mending and Breaking Electronics I n this chapter, we will look at taking things apart and putting them back together again, or just taking them apart to salvage components."}, "desoldering_braid": {"title": "Desoldering braid", "summary": "Desoldering braid (Appendix – code T13) is also quite effective."}, "supply_figure": {"title": "supply Figure", "summary": "Introducing the Oscilloscope Oscilloscopes (Figure 12-8) are an indispensable tool for any kind of electronics design or test where you are looking at a Figure 12-7 A lab power supply Figure 12-8 A low-cost digital oscilloscope CHAPTER 12: Tools signal that changes over time."}, "diode_test": {"title": "Diode test", "summary": "If your multimeter does not have such a feature, you can use the diode test feature to at least tell you if the transistor is undamaged."}, "oscilloscope": {"title": "Oscilloscope", "summary": "Introducing the Oscilloscope Oscilloscopes (Figure 12-8) are an indispensable tool for any kind of electronics design or test where you are looking at a Figure 12-7 A lab power supply Figure 12-8 A low-cost digital oscilloscope CHAPTER 12: Tools signal that changes over time."}, "ebay_search": {"title": "Ebay search", "summary": ""}, "digikey": {"title": "DigiKey", "summary": "For other components, I have tried to list product codes for Mouser and DigiKey since these predominate as suppliers to hobbyists in the U.S., and also Farnell, who are UK-based but will ship to anywhere."}, "farnell": {"title": "Farnell", "summary": "For other components, I have tried to list product codes for Mouser and DigiKey since these predominate as suppliers to hobbyists in the U.S., and also Farnell, who are UK-based but will ship to anywhere."}, "mouser": {"title": "Mouser", "summary": "For other components, I have tried to list product codes for Mouser and DigiKey since these predominate as suppliers to hobbyists in the U.S., and also Farnell, who are UK-based but will ship to anywhere."}, "controlling_relay": {"title": "Controlling relay", "summary": ""}}, "requires": {"chapters": {"2": [1], "3": [1, 2], "5": [2, 1], "6": [2, 1], "7": [4, 1], "8": [7], "9": [7, 1], "10": [7, 4], "11": [5, 1], "13": [1, 2], "14": [7, 6]}, "items": {"getting_started": ["tools", "modules"], "figure_assorted": ["tools"], "across_resistor": ["tools"], "laser_diode": ["modules"], "relay": ["modules"], "relay_module": ["relay"], "distance": ["serial_monitor", "modules"], "seven_segment_display": ["sketch"], "common_cathode": ["sketch"], "rfid_read": ["sketch", "serial_monitor"], "white_paper": ["sketch", "serial_monitor"], "went_dark": ["variable_resistor"], "light_false": ["serial_monitor", "sketch"], "update_reading": ["serial_monitor", "sketch"], "amplifier_module": ["stripboard_layout", "modules"], "desoldering_braid": ["soldering_iron"], "digikey": ["charging", "relay"], "farnell": ["charging", "relay"], "mouser": ["charging", "relay"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

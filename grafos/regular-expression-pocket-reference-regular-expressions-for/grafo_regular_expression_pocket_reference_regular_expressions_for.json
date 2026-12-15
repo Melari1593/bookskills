@@ -1,0 +1,192 @@
+{
+ "meta": {
+  "title": "Regular Expression Pocket Reference Regular Expressions for Perl, Ruby, PHP, Python, C, Java and .NET (Pocket Reference... (Stubblebine, Tony) — grafo",
+  "subtitle": "3 capítulos, 3 secciones y 15 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–3: Table perl, Public static"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Parte 1 (pág. 1): Regular Expression",
+   "page": 1,
+   "summary": "Beijing • Cambridge • Farnham • Köln • Paris • Sebastopol • Taipei • Tokyo Regular Expression Pocket Reference, Second Edition by Tony Stubblebine Copyright © 2007, 2003 Tony Stubblebine. Portions of this book are based on Mastering Regular Expressions, by Jeffrey E.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "table_perl",
+      "table_java",
+      "regular_expression",
+      "substrings_surrounding",
+      "pocket_reference"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Parte 2 (pág. 43): char charAt(int index)",
+   "page": 43,
+   "summary": "Return the character at the zero-based position index. int length( ) Return the number of characters in the sequence. CharSequence subSequence(int start, int end) Return a subsequence, including the start index, and excluding the end index.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "public_static",
+      "string_input",
+      "static_void",
+      "replace_string",
+      "match"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Parte 3 (pág. 83): select([index]*) => array",
+   "page": 83,
+   "summary": "of the corresponding values. string => original_string Return a copy of the string passed in to match. to_a => anArray Return the array of matches. to_s => string Return the entire matched string.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "const_char",
+      "table_apache",
+      "pcre_info",
+      "egrep",
+      "pcre_exec"
+     ]
+    }
+   ],
+   "block": "b1"
+  }
+ ],
+ "items": {
+  "table_perl": {
+   "title": "Table perl",
+   "summary": "A number of new features will be introduced in Perl 5.10; these are covered in Table 8."
+  },
+  "table_java": {
+   "title": "Table java",
+   "summary": "For an explanation of the rules behind a Traditional NFA engine, see “Introduction to Regexes and Pattern Matching.” This section covers regular expressions in Java 1.5 and 1.6. java.util.regex supports the metacharacters and metasequences listed in Table 11 through Table 15."
+  },
+  "regular_expression": {
+   "title": "Regular expression",
+   "summary": "Regular Expression Pocket Reference Regular Expression Pocket Reference SECOND EDITION Tony Stubblebine Beijing • Cambridge • Farnham • Köln • Paris • Sebastopol • Taipei • Tokyo Regular Expression Pocket Reference, Second Edition by Tony Stubblebine Copyright © 2007, 2003 Tony Stubblebine."
+  },
+  "substrings_surrounding": {
+   "title": "Substrings surrounding",
+   "summary": "Each /e causes an evaluation of REPLACEMENT as Perl code. split split /PATTERN/, EXPR, LIMIT split /PATTERN/, EXPR split /PATTERN/ split Return a list of substrings surrounding matches of PATTERN in EXPR."
+  },
+  "pocket_reference": {
+   "title": "Pocket Reference",
+   "summary": "Regular Expression Pocket Reference Regular Expression Pocket Reference SECOND EDITION Tony Stubblebine Beijing • Cambridge • Farnham • Köln • Paris • Sebastopol • Taipei • Tokyo Regular Expression Pocket Reference, Second Edition by Tony Stubblebine Copyright © 2007, 2003 Tony Stubblebine."
+  },
+  "public_static": {
+   "title": "Public static",
+   "summary": "Simple substitution // Convert <br> to <br /> for XHTML compliance import java.util.regex.*; public class SimpleSubstitutionTest { public static void main(String[] args) { String text = \"Hello world. <br>\"; Example 5."
+  },
+  "string_input": {
+   "title": "String input",
+   "summary": "Captured submatches. ${name} Matched text of a named capture group. $' Text before match. $& Text of match. $` Text after match. $+ Last parenthesized match. $_ Copy of original input string."
+  },
+  "static_void": {
+   "title": "Static void",
+   "summary": "Simple substitution // Convert <br> to <br /> for XHTML compliance import java.util.regex.*; public class SimpleSubstitutionTest { public static void main(String[] args) { String text = \"Hello world. <br>\"; Example 5."
+  },
+  "replace_string": {
+   "title": "Replace string",
+   "summary": "In a regular expression, match what was matched by the nth earlier submatch. $n In a replacement string, contains the nth earlier submatch. (?<name>...) Captures matched substring into group, name."
+  },
+  "match": {
+   "title": "Match",
+   "summary": "Microsoft’s .NET uses a Traditional NFA match engine."
+  },
+  "const_char": {
+   "title": "Const char",
+   "summary": "JavaScript character classes and class-like constructs A single character listed, or contained within a listed range."
+  },
+  "table_apache": {
+   "title": "Table apache",
+   "summary": "Apache supports the metacharacters and metasequences listed in Table 48 through Table 52."
+  },
+  "pcre_info": {
+   "title": "Pcre info",
+   "summary": "Optional parameters options contain mode modifiers, and pcre_extra contains the results of a call to pcre_study( ). pcre_extra *pcre_study(const pcre *code, int options, const char **errptr) Return information to speed up calls to pcre_exec( ) with code."
+  },
+  "egrep": {
+   "title": "Egrep",
+   "summary": "Shell character representations (continued) Tool Shell Tools Matchesacharacterthatis not an ASCII word character, [^a-zA-Z0- 9_]. egrep, sed [:prop:] Matches any character in the POSIX character class. awk, sed [^[:prop:]] Matches any character not in the POSIX character class. awk, sed Table 63."
+  },
+  "pcre_exec": {
+   "title": "Pcre exec",
+   "summary": "Most functionality is contained in the functions pcre_ compile(), which prepares a regular expression data structure, and pcre_exec(), which performs the pattern matching."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "2": [
+    1
+   ],
+   "3": [
+    2,
+    1
+   ]
+  },
+  "items": {
+   "public_static": [
+    "regular_expression"
+   ],
+   "string_input": [
+    "regular_expression"
+   ],
+   "static_void": [
+    "regular_expression"
+   ],
+   "replace_string": [
+    "regular_expression"
+   ],
+   "match": [
+    "regular_expression"
+   ],
+   "const_char": [
+    "match",
+    "regular_expression"
+   ],
+   "table_apache": [
+    "match",
+    "regular_expression"
+   ],
+   "pcre_info": [
+    "match",
+    "regular_expression"
+   ],
+   "egrep": [
+    "match",
+    "regular_expression"
+   ],
+   "pcre_exec": [
+    "match",
+    "regular_expression"
+   ]
+  }
+ }
+}

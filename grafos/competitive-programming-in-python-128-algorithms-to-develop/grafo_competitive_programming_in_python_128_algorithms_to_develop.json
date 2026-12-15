@@ -1,0 +1,586 @@
+{
+ "meta": {
+  "title": "Competitive Programming in Python 128 Algorithms to Develop your Coding Skills (Christoph Dürr, Jill-Jênn Vie) — grafo",
+  "subtitle": "Asa Christiana, 11 capítulos, 11 secciones y 53 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–4: Http, Self heap"
+  },
+  "b2": {
+   "name": "Capítulos 5–8: Seen node, Dist neighbor"
+  },
+  "b3": {
+   "name": "Capítulos 9–11: Union intervals, Self self"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Parte 1 (pág. 1): Competitive Programming in Python",
+   "page": 1,
+   "summary": "Want to kill it at your job interview in the tech industry? Learn all the algorithmic techniques and programming skills you need from two experienced coaches, problem-setters, and judges for coding competitions.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "http",
+      "university_press",
+      "following_code",
+      "cambridge_university",
+      "online"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Parte 2 (pág. 26): from random import randint",
+   "page": 26,
+   "summary": "def readint(): return int(stdin.readline()) def readarray(typ): return list(map(typ, stdin.readline().split())) def readmatrix(n): M = [] for _ in range(n): row = readarray(int) assert len(row) == n M.append(row) return M def mult(M, v): n = len(M) return [sum(M[i][j] * v[j] for j in range(n)) for i in range(n)] def…",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "self_heap",
+      "self_rank",
+      "repr_self",
+      "heap_order",
+      "heap_self"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Parte 3 (pág. 49): 1.8 A Problem: ‘Frosting on the Cake’",
+   "page": 49,
+   "summary": "Take, for example, a program solving a graph problem whose input consists of the number of instances, followed by each instance, beginning with two integers: the number of vertices n and the number of edges m.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "maximal_boundary",
+      "morris_pratt",
+      "knuth_morris",
+      "word",
+      "maximal_boundaries"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Parte 4 (pág. 76): Sequences",
+   "page": 76,
+   "summary": "Another way to see the problem involves matchings, see Section 9.1 on page 139. We seek a maximum matching between equal letters of x and y such that the links between the matches do not cross each other, see Figure 3.3.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "self_name",
+      "intervals",
+      "node_name",
+      "name_node",
+      "increasing_subsequence"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Parte 5 (pág. 103): 6.4 Breadth-First Search—BFS",
+   "page": 103,
+   "summary": "Rather than exploring as far as possible starting from the current node (depth-first search), we can enumerate the nodes of a graph by their increasing distance from an initial node (breadth-first search, abbreviated BFS).",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "seen_node",
+      "connected_component",
+      "strongly_connected",
+      "cycle",
+      "seen_child"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 6,
+   "title": "Parte 6 (pág. 128): Cycles in Graphs",
+   "page": 128,
+   "summary": "To see this, it suffices to make a few observations, beginning with the case λ = 0. We must show that the right-hand side of (7.1) is zero, or equivalently, min v max k=0,...,n−1 d[n][v] −d[k][v] = 0.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "dist_neighbor",
+      "shortest_paths",
+      "source",
+      "grey_vertices",
+      "dist_node"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Parte 7 (pág. 153): Other Algorithms",
+   "page": 153,
+   "summary": "An algorithm from Hopcroft and Karp (1972) allows the resolution of the maximum matching problem in a bipartite graph in time O(√|V | · |E|). Its principle is to discover several augmenting paths with the same traversal, and to privilege the short augmenting paths.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "graph_capacity",
+      "alternating_tree",
+      "level_graph",
+      "flow",
+      "augmenting_path"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Parte 8 (pág. 175): corresponding faces are adjacent. The edge between the dual vertices h",
+   "page": 175,
+   "summary": "The edge between the dual vertices has the same weight as the primal edge at the contact line between the faces. Every s′ −t′ path in the dual graph of length w corresponds to an s −t cut in the primal graph with the same value w, and vice-versa. s’ t’ Figure 9.9 On the left, the primal graph.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "self_level",
+      "succ_node",
+      "common_ancestor",
+      "lowest_common",
+      "maximal_distance"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Parte 9 (pág. 202): 12.1 Convex Hull",
+   "page": 202,
+   "summary": "The lower part bot of the convex hull is obtained in the same manner. The result is the concatenation of the two lists, reversing the list top in order to obtain the points of the convex hull in the ‘normal’ order.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "union_intervals",
+      "rectangles",
+      "events",
+      "current_intervals",
+      "area"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 10,
+   "title": "Parte 10 (pág. 231): 14.6 Evaluate an Arithmetical Expression",
+   "page": 231,
+   "summary": "Then, as a function of the lexical tokens identified, we construct the syntax tree according to a grammar, using a tool known as a parser. However, if the syntax is similar to that of arithmetical expressions, an evaluation method using two stacks can be used, which is much simpler to implement.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "self_self",
+      "expr",
+      "verti_self",
+      "next_permutation",
+      "last_last"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 11,
+   "title": "Parte 11 (pág. 260): References",
+   "page": 260,
+   "summary": "Ahuja, Ravindra K., Magnanti, Thomas L., and Orlin, James B. 1993. Network Flows: Theory, Algorithms, and Applications. Alt, Helmut, Blum, Norbert, Mehlhorn, Kurt, and Paul, Markus. 1991. Computing a Maximum Cardinality Matching in a Bipartite Graph in Time O(n1.5√m/ log n).",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "processing_letters",
+      "information_processing",
+      "tarjan_robert"
+     ]
+    }
+   ],
+   "block": "b3"
+  }
+ ],
+ "items": {
+  "http": {
+   "title": "Http",
+   "summary": "The website https://prologin.org includes complete archives of past problems, with the ability to submit algorithms online to test the solutions."
+  },
+  "university_press": {
+   "title": "University Press",
+   "summary": "Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without the written permission of Cambridge University Press."
+  },
+  "following_code": {
+   "title": "Following code",
+   "summary": "The principal response codes are the following: 1.2 Python in a Few Words Accepted Your program provides the correct output in the allotted time."
+  },
+  "cambridge_university": {
+   "title": "Cambridge University",
+   "summary": "Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without the written permission of Cambridge University Press."
+  },
+  "online": {
+   "title": "Online",
+   "summary": "The website tryalgo.org, maintained by the authors, contains links to the code of this book, as well as to selected problems at various online contests."
+  },
+  "self_heap": {
+   "title": "Self heap",
+   "summary": "The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap."
+  },
+  "self_rank": {
+   "title": "Self rank",
+   "summary": "The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap."
+  },
+  "repr_self": {
+   "title": "Repr self",
+   "summary": ""
+  },
+  "heap_order": {
+   "title": "Heap order",
+   "summary": "Priority Queues and Heaps A heap, also known as a tournament tree, is a tree verifying the heap property: each node has a key smaller than each of its children, for a certain order relation."
+  },
+  "heap_self": {
+   "title": "Heap self",
+   "summary": "The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap."
+  },
+  "maximal_boundary": {
+   "title": "Maximal boundary",
+   "summary": "The maximal boundary of w is its longest boundary, and is denoted β(w)."
+  },
+  "morris_pratt": {
+   "title": "Morris pratt",
+   "summary": "This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section."
+  },
+  "knuth_morris": {
+   "title": "Knuth morris",
+   "summary": "This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section."
+  },
+  "word": {
+   "title": "Word",
+   "summary": "Anagrams A word w is an anagram of a word v if a permutation of the letters transforming w into v exists."
+  },
+  "maximal_boundaries": {
+   "title": "Maximal Boundaries",
+   "summary": "This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section."
+  },
+  "self_name": {
+   "title": "Self name",
+   "summary": ""
+  },
+  "intervals": {
+   "title": "Intervals",
+   "summary": "This section deals with classic problems on arrays, and presents data structures to perform operations on intervals of indices known as ranges, for example, the computation of a minimal value within a range."
+  },
+  "node_name": {
+   "title": "Node name",
+   "summary": "Such a class would contain a dictionary name2node relating the name of a vertex to its index, and an array node2name providing the inverse function."
+  },
+  "name_node": {
+   "title": "Name node",
+   "summary": "Such a class would contain a dictionary name2node relating the name of a vertex to its index, and an array node2name providing the inverse function."
+  },
+  "increasing_subsequence": {
+   "title": "Increasing Subsequence",
+   "summary": "Longest Common Substring [spoj:LCS] Longest Common Subsequence [spoj:LCS0] Sequences Longest Increasing Subsequence Given a sequence of n integers x, find a strictly increasing subsequence of s of maximal length."
+  },
+  "seen_node": {
+   "title": "Seen node",
+   "summary": ""
+  },
+  "connected_component": {
+   "title": "Connected component",
+   "summary": "Connected Components A subset A ⊂V of a graph is called a connected component if for every pair of vertices u,v in A, there exists a path from u to v."
+  },
+  "strongly_connected": {
+   "title": "Strongly connected",
+   "summary": "The packages q which become accessible (whose 6.8 Strongly Connected Components counters become 0) are added to the set of their colour."
+  },
+  "cycle": {
+   "title": "Cycle",
+   "summary": "Formally, we are given a directed graph without cycles whose vertices are coloured white or black (white corresponds to packages on one of the DVDs, and black to those on the other)."
+  },
+  "seen_child": {
+   "title": "Seen child",
+   "summary": ""
+  },
+  "dist_neighbor": {
+   "title": "Dist neighbor",
+   "summary": ""
+  },
+  "shortest_paths": {
+   "title": "Shortest paths",
+   "summary": "There is also a variable prec which stores the predecessors on the shortest paths."
+  },
+  "source": {
+   "title": "Source",
+   "summary": "For each vertex v, a shortest path exists from the source s to v which is acyclic, and hence d[v] = min k=0,...,n−1 d[k][v]."
+  },
+  "grey_vertices": {
+   "title": "Grey vertices",
+   "summary": "The black vertices are those with an already-identified shortest path from the source, the grey vertices are the direct neighbours of the black vertices and the white vertices are those currently without a known shortest path."
+  },
+  "dist_node": {
+   "title": "Dist node",
+   "summary": ""
+  },
+  "graph_capacity": {
+   "title": "Graph capacity",
+   "summary": "Without loss of generality, we can suppose that for each arc (u,v) the arc (v,u) is also present in the graph, since we can always add arcs of capacity zero without modifying the optimal solution."
+  },
+  "alternating_tree": {
+   "title": "Alternating tree",
+   "summary": "In this case, the construction of the alternating tree can be interrupted."
+  },
+  "level_graph": {
+   "title": "Level graph",
+   "summary": "This is due to the following observations: • Let Lf be the level graph of G, where s is at level 0, all the vertices reachable from s by a non-saturated arc4 form the level 1, and so on."
+  },
+  "flow": {
+   "title": "Flow",
+   "summary": "In fact, numerous problems can be modelled as a maximum flow in a graph."
+  },
+  "augmenting_path": {
+   "title": "Augmenting path",
+   "summary": "Its principle is to discover several augmenting paths with the same traversal, and to privilege the short augmenting paths."
+  },
+  "self_level": {
+   "title": "Self level",
+   "summary": ""
+  },
+  "succ_node": {
+   "title": "Succ node",
+   "summary": ""
+  },
+  "common_ancestor": {
+   "title": "Common ancestor",
+   "summary": "At the end, u′ = v′, and this is the common ancestor we seek."
+  },
+  "lowest_common": {
+   "title": "Lowest common",
+   "summary": "We also suppose that a parent has a smaller index than its children, and that the root is the vertex 0. 10.2 Lowest Common Ancestor D E D E D E D E D E Letter Frequency Code D D Figure 10.1 Construction of a Huffman code."
+  },
+  "maximal_distance": {
+   "title": "Maximal distance",
+   "summary": "Some Observations Let r be an arbitrary vertex of the tree and u a vertex at the maximal distance from r."
+  },
+  "union_intervals": {
+   "title": "Union intervals",
+   "summary": "In this case, the one-dimensional analogue consists of computing the total length spanned by the union of a set of intervals."
+  },
+  "rectangles": {
+   "title": "Rectangles",
+   "summary": "Often, the rectangles are rectilinear, i.e. with their sides parallel to the axes, thus easing their handling."
+  },
+  "events": {
+   "title": "Events",
+   "summary": "The event list can be sorted in time O(n log n), before the events are processed."
+  },
+  "current_intervals": {
+   "title": "Current intervals",
+   "summary": "The algorithm maintains the set of these intervals in a variable current_intervals."
+  },
+  "area": {
+   "title": "Area",
+   "summary": "On that same plane, the air blown by Jacques-Édouard follows a trajectory that can be described by a straight strip of width W, which comprises the area between two parallel lines at distance W, the lines themselves being included in that area."
+  },
+  "self_self": {
+   "title": "Self self",
+   "summary": "Then opt(i,i) = 0 and for i < j opt(i,j) = min i≤k<j(opt(i,k) + opt(k + 1,j) + rickcj. (14.1) If we wish to compute both the cost of the optimal order and the order itself, we must store side by side with the matrix opt a matrix arg, containing the index k which realises the minimisation (14.1)."
+  },
+  "expr": {
+   "title": "Expr",
+   "summary": "14.6 Evaluate an Arithmetical Expression Then, as a function of the lexical tokens identified, we construct the syntax tree according to a grammar, using a tool known as a parser."
+  },
+  "verti_self": {
+   "title": "Verti self",
+   "summary": ""
+  },
+  "next_permutation": {
+   "title": "Next permutation",
+   "summary": "Given an array t of n elements, we want to determine the next permutation of t, in lexicographical order, or to signal that t is already maximal."
+  },
+  "last_last": {
+   "title": "Last last",
+   "summary": "If the diagonalisation terminates prematurely after k iterations, and the rows of S from k to m −1 are all zero, then the last column of these rows must be verified."
+  },
+  "processing_letters": {
+   "title": "Processing Letters",
+   "summary": "Information Processing Letters, 110(8-9), 279–281."
+  },
+  "information_processing": {
+   "title": "Information Processing",
+   "summary": "Information Processing Letters, 110(8-9), 279–281."
+  },
+  "tarjan_robert": {
+   "title": "Tarjan robert",
+   "summary": "Aspvall, Bengt, Plass, Michael F., and Tarjan, Robert Endre. 1979."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "6": [
+    5
+   ],
+   "7": [
+    6
+   ],
+   "8": [
+    7,
+    6
+   ],
+   "9": [
+    4
+   ],
+   "10": [
+    3
+   ],
+   "11": [
+    3,
+    7
+   ]
+  },
+  "items": {
+   "dist_neighbor": [
+    "cycle"
+   ],
+   "shortest_paths": [
+    "cycle"
+   ],
+   "source": [
+    "cycle"
+   ],
+   "grey_vertices": [
+    "cycle"
+   ],
+   "dist_node": [
+    "cycle"
+   ],
+   "graph_capacity": [
+    "source"
+   ],
+   "alternating_tree": [
+    "source"
+   ],
+   "level_graph": [
+    "source"
+   ],
+   "flow": [
+    "source"
+   ],
+   "augmenting_path": [
+    "source"
+   ],
+   "self_level": [
+    "flow",
+    "word"
+   ],
+   "succ_node": [
+    "flow",
+    "word"
+   ],
+   "common_ancestor": [
+    "flow",
+    "word"
+   ],
+   "lowest_common": [
+    "flow",
+    "word"
+   ],
+   "maximal_distance": [
+    "flow",
+    "word"
+   ],
+   "union_intervals": [
+    "intervals"
+   ],
+   "rectangles": [
+    "intervals"
+   ],
+   "events": [
+    "intervals"
+   ],
+   "current_intervals": [
+    "intervals"
+   ],
+   "area": [
+    "intervals"
+   ],
+   "self_self": [
+    "word"
+   ],
+   "expr": [
+    "word"
+   ],
+   "verti_self": [
+    "word"
+   ],
+   "next_permutation": [
+    "word"
+   ],
+   "last_last": [
+    "word"
+   ],
+   "processing_letters": [
+    "flow",
+    "word"
+   ],
+   "information_processing": [
+    "flow",
+    "word"
+   ],
+   "tarjan_robert": [
+    "flow",
+    "word"
+   ]
+  }
+ }
+}

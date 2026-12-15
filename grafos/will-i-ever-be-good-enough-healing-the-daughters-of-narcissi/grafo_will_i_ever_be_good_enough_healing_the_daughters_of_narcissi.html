@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Will I Ever Be Good Enough?: Healing the Daughters of Narcissistic Mothers — grafo", "subtitle": "Karyl McBride, 18 capítulos, 18 secciones y 80 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"introduccion": {"name": "Introducción"}, "cierre": {"name": "Cierre"}, "part_one_recognizing_the": {"name": "PART ONE: RECOGNIZING THE PROBLEM"}, "part_two_how_narcissisti": {"name": "PART TWO: HOW NARCISSISTIC MOTHERING AFFECTS YOUR ENTIRE LIFE"}, "part_three_ending_the_le": {"name": "PART THREE: ENDING THE LEGACY"}}, "chapters": [{"num": 1, "title": "PRAISE", "summary": "McBride has done a wonderful job of capturing the torment suffered by women raised by narcissistic mothers. This easy to understand and useful volume guides women out of the trap of seeking acceptance to prove their self-worth.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["narcissistic_mothers"]}], "block": "introduccion"}, {"num": 2, "title": "AUTHOR’S NOTE", "summary": "The examples, anecdotes, and characters in this book are drawn from my clinical work, research, and life experience with real people and events. Names and some identifying features and details have been changed, and in some instances people or situations are composites.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["free_press", "thanks", "support"]}], "block": "cierre"}, {"num": 3, "title": "INTRODUCTION", "summary": "Our relationship with Mother is birthed simultaneously with our entry into the world. We take our first breath of life, and display the initial dependent, human longing for protection and love in her presence.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["maternal_narcissism", "understand", "emotional"]}], "block": "cierre"}, {"num": 4, "title": "CHAPTER 1: THE EMOTIONAL BURDEN YOU CARRY", "summary": "There was a little girl who had a little curl right in the middle of her forehead and when she was good she was criticized anyway. —Elan Golomb, Ph.D., Trapped in the Mirror1 For many years, wherever I went, I was accompanied by a gang of harsh critics who made my life almost unbearable.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["nine_traits", "narcissistic_traits", "personality_disorder", "narcissistic_personality", "believes"]}], "block": "part_one_recognizing_the"}, {"num": 5, "title": "CHAPTER 2: THE EMPTY MIRROR: MY MOTHER AND ME", "summary": "An adult woman can hunt for and find her own value.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["wedding", "high_school", "threw", "party", "negative_messages"]}], "block": "part_one_recognizing_the"}, {"num": 6, "title": "CHAPTER 3: THE FACES OF MATERNAL NARCISSISM", "summary": "I am learning about the woman who carried me inside of hers. —Sidda Walker, in Divine Secrets of the Ya-Ya Sisterhood1 Self-trust, self-love, and self-knowledge can be taught to a daughter only by a mother who possesses those qualities herself.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["secretly_mean", "engulfing", "ignoring", "psychosomatic_mother", "mother_told"]}], "block": "part_one_recognizing_the"}, {"num": 7, "title": "CHAPTER 4: WHERE IS DADDY? THE REST OF THE NARCISSISTIC NEST", "summary": "THE REST OF THE NARCISSISTIC NEST The narcissistic family often resembles the proverbial shiny red apple with a worm inside. It looks great, until you bite into it and discover the worm.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["narcissistic_families", "brother", "healthy_family", "worm_inside", "father"]}], "block": "part_one_recognizing_the"}, {"num": 8, "title": "CHAPTER 5: IMAGE IS EVERYTHING: PUT A SMILE ON THAT PRETTY LITTLE FACE", "summary": "She was obsessed with appearance right up until she died at age fifty-four from complications during a liposuction. —Joanie, 45 Put a smile on that pretty little face. Throw back your shoulders, hold up your head, and don’t let the world know that you are unhappy.” As a child, I was told this repeatedly.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["strongly_agree", "young_girl", "image", "percent", "media"]}], "block": "part_one_recognizing_the"}, {"num": 9, "title": "CHAPTER 6: I TRY SO HARD! THE HIGH-ACHIEVING DAUGHTER", "summary": "THE HIGH-ACHIEVING DAUGHTER I decided early on, like at age ten, that working hard was the only way to feel good about myself, and to compensate for all the “not good enough” messages. I wish someone had told me it wouldn’t fill the bill as I imagined it would.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["mary_marvel", "impostor_syndrome", "high_achiever", "external_validation", "achievement"]}], "block": "part_two_how_narcissisti"}, {"num": 10, "title": "CHAPTER 7: WHAT’S THE USE? THE SELF-SABOTAGING DAUGHTER", "summary": "THE SELF-SABOTAGING DAUGHTER Chrissie too saw the advantages of the hard-work escape route, but did not take it. There was a perverse, wicked, rebellious streak in Chrissie, which has led her to a kind of liberation.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["high_achievers", "eating_disorders", "self_sabotaging", "behavior", "issues"]}], "block": "part_two_how_narcissisti"}, {"num": 11, "title": "CHAPTER 8: ROMANTIC FALLOUT: TRYING TO WIN AT LOVE WHERE I FAILED WITH MOM", "summary": "If an individual is able to love productively, he loves himself, too; if he can love only others, he cannot love at all. —Erich Fromm, The Art of Loving1 People continue to wonder what love really is.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["partner", "dependent", "adult_daughter", "second_husband", "loner"]}], "block": "part_two_how_narcissisti"}, {"num": 12, "title": "CHAPTER 9: HELP! I’M BECOMING MY MOTHER: DAUGHTERS AS MOTHERS", "summary": "I keep praying that I am saving for my children’s college education and not for their therapy. —Bonnie, 38 Giving birth to a child is a life-altering experience. When your first child enters the world, you enter the new state of “permanent parenthood” and remain there forever.", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["middle_ground", "opposite", "pregnant", "worried", "turned"]}], "block": "part_two_how_narcissisti"}, {"num": 13, "title": "CHAPTER 10: FIRST STEPS: HOW IT FEELS, NOT HOW IT LOOKS", "summary": "I wish there were a mental health diagnosis for serial grief. Mostly just sad and grieving the vision of the mother I so desperately wanted. —Sonny, 39 As a child growing up, you were likely very good at denying, numbing, or compensating for your own feelings rather than allowing yourself to feel them.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["grief_process", "grieve", "acceptance", "step_three", "grieving"]}], "block": "part_three_ending_the_le"}, {"num": 14, "title": "CHAPTER 11: A PART OF AND APART FROM: SEPARATING FROM MOTHER", "summary": "SEPARATING FROM MOTHER Because if everyone just turns out like their mother, then what’s the rat’s ass point? —Elizabeth Strout, Amy and Isabelle1 To become authentic and whole—this is the ultimate goal in recovering from a narcissistic mother.", "sections": [{"num": "14.1", "title": "Ideas clave", "summary": "", "items": ["envy", "reliable_source", "individuation_process", "real_self", "separation"]}], "block": "part_three_ending_the_le"}, {"num": 15, "title": "CHAPTER 12: BECOMING THE WOMAN I TRULY AM: DESERVING DAUGHTERS", "summary": "It is not easy to find happiness in ourselves, and it is not possible to find it elsewhere. —Agnes Repplier, The Treasure Chest1 After years of having been coerced into being what your mother wanted you to be—whether it was how you looked and acted, or what you believed in and valued—it is time now to focus on what…", "sections": [{"num": "15.1", "title": "Ideas clave", "summary": "", "items": ["internal_mother", "collapse", "traumatic_event", "favorite", "exercise"]}], "block": "part_three_ending_the_le"}, {"num": 16, "title": "CHAPTER 13: MY TURN: DEALING WITH MOTHER DURING RECOVERY", "summary": "Their mothers may be long dead or white-haired, and infirm, but still they have a profound hold on their daughters, who talk of them as though they were about to be sent to their rooms.", "sections": [{"num": "16.1", "title": "Ideas clave", "summary": "", "items": ["forgiveness", "civil_connection", "setting_boundaries", "temporary_separation", "boomer_mothers"]}], "block": "part_three_ending_the_le"}, {"num": 17, "title": "CHAPTER 14: FILLING THE EMPTY MIRROR: ENDING THE NARCISSISTIC LEGACY", "summary": "Traumata stored in the brain but denied by our conscious minds will always be visited on the next generation. —Alice Miller, online interview1 In this chapter, you’ll learn how to use your awareness of the narcissistic legacy and your desire to change it, to stop it from being passed along to your own children.", "sections": [{"num": "17.1", "title": "Ideas clave", "summary": "", "items": ["psychiatric_association", "american_psychiatric", "washington_american", "text_revision", "revision_washington"]}], "block": "part_three_ending_the_le"}, {"num": 18, "title": "SUGGESTED READING AND MOVIE VIEWING SOURCE LISTS", "summary": "You Don’t Really Know Me: Why Mothers and Daughters Fight and How Both Can Win. Beyond Codependency: And Getting Better All the Time. Codependent No More: How to Stop Controlling Others and Start Caring for Yourself.", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": ["jason_aronson", "york_simon", "york_random"]}], "block": "cierre"}], "items": {"narcissistic_mothers": {"title": "Narcissistic mothers", "summary": "McBride has done a wonderful job of capturing the torment suffered by women raised by narcissistic mothers."}, "free_press": {"title": "Free Press", "summary": "Leslie Meredith, senior editor at Free Press: A special gratitude for your keen editorial assistance, your acuity in understanding the sensitive material, and your sincere belief in the need for this book."}, "thanks": {"title": "Thanks", "summary": "Thanks to the staff at Free Press for the final phases of “spit and polish”!"}, "support": {"title": "Support", "summary": "Your professionalism, kindness, hard work, and support will never be forgotten."}, "maternal_narcissism": {"title": "Maternal narcissism", "summary": "It was not until I began to understand that the emotional void was a characteristic result of maternal narcissism that the pieces began to fit together."}, "understand": {"title": "Understand", "summary": "For many years, I did not understand and tried to rationalize it."}, "emotional": {"title": "Emotional", "summary": "It was not until I began to understand that the emotional void was a characteristic result of maternal narcissism that the pieces began to fit together."}, "nine_traits": {"title": "Nine traits", "summary": "The Diagnostic and Statistical Manual of Mental Disorders (DSM) describes narcissism as a personality disorder classified by the nine traits listed below."}, "narcissistic_traits": {"title": "Narcissistic traits", "summary": "Narcissism is a spectrum disorder, which means it exists on a continuum ranging from a few narcissistic traits to the full-blown narcissistic personality disorder."}, "personality_disorder": {"title": "Personality disorder", "summary": "The Diagnostic and Statistical Manual of Mental Disorders (DSM) describes narcissism as a personality disorder classified by the nine traits listed below."}, "narcissistic_personality": {"title": "Narcissistic personality", "summary": "Narcissism is a spectrum disorder, which means it exists on a continuum ranging from a few narcissistic traits to the full-blown narcissistic personality disorder."}, "believes": {"title": "Believes", "summary": "Is often envious of others or believes that others are envious of her. (Example: The mother who says she has no female friends because “most women are jealous of me.”) Sue’s mother believes she is gorgeous and therefore a threat to other women."}, "wedding": {"title": "Wedding", "summary": "Penny’s mother usurped the spotlight that normally would have been on the daughter before her wedding."}, "high_school": {"title": "High school", "summary": "One time I had lost out on an audition for a high school play, and I felt sorely dejected."}, "threw": {"title": "Threw", "summary": "On Christmas morning, she eagerly awaited her mother’s reaction to the gift, but was crushed when her mom accused her of stealing it and threw it across the room, screaming, “I don’t want a gift from a thief!” Mindy describes herself as a “messy type” and her mother as “Ms."}, "party": {"title": "Party", "summary": "Then to top it off, she used the silver set to upstage me at a pre-wedding party."}, "negative_messages": {"title": "Negative messages", "summary": "Still, you hear familiar inner voices delivering negative messages that weaken your self-respect and confidence."}, "secretly_mean": {"title": "Secretly mean", "summary": "Daughters of the secretly mean describe their mothers as being kind, loving, and attentive when out in public, and abusive and cruel at home."}, "engulfing": {"title": "Engulfing", "summary": "True to their legacy of distorted love, which has been carried over from generation to generation, most narcissistic mothers either severely over-parent (the engulfing mother) or severely under-parent (the ignoring mother)."}, "ignoring": {"title": "Ignoring", "summary": "True to their legacy of distorted love, which has been carried over from generation to generation, most narcissistic mothers either severely over-parent (the engulfing mother) or severely under-parent (the ignoring mother)."}, "psychosomatic_mother": {"title": "Psychosomatic mother", "summary": "THE PSYCHOSOMATIC The psychosomatic mother uses illness and aches and pains to manipulate others, to get her way, and to focus attention on herself."}, "mother_told": {"title": "Mother told", "summary": "When little Madeline announced that dinner was ready, her mother told her that she was dieting and wasn’t hungry."}, "narcissistic_families": {"title": "Narcissistic families", "summary": "The Shiny Red Apple with the Worm Inside Narcissistic families are disconnected emotionally."}, "brother": {"title": "Brother", "summary": "My oldest brother finally got up the courage to tell Dad that Mom was drunk all the time."}, "healthy_family": {"title": "Healthy family", "summary": "They expect the children to react to their needs, instead of the other way around, as in a healthy family."}, "worm_inside": {"title": "Worm inside", "summary": "THE REST OF THE NARCISSISTIC NEST The narcissistic family often resembles the proverbial shiny red apple with a worm inside."}, "father": {"title": "Father", "summary": "She imagined her father in the empty chair, and talked to him about the family and how it hurt her to be so alone and unloved."}, "strongly_agree": {"title": "Strongly agree", "summary": "And more than half strongly agree that physically attractive women are more valued by men."}, "young_girl": {"title": "Young girl", "summary": "A young girl, maybe sixteen years old, was going to a plastic surgeon for a nose job."}, "image": {"title": "Image", "summary": "CHAPTER FIVE IMAGE IS EVERYTHING: PUT A SMILE ON THAT PRETTY LITTLE FACE Image!"}, "percent": {"title": "Percent", "summary": "Well over half of all women (57%) strongly agree that the attributes of female beauty have become very narrowly defined in today’s world.7 According to the Dove study, only 2 percent of women describe themselves as beautiful and only 13 percent are satisfied with their body weight and shape."}, "media": {"title": "Media", "summary": "Amanda needed her mother’s support, but her mother was too concerned about image to show up: “She said she couldn’t go to court with me and her granddaughter because she couldn’t handle the media seeing her break down."}, "mary_marvel": {"title": "Mary Marvel", "summary": "The hard-work escape sounded good at the time. —Kerry, 35 The high-achieving daughter, whom I call Mary Marvel,1 embarks on a whirlwind of achievement, out to prove to her mother and to the world just how good she can be."}, "impostor_syndrome": {"title": "Impostor syndrome", "summary": "Another reason high-achieving Mary Marvels have difficulty giving themselves internal praise is a fear called the “impostor syndrome.” Someone who suffers from the impostor syndrome is unable to accept and claim her accomplishments, no matter what level of success she has achieved or maintained."}, "high_achiever": {"title": "High achiever", "summary": "The high achiever becomes a “human doing” rather than a “human being” who is accepted for and comfortable just being herself."}, "external_validation": {"title": "External validation", "summary": "Seek only external validation to define your self-worth."}, "achievement": {"title": "Achievement", "summary": "The hard-work escape sounded good at the time. —Kerry, 35 The high-achieving daughter, whom I call Mary Marvel,1 embarks on a whirlwind of achievement, out to prove to her mother and to the world just how good she can be."}, "high_achievers": {"title": "High achievers", "summary": "The main message I got was just to get married, and that’s what I did.” Why do some daughters become high achievers and some self-saboteurs?"}, "eating_disorders": {"title": "Eating disorders", "summary": "She may become severely depressed or develop eating disorders, addictions to drugs or alcohol to attempt to self-medicate the pain and inadequacy she feels, or other emotional disorders that disguise or divert attention from the origin of her misery."}, "self_sabotaging": {"title": "Self-sabotaging", "summary": "THE SELF-SABOTAGING DAUGHTER Chrissie too saw the advantages of the hard-work escape route, but did not take it."}, "behavior": {"title": "Behavior", "summary": "She pushes people away with destructive behaviors, which leaves her lonely and empty."}, "issues": {"title": "Issues", "summary": "Although they’ve taken different paths and created contrasting lifestyles, their internal landscapes and emotional issues are the same."}, "partner": {"title": "Partner", "summary": "Unfortunately, they often search in all the wrong places for the right partner to validate them."}, "dependent": {"title": "Dependent", "summary": "Many women unconsciously choose their romantic partners based on this distorted meaning, which sets them up for dependent or codependent relationships—or no relationship at all."}, "adult_daughter": {"title": "Adult daughter", "summary": "Adult daughters of narcissistic mothers often refer to themselves as “damaged” or “damaged goods,” particularly after a series of failed love relationships."}, "second_husband": {"title": "Second husband", "summary": "She has recognized her past with a narcissistic mother, but now that her second husband has left her for another woman, she comes to therapy with this request: “Make me good enough!” Margo, 55, tells me, “I can hardly speak of this feeling of failure."}, "loner": {"title": "Loner", "summary": "The Loner The loner wears different hats, some healthy, some not."}, "middle_ground": {"title": "Middle ground", "summary": "The key lies in finding a middle ground on which you can stand as a loving parent with your own values."}, "opposite": {"title": "Opposite", "summary": "Warning: The Risk of Doing the Opposite If a daughter swings to the other end of the continuum and acts the opposite of her mother, she stands a good chance of creating the same dynamics that she’s trying so hard to avoid."}, "pregnant": {"title": "Pregnant", "summary": "“Getting pregnant was the scariest thing ever for me."}, "worried": {"title": "Worried", "summary": "I was worried that I would be a horrible mother, like mine was, emotionally and physically abusive."}, "turned": {"title": "Turned", "summary": "What if I turned out to be just as crazy as she?” For Kylie, having a child brought back many memories of her childhood."}, "grief_process": {"title": "Grief process", "summary": "When Lauren, Elyse, other clients, and I allowed this grief process, we began to see how we could finally let go."}, "grieve": {"title": "Grieve", "summary": "Then you grieve for the life and love you do not have."}, "acceptance": {"title": "Acceptance", "summary": "I will teach you how to allow yourself the gift of acceptance and how to use the precious time for grieving."}, "step_three": {"title": "Step Three", "summary": "Three-Step Recovery Model The Three Steps of Recovery Recovery entails three steps."}, "grieving": {"title": "Grieving", "summary": "Mostly just sad and grieving the vision of the mother I so desperately wanted. —Sonny, 39 As a child growing up, you were likely very good at denying, numbing, or compensating for your own feelings rather than allowing yourself to feel them."}, "envy": {"title": "Envy", "summary": "I take my clients through the following three steps when they are moving through this stage of development: (1) understand how your mother projects feelings onto you; (2) understand and cope with envy from your mother and others; and (3) eradicate negative internalized messages."}, "reliable_source": {"title": "Reliable source", "summary": "Is that information usually from a reliable source?"}, "individuation_process": {"title": "Individuation process", "summary": "The individuation process is stunted for children of a narcissistic mother, because she has either engulfed or ignored them."}, "real_self": {"title": "Real self", "summary": "“I seem to do really well with my established sense of self until I get around my mother and the family and then it’s like I get sucked back into the old roles we all used to play."}, "separation": {"title": "Separation", "summary": "Why Is Psychological Separation from Mother Important for Your Mental Health?"}, "internal_mother": {"title": "Internal mother", "summary": "How to erect and strengthen your “internal mother” How to understand and manage “the collapse”2 Below, we will take each concept in turn and discuss the strategies you need to recover."}, "collapse": {"title": "Collapse", "summary": "How to erect and strengthen your “internal mother” How to understand and manage “the collapse”2 Below, we will take each concept in turn and discuss the strategies you need to recover."}, "traumatic_event": {"title": "Traumatic event", "summary": "The DSM explains this further: The traumatic event is persistently reexperienced in one or more of the following ways...."}, "favorite": {"title": "Favorite", "summary": "Furniture: What are your favorite kinds of furniture?"}, "exercise": {"title": "Exercise", "summary": "For the exercises that follow, you need only your own approval and that of your internal mother, who is always on your side, no matter what."}, "forgiveness": {"title": "Forgiveness", "summary": "With this understanding of our mothers’ histories, let’s look now at the complicated concept of forgiveness."}, "civil_connection": {"title": "Civil connection", "summary": "I call this “the civil connection.” The Civil Connection In the civil connection, daughters of narcissistic mothers change the dynamic of their interactions with Mother by having less contact."}, "setting_boundaries": {"title": "Setting boundaries", "summary": "Setting Boundaries with Mother Setting boundaries means clearly stating what you will do and what you won’t do."}, "temporary_separation": {"title": "Temporary separation", "summary": "For some daughters who are in the midst of recovery, but not feeling strong enough to be around Mother yet, I recommend a temporary separation."}, "boomer_mothers": {"title": "Boomer mothers", "summary": "Many would say, “How in the world does anyone raise a child in the right way?” Baby boomer mothers moved from the Donna Reed model of the stay-at-home, baking cookies, be-there-at-all-times mother, to highly educated mothers who had careers outside the home."}, "psychiatric_association": {"title": "Psychiatric Association", "summary": ""}, "american_psychiatric": {"title": "American Psychiatric", "summary": ""}, "washington_american": {"title": "Washington american", "summary": ""}, "text_revision": {"title": "Text revision", "summary": ""}, "revision_washington": {"title": "Revision washington", "summary": ""}, "jason_aronson": {"title": "Jason Aronson", "summary": ""}, "york_simon": {"title": "York simon", "summary": ""}, "york_random": {"title": "York random", "summary": ""}}, "requires": {"chapters": {"4": [3, 1], "5": [3, 1], "6": [3, 5], "7": [3, 1], "9": [1], "10": [1, 3], "11": [3, 10], "12": [10, 3], "13": [3, 1], "14": [3, 5], "15": [3, 1], "16": [10, 3], "17": [15, 10], "18": [1]}, "items": {"maternal_narcissism": ["narcissistic_mothers"], "understand": ["narcissistic_mothers"], "emotional": ["narcissistic_mothers"], "nine_traits": ["emotional", "maternal_narcissism"], "narcissistic_traits": ["emotional", "maternal_narcissism"], "personality_disorder": ["emotional", "maternal_narcissism"], "narcissistic_personality": ["emotional", "maternal_narcissism"], "believes": ["emotional", "maternal_narcissism"], "wedding": ["emotional", "narcissistic_mothers"], "high_school": ["emotional", "narcissistic_mothers"], "threw": ["emotional", "narcissistic_mothers"], "party": ["emotional", "narcissistic_mothers"], "negative_messages": ["emotional", "narcissistic_mothers"], "secretly_mean": ["emotional", "narcissistic_mothers"], "engulfing": ["emotional", "narcissistic_mothers"], "ignoring": ["emotional", "narcissistic_mothers"], "psychosomatic_mother": ["emotional", "narcissistic_mothers"], "mother_told": ["emotional", "narcissistic_mothers"], "narcissistic_families": ["narcissistic_mothers", "emotional"], "brother": ["narcissistic_mothers", "emotional"], "healthy_family": ["narcissistic_mothers", "emotional"], "worm_inside": ["narcissistic_mothers", "emotional"], "father": ["narcissistic_mothers", "emotional"], "strongly_agree": ["narcissistic_mothers"], "young_girl": ["narcissistic_mothers"], "image": ["narcissistic_mothers"], "percent": ["narcissistic_mothers"], "media": ["narcissistic_mothers"], "mary_marvel": ["narcissistic_mothers", "percent"], "impostor_syndrome": ["narcissistic_mothers", "percent"], "high_achiever": ["narcissistic_mothers", "percent"], "external_validation": ["narcissistic_mothers", "percent"], "achievement": ["narcissistic_mothers", "percent"], "high_achievers": ["narcissistic_mothers", "emotional"], "eating_disorders": ["narcissistic_mothers", "emotional"], "self_sabotaging": ["narcissistic_mothers", "emotional"], "behavior": ["narcissistic_mothers", "emotional"], "issues": ["narcissistic_mothers", "emotional"], "partner": ["emotional", "behavior"], "dependent": ["emotional", "behavior"], "adult_daughter": ["emotional", "behavior"], "second_husband": ["emotional", "behavior"], "loner": ["emotional", "behavior"], "middle_ground": ["narcissistic_mothers", "behavior"], "opposite": ["narcissistic_mothers", "behavior"], "pregnant": ["narcissistic_mothers", "behavior"], "worried": ["narcissistic_mothers", "behavior"], "turned": ["narcissistic_mothers", "behavior"], "grief_process": ["understand", "emotional"], "grieve": ["understand", "emotional"], "acceptance": ["understand", "emotional"], "step_three": ["understand", "emotional"], "grieving": ["understand", "emotional"], "envy": ["emotional", "understand"], "reliable_source": ["emotional", "understand"], "individuation_process": ["emotional", "understand"], "real_self": ["emotional", "understand"], "separation": ["emotional", "understand"], "internal_mother": ["narcissistic_mothers", "understand"], "collapse": ["narcissistic_mothers", "understand"], "traumatic_event": ["narcissistic_mothers", "understand"], "favorite": ["narcissistic_mothers", "understand"], "exercise": ["narcissistic_mothers", "understand"], "forgiveness": ["issues", "understand"], "civil_connection": ["issues", "understand"], "setting_boundaries": ["issues", "understand"], "temporary_separation": ["issues", "understand"], "boomer_mothers": ["issues", "understand"], "psychiatric_association": ["behavior", "narcissistic_mothers"], "american_psychiatric": ["behavior", "narcissistic_mothers"], "washington_american": ["behavior", "narcissistic_mothers"], "text_revision": ["behavior", "narcissistic_mothers"], "revision_washington": ["behavior", "narcissistic_mothers"], "jason_aronson": ["narcissistic_mothers", "emotional"], "york_simon": ["narcissistic_mothers", "emotional"], "york_random": ["narcissistic_mothers", "emotional"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

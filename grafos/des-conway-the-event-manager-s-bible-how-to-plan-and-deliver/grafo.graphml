@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Chapter 5 - Health and safety</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–3: understood Read, Project management</data>
+      <data key="pagina">311</data>
+      <data key="resumen">safety as permanent first and last item. • Completed hazard tables for the event. • Event health and safety policy. • Standing health and safety rules.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–3: understood Read, Project management</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Chapter 7 -When to run the event</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–3: understood Read, Project management</data>
+      <data key="pagina">311</data>
+      <data key="resumen">Comment Read and understood Read and understood Read and understood Read and understood Read and understood Read and understood Read and understood Done Page no.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–3: understood Read, Project management</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">Chapter 10 - Advertising</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–3: understood Read, Project management</data>
+      <data key="pagina">312</data>
+      <data key="resumen">listing where and when they will be made. • Schedule of potential advertising income for the event showing details of the advertisers and income expected. « Schedule of sponsors, showing details of sponsors and sponsorship deals. « Checkpoint review - authorisation to continue.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–3: understood Read, Project management</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="understood_read">
+      <data key="label">understood Read</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Comment Read and understood Read and understood Read and understood Read and understood Read and understood Read and understood Read and understood Done Page no.</data>
+    </node>
+    <node id="project_management">
+      <data key="label">Project management</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="site">
+      <data key="label">Site</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Note proposed on-site sign schedule dealt with in Chapter 16. • Listing of event manager's, first aid, police post, and other offices and services such as public and private toilets.</data>
+    </node>
+    <node id="staff">
+      <data key="label">Staff</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 18 - Car parking • List of staff numbers and skills required to ensure safe coverage. • Proposed work roster for car park staff. • Details of proposed training for car park staff, including content and schedules. • Schedule of equipment, clothing and signs required for car park staff.</data>
+    </node>
+    <node id="schedule">
+      <data key="label">Schedule</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Note proposed on-site sign schedule dealt with in Chapter 16. • Listing of event manager's, first aid, police post, and other offices and services such as public and private toilets.</data>
+    </node>
+    <node id="agreed">
+      <data key="label">Agreed</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 1 5 - Traffic management • Name of traffic manager, plus outline of experience. • Details of contingency plans and any emergency access routes agreed with police and fire service etc.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e2" source="2.1" target="understood_read"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e4" source="3.1" target="project_management"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="3.1" target="site"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="3.1" target="staff"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="3.1" target="schedule"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="3.1" target="agreed"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e10" source="understood_read" target="project_management"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e11" source="understood_read" target="site"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e12" source="understood_read" target="staff"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e13" source="understood_read" target="schedule"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e14" source="understood_read" target="agreed"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

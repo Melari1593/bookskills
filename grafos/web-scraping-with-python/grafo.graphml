@@ -1,0 +1,1627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Preface</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">11</data>
+      <data key="resumen">To those who have not developed the skill, computer programming can seem like a kind of magic. If programming is magic, web scraping is wizardry: the application of magic for particularly impressive and useful—yet surprisingly effortless—feats.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">What Is Web Scraping?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">11</data>
+      <data key="resumen">The automated gathering of data from the internet is nearly as old as the internet itself.</data>
+    </node>
+    <node id="1.2">
+      <data key="label">Why Web Scraping?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">12</data>
+      <data key="resumen">If the only way you access the internet is through a browser, you’re missing out on a huge range of possibilities.</data>
+    </node>
+    <node id="1.3">
+      <data key="label">About This Book</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">13</data>
+      <data key="resumen">This book is designed to serve not only as an introduction to web scraping, but as a comprehensive guide to collecting, transforming, and using data from uncooperative sources.</data>
+    </node>
+    <node id="1.4">
+      <data key="label">Conventions Used in This Book</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">14</data>
+      <data key="resumen">The following typographical conventions are used in this book: Italic Indicates new terms, URLs, email addresses, filenames, and file extensions.</data>
+    </node>
+    <node id="1.5">
+      <data key="label">Using Code Examples</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">15</data>
+      <data key="resumen">Supplemental material (code examples, exercises, etc.) is available for download at https://github.com/REMitchell/python-scraping.</data>
+    </node>
+    <node id="1.6">
+      <data key="label">O’Reilly Safari</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">16</data>
+      <data key="resumen">Members have access to thousands of books, training videos, Learning Paths, interac‐ tive tutorials, and curated playlists from over 250 publishers, including O’Reilly Media, Harvard Business Review, Prentice Hall…</data>
+    </node>
+    <node id="1.7">
+      <data key="label">How to Contact Us</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Introducción</data>
+      <data key="pagina">16</data>
+      <data key="resumen">Please address comments and questions concerning this book to the publisher: O’Reilly Media, Inc. 1005 Gravenstein Highway North Sebastopol, CA 95472 800-998-9938 (in the United States or Canada) xiv Preface…</data>
+    </node>
+    <node id="2">
+      <data key="label">Chapter 1. Your First Web Scraper</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">21</data>
+      <data key="resumen">Once you start web scraping, you start to appreciate all the little things that browsers do for you.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Connecting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">21</data>
+      <data key="resumen">If you haven’t spent much time in networking or network security, the mechanics of the internet might seem a little mysterious.</data>
+    </node>
+    <node id="2.2">
+      <data key="label">An Introduction to BeautifulSoup</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">24</data>
+      <data key="resumen">The BeautifulSoup library was named after a Lewis Carroll poem of the same name in Alice’s Adventures in Wonderland.</data>
+    </node>
+    <node id="3">
+      <data key="label">Chapter 2. Advanced HTML Parsing</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">33</data>
+      <data key="resumen">When Michelangelo was asked how he could sculpt a work of art as masterful as his David, he is famously reported to have said, “It is easy.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">You Don’t Always Need a Hammer</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">33</data>
+      <data key="resumen">It can be tempting, when faced with a Gordian knot of tags, to dive right in and use multiline statements to try to extract your information.</data>
+    </node>
+    <node id="3.2">
+      <data key="label">Another Serving of BeautifulSoup</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">34</data>
+      <data key="resumen">In Chapter 1, you took a quick look at installing and running BeautifulSoup, as well as selecting objects one at a time.</data>
+    </node>
+    <node id="3.3">
+      <data key="label">Regular Expressions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">43</data>
+      <data key="resumen">As the old computer science joke goes: “Let’s say you have a problem, and you decide to solve it with regular expressions.</data>
+    </node>
+    <node id="3.4">
+      <data key="label">Regular Expressions and BeautifulSoup</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">47</data>
+      <data key="resumen">If the previous section on regular expressions seemed a little disjointed from the mis‐ sion of this book, here’s where it all ties together.</data>
+    </node>
+    <node id="3.5">
+      <data key="label">Accessing Attributes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">48</data>
+      <data key="resumen">So far, you’ve looked at how to access and filter tags and access content within them. However, often in web scraping you’re not looking for the content of a tag; you’re looking for its attributes.</data>
+    </node>
+    <node id="3.6">
+      <data key="label">Lambda Expressions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">49</data>
+      <data key="resumen">If you have a formal education in computer science, you probably learned about lambda expressions once in school and then never used them again.</data>
+    </node>
+    <node id="4">
+      <data key="label">Chapter 3. Writing Web Crawlers</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">51</data>
+      <data key="resumen">1 Thanks to The Oracle of Bacon for satisfying my curiosity about this particular chain. Writing Web Crawlers So far, you’ve seen single static pages with somewhat artificial canned examples. In this chapter, you’ll start looking at real-world problems, with scrapers traversing mul‐ tiple pages and even multiple sites.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Traversing a Single Domain</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">51</data>
+      <data key="resumen">Even if you haven’t heard of Six Degrees of Wikipedia, you’ve almost certainly heard of its namesake, Six Degrees of Kevin Bacon.</data>
+    </node>
+    <node id="4.2">
+      <data key="label">Crawling an Entire Site</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">55</data>
+      <data key="resumen">In the previous section, you took a random walk through a website, going from link to link. But what if you need to systematically catalog or search every page on a site?</data>
+    </node>
+    <node id="4.3">
+      <data key="label">Crawling Across the Internet</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">60</data>
+      <data key="resumen">Whenever I give a talk on web scraping, someone inevitably asks, “How do you build Google?” My answer is always twofold: “First, you get many billions of dollars so that you can buy the world’s largest data warehouses…</data>
+    </node>
+    <node id="5">
+      <data key="label">Chapter 4. Web Crawling Models</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">67</data>
+      <data key="resumen">Writing clean and scalable code is difficult enough when you have control over your data and your inputs. Writing code for web crawlers, which may need to scrape and store a variety of data from diverse sets of websites that the programmer has no con‐ trol over, often presents unique organizational challenges.</data>
+    </node>
+    <node id="5.1">
+      <data key="label">Planning and Defining Objects</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">68</data>
+      <data key="resumen">One common trap of web scraping is defining the data that you want to collect based entirely on what’s available in front of your eyes.</data>
+    </node>
+    <node id="5.2">
+      <data key="label">Dealing with Different Website Layouts</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">71</data>
+      <data key="resumen">One of the most impressive feats of a search engine such as Google is that it manages to extract relevant and useful data from a variety of websites, having no upfront knowledge about the website structure itself.</data>
+    </node>
+    <node id="5.3">
+      <data key="label">Structuring Crawlers</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">76</data>
+      <data key="resumen">Creating flexible and modifiable website layout types doesn’t do much good if you still have to locate each link you want to scrape by hand.</data>
+    </node>
+    <node id="5.4">
+      <data key="label">Thinking About Web Crawler Models</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">83</data>
+      <data key="resumen">Collecting information from the internet can be like drinking from a fire hose. There’s a lot of stuff out there, and it’s not always clear what you need or how you need it.</data>
+    </node>
+    <node id="6">
+      <data key="label">Chapter 5. Scrapy</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">85</data>
+      <data key="resumen">The previous chapter presented some techniques and patterns for building large, scal‐ able, and (most important!) maintainable web crawlers. Although this is easy enough to do by hand, many libraries, frameworks, and even GUI-based tools will do this for you, or at least try to make your life a little easier.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">Installing Scrapy</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">85</data>
+      <data key="resumen">Scrapy offers the tool for download from its website, as well as instructions for instal‐ ling Scrapy with third-party installation managers such as pip.</data>
+    </node>
+    <node id="6.2">
+      <data key="label">Writing a Simple Scraper</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">87</data>
+      <data key="resumen">To create a crawler, you will add a new file inside the spiders directory at wikiSpider/ wikiSpider/spiders/article.py.</data>
+    </node>
+    <node id="6.3">
+      <data key="label">Spidering with Rules</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">88</data>
+      <data key="resumen">The spider in the previous section isn’t much of a crawler, confined to scraping only the list of URLs it’s provided. To turn it into a fully fledged crawler, you need to use the CrawlSpider class provided by Scrapy.</data>
+    </node>
+    <node id="6.4">
+      <data key="label">Creating Items</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">92</data>
+      <data key="resumen">So far, you’ve looked at many ways of finding, parsing, and crawling websites with Scrapy, but Scrapy also provides useful tools to keep your collected items organized and stored in custom objects with well-defined…</data>
+    </node>
+    <node id="6.5">
+      <data key="label">Outputting Items</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">94</data>
+      <data key="resumen">Scrapy uses the Item objects to determine which pieces of information it should save from the pages it visits.</data>
+    </node>
+    <node id="6.6">
+      <data key="label">The Item Pipeline</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">95</data>
+      <data key="resumen">Although Scrapy is single threaded, it is capable of making and handling many requests asynchronously.</data>
+    </node>
+    <node id="6.7">
+      <data key="label">Logging with Scrapy</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">98</data>
+      <data key="resumen">The debug information generated by Scrapy can be useful, but, as you’ve likely noticed, it is often too verbose.</data>
+    </node>
+    <node id="6.8">
+      <data key="label">More Resources</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">98</data>
+      <data key="resumen">Scrapy is a powerful tool that handles many problems associated with crawling the web.</data>
+    </node>
+    <node id="7">
+      <data key="label">Chapter 6. Storing Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">101</data>
+      <data key="resumen">Although printing to the terminal is a lot of fun, it’s not incredibly useful when it comes to data aggregation and analysis. To make the majority of web scrapers remotely useful, you need to be able to save the information that they scrape.</data>
+    </node>
+    <node id="7.1">
+      <data key="label">Media Files</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">101</data>
+      <data key="resumen">You can store media files in two main ways: by reference and by downloading the file itself. You can store a file by reference by storing the URL where the file is located.</data>
+    </node>
+    <node id="7.2">
+      <data key="label">Storing Data to CSV</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">104</data>
+      <data key="resumen">CSV, or comma-separated values, is one of the most popular file formats in which to store spreadsheet data. It is supported by Microsoft Excel and many other applica‐ tions because of its simplicity.</data>
+    </node>
+    <node id="7.3">
+      <data key="label">MySQL</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">106</data>
+      <data key="resumen">MySQL with Go Code”, PCWorld, December 15, 2012. 2 Jeremy Cole and Davi Arnaut, “MySQL at Twitter”, The Twitter Engineering Blog, April 9, 2012. 3 “MySQL and Database Engineering: Mark Callaghan”, Facebook Engineering,…</data>
+    </node>
+    <node id="7.4">
+      <data key="label">Email</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part I. Building Scrapers</data>
+      <data key="pagina">121</data>
+      <data key="resumen">Just as web pages are sent over HTTP, email is sent over SMTP (Simple Mail Transfer Protocol).</data>
+    </node>
+    <node id="8">
+      <data key="label">Chapter 7. Reading Documents</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">125</data>
+      <data key="resumen">It is tempting to think of the internet primarily as a collection of text-based websites interspersed with newfangled web 2.0 multimedia content that can mostly be ignored for the purposes of web scraping.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">Document Encoding</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">125</data>
+      <data key="resumen">A document’s encoding tells applications—whether they are your computer’s operat‐ ing system or your own Python code—how to read it.</data>
+    </node>
+    <node id="8.2">
+      <data key="label">Text</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">126</data>
+      <data key="resumen">file, and an image file is how their 0s and 1s are interpreted. This chapter covers sev‐ eral commonly encountered types of files: text, CSV, PDFs, and Word documents.</data>
+    </node>
+    <node id="8.3">
+      <data key="label">CSV</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">131</data>
+      <data key="resumen">When web scraping, you are likely to encounter either a CSV file or a coworker who likes data formatted in this way. Fortunately, Python has a fantastic library for both reading and writing CSV files.</data>
+    </node>
+    <node id="8.4">
+      <data key="label">PDF</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">133</data>
+      <data key="resumen">As a Linux user, I know the pain of being sent a .docx file that my non-Microsoft soft‐ ware mangles and struggling trying to find the codecs to interpret some new Apple media format.</data>
+    </node>
+    <node id="9">
+      <data key="label">Chapter 8. Cleaning Your Dirty Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">139</data>
+      <data key="resumen">So far in this book, you’ve ignored the problem of badly formatted data by using gen‐ erally well-formatted data sources, dropping data entirely if it deviated from what you were expecting. But often, in web scraping, you can’t be too picky about where you get your data from, or what it looks like.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">Cleaning in Code</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">139</data>
+      <data key="resumen">Just as you write code to handle overt exceptions, you should practice defensive cod‐ ing to handle the unexpected. In linguistics, an n-gram is a sequence of n words used in text or speech.</data>
+    </node>
+    <node id="9.2">
+      <data key="label">Cleaning After the Fact</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">144</data>
+      <data key="resumen">There is only so much you can (or want to) do in code. In addition, you might be dealing with a dataset that you didn’t create, or a dataset that would be a challenge to even know how to clean without seeing it first.</data>
+    </node>
+    <node id="10">
+      <data key="label">Chapter 9. Reading and Writing Natural Languages</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">149</data>
+      <data key="resumen">1 Although many of the techniques described in this chapter can be applied to all or most languages, it’s okay for now to focus on natural language processing in English only. Tools such as Python’s Natural Language Toolkit, for example, focus on English.</data>
+    </node>
+    <node id="10.1">
+      <data key="label">Summarizing Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">150</data>
+      <data key="resumen">In Chapter 8, you looked at breaking up text content into n-grams, or sets of phrases that are n words in length.</data>
+    </node>
+    <node id="10.2">
+      <data key="label">Markov Models</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">153</data>
+      <data key="resumen">They’ve become popular for enter‐ tainment purposes, as in the “That can be my next tweet!” app, as well as their use for generating real-sounding spam emails to fool detection systems.</data>
+    </node>
+    <node id="10.3">
+      <data key="label">Natural Language Toolkit</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">160</data>
+      <data key="resumen">So far, this chapter has focused primarily on the statistical analysis of words in bodies of text. Which words are likely to come after which other words?</data>
+    </node>
+    <node id="10.4">
+      <data key="label">Additional Resources</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">167</data>
+      <data key="resumen">Processing, analyzing, and understanding natural language by machine is one of the most difficult tasks in computer science, and countless volumes and research papers have been written on the subject.</data>
+    </node>
+    <node id="11">
+      <data key="label">Chapter 10. Crawling Through Forms and Logins</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">169</data>
+      <data key="resumen">One of the first questions that comes up when you start to move beyond the basics of web scraping is: “How do I access information behind a login screen?” The web is increasingly moving toward interaction, social media, and user-generated content.</data>
+    </node>
+    <node id="11.1">
+      <data key="label">Python Requests Library</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">169</data>
+      <data key="resumen">Although it’s possible to navigate web forms by using only the Python core libraries, sometimes a little syntactic sugar makes life a lot sweeter.</data>
+    </node>
+    <node id="11.2">
+      <data key="label">Submitting a Basic Form</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">170</data>
+      <data key="resumen">Most web forms consist of a few HTML fields, a submit button, and an action page, where the actual form processing is done.</data>
+    </node>
+    <node id="11.3">
+      <data key="label">Radio Buttons, Checkboxes, and Other Inputs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">172</data>
+      <data key="resumen">Obviously, not all web forms are a collection of text fields followed by a submit but‐ ton.</data>
+    </node>
+    <node id="11.4">
+      <data key="label">Submitting Files and Images</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">173</data>
+      <data key="resumen">Although file uploads are common on the internet, file uploads are not something often used in web scraping. It is possible, however, that you might want to write a test for your own site that involves a file upload.</data>
+    </node>
+    <node id="11.5">
+      <data key="label">Handling Logins and Cookies</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">174</data>
+      <data key="resumen">So far, we’ve mostly discussed forms that allow you to submit information to a site or let you view needed information on the page immediately after the form.</data>
+    </node>
+    <node id="11.6">
+      <data key="label">Other Form Problems</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">176</data>
+      <data key="resumen">Web forms are a hot point of entry for malicious bots. You don’t want bots creating user accounts, taking up valuable server processing time, or submitting spam com‐ ments on a blog.</data>
+    </node>
+    <node id="12">
+      <data key="label">Chapter 11. Scraping JavaScript</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">179</data>
+      <data key="resumen">Client-side scripting languages are languages that are run in the browser itself, rather than on a web server.</data>
+    </node>
+    <node id="12.1">
+      <data key="label">A Brief Introduction to JavaScript</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">180</data>
+      <data key="resumen">Having at least some idea of what is going on in the code you are scraping can be immensely helpful. With that in mind, it’s a good idea to familiarize yourself with JavaScript.</data>
+    </node>
+    <node id="12.2">
+      <data key="label">Ajax and Dynamic HTML</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">183</data>
+      <data key="resumen">Until now, the only way we’ve had of communicating with a web server is to send it some sort of HTTP request via the retrieval of a new page.</data>
+    </node>
+    <node id="12.3">
+      <data key="label">Handling Redirects</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">189</data>
+      <data key="resumen">Client-side redirects are page redirects that are executed in your browser by Java‐ Script, rather than a redirect performed on the server, before the page content is sent.</data>
+    </node>
+    <node id="12.4">
+      <data key="label">A Final Note on JavaScript</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">191</data>
+      <data key="resumen">Most sites today on the internet use JavaScript.3 Fortunately for us, this use of Java‐ Script will not affect how you scrape the page, in many cases.</data>
+    </node>
+    <node id="13">
+      <data key="label">Chapter 12. Crawling Through APIs</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">193</data>
+      <data key="resumen">JavaScript has traditionally been the bane of web crawlers everywhere. At one point in the ancient history of the internet, you could be guaranteed that the request you made to the web server would fetch the same data that the user saw in their web browser when they made that same request.</data>
+    </node>
+    <node id="13.1">
+      <data key="label">A Brief Introduction to APIs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">193</data>
+      <data key="resumen">Although countless books, talks, and guides have been written about the intricacies of REST, GraphQL, JSON, and XML APIs, at their core they are based on a simple con‐ cept.</data>
+    </node>
+    <node id="13.2">
+      <data key="label">Parsing JSON</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">197</data>
+      <data key="resumen">In this chapter, you’ve looked at various types of APIs and how they function, and you’ve looked at sample JSON responses from these APIs.</data>
+    </node>
+    <node id="13.3">
+      <data key="label">Undocumented APIs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">199</data>
+      <data key="resumen">So far in this chapter, we’ve discussed only APIs that are documented. Their develop‐ ers intend them to be used by the public, publish information about them, and assume that the APIs will be used by other developers.</data>
+    </node>
+    <node id="13.4">
+      <data key="label">Combining APIs with Other Data Sources</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">205</data>
+      <data key="resumen">Although the raison d'être of many modern web applications is to take existing data and format it in a more appealing way, I would argue that this isn’t an interesting thing to do in most instances.</data>
+    </node>
+    <node id="13.5">
+      <data key="label">More About APIs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">208</data>
+      <data key="resumen">This chapter has shown a few ways that modern APIs are commonly used to access data on the web, and how those APIs can be used to build faster and more powerful web scrapers.</data>
+    </node>
+    <node id="14">
+      <data key="label">Chapter 13. Image Processing and Text Recognition</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">211</data>
+      <data key="resumen">From Google’s self-driving cars to vending machines that recognize counterfeit cur‐ rency, machine vision is a huge field with far-reaching goals and implications.</data>
+    </node>
+    <node id="14.1">
+      <data key="label">Overview of Libraries</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">212</data>
+      <data key="resumen">Python is a fantastic language for image processing and reading, image-based machine-learning, and even image creation.</data>
+    </node>
+    <node id="14.2">
+      <data key="label">Processing Well-Formatted Text</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">215</data>
+      <data key="resumen">With any luck, most of the text that you’ll need to process will be relatively clean and well formatted.</data>
+    </node>
+    <node id="14.3">
+      <data key="label">Reading CAPTCHAs and Training Tesseract</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">224</data>
+      <data key="resumen">Although the word CAPTCHA is familiar to most, far fewer people know what it stands for: Completely Automated Public Turing Test to Tell Computers and Humans Apart.</data>
+    </node>
+    <node id="14.4">
+      <data key="label">Retrieving CAPTCHAs and Submitting Solutions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">229</data>
+      <data key="resumen">Many popular content management systems are frequently spammed with registra‐ tions by bots that are preprogrammed with the well-known location of these user reg‐ istration pages.</data>
+    </node>
+    <node id="15">
+      <data key="label">Chapter 14. Avoiding Scraping Traps</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">233</data>
+      <data key="resumen">Few things are more frustrating than scraping a site, viewing the output, and not see‐ ing the data that’s so clearly visible in your browser. Or submitting a form that should be perfectly fine but gets denied by the web server.</data>
+    </node>
+    <node id="15.1">
+      <data key="label">A Note on Ethics</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">233</data>
+      <data key="resumen">In the first few chapters of this book, I discussed the legal gray area that web scraping inhabits, as well as some of the ethical guidelines to scrape by.</data>
+    </node>
+    <node id="15.2">
+      <data key="label">Looking Like a Human</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">234</data>
+      <data key="resumen">The fundamental challenge for sites that do not want to be scraped is figuring out how to tell bots from humans.</data>
+    </node>
+    <node id="15.3">
+      <data key="label">Common Form Security Features</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">239</data>
+      <data key="resumen">Many litmus tests have been used over the years, and continue to be used, with vary‐ ing degrees of success, to separate web scrapers from browser-using humans.</data>
+    </node>
+    <node id="15.4">
+      <data key="label">The Human Checklist</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">242</data>
+      <data key="resumen">There’s a lot of information in this chapter, and indeed in this book, about how to build a scraper that looks less like a scraper and more like a human.</data>
+    </node>
+    <node id="16">
+      <data key="label">Chapter 15. Testing Your Website with Scrapers</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">245</data>
+      <data key="resumen">When working with web projects that have a large development stack, it’s often only the “back” of the stack that ever gets tested regularly.</data>
+    </node>
+    <node id="16.1">
+      <data key="label">An Introduction to Testing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">245</data>
+      <data key="resumen">If you’ve never written tests for your code before, there’s no better time to start than now.</data>
+    </node>
+    <node id="16.2">
+      <data key="label">Python unittest</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">246</data>
+      <data key="resumen">Python’s unit-testing module, unittest, comes packaged with all standard Python installations.</data>
+    </node>
+    <node id="16.3">
+      <data key="label">Testing with Selenium</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">251</data>
+      <data key="resumen">As with Ajax scraping in Chapter 11, JavaScript presents particular challenges when doing website testing.</data>
+    </node>
+    <node id="16.4">
+      <data key="label">unittest or Selenium?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">254</data>
+      <data key="resumen">The syntactical rigor and verboseness of Python unittest might be desirable for most large test suites, while the flexibility and power of a Selenium test might be your only option for testing some website features.</data>
+    </node>
+    <node id="17">
+      <data key="label">Chapter 16. Web Crawling in Parallel</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">257</data>
+      <data key="resumen">At least, it’s usually much faster than hiring a dozen interns to copy data from the internet by hand!</data>
+    </node>
+    <node id="17.1">
+      <data key="label">Processes versus Threads</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">257</data>
+      <data key="resumen">Python supports both multiprocessing and multithreading.</data>
+    </node>
+    <node id="17.2">
+      <data key="label">Multithreaded Crawling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">258</data>
+      <data key="resumen">Python 3.x uses the _thread module; the thread module is deprecated.</data>
+    </node>
+    <node id="17.3">
+      <data key="label">Multiprocess Crawling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">265</data>
+      <data key="resumen">The Python Processing module creates new process objects that can be started and joined from the main process.</data>
+    </node>
+    <node id="17.4">
+      <data key="label">Multiprocess Crawling—Another Approach</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">271</data>
+      <data key="resumen">All of the approaches discussed for multithreaded and multiprocess crawling assume that you require some sort of “parental guidance” over the child threads and pro‐ cesses.</data>
+    </node>
+    <node id="18">
+      <data key="label">Chapter 17. Scraping Remotely</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">273</data>
+      <data key="resumen">In the last chapter, you looked at running web scrapers across multiple threads and processes, where communication between them was somewhat limited or had to be carefully planned.</data>
+    </node>
+    <node id="18.1">
+      <data key="label">Why Use Remote Servers?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">273</data>
+      <data key="resumen">Although using a remote server might seem like an obvious step when launching a web app intended for use by a wide audience, more often than not the tools we build for our own purposes are left running locally.</data>
+    </node>
+    <node id="18.2">
+      <data key="label">Tor</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">275</data>
+      <data key="resumen">IP address is blocked, the only real solution is to scrape from a different IP address.</data>
+    </node>
+    <node id="18.3">
+      <data key="label">Remote Hosting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">277</data>
+      <data key="resumen">Although complete anonymity is lost after you pull out your credit card, hosting your web scrapers remotely may dramatically improve their speed.</data>
+    </node>
+    <node id="18.4">
+      <data key="label">Additional Resources</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">280</data>
+      <data key="resumen">Many years ago, running “in the cloud” was mostly the domain of those who felt like slogging through the documentation and already had some server administration experience.</data>
+    </node>
+    <node id="19">
+      <data key="label">Chapter 18. The Legalities and Ethics of Web Scraping</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">281</data>
+      <data key="resumen">In 2010, software engineer Pete Warden built a web crawler to gather data from Face‐ book. He collected data from approximately 200 million Facebook users—names, location information, friends, and interests.</data>
+    </node>
+    <node id="19.1">
+      <data key="label">Trademarks, Copyrights, Patents, Oh My!</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">281</data>
+      <data key="resumen">There are three basic types of IP: trade‐ marks (indicated by a TM or ® symbol), copyrights (the ubiquitous ©), and patents (sometimes indicated by text noting that the invention is patent protected or a patent number,…</data>
+    </node>
+    <node id="19.2">
+      <data key="label">Trespass to Chattels</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">284</data>
+      <data key="resumen">Trespass to chattels is fundamentally different from what we think of as “trespassing laws” in that it applies not to real estate or land but to movable property (such as a server).</data>
+    </node>
+    <node id="19.3">
+      <data key="label">The Computer Fraud and Abuse Act</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">286</data>
+      <data key="resumen">In the early 1980s, computers started moving out of academia and into the business world.</data>
+    </node>
+    <node id="19.4">
+      <data key="label">robots.txt and Terms of Service</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">287</data>
+      <data key="resumen">A website’s terms of service and robots.txt files are in interesting territory, legally speaking.</data>
+    </node>
+    <node id="19.5">
+      <data key="label">Three Web Scrapers</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">290</data>
+      <data key="resumen">Because web scraping is such a limitless field, there are a staggering number of ways to land yourself in legal hot water.</data>
+    </node>
+    <node id="19.6">
+      <data key="label">Moving Forward</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Part II. Advanced Scraping</data>
+      <data key="pagina">294</data>
+      <data key="resumen">The technologies that bring us images, video, text, and other data files are constantly being updated and reinvented. To keep pace, the collection of technologies used to scrape data from the internet must also change.</data>
+    </node>
+    <node id="require_permission">
+      <data key="label">Require permission</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, writing a program that uses several chunks of code from this book does not require permission.</data>
+    </node>
+    <node id="constant_width">
+      <data key="label">Constant width</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Constant width Used for program listings, as well as within paragraphs to refer to program ele‐ ments such as variable or function names, databases, data types, environment variables, statements, and keywords. xii Preface Constant width bold Shows commands or other text that should be typed by the user.</data>
+    </node>
+    <node id="preface">
+      <data key="label">Preface</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Preface To those who have not developed the skill, computer programming can seem like a kind of magic.</data>
+    </node>
+    <node id="code_samples">
+      <data key="label">Code samples</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">With web scraping, this provides an additional challenge, as the many libraries and websites that the book ref‐ erences and that the code often depends on may occasionally be modified, and code samples may fail or produce unexpected results.</data>
+    </node>
+    <node id="example_code">
+      <data key="label">Example code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Using Code Examples Supplemental material (code examples, exercises, etc.) is available for download at https://github.com/REMitchell/python-scraping.</data>
+    </node>
+    <node id="none_object">
+      <data key="label">None object</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If you attempt to access a tag that does not exist, BeautifulSoup will return a None object.</data>
+    </node>
+    <node id="html_read">
+      <data key="label">Html read</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Because it is a fairly generic function (it can read HTML files, image files, or any other file stream with ease), we will be using it quite frequently throughout the book.</data>
+    </node>
+    <node id="virtual_environment">
+      <data key="label">Virtual environment</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When you install a Python library without a virtual environment, you are installing it globally.</data>
+    </node>
+    <node id="beautifulsoup_html">
+      <data key="label">Beautifulsoup html</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Like its Wonderland namesake, BeautifulSoup tries to make sense of the nonsensical; it helps format and organize the messy web by fixing bad HTML and presenting us with easily traversable Python objects representing XML structures.</data>
+    </node>
+    <node id="urllib_error">
+      <data key="label">Urllib error</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You can handle this exception in the following way: from urllib.error import HTTPError Chapter 1: Your First Web Scraper html = urlopen('http://www.pythonscraping.com/pages/page1.html') except HTTPError as e: print(e) # return null, break, or do some other "Plan B" else: # program continues.</data>
+    </node>
+    <node id="regular_expressions">
+      <data key="label">Regular expressions</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Regular Expressions As the old computer science joke goes: “Let’s say you have a problem, and you decide to solve it with regular expressions.</data>
+    </node>
+    <node id="html_parsing">
+      <data key="label">HTML Parsing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Some tags might look like this: &lt;span class="green"&gt;&lt;/span&gt; Chapter 2: Advanced HTML Parsing Others look like this: &lt;span class="red"&gt;&lt;/span&gt; Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text.</data>
+    </node>
+    <node id="advanced_html">
+      <data key="label">Advanced HTML</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Some tags might look like this: &lt;span class="green"&gt;&lt;/span&gt; Chapter 2: Advanced HTML Parsing Others look like this: &lt;span class="red"&gt;&lt;/span&gt; Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text.</data>
+    </node>
+    <node id="class_green">
+      <data key="label">Class green</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Some tags might look like this: &lt;span class="green"&gt;&lt;/span&gt; Chapter 2: Advanced HTML Parsing Others look like this: &lt;span class="red"&gt;&lt;/span&gt; Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text.</data>
+    </node>
+    <node id="span_class">
+      <data key="label">Span class</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Some tags might look like this: &lt;span class="green"&gt;&lt;/span&gt; Chapter 2: Advanced HTML Parsing Others look like this: &lt;span class="red"&gt;&lt;/span&gt; Web scrapers can easily separate these two tags based on their class; for example, they might use BeautifulSoup to grab all the red text but none of the green text.</data>
+    </node>
+    <node id="link_attrs">
+      <data key="label">Link attrs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="entire_site">
+      <data key="label">Entire Site</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Crawling an Entire Site In the previous section, you took a random walk through a website, going from link to link.</data>
+    </node>
+    <node id="attrs_href">
+      <data key="label">Attrs href</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="internal_links">
+      <data key="label">Internal links</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">I was able to use a crawler to cover the entire site, gather all internal links, and organize the pages into the actual folder structure used on the site.</data>
+    </node>
+    <node id="random_numbers">
+      <data key="label">Random numbers</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Pseudorandom Numbers and Random Seeds The previous example used Python’s random-number generator to select an article at random on each page in order to continue a random traversal of Wikipedia.</data>
+    </node>
+    <node id="self">
+      <data key="label">Self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">One website’s h1 tag contains the title of the article, another’s h1 tag contains the title of the website itself, and the article title is in &lt;span id="title"&gt;.</data>
+    </node>
+    <node id="titletag">
+      <data key="label">titleTag</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="crawling_models">
+      <data key="label">Crawling Models</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 4: Web Crawling Models Let’s look at an implementation of this algorithm in code.</data>
+    </node>
+    <node id="title_body">
+      <data key="label">Title body</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Each time that it successfully scrapes information about a page, it prints it to the console: New article found for topic: python URL: http://example.com/examplepage.html TITLE: Page Title Here BODY: Body content is here Note that it loops through all topics and then loops through all websites in the inner loop.</data>
+    </node>
+    <node id="bodytag">
+      <data key="label">bodyTag</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="parse_items">
+      <data key="label">Parse items</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">All article pages (pages that start with /wiki/ and do not contain a colon) are passed to the parse_items function first with the default parameter is_arti cle=True.</data>
+    </node>
+    <node id="text_extract">
+      <data key="label">Text extract</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The text content of each page is extracted using an XPath selector.</data>
+    </node>
+    <node id="lastupdated">
+      <data key="label">lastUpdated</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In previous sections, you’ve been collecting two fields in a raw format, and these could use additional pro‐ cessing: lastUpdated (which is a badly formatted string object representing a date) and text (a messy array of string fragments).</data>
+    </node>
+    <node id="benevolent_dictator">
+      <data key="label">Benevolent dictator</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="wikispider">
+      <data key="label">wikiSpider</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Inside this directory is the following file structure: • scrapy.cfg • wikiSpider — spiders — __init.py__ — items.py — middlewares.py — pipelines.py — settings.py Chapter 5: Scrapy — __init.py__ These Python files are initialized with stub code to provide a fast means of creating a new spider project.</data>
+    </node>
+    <node id="null_auto">
+      <data key="label">Null auto</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="auto_increment">
+      <data key="label">Auto increment</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">That’s because the id column is autoincremented (MySQL automatically adds a 1 each time a new row is inserted) and generally can take care of itself.</data>
+    </node>
+    <node id="storing_data">
+      <data key="label">Storing Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Later in this chapter, you’ll take a look at modeling different types of relations and storing data in MySQL (or any other relational database) effectively.</data>
+    </node>
+    <node id="title_content">
+      <data key="label">Title content</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You can insert test data into the pages table by using the following line: &gt; INSERT INTO pages (title, content) VALUES ("Test page title", "This is some test page content.</data>
+    </node>
+    <node id="create_table">
+      <data key="label">CREATE TABLE</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It must be similarly easy to create a table in the database, right?</data>
+    </node>
+    <node id="word_document">
+      <data key="label">Word document</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Word document at http://pythonscraping.com/pages/AWordDocument.docx is shown in Figure 7-2.</data>
+    </node>
+    <node id="http_schemas">
+      <data key="label">Http schemas</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="office_word">
+      <data key="label">Office word</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="schemas_microsoft">
+      <data key="label">Schemas-microsoft</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="reading_documents">
+      <data key="label">Reading Documents</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 7: Reading Documents 1 This “padding” bit will come back to haunt us with the ISO standards a little later.</data>
+    </node>
+    <node id="content_content">
+      <data key="label">Content content</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Then, escape characters are eliminated by encoding the content with UTF-8.</data>
+    </node>
+    <node id="sentence">
+      <data key="label">Sentence</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For instance, a period followed by a space can be assumed to mean the end of a complete sentence or statement.</data>
+    </node>
+    <node id="dirty_data">
+      <data key="label">Dirty Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In 2012, Google dropped support for Refine and Chapter 8: Cleaning Your Dirty Data changed the name again, to OpenRefine, and anyone is welcome to contribute to the development of the project.</data>
+    </node>
+    <node id="grams">
+      <data key="label">Grams</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When doing natural language analysis, it can often be handy to break up a piece of text by looking for commonly used n-grams, or recurring sets of words that are often used together.</data>
+    </node>
+    <node id="python_software">
+      <data key="label">Python Software</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Here are the results: Counter({'Python Software': 37, 'Software Foundation': 37, 'of the': 34, 'of Python': 28, 'in Python': 24, 'in the': 23, 'van Rossum': 20, 'to the': 20, 'such as': 19, 'Retrieved February': 19, 'is a': 16, 'from the': 16, 'Python Enhancement': 15,...</data>
+    </node>
+    <node id="word">
+      <data key="label">Word</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In our example text, the last word is a period (.), which is convenient because it has 215 other occurrences in the text and so does not represent a dead-end.</data>
+    </node>
+    <node id="nltk">
+      <data key="label">NLTK</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Natural Language Toolkit (NLTK) is a suite of Python libraries designed to iden‐ tify and tag parts of speech found in natural English text.</data>
+    </node>
+    <node id="writing_natural">
+      <data key="label">Writing Natural</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 9: Reading and Writing Natural Languages Figure 9-2.</data>
+    </node>
+    <node id="natural_languages">
+      <data key="label">Natural Languages</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 9: Reading and Writing Natural Languages Figure 9-2.</data>
+    </node>
+    <node id="language_toolkit">
+      <data key="label">Language Toolkit</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Natural Language Toolkit So far, this chapter has focused primarily on the statistical analysis of words in bodies of text.</data>
+    </node>
+    <node id="pages_cookies">
+      <data key="label">Pages cookies</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">I’ve created a simple login form at http://pythonscraping.com/pages/cookies/login.html (the username can be anything, but the password must be “password”).</data>
+    </node>
+    <node id="input_type">
+      <data key="label">Input type</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="hidden_value">
+      <data key="label">Hidden value</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="type_hidden">
+      <data key="label">Type hidden</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="print_text">
+      <data key="label">Print text</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="scraping_javascript">
+      <data key="label">Scraping JavaScript</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Executing JavaScript in Python with Selenium Selenium is a powerful web scraping tool developed originally for website testing.</data>
+    </node>
+    <node id="fibonacci_sequence">
+      <data key="label">Fibonacci sequence</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The value of its function returns a function that prints increasingly large Chapter 11: Scraping JavaScript 1 Dave Methvin’s blog post, "The State of jQuery 2014,” January 13, 2014, contains a more detailed breakdown of the statistics. values in the Fibonacci sequence.</data>
+    </node>
+    <node id="driver">
+      <data key="label">Driver</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Selenium library is an API called on the object WebDriver.</data>
+    </node>
+    <node id="find_element">
+      <data key="label">Find element</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The WebDriver is a bit like a browser in that it can load websites, but it can also be used like a Beauti fulSoup object to find page elements, interact with elements on the page (send text, click, etc.), and do other actions to drive the web scrapers.</data>
+    </node>
+    <node id="pages_javascript">
+      <data key="label">Pages javascript</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">At any rate, because there isn’t much demand for scraping Flash pages, this chapter instead focuses on the client-side language that’s ubiquitous in modern web pages: JavaScript.</data>
+    </node>
+    <node id="http_freegeoip">
+      <data key="label">Http freegeoip</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You can request an XML or CSV response by changing this parameter accordingly: http://freegeoip.net/xml/50.78.253.58 http://freegeoip.net/csv/50.78.253.58 HTTP Methods and APIs In the previous section, you looked at APIs making a GET request to the server for information.</data>
+    </node>
+    <node id="search_term">
+      <data key="label">Search term</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If you visit the link https://query.nytimes.com/search/sitesearch/#/python this will reveal recent news articles for the search term “python.” If you scrape this page using urllib or the Requests library, you won’t find any search results.</data>
+    </node>
+    <node id="html_template">
+      <data key="label">HTML template</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The server might send a hardco‐ ded HTML template to the user’s browser, but separate Ajax requests would be made to load the content and place it in the correct slots in that HTML template.</data>
+    </node>
+    <node id="undocumented_apis">
+      <data key="label">Undocumented APIs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Undocumented APIs So far in this chapter, we’ve discussed only APIs that are documented.</data>
+    </node>
+    <node id="revision_history">
+      <data key="label">Revision history</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The IP address of an anonymous editor on the revision history page for Wikipedia’s Python entry Combining APIs with Other Data Sources The IP address provided on the history page is 121.97.110.145.</data>
+    </node>
+    <node id="threshold_confidence">
+      <data key="label">Threshold confidence</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Thresholds of both 140 and 145 give the maximum number of recognized characters (83), but a threshold of 145 gives the highest confidence for those found characters, so you may want to go with that result and return the text that was recognized at that threshold as the “best guess” for what text the image contains.</data>
+    </node>
+    <node id="confidence_numchars">
+      <data key="label">Confidence numchars</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="numchars_threshold">
+      <data key="label">Numchars threshold</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="image_open">
+      <data key="label">Image open</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The following script accomplishes just this feat: it navigates to the large-print edition1 of Tolstoy’s The Death of Ivan Ilyich, opens the reader, collects image URLs, and then systematically downloads, reads, and prints the text from each one.</data>
+    </node>
+    <node id="pytesseract">
+      <data key="label">Pytesseract</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This chapter uses both the command-line program Tesseract along with its thirdparty Python wrapper pytesseract.</data>
+    </node>
+    <node id="hidden_fields">
+      <data key="label">Hidden fields</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Hidden Input Field Values “Hidden” fields in HTML forms allow the value contained in the field to be viewable by the browser but invisible to the user (unless they look at the site’s source code).</data>
+    </node>
+    <node id="cookies">
+      <data key="label">Cookies</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">User-Agent:Mozilla/5.0 (iPhone; CPU iPhone OS 7_1_2 like Mac OS X) AppleWebKit/537.51.2 (KHTML, like Gecko) Version/7.0 Mobile/11D257 Safari/9537.53 Handling Cookies with JavaScript Handling cookies correctly can alleviate many scraping problems, although cookies can also be a double-edged sword.</data>
+    </node>
+    <node id="second_webdriver">
+      <data key="label">Second webdriver</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The second webdriver loads the same web‐ site, deletes its own cookies, and adds the cookies from the first webdriver.</data>
+    </node>
+    <node id="scraping_traps">
+      <data key="label">Scraping Traps</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 14: Avoiding Scraping Traps Adjust Your Headers Throughout the book, you’ve used the Python Requests library to create, send, and receive HTTP requests, such as handling forms on a website in Chapter 10.</data>
+    </node>
+    <node id="avoiding_scraping">
+      <data key="label">Avoiding Scraping</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 14: Avoiding Scraping Traps Adjust Your Headers Throughout the book, you’ve used the Python Requests library to create, send, and receive HTTP requests, such as handling forms on a website in Chapter 10.</data>
+    </node>
+    <node id="unit_test">
+      <data key="label">Unit test</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The words test and unit test are often used interchangeably.</data>
+    </node>
+    <node id="unittest">
+      <data key="label">Unittest</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Python unittest Python’s unit-testing module, unittest, comes packaged with all standard Python installations.</data>
+    </node>
+    <node id="tests">
+      <data key="label">Tests</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">An Introduction to Testing If you’ve never written tests for your code before, there’s no better time to start than now.</data>
+    </node>
+    <node id="send_keys">
+      <data key="label">Send keys</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="name_main">
+      <data key="label">Name main</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Running unittest in Jupyter Notebooks The unit test scripts in this chapter are all kicked off with: if __name__ == '__main__': unittest.main() The line if __name__ == '__main__' is true only if the line is executed directly in Python, and not via an import statement.</data>
+    </node>
+    <node id="thread">
+      <data key="label">Thread</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Multithreaded Crawling Python 3.x uses the _thread module; the thread module is deprecated.</data>
+    </node>
+    <node id="scrape_article">
+      <data key="label">Scrape article</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="queue">
+      <data key="label">Queue</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Race Conditions and Queues Although you can communicate between threads with lists, lists are not specifically designed for communication between threads, and their misuse can easily cause slow program execution or even errors resulting from race conditions.</data>
+    </node>
+    <node id="getting_links">
+      <data key="label">Getting links</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="processes_append">
+      <data key="label">Processes append</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="scraping_remotely">
+      <data key="label">Scraping Remotely</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 17: Scraping Remotely Despite its drawbacks, IP address blocking remains an extremely common method for server administra</data>
+    </node>
+    <node id="service_args">
+      <data key="label">Service args</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="cloud_computing">
+      <data key="label">Cloud computing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Chapter 17: Scraping Remotely Running from the Cloud Back in the olden days of computing, programmers paid for or reserved time on computers in order to execute their code.</data>
+    </node>
+    <node id="http_icanhazip">
+      <data key="label">Http icanhazip</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="fast_computing">
+      <data key="label">Fast computing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If you’re doing large amounts of natu‐ ral language processing, OCR work, or path finding (such as with the Six Degrees of Wikipedia problem), a fast computing instance might work well.</data>
+    </node>
+    <node id="disallow_wiki">
+      <data key="label">Disallow wiki</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="search_disallow">
+      <data key="label">Search Disallow</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="computer_fraud">
+      <data key="label">Computer Fraud</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Auernheimer and The Computer Fraud and Abuse Act If information is readily accessible on the internet to a human using a web browser, it’s unlikely that accessing the same exact information in an automated fashion would land you in hot water with the Feds.</data>
+    </node>
+    <node id="copyrighted_material">
+      <data key="label">Copyrighted material</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Contrary to popular belief, this is not true with copyrighted material.</data>
+    </node>
+    <node id="trespass">
+      <data key="label">Trespass</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Finally, in December of 1999, eBay sued Bidder’s Edge under trespass to chattels.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1" target="1.2"><data key="relacion">contiene</data></edge>
+    <edge id="e2" source="1" target="1.3"><data key="relacion">contiene</data></edge>
+    <edge id="e3" source="1" target="1.4"><data key="relacion">contiene</data></edge>
+    <edge id="e4" source="1.4" target="constant_width"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1" target="1.5"><data key="relacion">contiene</data></edge>
+    <edge id="e6" source="1.5" target="require_permission"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="1.5" target="code_samples"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="1.5" target="example_code"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="1" target="1.6"><data key="relacion">contiene</data></edge>
+    <edge id="e10" source="1" target="1.7"><data key="relacion">contiene</data></edge>
+    <edge id="e11" source="1.7" target="preface"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e13" source="2.1" target="html_read"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="2.1" target="beautifulsoup_html"><data key="relacion">presenta</data></edge>
+    <edge id="e15" source="2.1" target="urllib_error"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="2" target="2.2"><data key="relacion">contiene</data></edge>
+    <edge id="e17" source="2.2" target="none_object"><data key="relacion">presenta</data></edge>
+    <edge id="e18" source="2.2" target="virtual_environment"><data key="relacion">presenta</data></edge>
+    <edge id="e19" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e20" source="3.1" target="class_green"><data key="relacion">presenta</data></edge>
+    <edge id="e21" source="3" target="3.2"><data key="relacion">contiene</data></edge>
+    <edge id="e22" source="3.2" target="html_parsing"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="3.2" target="advanced_html"><data key="relacion">presenta</data></edge>
+    <edge id="e24" source="3.2" target="span_class"><data key="relacion">presenta</data></edge>
+    <edge id="e25" source="3" target="3.3"><data key="relacion">contiene</data></edge>
+    <edge id="e26" source="3.3" target="regular_expressions"><data key="relacion">presenta</data></edge>
+    <edge id="e27" source="3" target="3.4"><data key="relacion">contiene</data></edge>
+    <edge id="e28" source="3" target="3.5"><data key="relacion">contiene</data></edge>
+    <edge id="e29" source="3" target="3.6"><data key="relacion">contiene</data></edge>
+    <edge id="e30" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="4.1" target="link_attrs"><data key="relacion">presenta</data></edge>
+    <edge id="e32" source="4.1" target="attrs_href"><data key="relacion">presenta</data></edge>
+    <edge id="e33" source="4.1" target="random_numbers"><data key="relacion">presenta</data></edge>
+    <edge id="e34" source="4" target="4.2"><data key="relacion">contiene</data></edge>
+    <edge id="e35" source="4.2" target="entire_site"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="4.2" target="internal_links"><data key="relacion">presenta</data></edge>
+    <edge id="e37" source="4" target="4.3"><data key="relacion">contiene</data></edge>
+    <edge id="e38" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e39" source="5.1" target="title_body"><data key="relacion">presenta</data></edge>
+    <edge id="e40" source="5" target="5.2"><data key="relacion">contiene</data></edge>
+    <edge id="e41" source="5" target="5.3"><data key="relacion">contiene</data></edge>
+    <edge id="e42" source="5.3" target="self"><data key="relacion">presenta</data></edge>
+    <edge id="e43" source="5.3" target="titletag"><data key="relacion">presenta</data></edge>
+    <edge id="e44" source="5.3" target="crawling_models"><data key="relacion">presenta</data></edge>
+    <edge id="e45" source="5.3" target="bodytag"><data key="relacion">presenta</data></edge>
+    <edge id="e46" source="5" target="5.4"><data key="relacion">contiene</data></edge>
+    <edge id="e47" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e48" source="6.1" target="parse_items"><data key="relacion">presenta</data></edge>
+    <edge id="e49" source="6.1" target="text_extract"><data key="relacion">presenta</data></edge>
+    <edge id="e50" source="6" target="6.2"><data key="relacion">contiene</data></edge>
+    <edge id="e51" source="6" target="6.3"><data key="relacion">contiene</data></edge>
+    <edge id="e52" source="6" target="6.4"><data key="relacion">contiene</data></edge>
+    <edge id="e53" source="6" target="6.5"><data key="relacion">contiene</data></edge>
+    <edge id="e54" source="6.5" target="benevolent_dictator"><data key="relacion">presenta</data></edge>
+    <edge id="e55" source="6" target="6.6"><data key="relacion">contiene</data></edge>
+    <edge id="e56" source="6.6" target="lastupdated"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="6.6" target="wikispider"><data key="relacion">presenta</data></edge>
+    <edge id="e58" source="6" target="6.7"><data key="relacion">contiene</data></edge>
+    <edge id="e59" source="6" target="6.8"><data key="relacion">contiene</data></edge>
+    <edge id="e60" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e61" source="7.1" target="null_auto"><data key="relacion">presenta</data></edge>
+    <edge id="e62" source="7.1" target="auto_increment"><data key="relacion">presenta</data></edge>
+    <edge id="e63" source="7.1" target="title_content"><data key="relacion">presenta</data></edge>
+    <edge id="e64" source="7" target="7.2"><data key="relacion">contiene</data></edge>
+    <edge id="e65" source="7" target="7.3"><data key="relacion">contiene</data></edge>
+    <edge id="e66" source="7.3" target="storing_data"><data key="relacion">presenta</data></edge>
+    <edge id="e67" source="7.3" target="create_table"><data key="relacion">presenta</data></edge>
+    <edge id="e68" source="7" target="7.4"><data key="relacion">contiene</data></edge>
+    <edge id="e69" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e70" source="8.1" target="http_schemas"><data key="relacion">presenta</data></edge>
+    <edge id="e71" source="8.1" target="office_word"><data key="relacion">presenta</data></edge>
+    <edge id="e72" source="8" target="8.2"><data key="relacion">contiene</data></edge>
+    <edge id="e73" source="8.2" target="reading_documents"><data key="relacion">presenta</data></edge>
+    <edge id="e74" source="8" target="8.3"><data key="relacion">contiene</data></edge>
+    <edge id="e75" source="8" target="8.4"><data key="relacion">contiene</data></edge>
+    <edge id="e76" source="8.4" target="word_document"><data key="relacion">presenta</data></edge>
+    <edge id="e77" source="8.4" target="schemas_microsoft"><data key="relacion">presenta</data></edge>
+    <edge id="e78" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e79" source="9.1" target="content_content"><data key="relacion">presenta</data></edge>
+    <edge id="e80" source="9.1" target="sentence"><data key="relacion">presenta</data></edge>
+    <edge id="e81" source="9.1" target="grams"><data key="relacion">presenta</data></edge>
+    <edge id="e82" source="9.1" target="python_software"><data key="relacion">presenta</data></edge>
+    <edge id="e83" source="9" target="9.2"><data key="relacion">contiene</data></edge>
+    <edge id="e84" source="9.2" target="dirty_data"><data key="relacion">presenta</data></edge>
+    <edge id="e85" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e86" source="10" target="10.2"><data key="relacion">contiene</data></edge>
+    <edge id="e87" source="10.2" target="word"><data key="relacion">presenta</data></edge>
+    <edge id="e88" source="10" target="10.3"><data key="relacion">contiene</data></edge>
+    <edge id="e89" source="10.3" target="nltk"><data key="relacion">presenta</data></edge>
+    <edge id="e90" source="10.3" target="writing_natural"><data key="relacion">presenta</data></edge>
+    <edge id="e91" source="10.3" target="natural_languages"><data key="relacion">presenta</data></edge>
+    <edge id="e92" source="10.3" target="language_toolkit"><data key="relacion">presenta</data></edge>
+    <edge id="e93" source="10" target="10.4"><data key="relacion">contiene</data></edge>
+    <edge id="e94" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e95" source="11.1" target="pages_cookies"><data key="relacion">presenta</data></edge>
+    <edge id="e96" source="11.1" target="hidden_value"><data key="relacion">presenta</data></edge>
+    <edge id="e97" source="11.1" target="type_hidden"><data key="relacion">presenta</data></edge>
+    <edge id="e98" source="11.1" target="print_text"><data key="relacion">presenta</data></edge>
+    <edge id="e99" source="11" target="11.2"><data key="relacion">contiene</data></edge>
+    <edge id="e100" source="11.2" target="input_type"><data key="relacion">presenta</data></edge>
+    <edge id="e101" source="11" target="11.3"><data key="relacion">contiene</data></edge>
+    <edge id="e102" source="11" target="11.4"><data key="relacion">contiene</data></edge>
+    <edge id="e103" source="11" target="11.5"><data key="relacion">contiene</data></edge>
+    <edge id="e104" source="11" target="11.6"><data key="relacion">contiene</data></edge>
+    <edge id="e105" source="12" target="12.1"><data key="relacion">contiene</data></edge>
+    <edge id="e106" source="12.1" target="fibonacci_sequence"><data key="relacion">presenta</data></edge>
+    <edge id="e107" source="12.1" target="find_element"><data key="relacion">presenta</data></edge>
+    <edge id="e108" source="12.1" target="pages_javascript"><data key="relacion">presenta</data></edge>
+    <edge id="e109" source="12" target="12.2"><data key="relacion">contiene</data></edge>
+    <edge id="e110" source="12.2" target="scraping_javascript"><data key="relacion">presenta</data></edge>
+    <edge id="e111" source="12.2" target="driver"><data key="relacion">presenta</data></edge>
+    <edge id="e112" source="12" target="12.3"><data key="relacion">contiene</data></edge>
+    <edge id="e113" source="12" target="12.4"><data key="relacion">contiene</data></edge>
+    <edge id="e114" source="13" target="13.1"><data key="relacion">contiene</data></edge>
+    <edge id="e115" source="13.1" target="http_freegeoip"><data key="relacion">presenta</data></edge>
+    <edge id="e116" source="13" target="13.2"><data key="relacion">contiene</data></edge>
+    <edge id="e117" source="13" target="13.3"><data key="relacion">contiene</data></edge>
+    <edge id="e118" source="13.3" target="search_term"><data key="relacion">presenta</data></edge>
+    <edge id="e119" source="13.3" target="html_template"><data key="relacion">presenta</data></edge>
+    <edge id="e120" source="13.3" target="undocumented_apis"><data key="relacion">presenta</data></edge>
+    <edge id="e121" source="13" target="13.4"><data key="relacion">contiene</data></edge>
+    <edge id="e122" source="13.4" target="revision_history"><data key="relacion">presenta</data></edge>
+    <edge id="e123" source="13" target="13.5"><data key="relacion">contiene</data></edge>
+    <edge id="e124" source="14" target="14.1"><data key="relacion">contiene</data></edge>
+    <edge id="e125" source="14.1" target="threshold_confidence"><data key="relacion">presenta</data></edge>
+    <edge id="e126" source="14.1" target="confidence_numchars"><data key="relacion">presenta</data></edge>
+    <edge id="e127" source="14.1" target="numchars_threshold"><data key="relacion">presenta</data></edge>
+    <edge id="e128" source="14.1" target="image_open"><data key="relacion">presenta</data></edge>
+    <edge id="e129" source="14.1" target="pytesseract"><data key="relacion">presenta</data></edge>
+    <edge id="e130" source="14" target="14.2"><data key="relacion">contiene</data></edge>
+    <edge id="e131" source="14" target="14.3"><data key="relacion">contiene</data></edge>
+    <edge id="e132" source="14" target="14.4"><data key="relacion">contiene</data></edge>
+    <edge id="e133" source="15" target="15.1"><data key="relacion">contiene</data></edge>
+    <edge id="e134" source="15" target="15.2"><data key="relacion">contiene</data></edge>
+    <edge id="e135" source="15.2" target="cookies"><data key="relacion">presenta</data></edge>
+    <edge id="e136" source="15.2" target="second_webdriver"><data key="relacion">presenta</data></edge>
+    <edge id="e137" source="15.2" target="scraping_traps"><data key="relacion">presenta</data></edge>
+    <edge id="e138" source="15.2" target="avoiding_scraping"><data key="relacion">presenta</data></edge>
+    <edge id="e139" source="15" target="15.3"><data key="relacion">contiene</data></edge>
+    <edge id="e140" source="15.3" target="hidden_fields"><data key="relacion">presenta</data></edge>
+    <edge id="e141" source="15" target="15.4"><data key="relacion">contiene</data></edge>
+    <edge id="e142" source="16" target="16.1"><data key="relacion">contiene</data></edge>
+    <edge id="e143" source="16.1" target="unit_test"><data key="relacion">presenta</data></edge>
+    <edge id="e144" source="16.1" target="tests"><data key="relacion">presenta</data></edge>
+    <edge id="e145" source="16.1" target="send_keys"><data key="relacion">presenta</data></edge>
+    <edge id="e146" source="16.1" target="name_main"><data key="relacion">presenta</data></edge>
+    <edge id="e147" source="16" target="16.2"><data key="relacion">contiene</data></edge>
+    <edge id="e148" source="16.2" target="unittest"><data key="relacion">presenta</data></edge>
+    <edge id="e149" source="16" target="16.3"><data key="relacion">contiene</data></edge>
+    <edge id="e150" source="16" target="16.4"><data key="relacion">contiene</data></edge>
+    <edge id="e151" source="17" target="17.1"><data key="relacion">contiene</data></edge>
+    <edge id="e152" source="17.1" target="scrape_article"><data key="relacion">presenta</data></edge>
+    <edge id="e153" source="17.1" target="processes_append"><data key="relacion">presenta</data></edge>
+    <edge id="e154" source="17" target="17.2"><data key="relacion">contiene</data></edge>
+    <edge id="e155" source="17.2" target="thread"><data key="relacion">presenta</data></edge>
+    <edge id="e156" source="17.2" target="queue"><data key="relacion">presenta</data></edge>
+    <edge id="e157" source="17" target="17.3"><data key="relacion">contiene</data></edge>
+    <edge id="e158" source="17.3" target="getting_links"><data key="relacion">presenta</data></edge>
+    <edge id="e159" source="17" target="17.4"><data key="relacion">contiene</data></edge>
+    <edge id="e160" source="18" target="18.1"><data key="relacion">contiene</data></edge>
+    <edge id="e161" source="18.1" target="scraping_remotely"><data key="relacion">presenta</data></edge>
+    <edge id="e162" source="18.1" target="service_args"><data key="relacion">presenta</data></edge>
+    <edge id="e163" source="18.1" target="http_icanhazip"><data key="relacion">presenta</data></edge>
+    <edge id="e164" source="18" target="18.2"><data key="relacion">contiene</data></edge>
+    <edge id="e165" source="18" target="18.3"><data key="relacion">contiene</data></edge>
+    <edge id="e166" source="18.3" target="cloud_computing"><data key="relacion">presenta</data></edge>
+    <edge id="e167" source="18.3" target="fast_computing"><data key="relacion">presenta</data></edge>
+    <edge id="e168" source="18" target="18.4"><data key="relacion">contiene</data></edge>
+    <edge id="e169" source="19" target="19.1"><data key="relacion">contiene</data></edge>
+    <edge id="e170" source="19.1" target="disallow_wiki"><data key="relacion">presenta</data></edge>
+    <edge id="e171" source="19.1" target="copyrighted_material"><data key="relacion">presenta</data></edge>
+    <edge id="e172" source="19" target="19.2"><data key="relacion">contiene</data></edge>
+    <edge id="e173" source="19" target="19.3"><data key="relacion">contiene</data></edge>
+    <edge id="e174" source="19" target="19.4"><data key="relacion">contiene</data></edge>
+    <edge id="e175" source="19.4" target="search_disallow"><data key="relacion">presenta</data></edge>
+    <edge id="e176" source="19" target="19.5"><data key="relacion">contiene</data></edge>
+    <edge id="e177" source="19.5" target="computer_fraud"><data key="relacion">presenta</data></edge>
+    <edge id="e178" source="19.5" target="trespass"><data key="relacion">presenta</data></edge>
+    <edge id="e179" source="19" target="19.6"><data key="relacion">contiene</data></edge>
+    <edge id="e180" source="5" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e181" source="9" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e182" source="12" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e183" source="10" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e184" source="12" target="15"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e185" source="11" target="15"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e186" source="12" target="16"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e187" source="5" target="16"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e188" source="5" target="17"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e189" source="12" target="18"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e190" source="15" target="19"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e191" source="10" target="19"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e192" source="internal_links" target="self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e193" source="internal_links" target="titletag"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e194" source="internal_links" target="crawling_models"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e195" source="internal_links" target="bodytag"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e196" source="self" target="lastupdated"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e197" source="self" target="wikispider"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e198" source="grams" target="word"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e199" source="grams" target="nltk"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e200" source="sentence" target="nltk"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e201" source="grams" target="writing_natural"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e202" source="sentence" target="writing_natural"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e203" source="grams" target="natural_languages"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e204" source="sentence" target="natural_languages"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e205" source="grams" target="language_toolkit"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e206" source="sentence" target="language_toolkit"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e207" source="code_samples" target="threshold_confidence"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e208" source="code_samples" target="confidence_numchars"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e209" source="code_samples" target="numchars_threshold"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e210" source="code_samples" target="image_open"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e211" source="code_samples" target="pytesseract"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e212" source="input_type" target="hidden_fields"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e213" source="driver" target="hidden_fields"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e214" source="driver" target="cookies"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e215" source="driver" target="second_webdriver"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e216" source="driver" target="scraping_traps"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e217" source="driver" target="avoiding_scraping"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e218" source="self" target="unittest"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e219" source="self" target="thread"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e220" source="self" target="queue"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e221" source="word" target="disallow_wiki"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e222" source="word" target="copyrighted_material"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

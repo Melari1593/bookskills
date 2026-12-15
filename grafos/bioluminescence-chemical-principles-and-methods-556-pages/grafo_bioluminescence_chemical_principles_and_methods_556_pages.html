@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Bioluminescence : Chemical Principles and Methods (556 Pages) — grafo", "subtitle": "Osamu Shimomura & Ilia Yampolsky, 15 capítulos, 68 secciones y 77 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Chemistry, Osamu Shimomura"}, "b2": {"name": "Capítulos 6–10: Carbon carbon, Luminous Crustaceans"}, "b3": {"name": "Capítulos 11–15: Heliota, Dinoflagellate luciferin"}}, "chapters": [{"num": 1, "title": "About the Editors", "page": 6, "summary": "His research interests include new biolu minescent systems, fluorescent and fluorogenic dyes, evaluation of biosynthetic mechanisms, medicinal chemistry, and total synthesis of natural products.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["chemistry"]}], "block": "b1"}, {"num": 2, "title": "List of Contributors", "page": 8, "summary": "luciferin from Fridericia heliota and investigated the bioluminescence mechanism of these oli gochaetes. In 2015, Aleksandra received her PhD in Bioorganic Chemistry. Her current research is focused on the structure elucidation and synthesis of luciferins from newly discovered bioluminescence systems.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["osamu_shimomura", "aleksandra_tsarkova", "zinaida_kaskova"]}], "block": "b1"}, {"num": 3, "title": "Abbreviations, Symbols and Definitions", "page": 20, "summary": "1/760,000 of one atmospheric pressure A \u0007Absorbance [log(I0/I )]; optical density (OD); for 1 cm light path if not specified ADA N-(2-Acetamido)-2-iminodiacetic acid AMP Adenosine 5′-monophosphate ATP Adenosine 5′-triphosphate Bis-tris bis(2-Hydroxyethyl)aminotris(hydroxymethyl)methane BSA Bovine serum albumin CAPS…", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["ethanesulfonic_acid", "adenine_dinucleotide", "abbreviations_symbols"]}], "block": "b1"}, {"num": 4, "title": "Introduction", "page": 24, "summary": "The emission of light from animals and fungi has inspired the curiosity and interest of mankind ever since the ancient times of Aristotle (384–322 B.C.) and Pliny (23–79 A.D.). It has been the target of investigations by a number of great naturalists, physicists and physiologists (Harvey, 1957).", "sections": [{"num": "4.1", "title": "The Beginning of the Chemical Study of Bioluminescence", "page": 26, "summary": "It is generally considered that the modern study of bioluminescence began when Dubois demonstrated the first example of a luciferin–luciferase reaction in 1885.", "items": []}, {"num": "4.2", "title": "Luciferin", "page": 27, "summary": "He was initially a physiologist, but was quickly captivated by the phenomenon of bioluminescence, and his interest in bioluminescence grew into his lifelong project.", "items": []}, {"num": "4.3", "title": "Photoprotein", "page": 28, "summary": "jellyfish Aequorea, and it was named aequorin (Shimomura et al., 1962). Aequorin emits light in aqueous solutions merely by the addition of Ca2+, regardless of the presence or absence of oxygen.", "items": ["bioluminescent_proteins"]}, {"num": "4.4", "title": "Chemical Studies on Bioluminescence in the Last One Hundred Years", "page": 29, "summary": "ing of the phenomenon will require studies in a wide range of disciplines, including morphology, cell biology, physiology, spectroscopy, biochemis try, organic chemistry, and genetics.", "items": ["dioxetanone_mechanism"]}, {"num": "4.5", "title": "Chemical Study of Bioluminescence in the Future", "page": 32, "summary": "Bioluminescence still has many mysteries, which may yield many further insights into nature and science. In bioluminescence reactions, a luciferin generates the energy for light emission when oxidized.", "items": ["authors_believe", "clam_pholas"]}, {"num": "4.6", "title": "The Contents of this Book", "page": 33, "summary": "bioluminescence, particularly the mechanisms involved in the lightemitting reactions.", "items": ["luminous_bacteria"]}], "block": "b1"}, {"num": 5, "title": "CHAPTER 1 The Fireflies and Luminous Insects", "page": 36, "summary": "Since ancient times, the light emitted by fireflies and glow-worms has attracted the curiosity of people. Descriptions of the phenomena are fre quently found in old poems, songs, and the folklore of many countries.", "sections": [{"num": "5.1", "title": "1.1 The Fireflies", "page": 38, "summary": "The luciferin–luciferase reaction of fireflies was first demonstrated by Harvey (1917), although the light observed was weak and short lasting.", "items": ["luminous_insects", "yellow_green_light", "glycylglycine_buffer", "firefly"]}, {"num": "5.2", "title": "1.2 Phengodidae and Elateridae", "page": 60, "summary": "Elateridae (click beetles) are basically identical with that of Lampyridae (fireflies), requiring firefly luciferin, ATP, Mg2+, and a luciferase for light emission.", "items": []}, {"num": "5.3", "title": "1.3 Diptera", "page": 62, "summary": "The bioluminescence systems of dipterans do not utilize firefly luciferin in their light-emitting reactions, differing from the bioluminescence systems of coleopterans.", "items": ["cold_water_extract"]}, {"num": "5.4", "title": "Acknowledgment", "page": 66, "summary": "Fig. 1.17 Effect of successive additions of 10 μL of Orfelia luciferin solution (hot-water extract made with 10 mM DTT) to the assay mixture (90 μL) containing cold-water extract and 10 mM DTT after the luminescence…", "items": []}], "block": "b1"}, {"num": 6, "title": "CHAPTER 2 Luminous Bacteria", "page": 68, "summary": "times, the phenomenon became a target of scientific research only after the 16th century (Harvey, 1952, 1957).", "sections": [{"num": "6.1", "title": "2.1 Factors Required for Bioluminescence", "page": 69, "summary": "Until the middle of the 20th century, the classical luciferin–luciferase reaction applied to luminous bacteria was consistently negative (Harvey, 1952), and no knowledge was obtained on the chemistry of light emission.", "items": ["carbon_carbon"]}, {"num": "6.2", "title": "2.2 Bacterial Luciferase", "page": 71, "summary": "Nealson (1978) lists various culture media to culture luminous bacteria. Three examples from other sources are shown in Table 2.1. It is important to include 300–500 mM NaCl as a basic ingredient.", "items": []}, {"num": "6.3", "title": "2.3 Long-chain Aldehyde", "page": 73, "summary": "The requirement for a long-chain aldehyde in bacterial bioluminescence was discovered in 1953 by Cormier and Strehler, as already noted.", "items": ["long_chain_aldehyde", "fischeri"]}, {"num": "6.4", "title": "2.4 Mechanism of Luminescence Reaction", "page": 75, "summary": "in detail and reviewed by several authors (Hastings and Nealson, 1977; Ziegler and Baldwin, 1981; Lee et al., 1991; Baldwin and Ziegler, 1992; Tu and Mager, 1995).", "items": ["luciferase_complex"]}, {"num": "6.5", "title": "2.5 Assay of Luciferase Activity", "page": 77, "summary": "The activity of bacterial luciferase is measured by recording the light intensity when 1 mL of FMNH2 solution is rapidly injected into 1 mL of 50 mM phosphate buffer, pH 7.0, containing 0.1–0.2% BSA, 0.1 mM long-chain…", "items": []}, {"num": "6.6", "title": "2.6 Quantum Yield of Long-chain Aldehydes", "page": 78, "summary": "The quantum yields of the long-chain aldehydes reported in the in vitro bacterial luminescence vary widely (0.1–0.3; Hastings and Nealson, 1977).", "items": []}, {"num": "6.7", "title": "2.7 In vivo Luminescence of Luminous Bacteria", "page": 79, "summary": "In the cultures of luminous bacteria, the bacterial cells are not luminous in their early stages of propagation.", "items": ["bacterial_luminescence"]}], "block": "b2"}, {"num": 7, "title": "CHAPTER 3 The Ostracod Cypridina (Vargula) and Other Luminous Crustaceans", "page": 86, "summary": "Diplopoda (millipedes), and Chilopoda (centipedes). It is a very large class and embraces several important groups of bioluminescent organ isms, such as ostracods, copepods, amphipods, euphausiids, and decapods (see Herring, 1985).", "sections": [{"num": "7.1", "title": "3.1 The Ostracod Cypridina", "page": 88, "summary": "Ostracods are tiny crustaceans characterized by a dorsally hinged bivalve carapace that covers the body.", "items": ["luminous_crustaceans", "cypridina_vargula", "ostracod_cypridina", "cypridina_luciferase", "cypridina_luciferin", "genus_pyrocypris", "sodium_phosphate"]}, {"num": "7.2", "title": "3.2 Euphausiids Euphausia pacifica and Meganyctiphanes norvegica", "page": 110, "summary": "Euphausia pacifica and Meganyctiphanes norvegica (Fig. 3.9), are distrib uted widely and abundantly, the former in the North Pacific and the latter in the North Atlantic.", "items": []}, {"num": "7.3", "title": "3.3 The Decapod Shrimp Oplophorus gracilirostris", "page": 120, "summary": "Certain genera of decapod shrimps, such as Heterocarpus and Oplophorus, emit strikingly bright light from luminous clouds projected into seawater.", "items": []}, {"num": "7.4", "title": "3.4 Copepoda", "page": 127, "summary": "Marine copepods are all very small (usually 0.5–2 mm long), and most of them are free-swimming planktonic forms. They exist in enormous num bers, playing an extremely important role in marine food chains.", "items": []}], "block": "b2"}, {"num": 8, "title": "CHAPTER 4 The Jellyfish Aequorea and Other Luminous Coelenterates", "page": 130, "summary": "The organisms of the phylum Cnidaria (or Coelenterata) are characterized by apparent radial symmetry of body forms and simple structures consist ing of two layers of cells surrounding an internal space (coelenteron) which also functions as a digestive cavity.", "sections": [{"num": "8.1", "title": "4.1 The Hydrozoan Medusa Aequorea aequorea", "page": 132, "summary": "Forskal by right of priority (Johnson and Snook, 1927) (Fig. 4.1).", "items": ["aequorin", "coelenterazine", "triggered_luminescence", "regenerated", "median_sensitivity"]}, {"num": "8.2", "title": "4.2 The Hydroid Obelia (Hydrozoan)", "page": 171, "summary": "Bioluminescence of hydroids has been known and studied since the early 18th century (Harvey, 1952).", "items": []}, {"num": "8.3", "title": "4.3 The Hydrozoan Medusa Phialidium gregarium", "page": 175, "summary": "Levine and Ward (1982) isolated and purified a Ca2+-sensitive photoprotein from this jellyfish and named it phialidin. They extracted the photoprotein from whole specimens with an EDTA-containing buffer.", "items": []}, {"num": "8.4", "title": "4.4 Other Bioluminescent Hydrozoans", "page": 177, "summary": "This species looks like P. gregarium in shape, but is much larger in size (diameter 5–6 cm). Like Aequorea, this species was very abundant in the Friday Harbor region in the state of Washington until about 1990.", "items": []}, {"num": "8.5", "title": "4.5 The Scyphozoans Pelagia and Periphylla", "page": 178, "summary": "Harvey (1952) states in his book: All the great naturalists of the 16th and 17th centuries speak of the luminous “Plumo marinus,” referring to Pelagia noctiluca, and repeat Pliny’s story of the slime of this jellyfish,…", "items": []}, {"num": "8.6", "title": "4.6 The Anthozoan Renilla (Sea Pansy)", "page": 185, "summary": "Cormier (1961) has demonstrated the luciferin–luciferase reaction of Renilla and investigated some of the properties of the luminescence reaction.", "items": []}, {"num": "8.7", "title": "4.7 The Ctenophores", "page": 189, "summary": "here because of their fairly close relationship to coelenterates. Only about 100 species of organisms are known in this phylum.", "items": []}, {"num": "8.8", "title": "4.8 The Green Fluorescent Protein (GFP)", "page": 194, "summary": "jellyfish A. aequorea as its actual light-emitting substance (Shimomura et al., 1962; Johnson et al., 1962), and the research on GFP resulted in the creation of various fluorescent proteins that are highly useful and…", "items": ["green_light", "fluorescent_proteins"]}, {"num": "8.9", "title": "Acknowledgment", "page": 210, "summary": "This page intentionally left blank This page intentionally left blank This page intentionally left blank This page intentionally left blank", "items": []}], "block": "b2"}, {"num": 9, "title": "CHAPTER 5 The Coelenterazines", "page": 212, "summary": "In the early 1960s, two separate groups in the United States began chemi cal studies of different bioluminescence systems. Cormier’s group at the University of Georgia, studying the sea pansy Renilla; the other was Dr.", "sections": [{"num": "9.1", "title": "5.1 Discovery of Coelenterazine", "page": 212, "summary": "In the early 1960s, two separate groups in the United States began chemi cal studies of different bioluminescence systems. Cormier’s group at the University of Georgia, studying the sea pansy Renilla; the other was Dr.", "items": ["hepatopancreas_stomach"]}, {"num": "9.2", "title": "5.2 Occurrence of Coelenterazine", "page": 213, "summary": "The occurrence of coelenterazine in marine bioluminescent organisms is extremely widespread. Coelenterazine functions as their light-emitting substance, usually as a luciferin or the functional group of a photoprotein.", "items": ["whole_body", "non_luminous_organisms"]}, {"num": "9.3", "title": "5.3 Properties of Coelenterazine and Its Derivatives", "page": 218, "summary": "The unmodified form of coelenterazine, C26H21O3N3 (mass spec. M+ 423), can be crystallized from methanol as orange-yellow prisms with a melting point of 175–178°C (dec).", "items": []}, {"num": "9.4", "title": "5.4 Chemi- and Bioluminescence Reactions of Coelenterazine", "page": 221, "summary": "containing 2 mM EDTA (if needed), and the extract (after centrifugation) is again dried under reduced pressure.", "items": ["amide_anion", "active_site"]}, {"num": "9.5", "title": "5.5 Various Chemical Reactions of Coelenterazine", "page": 227, "summary": "Various chemical reactions of coelenterazine are shown in Fig. 5.5.", "items": []}, {"num": "9.6", "title": "5.6 Synthesis of Coelenterazines", "page": 230, "summary": "tions shown in Fig. 5.7 (Kishi et al., 1972; Inoue et al., 1975; Musicki, 1987; Shimomura et al., 1989; Teranishi and Goto, 1990; Teranishi and Shimomura, 1997b).", "items": []}, {"num": "9.7", "title": "5.7 Coelenterazine Luciferases", "page": 231, "summary": "There are many kinds of luminous organisms that utilize coelenterazine as their luciferin. These organisms possess luciferases to catalyze the lumi nescent oxidation of coelenterazine.", "items": []}], "block": "b2"}, {"num": 10, "title": "CHAPTER 6 Luminous Mollusca", "page": 234, "summary": "In Mollusca, bioluminescence occurs in a great variety of organisms with distinctly different appearances, such as the classes Gastropoda (limpets, snails and sea hares), Bivalvia (clams), and Cephalopoda (squids and octopuses).", "sections": [{"num": "10.1", "title": "6.1 The Limpet Latia", "page": 235, "summary": "The New Zealand freshwater limpet Latia neritoides (Fig. 6.1) is the only known example of a freshwater luminous organism, with two possible Luminous Mollusca 201 exceptions: certain species of luminous bacteria and…", "items": ["purple_protein", "latia_luciferin", "latia_luciferase"]}, {"num": "10.2", "title": "6.2 The Clam Pholas dactylus", "page": 246, "summary": "The boring clam Pholas dactylus lives in holes bored into soft rocks. This species is distributed along the European coasts of the Atlantic Ocean and the Mediterranean Sea.", "items": ["pholasin"]}, {"num": "10.3", "title": "6.3 Luminous Squids (Cephalopoda)", "page": 252, "summary": "luminous bacteria for their light emission (Harvey, 1952; Haneda, 1985), Fig. 6.13 Change in the absorption spectrum of pholasin (14.5 μM) caused by the lumi nescence reaction catalyzed by Pholas luciferase (1.1 μM).", "items": ["luminous_mollusca"]}], "block": "b2"}, {"num": 11, "title": "CHAPTER 7 Annelida", "page": 270, "summary": "In the phylum Annelida, approximately a hundred bioluminescent species are distributed in eight Polychaeta (marine worms) families, namely Acrocirridae, Chaetopteridae, Cirratulidae, Flabelligeridae, Polynoidae, Syllidae, Terebellidae, and Tomopteridaetwo and in five Clitellata (earthworms) families including…", "sections": [{"num": "11.1", "title": "7.1 The Tubeworm Chaetopterus variopedatus", "page": 270, "summary": "This bizarre-looking worm lives in a U-shaped parchment-like tube up to 25 cm long (Fig. 7.2), which is usually buried in sand or mud, exposing only the openings of both ends.", "items": ["asln"]}, {"num": "11.2", "title": "7.2 The Bermuda Fireworm Odontosyllis", "page": 279, "summary": "It is possible that Columbus saw the biolumines cence display of Odontosyllis in 1492 in the Caribbean on his first voyage to the new continent (Harvey, 1952).", "items": ["odontosyllis_luciferin"]}, {"num": "11.3", "title": "7.3 Luminous Earthworms (Clitellata)", "page": 289, "summary": "In his review of bioluminescent organisms Herring listed only two families of clitellates: Lumbricidae and Megascolecoidea (Herring, 1987).", "items": ["heliota", "fridericia_luciferin", "coelomic_fluid", "luciferin_fractions", "potassium_phosphate"]}, {"num": "11.4", "title": "7.4 Polynoid Scaleworm Harmothoë lunulata", "page": 313, "summary": "(elytra) that cover the dorsal surface of the worm in two imbricated rows, like shingles on a roof. When an animal is irritated, the scales become luminescent.", "items": []}, {"num": "11.5", "title": "7.5 The Polychaete Tomopteris", "page": 317, "summary": "Regarding the polychaete Tomopteris, the author has briefly examined its bioluminescence using a few specimens donated by Dr. The specimens did not show a luciferin–luciferase reaction, as noted by Harvey (1952).", "items": []}, {"num": "11.6", "title": "Acknowledgment", "page": 317, "summary": "This work was supported by the Ministry of Science and Higher Education of the Russian Federation, grant RFMEFI61317X0062.", "items": []}], "block": "b3"}, {"num": 12, "title": "CHAPTER 8 Dinoflagellates and Other Protozoa", "page": 318, "summary": "The diverse group Protozoa consists of microscopic single-celled organisms.", "sections": [{"num": "12.1", "title": "8.1 Radiolarians", "page": 318, "summary": "Radiolarians are either solitary or colonial, and the colonial forms often grow to very large aggregates.", "items": []}, {"num": "12.2", "title": "8.2 Dinoflagellates", "page": 319, "summary": "Dinoflagellates are distributed worldwide and are almost ubiquitous in the surface water of the sea.", "items": ["dinoflagellate_luciferin", "blue_compound", "oxidation_product", "radical_cation", "gonyaulax_polyedra"]}], "block": "b3"}, {"num": 13, "title": "CHAPTER 9 Luminous Fungi", "page": 336, "summary": "since ancient times and described by Aristotle (384–322 B.C.) and Pliny (23–79 A.D.), and the light was often called “shining wood” or “fox-fire.” It is well known that Robert Boyle, in 1667, used his air pump to demonstrate the necessity of air in the light production of shining wood (Boyle, 1668).", "sections": [{"num": "13.1", "title": "9.1 Early Studies on the Biochemistry of Luminous Fungi", "page": 338, "summary": "Efforts by various investigators to demonstrate a luciferin–luciferase reaction with luminous fungi were uniformly unsuccessful until Airth and McElroy (1959) obtained a positive result.", "items": []}, {"num": "13.2", "title": "9.2 Role of Superoxide in Fungal Luminescence", "page": 340, "summary": "According to our studies, the five species of luminous fungus we investigated (P. stipticus, Armillaria mellea, Mycena citricolor, Pleurotus japonicus, and Omphalotus olearius) all contained chemilumi nescent…", "items": ["luminous_fungi"]}, {"num": "13.3", "title": "9.3 Studies on P. stipticus", "page": 345, "summary": "The fruiting body, with a cap size of 1–2 cm, is almost white with a tint of yellowish tan when young, and becomes brown by aging in 2–3 weeks.", "items": ["fruiting_bodies", "fruiting_body", "stipticus"]}, {"num": "13.4", "title": "9.4 Studies on Mycena citricolor", "page": 363, "summary": "The aqueous extract was acidified to pH 3, and extracted with ethyl acetate.", "items": []}, {"num": "13.5", "title": "9.5 Summary on the Chemistry of Fungal Luminescence", "page": 367, "summary": "studies, fungal luciferins emit light in the presence of superoxide radicalanion (O2 •−), molecular oxygen (O2), and a cationic surfactant.", "items": []}, {"num": "13.6", "title": "9.6 Report on Recent Studies", "page": 368, "summary": "In the last ten years, important and revolutionary dis coveries on fungal bioluminescence that clarified many of its aspects have appeared in the literature.", "items": ["fungal", "mycelium", "bioluminescent_fungi"]}, {"num": "13.7", "title": "Acknowledgment", "page": 383, "summary": "", "items": []}], "block": "b3"}, {"num": 14, "title": "CHAPTER 10 Other Luminous Organisms", "page": 384, "summary": "cucumbers), Asteroidea (starfish), and Ophiuroidea (brittle stars); no luminous organism is found in the class Echinoidea (the sea urchins) (Herring, 1978a). Bioluminescent species are particularly abundant in Ophiuroidea.", "sections": [{"num": "14.1", "title": "10.1 Echinodermata: Ophiuroidea — Brittle Stars", "page": 384, "summary": "cucumbers), Asteroidea (starfish), and Ophiuroidea (brittle stars); no luminous organism is found in the class Echinoidea (the sea urchins) (Herring, 1978a).", "items": ["brittle_star"]}, {"num": "14.2", "title": "10.2 Arthropoda: Diplopoda — Millipede Motyxia sequoiae", "page": 390, "summary": "coelenterazine luciferase activity (4 × 1012 photons s−1 g−1), which is com parable to those in the luminous anthozoans such as the sea pansy Renilla and sea pen Ptilosarcus (Shimomura and Johnson, 1979b).", "items": ["motyxia_photoprotein"]}, {"num": "14.3", "title": "10.3 Arthropoda: Chilopoda. Centipede Orphnaeus brevilabiatus", "page": 397, "summary": "cence of Motyxia as an in vivo light emitter to some extent, although its direct involvement in a light-emitting chemical reaction is unlikely. 10.3 \u0007Arthropoda: Chilopoda.", "items": []}, {"num": "14.4", "title": "10.4 Hemicordata", "page": 398, "summary": "from the 480 nm light-emitter to the 510 nm light-emitter.", "items": []}, {"num": "14.5", "title": "10.5 Chordata: Urochordata (Tunicates)", "page": 402, "summary": "P. flava has been reported recently (Simakov et al., 2015). OH HO Br Br Br Br 10.5 \u0007Chordata: Urochordata (Tunicates) Urochordata subphylum consists of three classes: Ascidiacea, Thaliacea, and Appendicularia.", "items": []}, {"num": "14.6", "title": "10.6 Chordata: The Luminous Fishes", "page": 405, "summary": "There are many kinds of luminous fishes, possessing diverse types of light organs (reviews: Haneda, 1970, 1985; Herring and Morin, 1978; Herring, 1982).", "items": ["luminous_fishes", "suborbital_light", "light_organs"]}, {"num": "14.7", "title": "Acknowledgment", "page": 414, "summary": "Support from the Russian Science Foundation grant 18-74-10102 to T.A.S is acknowledged.", "items": []}], "block": "b3"}, {"num": 15, "title": "Appendices", "page": 416, "summary": "Luminescent Genus Bacteria Bacteriaceae Photobacterium, Beneckea, Vibrio, etc. Fungi Ascomycetes Basidiomycetes Agaricales Agaricaceae Xylaria Panellus, Mycena, Pleurotus, Armillaria, Omphalia, etc.", "sections": [{"num": "15.1", "title": "Appendix A. Taxonomic Classification of Selected Luminous Organisms", "page": 417, "summary": "Bacteriaceae Photobacterium, Beneckea, Vibrio, etc. Fungi Ascomycetes Basidiomycetes Agaricales Agaricaceae Xylaria Panellus, Mycena, Pleurotus, Armillaria, Omphalia, etc.", "items": ["wiley_chichester", "chemilumin_proc"]}, {"num": "15.2", "title": "Appendix B. Lists of Luciferins, Luciferases and Photoproteins Isolated", "page": 423, "summary": "OH NH2 NH HN NH HN HN NH NaO2C Me CO2Na Me CH2X Et X Me Latia luciferin Diplocardia luciferin Cypridina luciferin Coelenterazine X=OH Krill luciferin X=H Dinoflagellate luciferin D-luciferin (Firefly) bacterial…", "items": []}, {"num": "15.3", "title": "Appendix C. Miscellaneous Technical Information", "page": 431, "summary": "The physiology of living organisms involves various metabolic reactions that are interrelated in a highly complex manner.", "items": ["biolumin_chemilumin", "biochem_biophys", "photochem_photobiol", "proc_natl", "natl_acad"]}], "block": "b3"}], "items": {"chemistry": {"title": "Chemistry", "summary": "He heads the Biomolecular Chemistry Department at the Institute of Bioorganic Chemistry at the Russian Academy of Sciences in Moscow."}, "osamu_shimomura": {"title": "Osamu Shimomura", "summary": "Zinaida has a son named Arsenii, who is one-year old, and loves to play the violin. xi Contents About the Editors\b v List of Contributors\b vii Abbreviations, Symbols and Definitions\b xix Introduction\b xxiii CHAPTER 1 The Fireflies and Luminous Insects\b Osamu Shimomura, Yuichi Oba, Alexey A."}, "aleksandra_tsarkova": {"title": "Aleksandra tsarkova", "summary": ""}, "zinaida_kaskova": {"title": "Zinaida kaskova", "summary": ""}, "ethanesulfonic_acid": {"title": "Ethanesulfonic acid", "summary": ""}, "adenine_dinucleotide": {"title": "Adenine dinucleotide", "summary": ""}, "abbreviations_symbols": {"title": "Abbreviations symbols", "summary": ""}, "bioluminescent_proteins": {"title": "Bioluminescent proteins", "summary": "When the terms luciferin and luciferase were found to be unsuitable for categorizing the two bioluminescent proteins, aequorin and another from the tubeworm Chaetopterus, a new term “photoprotein” was introduced to supplement the term luciferin (Shimomura and Johnson, 1966)."}, "authors_believe": {"title": "Authors believe", "summary": "Because of its importance, the authors believe that the determination and identification of the structure of luciferins should be considered as one of the top targets in future research."}, "clam_pholas": {"title": "clam Pholas", "summary": "Many lucif erins and the functional groups of photoproteins remain to be determined, and at least two of them have been ready for structural work for many years: the luciferin of the Bermuda fireworm Odontosyllis and the func tional chromophore of the photoprotein pholasin from the clam Pholas."}, "dioxetanone_mechanism": {"title": "Dioxetanone mechanism", "summary": ""}, "luminous_bacteria": {"title": "Luminous bacteria", "summary": "Bioluminescence due to the presence of symbiotic luminous bacteria is not covered in this book for the reason that the chemistry involved is identical to that of luminous bac teria."}, "luminous_insects": {"title": "Luminous Insects", "summary": "The Fireflies and Luminous Insects 5 In the first step, luciferin is converted into luciferyl adenylate by ATP in the presence of Mg2+."}, "cold_water_extract": {"title": "Cold-water extract", "summary": "The luciferin–luciferase reaction of Arachnocampa was first demon strated by Wood (1993) by mixing a cold-water extract and a cooled hotwater extract."}, "yellow_green_light": {"title": "Yellow-green light", "summary": "In the second step, luciferyl adenylate is oxi dized by molecular oxygen resulting in the emission of yellow-green light, of which the mechanism is discussed in Sections 1.1.6 and 1.1.7."}, "glycylglycine_buffer": {"title": "Glycylglycine buffer", "summary": "A typical mixture for luciferase assay contains 10–25 mM Tris-HCl or glycylglycine buffer, pH 7.5–7.8, 5 mM MgCl2, 1–5 mM ATP, and 0.1 mM luciferin."}, "firefly": {"title": "Firefly", "summary": "1.1 The Fireflies 1.1.1 An overview of the firefly luminescence reaction The luciferin–luciferase reaction of fireflies was first demonstrated by Harvey (1917), although the light observed was weak and short lasting."}, "carbon_carbon": {"title": "Carbon carbon", "summary": "The contents of aldehydes having the carbon atoms of 10, 11, 13, 15, 17, and 18 were negligibly small in both bacterial species."}, "bacterial_luminescence": {"title": "Bacterial luminescence", "summary": "Another notable feature of the in vivo bacterial luminescence is seen in their emission spectra."}, "long_chain_aldehyde": {"title": "Long-chain aldehyde", "summary": "2.3 Long-chain Aldehyde The requirement for a long-chain aldehyde in bacterial bioluminescence was discovered in 1953 by Cormier and Strehler, as already noted."}, "fischeri": {"title": "Fischeri", "summary": "In the case of A. fischeri, the total amount of aldehydes was only 15% of that from P. phosphoreum, which consisted of dodecanal (36%), tetrade canal (32%), and hexadecanal (20%)."}, "luciferase_complex": {"title": "Luciferase complex", "summary": "In the presence of luciferase, however, FMNH2 is deprotonated at its N1 and bound to luciferase, forming an FMNH2–luciferase complex that is more stable than free FMNH2 (Vervoort et al., 1986)."}, "luminous_crustaceans": {"title": "Luminous Crustaceans", "summary": "The Ostracod Cypridina (Vargula) and Other Luminous Crustaceans 55 An individual animal contains roughly 1 μg each of luciferin and lucif erase."}, "cypridina_vargula": {"title": "Cypridina vargula", "summary": "Frank ostracods by Poulsen (1962), Skogsberg (1920) divided Müller’s genus Cypridina (Müller, 1912) into five subgenera, Doloria, Vargula, Macrocypridina, Cypridina, and Siphonostra, placing virtually all lumi nous species into the subgenus Vargula."}, "ostracod_cypridina": {"title": "Ostracod Cypridina", "summary": "3.1 The Ostracod Cypridina 3.1.1 Overview of Ostracoda Ostracods are tiny crustaceans characterized by a dorsally hinged bivalve carapace that covers the body."}, "cypridina_luciferase": {"title": "Cypridina luciferase", "summary": "Cypridina has a large luminous gland consisting of gland cells of two kinds; one secretes luciferin and the other secretes luciferase."}, "cypridina_luciferin": {"title": "Cypridina luciferin", "summary": "The ostracods of the former family use Cypridina luciferin in their light emission, whereas Conchoecia of the latter family emit light utilizing coelenterazine (Campbell and Herring, 1990; Oba et al., 2004)."}, "genus_pyrocypris": {"title": "genus Pyrocypris", "summary": "Ostracoda includes well-known bio luminescent genera such as Cypridina and Pyrocypris in the family Cypridinidae, and also the genus Conchoecia in the family Halocypridae."}, "sodium_phosphate": {"title": "Sodium phosphate", "summary": "In a 30 mM sodium phosphate buffer containing 60 mM NaCl, pH 7.0, inhibition by EDTA is very strong (84%) even at an EDTA concentration as low as 25 μM, but the inhibition does not increase beyond 90% even at an EDTA concentra tion of 5 mM."}, "aequorin": {"title": "Aequorin", "summary": "The purification of the extracted material led to the discovery of the first example of photoprotein, aequorin (Shimomura et al., 1962)."}, "green_light": {"title": "Green light", "summary": "Due to the obvious importance of GFPs, a short account on the green fluores cent proteins is given here, despite the fact that GFP is not directly involved in the chemical process of light emission in any luminous organisms."}, "coelenterazine": {"title": "Coelenterazine", "summary": "In the presence of Ca2+, coelenterazine and apoaequorin form a fluores cent complex, of which the dissociation constant is 7.1 × 10−6 M at pH 7.4 at 25°C (Morise et al., 1974; based on Mr 21,000 for aequorin)."}, "fluorescent_proteins": {"title": "Fluorescent proteins", "summary": "GFP was originally found in 1961 in the bioluminescent jellyfish A. aequorea as its actual light-emitting substance (Shimomura et al., 1962; Johnson et al., 1962), and the research on GFP resulted in the creation of various fluorescent proteins that are highly useful and almost indispensable in biomedical research."}, "triggered_luminescence": {"title": "Triggered luminescence", "summary": "Fig. 4.3 Absorption spectra of aequorin (A), spent solution of aequorin after Ca2+- triggered luminescence (B), and the chromophore of aequorin (C)."}, "regenerated": {"title": "Regenerated", "summary": "The apoaequorin eluted is regenerated with coelentera zine in the presence of 5 mM EDTA and 2 mM 2-mercaptoethanol (an overnight reaction at 3–5°C; see Section 4.1.5)."}, "median_sensitivity": {"title": "Median sensitivity", "summary": "The third method uses the term “median sensitivity” to express the sensitivity (Shimomura and Shimomura, 1985)."}, "amide_anion": {"title": "Amide anion", "summary": "The dioxetanone promptly decom poses by the splitting of two bonds in a concerted fashion, producing CO2 and the amide anion of coelenteramide in its excited state."}, "whole_body": {"title": "Whole body", "summary": "Hepatopancreas 0.005 gl Shrimp Sicyonia ingentis Hepatopancreas 0.018 gl Red beard sponge Microciona Whole body 0.015/10 gl Surface plankton mixture (243 μm net) 0.0007/10 gl Notes: aStomach was tested after removing the contents. b1 nmol = 423 ng coelenterazine."}, "hepatopancreas_stomach": {"title": "Hepatopancreas stomach", "summary": "Stomach 12.0 (200)l Acanthephyra purpurea Hepatopancreas 0.85g 3.6m Systellaspis debilis Hepatopancreas, stomach 24.6g 2.4m Table 5.1 Contents of Coelenterazine and Luciferase Activity in Individual Specimen of Marine Luminous and Non-luminous Organisms."}, "non_luminous_organisms": {"title": "Non-luminous organisms", "summary": "Needless to say, those non-luminous organisms do not contain luciferase."}, "active_site": {"title": "Active site", "summary": "It appears that the environment at the active site of e-aequorin is favorable for the protonation of the amide anion."}, "purple_protein": {"title": "Purple protein", "summary": "The bio luminescence reaction of Latia involves four components, luciferin, lucif erase, a cofactor “purple protein,” and molecular oxygen, to emit its bright green luminescence (Shimomura et al., 1966b; Shimomura and Johnson, 1968c)."}, "luminous_mollusca": {"title": "Luminous Mollusca", "summary": "Luminous Mollusca 219 6.3.1 The firefly squid Watasenia scintillans The deep-sea squid W. scintillans, “Hotaru-ika” in Japanese, is a seasonal delicacy and commercially harvested in a large quantity (over 1000 tons/ year) with set nets in Toyama Bay, Japan."}, "pholasin": {"title": "Pholasin", "summary": "Since the luciferin is clearly a protein, later authors called it “pholasin” following the traditional way of naming a photoprotein (Roberts et al., 1987)."}, "latia_luciferin": {"title": "Latia luciferin", "summary": "The luminescence of Latia was first reported by Suter (1890), and further details including a positive luciferin– luciferase reaction were described by Bowden (1950)."}, "latia_luciferase": {"title": "Latia luciferase", "summary": "The luminescence of Latia was first reported by Suter (1890), and further details including a positive luciferin– luciferase reaction were described by Bowden (1950)."}, "heliota": {"title": "Heliota", "summary": "The recently discovered Enchytraeidae species Fridericia heliota is an exception among earthworms, as the source of its luminescence is located in the region of epidermal glandular cells and coelomic fluid of these enchytraeids does not glow."}, "fridericia_luciferin": {"title": "Fridericia luciferin", "summary": "The aldehyde group of luciferin is probably converted into the corresponding acid in the luminescence reaction, although it has not been experimentally confirmed. 7.3.2 Bioluminescent system of potworms Fridericia heliota Geographical distribution and ecology."}, "odontosyllis_luciferin": {"title": "Odontosyllis luciferin", "summary": "The luciferin of Odontosyllis is a highly polar substance."}, "asln": {"title": "Asln", "summary": "These compounds were termed CompX and AsLn2 (Petushkov et al., 2014a,b)."}, "coelomic_fluid": {"title": "Coelomic fluid", "summary": "With a few exceptions, clitellates bioluminescence is localized in the cells of coelomic fluid, which is usually discharged from the dorsal pores or the mouth and anus, when the animal is stimulated mechanically, chemically or electrically."}, "luciferin_fractions": {"title": "Luciferin fractions", "summary": "The luciferin fractions from the DEAE-cellulose chromatography of luciferase were combined and concentrated in a freeze-dryer."}, "potassium_phosphate": {"title": "Potassium phosphate", "summary": "The standard assay mixture contains luciferin, luciferase (5–25 μg), and 4.4 μmol of H2O2 in 1 mL of 60 mM potassium phosphate buffer (pH 7.5)."}, "dinoflagellate_luciferin": {"title": "Dinoflagellate luciferin", "summary": "The discovery suggested that dinoflagellate luminescence is essentially a luciferin–luciferase reaction."}, "blue_compound": {"title": "Blue compound", "summary": "The compound is strongly fluorescent in blue (excita tion maximum at 390 nm, emission maximum at 474 nm; Fig. 8.5)."}, "oxidation_product": {"title": "Oxidation product", "summary": "The luciferin is also oxidized by K3Fe(CN)6, resulting in the formation of a blue product that is closely similar, if not identical, to the blue compound produced by air oxidation just mentioned."}, "radical_cation": {"title": "Radical cation", "summary": "In the presence of luciferase, luciferin might yield a radical cation and superoxide radical anion (A), and the latter can deprotonate the radical cation at C.132 to form B, and then a radical recombination can yield the excited state of C."}, "gonyaulax_polyedra": {"title": "Gonyaulax polyedra", "summary": "For example, Gonyaulax polyedra is about 40 μm in diameter and emits flashes of light that last less than one-tenth of a second (Hastings and Sweeney, 1957)."}, "fruiting_bodies": {"title": "Fruiting bodies", "summary": "The luminescence of the fruiting bodies continues for many days until they get darkly pigmented because of aging or they are dried by dry weather."}, "fungal": {"title": "Fungal", "summary": "In the last ten years, important and revolutionary dis coveries on fungal bioluminescence that clarified many of its aspects have appeared in the literature."}, "mycelium": {"title": "Mycelium", "summary": "Pleurotus gardneri) or in other structures of mycelium."}, "fruiting_body": {"title": "Fruiting body", "summary": "The fruiting body, with a cap size of 1–2 cm, is almost white with a tint of yellowish tan when young, and becomes brown by aging in 2–3 weeks."}, "luminous_fungi": {"title": "Luminous fungi", "summary": "The requirement for H2O2 plus Fe2+ for light emission might suggest a possibility that an active oxygen species, such as superoxide radical-anion (O2 •−), is involved in the luminescence reaction of luminous fungi."}, "stipticus": {"title": "Stipticus", "summary": "9.3 Studies on P. stipticus The luminous fungus P. stipticus (Fig. 9.1) is very common in North America, and is also found in Europe and Japan."}, "bioluminescent_fungi": {"title": "Bioluminescent fungi", "summary": "First, as bioluminescent fungi can be observed in forests of all continents, researchers began to conduct nocturnal collec tions in the Tropics and the number of species practically doubled."}, "luminous_fishes": {"title": "Luminous fishes", "summary": "10.6 \u0007Chordata: The Luminous Fishes The fishes and tunicates belong to the same phylum Chordata although their appearances are quite different each other."}, "suborbital_light": {"title": "Suborbital light", "summary": "However, the stomiatoid fishes Aristostomias scintillans, Malacosteus niger, and Pachystomias have two types of light organs, and they emit red light from the suborbital light organs and blue light from the postorbital light organs (see Fig. 10.19)."}, "light_organs": {"title": "Light organs", "summary": "There are many kinds of luminous fishes, possessing diverse types of light organs (reviews: Haneda, 1970, 1985; Herring and Morin, 1978; Herring, 1982)."}, "motyxia_photoprotein": {"title": "Motyxia photoprotein", "summary": "The results are summarized below. 10.2.1 \u0007Extraction and purification of the Motyxia photoprotein Specimens of M. sequoiae were collected in the vicinity of Camp Nelson, California, in May 1980 and April 1982 and 1983."}, "brittle_star": {"title": "Brittle star", "summary": "An average-sized specimen weighs Fig. 10.1 The brittle star Ophiopsila californica."}, "biolumin_chemilumin": {"title": "Biolumin Chemilumin", "summary": "C.4. \u0007Calibration of luminometer and the measurement of quantum yield In bioluminescence and chemiluminescence reactions, light is emitted when the energy level of light emitter molecules falls from the excited state to the ground state."}, "biochem_biophys": {"title": "Biochem Biophys", "summary": "Arch Biochem Biophys 103: Boden BP, Kampa EM, (1959)."}, "photochem_photobiol": {"title": "Photochem Photobiol", "summary": "Photochem Photobiol 50: Branchini BR, Lusins JO, Zimmer M, (1997a)."}, "proc_natl": {"title": "Proc Natl", "summary": "Proc Natl Acad Sci USA 99: Ando R, Mizuno H, Miyawaki A, (2004)."}, "natl_acad": {"title": "Natl Acad", "summary": "Proc Natl Acad Sci USA 99: Ando R, Mizuno H, Miyawaki A, (2004)."}, "wiley_chichester": {"title": "Wiley chichester", "summary": ""}, "chemilumin_proc": {"title": "Chemilumin proc", "summary": "In: Kricka LJ. (ed.), Anal Appl Biolumin Chemilumin, Proc 3rd Int Symp."}}, "requires": {"chapters": {"2": [1], "4": [1], "5": [4], "6": [4], "9": [8, 5], "10": [8, 7], "12": [11], "13": [4], "14": [8, 7], "15": [13, 8]}, "items": {"osamu_shimomura": ["chemistry"], "aleksandra_tsarkova": ["chemistry"], "zinaida_kaskova": ["chemistry"], "dioxetanone_mechanism": ["chemistry"], "luminous_insects": ["dioxetanone_mechanism"], "yellow_green_light": ["dioxetanone_mechanism"], "glycylglycine_buffer": ["dioxetanone_mechanism"], "firefly": ["dioxetanone_mechanism"], "carbon_carbon": ["luminous_bacteria"], "bacterial_luminescence": ["luminous_bacteria"], "long_chain_aldehyde": ["luminous_bacteria"], "fischeri": ["luminous_bacteria"], "aequorin": ["cypridina_luciferin"], "coelenterazine": ["cypridina_luciferin"], "triggered_luminescence": ["cypridina_luciferin"], "regenerated": ["cypridina_luciferin"], "median_sensitivity": ["cypridina_luciferin"], "amide_anion": ["coelenterazine", "aequorin"], "whole_body": ["coelenterazine"], "hepatopancreas_stomach": ["coelenterazine", "aequorin"], "non_luminous_organisms": ["coelenterazine"], "active_site": ["coelenterazine", "aequorin"], "purple_protein": ["sodium_phosphate"], "luminous_mollusca": ["coelenterazine", "firefly"], "pholasin": ["clam_pholas"], "latia_luciferin": ["sodium_phosphate"], "latia_luciferase": ["sodium_phosphate"], "dinoflagellate_luciferin": ["potassium_phosphate", "luciferin_fractions"], "blue_compound": ["potassium_phosphate", "luciferin_fractions"], "oxidation_product": ["potassium_phosphate", "luciferin_fractions"], "radical_cation": ["potassium_phosphate", "luciferin_fractions"], "gonyaulax_polyedra": ["potassium_phosphate", "luciferin_fractions"], "luminous_fungi": ["luminous_bacteria"], "luminous_fishes": ["coelenterazine", "cypridina_luciferin"], "suborbital_light": ["coelenterazine", "cypridina_luciferin"], "light_organs": ["coelenterazine", "cypridina_luciferin"], "motyxia_photoprotein": ["coelenterazine", "sodium_phosphate"], "brittle_star": ["triggered_luminescence", "sodium_phosphate"], "biolumin_chemilumin": ["firefly", "aequorin"], "biochem_biophys": ["firefly", "aequorin"], "photochem_photobiol": ["firefly", "aequorin"], "proc_natl": ["firefly", "aequorin"], "natl_acad": ["firefly", "aequorin"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

@@ -1,0 +1,2480 @@
+{
+ "meta": {
+  "title": "Eric Matthes - Python Crash Course_ A Hands-On, Project-Based Introduction to Programming-No Starch Press (2019) — grafo",
+  "subtitle": "29 capítulos, 139 secciones y 131 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–5: Exercise, Crash Course"
+  },
+  "b2": {
+   "name": "Capítulos 6–10: Yamaha suzuki, Foods"
+  },
+  "b3": {
+   "name": "Capítulos 11–15: Animal type, Odometer reading"
+  },
+  "b4": {
+   "name": "Capítulos 16–20: Ship, Alien"
+  },
+  "b5": {
+   "name": "Capítulos 21–25: Repo dict, Learning logs"
+  },
+  "b6": {
+   "name": "Capítulos 26–29: install Python, Text Editors"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Brief Contents",
+   "page": 12,
+   "summary": "Chapter 15: Generating Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 305 Chapter 16: Downloading Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 333 Chapter 17: Working with APIs . . . . . . . . . . . . . . . . . . . . . . . . . . .…",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "exercise",
+      "module_importing",
+      "summary_contents",
+      "guest_list",
+      "alien_colors",
+      "user_accounts",
+      "random_walks"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Preface to the Second Edition",
+   "page": 29,
+   "summary": "The response to the first edition of Python Crash Course has been overwhelmingly positive. More than 500,000 copies are in print, including translations in eight languages. I’ve received letters and emails from readers as young as 10, as well as from retirees who want to learn to program in their free time.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Who Is This Book For?",
+     "page": 36,
+     "summary": "The goal of this book is to bring you up to speed with Python as quickly as possible so you can build programs that work—games, data visualizations, and web applications—while developing a foundation in programming…",
+     "items": [
+      "crash_course",
+      "python_crash",
+      "project_chapters",
+      "second_edition",
+      "readers"
+     ]
+    },
+    {
+     "num": "2.2",
+     "title": "What Can You Expect to Learn?",
+     "page": 36,
+     "summary": "The purpose of this book is to make you a good programmer in general and a good Python programmer in particular.",
+     "items": []
+    },
+    {
+     "num": "2.3",
+     "title": "Online Resources",
+     "page": 37,
+     "summary": "You can find all the supplementary resources for the book online at https:// nostarch.com/pythoncrashcourse2e/ or http://ehmatthes.github.io/pcc_2e/.",
+     "items": []
+    },
+    {
+     "num": "2.4",
+     "title": "Why Python?",
+     "page": 38,
+     "summary": "Every year I consider whether to continue using Python or whether to move on to a different language—perhaps one that’s newer to the programming world.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Part I: Basics",
+   "page": 39,
+   "summary": "In Chapter 1 you’ll install Python on your computer and run your first program, which prints the message Hello world! to the screen. In Chapter 2 you’ll learn to store information in variables and work with text and numerical values.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "programs",
+      "learn",
+      "code"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Chapter 1: Getting Started",
+   "page": 41,
+   "summary": "Setting Up Your Programming Environment Python differs slightly on different operating systems, so you’ll need to keep a few considerations in mind. In the following sections, we’ll make sure Python is set up correctly on your system.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Setting Up Your Programming Environment",
+     "page": 41,
+     "summary": "Python differs slightly on different operating systems, so you’ll need to keep a few considerations in mind. In the following sections, we’ll make sure Python is set up correctly on your system.",
+     "items": [
+      "hello_world",
+      "python_work"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "Python on Different Operating Systems",
+     "page": 43,
+     "summary": "Python is a cross-platform programming language, which means it runs on all the major operating systems. Any Python program you write should run on any modern computer that has Python installed.",
+     "items": [
+      "hello_python",
+      "python_interpreter"
+     ]
+    },
+    {
+     "num": "4.3",
+     "title": "Running a Hello World Program",
+     "page": 47,
+     "summary": "With a recent version of Python and Sublime Text installed, you’re almost ready to run your first Python program written in a text editor.",
+     "items": [
+      "sublime_text"
+     ]
+    },
+    {
+     "num": "4.4",
+     "title": "Troubleshooting",
+     "page": 49,
+     "summary": "If you can’t get hello_world.py to run, here are a few remedies you can try that are also good general solutions for any programming problem: When a program contains a significant error, Python displays a traceback,…",
+     "items": []
+    },
+    {
+     "num": "4.5",
+     "title": "Running Python Programs from a Terminal",
+     "page": 50,
+     "summary": "Most of the programs you write in your text editor you’ll run directly from the editor. But sometimes it’s useful to run programs from a terminal instead.",
+     "items": []
+    },
+    {
+     "num": "4.6",
+     "title": "Summary",
+     "page": 51,
+     "summary": "In this chapter, you learned a bit about Python in general, and you installed Python on your system if it wasn’t already there. You also installed a text editor to make it easier to write Python code.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Chapter 2: Variables and Simple Data Types",
+   "page": 53,
+   "summary": "In this chapter you’ll learn about the different kinds of data you can work with in your Python programs. You’ll also learn how to use variables to represent data in your programs. What Really Happens When You Run hello_world.py Let’s take a closer look at what Python does when you run hello_world.py.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "What Really Happens When You Run hello_world.py",
+     "page": 53,
+     "summary": "Let’s take a closer look at what Python does when you run hello_world.py.",
+     "items": [
+      "python_favorite"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "Variables",
+     "page": 54,
+     "summary": "Add a new line at the beginning of the file, and modify the second line: message = \"Hello Python world!\" print(message) Run this program to see what happens.",
+     "items": [
+      "variable_names",
+      "python_world"
+     ]
+    },
+    {
+     "num": "5.3",
+     "title": "Strings",
+     "page": 57,
+     "summary": "Because most programs define and gather some sort of data, and then do something useful with it, it helps to classify different types of data.",
+     "items": [
+      "favorite_language",
+      "data_types"
+     ]
+    },
+    {
+     "num": "5.4",
+     "title": "Numbers",
+     "page": 63,
+     "summary": "represent data in visualizations, store information in web applications, and so on. Python treats numbers in several different ways, depending on how they’re being used.",
+     "items": []
+    },
+    {
+     "num": "5.5",
+     "title": "Comments",
+     "page": 67,
+     "summary": "Comments are an extremely useful feature in most programming languages. Everything you’ve written in your programs so far is Python code.",
+     "items": []
+    },
+    {
+     "num": "5.6",
+     "title": "The Zen of Python",
+     "page": 68,
+     "summary": "The Python community’s philosophy is contained in “The Zen of Python” by Tim Peters. You can access this brief set of principles for writing good Python code by entering import this into your interpreter.",
+     "items": []
+    },
+    {
+     "num": "5.7",
+     "title": "Summary",
+     "page": 70,
+     "summary": "In this chapter you learned to work with variables. You learned to use descriptive variable names and how to resolve name errors and syntax errors when they arise.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 6,
+   "title": "Chapter 3: Introducing Lists",
+   "page": 71,
+   "summary": "one of Python’s most powerful features readily accessible to new programmers, and they tie together many important concepts in programming. A list is a collection of items in a particular order.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "What Is a List?",
+     "page": 71,
+     "summary": "A list is a collection of items in a particular order. You can make a list that includes the letters of the alphabet, the digits from 0–9, or the names of all the people in your family.",
+     "items": [
+      "yamaha_suzuki",
+      "honda_yamaha",
+      "print_motorcycles",
+      "motorcycles_honda"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "Changing, Adding, and Removing Elements",
+     "page": 74,
+     "summary": "Most lists you create will be dynamic, meaning you’ll build a list and then add and remove elements from it as your program runs its course.",
+     "items": []
+    },
+    {
+     "num": "6.3",
+     "title": "Organizing a List",
+     "page": 81,
+     "summary": "Often, your lists will be created in an unpredictable order, because you can’t always control the order in which your users provide their data.",
+     "items": [
+      "original_order"
+     ]
+    },
+    {
+     "num": "6.4",
+     "title": "Avoiding Index Errors When Working with Lists",
+     "page": 84,
+     "summary": "One type of error is common to see when you’re working with lists for the first time.",
+     "items": []
+    },
+    {
+     "num": "6.5",
+     "title": "Summary",
+     "page": 86,
+     "summary": "In this chapter you learned what lists are and how to work with the individual items in a list. You learned how to define a list and how to add and remove elements.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Chapter 4: Working with Lists",
+   "page": 87,
+   "summary": "In this chapter you’ll learn how to loop through an entire list using just a few lines of code regardless of how long the list is. Looping allows you to take the same action, or set of actions, with every item in a list.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Looping Through an Entire List",
+     "page": 87,
+     "summary": "You’ll often want to run through all entries in a list, performing the same task with each item.",
+     "items": [
+      "next_trick",
+      "magician",
+      "david_carolina",
+      "alice_david"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "Avoiding Indentation Errors",
+     "page": 91,
+     "summary": "Python uses indentation to determine how a line, or group of lines, is related to the rest of the program.",
+     "items": []
+    },
+    {
+     "num": "7.3",
+     "title": "Making Numerical Lists",
+     "page": 95,
+     "summary": "For example, you’ll need to keep track of the positions of each character in a game, and you might want to keep track of a player’s high scores as well.",
+     "items": []
+    },
+    {
+     "num": "7.4",
+     "title": "Working with Part of a List",
+     "page": 99,
+     "summary": "In Chapter 3 you learned how to access single elements in a list, and in this chapter you’ve been learning how to work through all the elements in a list.",
+     "items": [
+      "foods"
+     ]
+    },
+    {
+     "num": "7.5",
+     "title": "Tuples",
+     "page": 103,
+     "summary": "Lists work well for storing collections of items that can change throughout the life of a program.",
+     "items": []
+    },
+    {
+     "num": "7.6",
+     "title": "Styling Your Code",
+     "page": 106,
+     "summary": "Now that you’re writing longer programs, ideas about how to style your code are worthwhile to know. Take the time to make your code as easy as possible to read.",
+     "items": []
+    },
+    {
+     "num": "7.7",
+     "title": "Summary",
+     "page": 108,
+     "summary": "In this chapter you learned how to work efficiently with the elements in a list.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Chapter 5: if Statements",
+   "page": 109,
+   "summary": "Python’s if statement allows you to examine the current state of a program and respond appropriately to that state. In this chapter you’ll learn to write conditional tests, which allow you to check any condition of interest.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "A Simple Example",
+     "page": 110,
+     "summary": "The following short example shows how if tests let you respond to special situations correctly. Imagine you have a list of cars and you want to print out the name of each car.",
+     "items": [
+      "print_adding"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "Conditional Tests",
+     "page": 110,
+     "summary": "At the heart of every if statement is an expression that can be evaluated as True or False and is called a conditional test.",
+     "items": []
+    },
+    {
+     "num": "8.3",
+     "title": "if Statements",
+     "page": 116,
+     "summary": "When you understand conditional tests, you can start writing if statements. Several different kinds of if statements exist, and your choice of which to use depends on the number of conditions you need to test.",
+     "items": [
+      "conditional_test",
+      "extra_cheese",
+      "price"
+     ]
+    },
+    {
+     "num": "8.4",
+     "title": "Using if Statements with Lists",
+     "page": 123,
+     "summary": "You can do some interesting work when you combine lists and if statements. You can watch for special values that need to be treated differently than other values in the list.",
+     "items": [
+      "requested_toppings"
+     ]
+    },
+    {
+     "num": "8.5",
+     "title": "Styling Your if Statements",
+     "page": 128,
+     "summary": "In every example in this chapter, you’ve seen good styling habits. The only recommendation PEP 8 provides for styling conditional tests is to use a single space around comparison operators, such as ==, >=, <=.",
+     "items": []
+    },
+    {
+     "num": "8.6",
+     "title": "Summary",
+     "page": 128,
+     "summary": "In this chapter you learned how to write conditional tests, which always evaluate to True or False. You learned to write simple if statements, if-else chains, and if-elif-else chains.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Chapter 6: Dictionaries",
+   "page": 129,
+   "summary": "in a dictionary and how to modify that information. Because dictionaries can store an almost limitless amount of information, I’ll show you how to loop through the data in a dictionary.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "A Simple Dictionary",
+     "page": 130,
+     "summary": "Consider a game featuring aliens that can have different colors and point values.",
+     "items": [
+      "color_green",
+      "alien_color",
+      "green_points"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "Working with Dictionaries",
+     "page": 130,
+     "summary": "A dictionary in Python is a collection of key-value pairs. Each key is connected to a value, and you can use a key to access the value associated with that key.",
+     "items": [
+      "dictionary"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "Looping Through a Dictionary",
+     "page": 137,
+     "summary": "A single Python dictionary can contain just a few key-value pairs or millions of pairs. Because a dictionary can contain large amounts of data, Python lets you loop through a dictionary.",
+     "items": []
+    },
+    {
+     "num": "9.4",
+     "title": "Nesting",
+     "page": 144,
+     "summary": "Sometimes you’ll want to store multiple dictionaries in a list, or a list of items as a value in a dictionary.",
+     "items": [
+      "favorite_languages"
+     ]
+    },
+    {
+     "num": "9.5",
+     "title": "Summary",
+     "page": 150,
+     "summary": "In this chapter you learned how to define a dictionary and how to work with the information stored in a dictionary.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 10,
+   "title": "Chapter 7: User Input and while Loops",
+   "page": 151,
+   "summary": "program to answer this question, you need to know the user’s age before you can provide an answer. The program will need to ask the user to enter, or input, their age; once the program has this input, it can compare it to the voting age to determine if the user is old enough and then report the result.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "How the input() Function Works",
+     "page": 152,
+     "summary": "The input() function pauses your program and waits for the user to enter some text. Once Python receives the user’s input, it assigns that input to a variable to make it convenient for you to work with.",
+     "items": [
+      "enter_quit",
+      "polling_active"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "Introducing while Loops",
+     "page": 156,
+     "summary": "The for loop takes a collection of items and executes a block of code once for each item in the collection. In contrast, the while loop runs as long as, or while, a certain condition is true.",
+     "items": [
+      "current_number",
+      "user_enters"
+     ]
+    },
+    {
+     "num": "10.3",
+     "title": "Using a while Loop with Lists and Dictionaries",
+     "page": 162,
+     "summary": "So far, we’ve worked with only one piece of user information at a time. We received the user’s input and then printed the input or a response to it.",
+     "items": [
+      "unconfirmed_users"
+     ]
+    },
+    {
+     "num": "10.4",
+     "title": "Summary",
+     "page": 165,
+     "summary": "In this chapter you learned how to use input() to allow users to provide their own information in your programs.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 11,
+   "title": "Chapter 8: Functions",
+   "page": 167,
+   "summary": "When you want to perform a particular task that you’ve defined in a function, you call the function responsible for it.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Defining a Function",
+     "page": 168,
+     "summary": "Here’s a simple function named greet_user() that prints a greeting: u def greet_user(): v \"\"\"Display a simple greeting.\"\"\" w print(\"Hello!\") x greet_user() This example shows the simplest structure of a function.",
+     "items": []
+    },
+    {
+     "num": "11.2",
+     "title": "Passing Arguments",
+     "page": 169,
+     "summary": "Because a function definition can have multiple parameters, a function call may need multiple arguments. You can pass arguments to your functions in a number of ways.",
+     "items": [
+      "animal_type",
+      "function_call"
+     ]
+    },
+    {
+     "num": "11.3",
+     "title": "Return Values",
+     "page": 175,
+     "summary": "A function doesn’t always have to display its output directly. Instead, it can process some data and then return a value or set of values.",
+     "items": [
+      "last_name"
+     ]
+    },
+    {
+     "num": "11.4",
+     "title": "Passing a List",
+     "page": 181,
+     "summary": "You’ll often find it useful to pass a list to a function, whether it’s a list of names, numbers, or more complex objects, such as dictionaries.",
+     "items": [
+      "completed_models",
+      "unprinted_designs"
+     ]
+    },
+    {
+     "num": "11.5",
+     "title": "Passing an Arbitrary Number of Arguments",
+     "page": 185,
+     "summary": "Fortunately, Python allows a function to collect an arbitrary number of arguments from the calling statement. For example, consider a function that builds a pizza.",
+     "items": []
+    },
+    {
+     "num": "11.6",
+     "title": "Storing Your Functions in Modules",
+     "page": 188,
+     "summary": "One advantage of functions is the way they separate blocks of code from your main program. By using descriptive names for your functions, your main program will be much easier to follow.",
+     "items": []
+    },
+    {
+     "num": "11.7",
+     "title": "Styling Functions",
+     "page": 192,
+     "summary": "You need to keep a few details in mind when you’re styling functions. Functions should have descriptive names, and these names should use lowercase letters and underscores.",
+     "items": []
+    },
+    {
+     "num": "11.8",
+     "title": "Summary",
+     "page": 193,
+     "summary": "In this chapter you learned how to write functions and to pass arguments so that your functions have access to the information they need to do their work.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 12,
+   "title": "Chapter 9: Classes",
+   "page": 195,
+   "summary": "In object-oriented programming you write classes that represent real-world things and situations, and you create objects based on these classes. When you write a class, you define the general behavior that a whole category of objects can have.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Creating and Using a Class",
+     "page": 196,
+     "summary": "Let’s start by writing a simple class, Dog, that represents a dog—not one dog in particular, but any dog.",
+     "items": [
+      "self_odometer"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "Working with Classes and Instances",
+     "page": 200,
+     "summary": "You can use classes to represent many real-world situations. Once you write a class, you’ll spend most of your time working with instances created from that class.",
+     "items": [
+      "odometer_reading",
+      "descriptive_name"
+     ]
+    },
+    {
+     "num": "12.3",
+     "title": "Inheritance",
+     "page": 205,
+     "summary": "You don’t always have to start from scratch when writing a class. If the class you’re writing is a specialized version of another class you wrote, you can use inheritance.",
+     "items": [
+      "battery",
+      "class"
+     ]
+    },
+    {
+     "num": "12.4",
+     "title": "Importing Classes",
+     "page": 212,
+     "summary": "As you add more functionality to your classes, your files can get long, even when you use inheritance properly. In keeping with the overall philosophy of Python, you’ll want to keep your files as uncluttered as possible.",
+     "items": []
+    },
+    {
+     "num": "12.5",
+     "title": "The Python Standard Library",
+     "page": 218,
+     "summary": "The Python standard library is a set of modules included with every Python installation.",
+     "items": []
+    },
+    {
+     "num": "12.6",
+     "title": "Styling Classes",
+     "page": 219,
+     "summary": "A few styling issues related to classes are worth clarifying, especially as your programs become more complicated. To do this, capitalize the first letter of each word in the name, and don’t use underscores.",
+     "items": []
+    },
+    {
+     "num": "12.7",
+     "title": "Summary",
+     "page": 220,
+     "summary": "In this chapter you learned how to write your own classes. You learned how to store information in a class using attributes and how to write methods that give your classes the behavior they need.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 13,
+   "title": "Chapter 10: Files and Exceptions",
+   "page": 221,
+   "summary": "so your programs can quickly analyze lots of data. You’ll learn to handle errors so your programs don’t crash when they encounter unexpected situations. You’ll learn about exceptions, which are special objects Python creates to manage errors that arise while a program is running.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "Reading from a File",
+     "page": 222,
+     "summary": "An incredible amount of data is available in text files. Text files can contain weather data, traffic data, socioeconomic data, literary works, and more.",
+     "items": [
+      "file_object",
+      "open_filename",
+      "text_files",
+      "username_json"
+     ]
+    },
+    {
+     "num": "13.2",
+     "title": "Writing to a File",
+     "page": 229,
+     "summary": "One of the simplest ways to save data is to write it to a file. When you write text to a file, the output will still be available after you close the terminal containing your program’s output.",
+     "items": []
+    },
+    {
+     "num": "13.3",
+     "title": "Exceptions",
+     "page": 232,
+     "summary": "Python uses special objects called exceptions to manage errors that arise during a program’s execution. Whenever an error occurs that makes Python unsure what to do next, it creates an exception object.",
+     "items": []
+    },
+    {
+     "num": "13.4",
+     "title": "Storing Data",
+     "page": 240,
+     "summary": "Many of your programs will ask users to input certain kinds of information. You might allow users to store preferences in a game or provide data for a visualization.",
+     "items": [
+      "stored_username"
+     ]
+    },
+    {
+     "num": "13.5",
+     "title": "Summary",
+     "page": 246,
+     "summary": "In this chapter, you learned how to work with files. You learned to read an entire file at once and read through a file’s contents one line at a time.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 14,
+   "title": "Chapter 11: Testing Your Code",
+   "page": 247,
+   "summary": "new code as you add it to make sure your changes don’t break your program’s existing behavior. Every programmer makes mistakes, so every programmer must test their code often, catching problems before users encounter them.",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "Testing a Function",
+     "page": 248,
+     "summary": "Here’s a simple function that takes in a first and last name, and returns a neatly formatted full name: name def get_formatted_name(first, last): _function.py \"\"\"Generate a neatly formatted full name.\"\"\" full_name =…",
+     "items": [
+      "formatted_name",
+      "test_case",
+      "janis_joplin"
+     ]
+    },
+    {
+     "num": "14.2",
+     "title": "Testing a Class",
+     "page": 254,
+     "summary": "In the first part of this chapter, you wrote tests for a single function. You’ll use classes in many of your own programs, so it’s helpful to be able to prove that your classes work correctly.",
+     "items": [
+      "survey",
+      "single_response"
+     ]
+    },
+    {
+     "num": "14.3",
+     "title": "Summary",
+     "page": 260,
+     "summary": "In this chapter you learned to write tests for functions and classes using tools in the unittest module.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 15,
+   "title": "Part II: Projects",
+   "page": 261,
+   "summary": "to start building interactive and meaningful projects. Creating your own projects will teach you new skills and solidify your understanding of the concepts introduced in Part I. Part II contains three types of projects, and you can choose to do any or all of these projects in whichever order you like.",
+   "sections": [
+    {
+     "num": "15.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "data",
+      "project"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 16,
+   "title": "Chapter 12: A Ship that Fires Bullets",
+   "page": 265,
+   "summary": "We’ll use Pygame, a collection of fun, power ful Python modules that manage graphics, animation, and even sound, making it easier for you to build sophisticated games. With Pygame handling tasks like drawing images to the screen, you can focus on the higher-level logic of game dynamics.",
+   "sections": [
+    {
+     "num": "16.1",
+     "title": "Planning Your Project",
+     "page": 266,
+     "summary": "When you’re building a large project, it’s important to prepare a plan before you begin to write code. Your plan will keep you focused and make it more likely that you’ll complete the project.",
+     "items": []
+    },
+    {
+     "num": "16.2",
+     "title": "Installing Pygame",
+     "page": 266,
+     "summary": "The pip module helps you down load and install Python packages.",
+     "items": []
+    },
+    {
+     "num": "16.3",
+     "title": "Starting the Game Project",
+     "page": 267,
+     "summary": "We’ll begin building the game by creating an empty Pygame window. Later, we’ll draw the game elements, such as the ship and the aliens, on this win dow.",
+     "items": []
+    },
+    {
+     "num": "16.4",
+     "title": "Adding the Ship Image",
+     "page": 270,
+     "summary": "To draw the player’s ship on the screen, we’ll load an image and then use the Pygame blit() method to draw the image. When you’re choosing artwork for your games, be sure to pay attention to licensing.",
+     "items": []
+    },
+    {
+     "num": "16.5",
+     "title": "Refactoring: The _check_events() and _update_screen() Methods",
+     "page": 274,
+     "summary": "In large projects, you’ll often refactor code you’ve written before adding more code. Refactoring simplifies the structure of the code you’ve already written, making it easier to build on.",
+     "items": []
+    },
+    {
+     "num": "16.6",
+     "title": "Piloting the Ship",
+     "page": 276,
+     "summary": "Next, we’ll give the player the ability to move the ship right and left. We’ll write code that responds when the player presses the right or left arrow key.",
+     "items": [
+      "ship",
+      "self",
+      "pygame",
+      "rect"
+     ]
+    },
+    {
+     "num": "16.7",
+     "title": "A Quick Recap",
+     "page": 283,
+     "summary": "In the next section, we’ll add the ability to shoot bullets, which involves add ing a new file called bullet.py and making some modifications to some of the files we’re already using.",
+     "items": []
+    },
+    {
+     "num": "16.8",
+     "title": "Shooting Bullets",
+     "page": 284,
+     "summary": "We’ll write code that fires a bullet, which is represented by a small rectangle, when the player presses the space bar. Bullets will then travel straight up the screen until they disappear off the top of the screen.",
+     "items": [
+      "bullets"
+     ]
+    },
+    {
+     "num": "16.9",
+     "title": "Summary",
+     "page": 291,
+     "summary": "In this chapter, you learned to make a plan for a game and learned the basic structure of a game written in Pygame.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 17,
+   "title": "Chapter 13: Aliens!",
+   "page": 293,
+   "summary": "In this chapter, we’ll add aliens to Alien Invasion. We’ll add one alien near the top of the screen and then generate a whole fleet of aliens. We’ll make the fleet advance sideways and down, and we’ll get rid of any aliens hit by a bullet.",
+   "sections": [
+    {
+     "num": "17.1",
+     "title": "Reviewing the Project",
+     "page": 294,
+     "summary": "When you’re beginning a new phase of development on a large project, it’s always a good idea to revisit your plan and clarify what you want to accomplish with the code you’re about to write.",
+     "items": [
+      "self_ship"
+     ]
+    },
+    {
+     "num": "17.2",
+     "title": "Creating the First Alien",
+     "page": 294,
+     "summary": "Placing one alien on the screen is like placing a ship on the screen. Each alien’s behavior is controlled by a class called Alien, which we’ll structure like the Ship class.",
+     "items": []
+    },
+    {
+     "num": "17.3",
+     "title": "Building the Alien Fleet",
+     "page": 297,
+     "summary": "To draw a fleet, we need to figure out how many aliens can fit across the screen and how many rows of aliens can fit down the screen.",
+     "items": [
+      "alien",
+      "available_space"
+     ]
+    },
+    {
+     "num": "17.4",
+     "title": "Making the Fleet Move",
+     "page": 303,
+     "summary": "Now let’s make the fleet of aliens move to the right across the screen until it hits the edge, and then make it drop a set amount and move in the other direction.",
+     "items": [
+      "fleet"
+     ]
+    },
+    {
+     "num": "17.5",
+     "title": "Shooting Aliens",
+     "page": 306,
+     "summary": "We’ve built our ship and a fleet of aliens, but when the bullets reach the aliens, they simply pass through because we aren’t checking for collisions.",
+     "items": []
+    },
+    {
+     "num": "17.6",
+     "title": "Ending the Game",
+     "page": 310,
+     "summary": "What’s the fun and challenge in a game if you can’t lose? If the player doesn’t shoot down the fleet quickly enough, we’ll have the aliens destroy the ship when they make contact.",
+     "items": [
+      "ships_left"
+     ]
+    },
+    {
+     "num": "17.7",
+     "title": "Identifying When Parts of the Game Should Run",
+     "page": 315,
+     "summary": "We need to identify the parts of the game that should always run and the parts that should run only when the game is active: def run_game(self): \"\"\"Start the main loop for the game.\"\"\" while True: self._check_events()…",
+     "items": []
+    },
+    {
+     "num": "17.8",
+     "title": "Summary",
+     "page": 316,
+     "summary": "In this chapter, you learned how to add a large number of identical elements to a game by creating a fleet of aliens.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 18,
+   "title": "Chapter 14: Scoring",
+   "page": 317,
+   "summary": "that increase in difficulty as a player progresses and show scores. Adding the Play Button In this section, we’ll add a Play button that appears before a game begins and reappears when the game ends so the player can play again.",
+   "sections": [
+    {
+     "num": "18.1",
+     "title": "Adding the Play Button",
+     "page": 318,
+     "summary": "In this section, we’ll add a Play button that appears before a game begins and reappears when the game ends so the player can play again.",
+     "items": [
+      "play_button",
+      "self_stats",
+      "self_score"
+     ]
+    },
+    {
+     "num": "18.2",
+     "title": "Leveling Up",
+     "page": 323,
+     "summary": "In our current game, once a player shoots down the entire alien fleet, the player reaches a new level, but the game difficulty doesn’t change.",
+     "items": []
+    },
+    {
+     "num": "18.3",
+     "title": "Scoring",
+     "page": 326,
+     "summary": "Let’s implement a scoring system to track the game’s score in real time and display the high score, level, and number of ships remaining.",
+     "items": [
+      "high_score",
+      "score_self"
+     ]
+    },
+    {
+     "num": "18.4",
+     "title": "Summary",
+     "page": 340,
+     "summary": "In this chapter, you learned how to implement a Play button to start a new game, detect mouse events, and hide the cursor in active games.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 19,
+   "title": "Chapter 15: Generating Data",
+   "page": 343,
+   "summary": "Making beautiful data representations is about more than pretty pic tures. When a representation of a data set is simple and visually appealing, its meaning becomes clear to viewers. People will see patterns and signifi cance in your data sets that they never knew existed.",
+   "sections": [
+    {
+     "num": "19.1",
+     "title": "Installing Matplotlib",
+     "page": 344,
+     "summary": "To use Matplotlib for your initial set of visualizations, you’ll need to install it using pip, a module that downloads and installs Python packages.",
+     "items": [
+      "axis_config"
+     ]
+    },
+    {
+     "num": "19.2",
+     "title": "Plotting a Simple Line Graph",
+     "page": 344,
+     "summary": "Let’s plot a simple line graph using Matplotlib, and then customize it to create a more informative data visualization. We’ll use the square number sequence 1, 4, 9, 16, 25 as the data for the graph.",
+     "items": [
+      "plot",
+      "generating_data"
+     ]
+    },
+    {
+     "num": "19.3",
+     "title": "Random Walks",
+     "page": 353,
+     "summary": "In this section, we’ll use Python to generate data for a random walk, and then use Matplotlib to create a visually appealing representation of that data.",
+     "items": [
+      "walk"
+     ]
+    },
+    {
+     "num": "19.4",
+     "title": "Rolling Dice with Plotly",
+     "page": 361,
+     "summary": "In this section, we’ll use the Python package Plotly to produce interactive visualizations.",
+     "items": [
+      "roll"
+     ]
+    },
+    {
+     "num": "19.5",
+     "title": "Summary",
+     "page": 369,
+     "summary": "In this chapter, you learned to generate data sets and create visualizations of that data. You created simple plots with Matplotlib and used a scatter plot to explore random walks.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 20,
+   "title": "Chapter 16: Downloading Data",
+   "page": 371,
+   "summary": "The ability to analyze this data allows you to discover patterns and connections that no one else has found. We’ll access and visualize data stored in two common data formats, CSV and JSON.",
+   "sections": [
+    {
+     "num": "20.1",
+     "title": "The CSV File Format",
+     "page": 372,
+     "summary": "One simple way to store data in a text file is to write the data as a series of values separated by commas, which is called comma-separated values.",
+     "items": [
+      "death_valley",
+      "highs",
+      "high_temperatures",
+      "weather_simple",
+      "sitka_weather"
+     ]
+    },
+    {
+     "num": "20.2",
+     "title": "Mapping Global Data Sets: JSON Format",
+     "page": 385,
+     "summary": "In this section, you’ll download a data set representing all the earthquakes that have occurred in the world during the previous month.",
+     "items": []
+    },
+    {
+     "num": "20.3",
+     "title": "Summary",
+     "page": 396,
+     "summary": "In this chapter, you learned to work with real-world data sets. You processed CSV and JSON files, and extracted the data you want to focus on.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 21,
+   "title": "Chapter 17: Working with APIs",
+   "page": 397,
+   "summary": "self-contained program that generates a visualization based on data that it retrieves. Your program will use a web application programming interface (API) to automatically request specific information from a website—rather than entire pages—and then use that information to generate a visualization.",
+   "sections": [
+    {
+     "num": "21.1",
+     "title": "Using a Web API",
+     "page": 397,
+     "summary": "A web API is a part of a website designed to interact with programs. Those programs use very specific URLs to request certain information.",
+     "items": [
+      "repo_dict",
+      "status_code",
+      "response_dict",
+      "python_repos"
+     ]
+    },
+    {
+     "num": "21.2",
+     "title": "Visualizing Repositories Using Plotly",
+     "page": 404,
+     "summary": "Let’s make a visualization using the data we have now to show the relative popularity of Python projects on GitHub.",
+     "items": []
+    },
+    {
+     "num": "21.3",
+     "title": "The Hacker News API",
+     "page": 410,
+     "summary": "To explore how to use API calls on other sites, let’s take a quick look at Hacker News (http://news.ycombinator.com/).",
+     "items": [
+      "submission"
+     ]
+    },
+    {
+     "num": "21.4",
+     "title": "Summary",
+     "page": 413,
+     "summary": "In this chapter, you learned how to use APIs to write self-contained programs that automatically gather the data they need and use that data to create a visualization.",
+     "items": []
+    }
+   ],
+   "block": "b5"
+  },
+  {
+   "num": 22,
+   "title": "Chapter 18: Getting Started with Django",
+   "page": 417,
+   "summary": "rich applications that act like fully developed desktop applications. Python has a great set of tools called Django for building web applications. Django is a web framework—a set of tools designed to help you build interactive websites.",
+   "sections": [
+    {
+     "num": "22.1",
+     "title": "Setting Up a Project",
+     "page": 418,
+     "summary": "When beginning a project, you first need to describe the project in a specification, or spec. Then you’ll set up a virtual environment in which to build the project.",
+     "items": [
+      "virtual_environment"
+     ]
+    },
+    {
+     "num": "22.2",
+     "title": "Starting an App",
+     "page": 422,
+     "summary": "A Django project is organized as a group of individual apps that work together to make the project work as a whole. For now, we’ll create just one app to do most of our project’s work.",
+     "items": [
+      "learning_logs",
+      "admin_site"
+     ]
+    },
+    {
+     "num": "22.3",
+     "title": "Making Pages: The Learning Log Home Page",
+     "page": 432,
+     "summary": "You can do these in any order, but in this project we’ll always start by defining the URL pattern. A URL pattern describes the way the URL is laid out.",
+     "items": []
+    },
+    {
+     "num": "22.4",
+     "title": "Building Additional Pages",
+     "page": 436,
+     "summary": "Now that we’ve established a routine for building a page, we can start to build out the Learning Log project.",
+     "items": [
+      "topic",
+      "template"
+     ]
+    },
+    {
+     "num": "22.5",
+     "title": "Summary",
+     "page": 445,
+     "summary": "In this chapter, you learned how to build simple web applications using the Django framework.",
+     "items": []
+    }
+   ],
+   "block": "b5"
+  },
+  {
+   "num": 23,
+   "title": "Chapter 19: User Accounts",
+   "page": 447,
+   "summary": "don’t have to spend much time thinking about securing your apps. You’ll also implement a user authentication system. You’ll build a registration page for users to create accounts, and then restrict access to certain pages to logged-in users only.",
+   "sections": [
+    {
+     "num": "23.1",
+     "title": "Allowing Users to Enter Data",
+     "page": 448,
+     "summary": "Before we build an authentication system for creating accounts, we’ll first add some pages that allow users to enter their own data.",
+     "items": [
+      "entry",
+      "form",
+      "view_function",
+      "login_required",
+      "request"
+     ]
+    },
+    {
+     "num": "23.2",
+     "title": "Setting Up User Accounts",
+     "page": 459,
+     "summary": "In this section, we’ll set up a user registration and authorization system so people can register an account and log in and out. We’ll create a new app to contain all the functionality related to working with users.",
+     "items": []
+    },
+    {
+     "num": "23.3",
+     "title": "Allowing Users to Own Their Data",
+     "page": 466,
+     "summary": "Users should be able to enter data exclusive to them, so we’ll create a system to figure out which data belongs to which user. Then we’ll restrict access to certain pages so users can work with only their own data.",
+     "items": []
+    },
+    {
+     "num": "23.4",
+     "title": "Summary",
+     "page": 474,
+     "summary": "In this chapter, you learned to use forms to allow users to add new topics and entries, and edit existing entries.",
+     "items": []
+    }
+   ],
+   "block": "b5"
+  },
+  {
+   "num": 24,
+   "title": "Chapter 20: Styling and Deploying an App",
+   "page": 475,
+   "summary": "For the styling we’ll use the Bootstrap library, a collection of tools for styling web applications so they look professional on all modern devices, from a large flat-screen monitor to a smartphone.",
+   "sections": [
+    {
+     "num": "24.1",
+     "title": "Styling Learning Log",
+     "page": 476,
+     "summary": "We’ve purposely ignored styling until now to focus on Learning Log’s func tionality first. This is a good way to approach development, because an app is useful only if it works.",
+     "items": [
+      "base_html",
+      "header_block",
+      "navigation"
+     ]
+    },
+    {
+     "num": "24.2",
+     "title": "Deploying Learning Log",
+     "page": 486,
+     "summary": "Now that we have a professional-looking project, let’s deploy it to a live server so anyone with an internet connection can use it.",
+     "items": [
+      "live_server",
+      "push"
+     ]
+    },
+    {
+     "num": "24.3",
+     "title": "Summary",
+     "page": 501,
+     "summary": "In this chapter, you learned to give your projects a simple but professional appearance using the Bootstrap library and the django-bootstrap4 app.",
+     "items": []
+    }
+   ],
+   "block": "b5"
+  },
+  {
+   "num": 25,
+   "title": "Afterword",
+   "page": 504,
+   "summary": "Whenever possible, invite other people to try using your programs. If you make a visualization, show it to others and see if it makes sense to them. If you make a web app, deploy it online and invite others to try it out.",
+   "sections": [
+    {
+     "num": "25.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b5"
+  },
+  {
+   "num": 26,
+   "title": "Appendix A: Installation and Troubleshooting",
+   "page": 505,
+   "summary": "a number of ways to set it up on each operating system. Use this appendix to install Python if the approach in Chapter 1 didn’t work or if you want to install a different version of Python than the one that came with your system.",
+   "sections": [
+    {
+     "num": "26.1",
+     "title": "Python on Windows",
+     "page": 505,
+     "summary": "The instructions in Chapter 1 show you how to install Python using the official installer at https://python.org/.",
+     "items": [
+      "path_variable",
+      "start_python"
+     ]
+    },
+    {
+     "num": "26.2",
+     "title": "Python on macOS",
+     "page": 507,
+     "summary": "The installation instructions in Chapter 1 use the official Python installer at https://python.org/, which I recommend you use unless you have a specific reason not to.",
+     "items": [
+      "install_python"
+     ]
+    },
+    {
+     "num": "26.3",
+     "title": "Python on Linux",
+     "page": 508,
+     "summary": "Python is included by default on almost every Linux system. But if the default version is earlier than Python 3.6, you should install the latest version.",
+     "items": []
+    },
+    {
+     "num": "26.4",
+     "title": "Python Keywords and Built-in Functions",
+     "page": 509,
+     "summary": "Python comes with its own set of keywords and built-in functions.",
+     "items": []
+    }
+   ],
+   "block": "b6"
+  },
+  {
+   "num": 27,
+   "title": "Appendix B: Text Editors and IDEs",
+   "page": 511,
+   "summary": "A good editor will do simple tasks, like highlight your code’s structure so you can catch common bugs as you’re working. But it won’t do so much that it distracts you from your thinking.",
+   "sections": [
+    {
+     "num": "27.1",
+     "title": "Customizing Sublime Text Settings",
+     "page": 512,
+     "summary": "In Chapter 1, you configured Sublime Text to use the Python version you want it to when running your programs. Now we’ll configure it to do some of the tasks mentioned at the beginning of this appendix.",
+     "items": []
+    },
+    {
+     "num": "27.2",
+     "title": "Other Text Editors and IDEs",
+     "page": 513,
+     "summary": "You’ll hear about and see people using a number of other text editors. Most of them can be configured to help you in the same way you customized Sublime Text.",
+     "items": [
+      "text_editors",
+      "jupyter_notebooks",
+      "code_block"
+     ]
+    }
+   ],
+   "block": "b6"
+  },
+  {
+   "num": 28,
+   "title": "Appendix C: Getting Help",
+   "page": 517,
+   "summary": "the most important skills to learn as a programmer is how to get unstuck efficiently. This appendix outlines several ways to help you get going again when programming gets confusing. First Steps When you’re stuck, your first step should be to assess your situation.",
+   "sections": [
+    {
+     "num": "28.1",
+     "title": "First Steps",
+     "page": 517,
+     "summary": "When you’re stuck, your first step should be to assess your situation. Before you ask for help from anyone else, answer the following three questions clearly: What are you trying to do?",
+     "items": [
+      "three_questions"
+     ]
+    },
+    {
+     "num": "28.2",
+     "title": "Searching Online",
+     "page": 519,
+     "summary": "Good searching skills and specific inquiries will help you find existing resources to solve the issue you’re facing.",
+     "items": [
+      "official_documentation"
+     ]
+    },
+    {
+     "num": "28.3",
+     "title": "Internet Relay Chat",
+     "page": 520,
+     "summary": "If you’re stuck on a problem and searching online isn’t providing answers, asking in an IRC channel might be a good option.",
+     "items": [
+      "channel"
+     ]
+    },
+    {
+     "num": "28.4",
+     "title": "Slack",
+     "page": 521,
+     "summary": "It’s often used for internal company communications, but there are also many public groups you can join. If you want to check out Python Slack groups, start with https:// pyslackers.com/.",
+     "items": []
+    },
+    {
+     "num": "28.5",
+     "title": "Discord",
+     "page": 522,
+     "summary": "Discord is another online chat environment with a Python community where you can ask for help and follow Python-related discussions. To check it out, head to https://pythondiscord.com/ and click the Chat Now link.",
+     "items": []
+    }
+   ],
+   "block": "b6"
+  },
+  {
+   "num": 29,
+   "title": "Appendix D: Using Git for Version Control",
+   "page": 523,
+   "summary": "to a project—for example, when you implement a new feature—you can revert back to a previous working state if the project’s current state isn’t functioning well. Using version control software gives you the freedom to work on improvements and make mistakes without worrying about ruining your project.",
+   "sections": [
+    {
+     "num": "29.1",
+     "title": "Installing Git",
+     "page": 524,
+     "summary": "Git runs on all operating systems, but there are different approaches to installing it on each system. The following sections provide specific instructions for each operating system.",
+     "items": []
+    },
+    {
+     "num": "29.2",
+     "title": "Making a Project",
+     "page": 524,
+     "summary": "Create a folder somewhere on your system called git_practice.",
+     "items": []
+    },
+    {
+     "num": "29.3",
+     "title": "Ignoring Files",
+     "page": 525,
+     "summary": "Files with the extension .pyc are automatically generated from .py files, so we don’t need Git to keep track of them. These files are stored in a directory called __pycache__.",
+     "items": []
+    },
+    {
+     "num": "29.4",
+     "title": "Initializing a Repository",
+     "page": 525,
+     "summary": "Now that you have a directory containing a Python file and a .gitignore file, you can initialize a Git repository.",
+     "items": []
+    },
+    {
+     "num": "29.5",
+     "title": "Checking the Status",
+     "page": 525,
+     "summary": "Before doing anything else, let’s look at the project’s status: git_practice$ git status u On branch master No commits yet v Untracked files: (use \"git add <file>...\" to include in what will be committed) .gitignore…",
+     "items": []
+    },
+    {
+     "num": "29.6",
+     "title": "Adding Files to the Repository",
+     "page": 526,
+     "summary": "Let’s add the two files to the repository, and check the status again: u git_practice$ git add . v git_practice$ git status On branch master No commits yet Changes to be committed: (use \"git rm --cached <file>...\" to…",
+     "items": []
+    },
+    {
+     "num": "29.7",
+     "title": "Making a Commit",
+     "page": 526,
+     "summary": "Let’s make the first commit: u git_practice$ git commit -m \"Started project.\" v [master (root-commit) ee76419] Started project. w 2 files changed, 4 insertions(+) create mode 100644 .gitignore create mode 100644…",
+     "items": []
+    },
+    {
+     "num": "29.8",
+     "title": "Checking the Log",
+     "page": 527,
+     "summary": "Git keeps a log of all commits made to the project.",
+     "items": []
+    },
+    {
+     "num": "29.9",
+     "title": "The Second Commit",
+     "page": 527,
+     "summary": "To see the real power of version control, we need to make a change to the project and commit that change.",
+     "items": []
+    },
+    {
+     "num": "29.10",
+     "title": "Reverting a Change",
+     "page": 528,
+     "summary": "Now let’s look at how to abandon a change and revert back to the previous working state.",
+     "items": []
+    },
+    {
+     "num": "29.11",
+     "title": "Checking Out Previous Commits",
+     "page": 529,
+     "summary": "You can check out any commit in your log, not just the most recent, by including the first six characters of the reference ID instead of a dot.",
+     "items": [
+      "commit",
+      "started_project",
+      "master_branch"
+     ]
+    },
+    {
+     "num": "29.12",
+     "title": "Deleting the Repository",
+     "page": 531,
+     "summary": "Sometimes you’ll mess up your repository’s history and won’t know how to recover it. If this happens, first consider asking for help using the methods discussed in Appendix C.",
+     "items": [
+      "branch_master",
+      "practice"
+     ]
+    }
+   ],
+   "block": "b6"
+  }
+ ],
+ "items": {
+  "exercise": {
+   "title": "Exercise",
+   "summary": ""
+  },
+  "module_importing": {
+   "title": "Module importing",
+   "summary": ""
+  },
+  "summary_contents": {
+   "title": "Summary contents",
+   "summary": ""
+  },
+  "guest_list": {
+   "title": "Guest List",
+   "summary": ""
+  },
+  "alien_colors": {
+   "title": "Alien Colors",
+   "summary": ""
+  },
+  "user_accounts": {
+   "title": "User Accounts",
+   "summary": ""
+  },
+  "random_walks": {
+   "title": "Random Walks",
+   "summary": ""
+  },
+  "crash_course": {
+   "title": "Crash Course",
+   "summary": "Python Crash Course is written for people of any age who have never before programmed in Python or have never programmed at all."
+  },
+  "python_crash": {
+   "title": "Python Crash",
+   "summary": "Python Crash Course is written for people of any age who have never before programmed in Python or have never programmed at all."
+  },
+  "project_chapters": {
+   "title": "Project chapters",
+   "summary": "The Alien Invasion project (Chapters 12−14) is now entirely classbased."
+  },
+  "second_edition": {
+   "title": "Second edition",
+   "summary": "The opportunity to write a second edition of Python Crash Course has been thoroughly enjoyable."
+  },
+  "readers": {
+   "title": "Readers",
+   "summary": "I’ve received letters and emails from readers as young as 10, as well as from retirees who want to learn to program in their free time."
+  },
+  "programs": {
+   "title": "Programs",
+   "summary": "Part I B a sic s Part I of this book teaches you the basic concepts you’ll need to write Python programs."
+  },
+  "learn": {
+   "title": "Learn",
+   "summary": "In Chapter 2 you’ll learn to store information in variables and work with text and numerical values."
+  },
+  "code": {
+   "title": "Code",
+   "summary": "You’ll be able to work with hundreds, thousands, and even millions of values in just a few lines of code."
+  },
+  "hello_world": {
+   "title": "Hello World",
+   "summary": "We’ll also use a text editor to create a simple program called Hello World! that has become a staple of learning to program."
+  },
+  "sublime_text": {
+   "title": "Sublime Text",
+   "summary": "Running a Hello World Program With a recent version of Python and Sublime Text installed, you’re almost ready to run your first Python program written in a text editor."
+  },
+  "hello_python": {
+   "title": "Hello Python",
+   "summary": "Enter the following line in your Python session, and make sure you see the output Hello Python interpreter! >>> print(\"Hello Python interpreter!\") Hello Python interpreter! >>> Any time you want to run a snippet of Python code, open a command window and start a Python terminal session."
+  },
+  "python_work": {
+   "title": "Python work",
+   "summary": "If it runs correctly on your system, any Python program you write should work as well."
+  },
+  "python_interpreter": {
+   "title": "Python interpreter",
+   "summary": "Enter the following line in your Python session, and make sure you see the output Hello Python interpreter! >>> print(\"Hello Python interpreter!\") Hello Python interpreter! >>> Any time you want to run a snippet of Python code, open a command window and start a Python terminal session."
+  },
+  "favorite_language": {
+   "title": "Favorite language",
+   "summary": "When the rstrip() method acts on the variable favorite_language at , this extra space is removed."
+  },
+  "variable_names": {
+   "title": "Variable names",
+   "summary": "Be sure to keep the following variable rules in mind: Variable names can contain only letters, numbers, and underscores."
+  },
+  "python_favorite": {
+   "title": "Python favorite",
+   "summary": ""
+  },
+  "data_types": {
+   "title": "Data Types",
+   "summary": "Strings Because most programs define and gather some sort of data, and then do something useful with it, it helps to classify different types of data."
+  },
+  "python_world": {
+   "title": "Python world",
+   "summary": "Add a new line at the beginning of the file, and modify the second line: message = \"Hello Python world!\" print(message) Run this program to see what happens."
+  },
+  "yamaha_suzuki": {
+   "title": "Yamaha suzuki",
+   "summary": "How would we change the value of this first item? motorcycles.py u motorcycles = ['honda', 'yamaha', 'suzuki'] print(motorcycles) v motorcycles[0] = 'ducati' print(motorcycles) The code at u defines the original list, with 'honda' as the first element."
+  },
+  "honda_yamaha": {
+   "title": "Honda yamaha",
+   "summary": "How would we change the value of this first item? motorcycles.py u motorcycles = ['honda', 'yamaha', 'suzuki'] print(motorcycles) v motorcycles[0] = 'ducati' print(motorcycles) The code at u defines the original list, with 'honda' as the first element."
+  },
+  "print_motorcycles": {
+   "title": "Print motorcycles",
+   "summary": "How would we change the value of this first item? motorcycles.py u motorcycles = ['honda', 'yamaha', 'suzuki'] print(motorcycles) v motorcycles[0] = 'ducati' print(motorcycles) The code at u defines the original list, with 'honda' as the first element."
+  },
+  "motorcycles_honda": {
+   "title": "Motorcycles honda",
+   "summary": "Introducing Lists 37 For example, let’s say we have a list of motorcycles, and the first item in the list is 'honda'."
+  },
+  "original_order": {
+   "title": "Original order",
+   "summary": "Sometimes you’ll want to preserve the original order of your list, and other times you’ll want to change the original order."
+  },
+  "foods": {
+   "title": "Foods",
+   "summary": "For example, imagine we have a list of our favorite foods and want to make a separate list of foods that a friend likes."
+  },
+  "next_trick": {
+   "title": "Next trick",
+   "summary": "Because the final value associated with magician is 'carolina', she is the only one who receives the “looking forward to the next trick” message: Alice, that was a great trick!"
+  },
+  "magician": {
+   "title": "Magician",
+   "summary": "Let’s say we have a list of magicians’ names, and we want to print out each name in the list."
+  },
+  "david_carolina": {
+   "title": "David carolina",
+   "summary": "Let’s use a for loop to print out each name in a list of magicians: magicians.py u magicians = ['alice', 'david', 'carolina'] v for magician in magicians: w print(magician) We begin by defining a list at u, just as we did in Chapter 3."
+  },
+  "alice_david": {
+   "title": "Alice david",
+   "summary": "Let’s use a for loop to print out each name in a list of magicians: magicians.py u magicians = ['alice', 'david', 'carolina'] v for magician in magicians: w print(magician) We begin by defining a list at u, just as we did in Chapter 3."
+  },
+  "requested_toppings": {
+   "title": "Requested toppings",
+   "summary": "The else block at v ensures that all other toppings will be added to the pizza. if Statements 87 The output shows that each requested topping is handled appropriately."
+  },
+  "conditional_test": {
+   "title": "Conditional test",
+   "summary": "if Statements When you understand conditional tests, you can start writing if statements."
+  },
+  "extra_cheese": {
+   "title": "Extra cheese",
+   "summary": "The code at x checks whether extra cheese was requested regardless of the results from the first two tests."
+  },
+  "print_adding": {
+   "title": "Print adding",
+   "summary": ""
+  },
+  "price": {
+   "title": "Price",
+   "summary": "In these situations, the else block would be executed and the admission price would be $40."
+  },
+  "favorite_languages": {
+   "title": "Favorite languages",
+   "summary": "In the earlier example of favorite programming languages, if we were to store each person’s responses in a list, people could choose more than one favorite language."
+  },
+  "color_green": {
+   "title": "Color green",
+   "summary": "This simple dictionary stores information about a particular alien: alien_0 = {'color': 'green', 'points': 5} print(alien_0['color']) print(alien_0['points']) The dictionary alien_0 stores the alien’s color and point value."
+  },
+  "alien_color": {
+   "title": "Alien color",
+   "summary": "A Simple Dictionary Consider a game featuring aliens that can have different colors and point values."
+  },
+  "green_points": {
+   "title": "Green points",
+   "summary": "This simple dictionary stores information about a particular alien: alien_0 = {'color': 'green', 'points': 5} print(alien_0['color']) print(alien_0['points']) The dictionary alien_0 stores the alien’s color and point value."
+  },
+  "dictionary": {
+   "title": "Dictionary",
+   "summary": "Working with Dictionaries A dictionary in Python is a collection of key-value pairs."
+  },
+  "current_number": {
+   "title": "Current number",
+   "summary": "For example, the following while loop counts from 1 to 5: counting.py current_number = 1 while current_number <= 5: print(current_number) current_number += 1 In the first line, we start counting from 1 by assigning current_number the value 1."
+  },
+  "enter_quit": {
+   "title": "Enter quit",
+   "summary": "We’ll define a quit value and then keep the program running as long as the user has not entered the quit value: parrot.py u prompt = \"\\nTell me something, and I will repeat it back to you:\" prompt += \"\\nEnter 'quit' to end the program."
+  },
+  "unconfirmed_users": {
+   "title": "Unconfirmed users",
+   "summary": "One way would be to use a while loop to pull users from the list of unconfirmed users as we verify them and then add them to a separate list of confirmed users."
+  },
+  "user_enters": {
+   "title": "User enters",
+   "summary": "Then we set up a variable message v to keep track of whatever value the user enters."
+  },
+  "polling_active": {
+   "title": "Polling active",
+   "summary": "We’ll store the data we gather in a dictionary, because we want to connect each response with a particular user: mountain responses = {} _poll.py # Set a flag to indicate that polling is active. polling_active = True while polling_active: # Prompt for the person's name and response. u name = input(\"\\nWhat is your name?"
+  },
+  "animal_type": {
+   "title": "Animal type",
+   "summary": "When we call describe_pet(), we need to provide an animal type and a name, in that order."
+  },
+  "completed_models": {
+   "title": "Completed models",
+   "summary": "It then adds the design to the list of completed models."
+  },
+  "function_call": {
+   "title": "Function call",
+   "summary": "Passing Arguments Because a function definition can have multiple parameters, a function call may need multiple arguments."
+  },
+  "unprinted_designs": {
+   "title": "Unprinted designs",
+   "summary": "As long as designs remain in unprinted_designs, the while loop simulates printing each design by removing a design from the end of the list, storing it in current_design, and displaying a message that the current design is being printed."
+  },
+  "last_name": {
+   "title": "Last name",
+   "summary": "You store first and last names separately and then call this function whenever you want to display a full name."
+  },
+  "odometer_reading": {
+   "title": "Odometer reading",
+   "summary": "Let’s add an attribute called odometer_reading that always starts with a value of 0."
+  },
+  "battery": {
+   "title": "Battery",
+   "summary": "Let’s add an attribute that’s specific to electric cars (a battery, for example) and a method to report on this attribute."
+  },
+  "self_odometer": {
+   "title": "Self odometer",
+   "summary": "This method takes in a mileage value and assigns it to self.odometer_reading."
+  },
+  "class": {
+   "title": "Class",
+   "summary": "Inheritance You don’t always have to start from scratch when writing a class."
+  },
+  "descriptive_name": {
+   "title": "Descriptive name",
+   "summary": "At v we define a method called get_descriptive_name() that puts a car’s year, make, and model into one string neatly describing the car."
+  },
+  "file_object": {
+   "title": "File object",
+   "summary": "Here’s a program that opens this file, reads it, and prints the contents of the file to the screen: file_reader.py with open('pi_digits.txt') as file_object: contents = file_object.read() print(contents) The first line of this program has a lot going on."
+  },
+  "open_filename": {
+   "title": "Open filename",
+   "summary": "Now the output matches the contents of the original file exactly: 3.1415926535 File Paths When you pass a simple filename like pi_digits.txt to the open() function, Python looks in the directory where the file that’s currently being executed (that is, your .py program file) is stored."
+  },
+  "text_files": {
+   "title": "Text files",
+   "summary": "Reading from a File An incredible amount of data is available in text files."
+  },
+  "username_json": {
+   "title": "Username json",
+   "summary": "Let’s start by storing the user’s name: remember import json _me.py u username = input(\"What is your name?"
+  },
+  "stored_username": {
+   "title": "Stored username",
+   "summary": "This file is a little cleaner, but the function greet_user() is doing more than just greeting the user—it’s also retrieving a stored username if one exists and prompting for a new username if one doesn’t exist."
+  },
+  "formatted_name": {
+   "title": "Formatted name",
+   "summary": "To check that get_formatted_name() works, let’s make a program that uses this function."
+  },
+  "test_case": {
+   "title": "Test case",
+   "summary": "Unit Tests and Test Cases The module unittest from the Python standard library provides tools for testing your code."
+  },
+  "survey": {
+   "title": "Survey",
+   "summary": "The class has methods to print the survey question v, add a new response to the response list w, and print all the responses stored in the list x."
+  },
+  "janis_joplin": {
+   "title": "Janis Joplin",
+   "summary": "Please give me a first name: janis Please give me a last name: joplin Neatly formatted name: Janis Joplin."
+  },
+  "single_response": {
+   "title": "Single response",
+   "summary": "For example, it’s possible that while trying to allow each user to enter multiple responses, we could accidentally change how single responses are handled."
+  },
+  "data": {
+   "title": "Data",
+   "summary": "Data Visualization The Data Visualization project starts in Chapter 15, in which you’ll learn to generate data and create a series of functional and beautiful visualizations of that data using Matplotlib and Plotly."
+  },
+  "project": {
+   "title": "Project",
+   "summary": "You now know enough about Python to start building interactive and meaningful projects."
+  },
+  "ship": {
+   "title": "Ship",
+   "summary": "Piloting the Ship Next, we’ll give the player the ability to move the ship right and left."
+  },
+  "self": {
+   "title": "Self",
+   "summary": "If the right arrow key was pressed, we move the ship to the right by increasing the value of self.ship.rect.x by 1 w."
+  },
+  "pygame": {
+   "title": "Pygame",
+   "summary": "Responding to a Keypress Whenever the player presses a key, that keypress is registered in Pygame as an event."
+  },
+  "bullets": {
+   "title": "Bullets",
+   "summary": "Shooting Bullets Now let’s add the ability to shoot bullets."
+  },
+  "rect": {
+   "title": "Rect",
+   "summary": "If the right arrow key was pressed, we move the ship to the right by increasing the value of self.ship.rect.x by 1 w."
+  },
+  "alien": {
+   "title": "Alien",
+   "summary": "Building the Alien Fleet To draw a fleet, we need to figure out how many aliens can fit across the screen and how many rows of aliens can fit down the screen."
+  },
+  "fleet": {
+   "title": "Fleet",
+   "summary": "Making the Fleet Move Now let’s make the fleet of aliens move to the right across the screen until it hits the edge, and then make it drop a set amount and move in the other direction."
+  },
+  "available_space": {
+   "title": "Available space",
+   "summary": "Because we have two margins, the available space for aliens is the screen width minus two alien widths: available_space_x = settings.screen_width – (2 * alien_width) We also need to set the spacing between aliens; we’ll make it one alien width."
+  },
+  "self_ship": {
+   "title": "Self ship",
+   "summary": "Now we’ll add a call to update the position of each alien as well: while True: self._check_events() self.ship.update() self._update_bullets() self._update_aliens() self._update_screen() alien.py We’re about to write some code to manage the movement of the fleet, so we create a new method called _update_aliens()."
+  },
+  "ships_left": {
+   "title": "Ships left",
+   "summary": "But we’ll also be able to call reset_stats() any time the player starts a new game. game_stats.py Right now we have only one statistic, ships_left, the value of which will change throughout the game."
+  },
+  "high_score": {
+   "title": "High score",
+   "summary": "Scoring Let’s implement a scoring system to track the game’s score in real time and display the high score, level, and number of ships remaining."
+  },
+  "play_button": {
+   "title": "Play button",
+   "summary": "Adding the Play Button In this section, we’ll add a Play button that appears before a game begins and reappears when the game ends so the player can play again."
+  },
+  "self_stats": {
+   "title": "Self stats",
+   "summary": "The __init__() method takes the parameters self, the ai_game game_stats.py button.py Scoring 281 object, and msg, which contains the button’s text u."
+  },
+  "score_self": {
+   "title": "Score self",
+   "summary": "Then we create a show_score() method to display the rendered score image: def show_score(self): \"\"\"Draw score to the screen.\"\"\" self.screen.blit(self.score_image, self.score_rect) This method draws the score image onscreen at the location score_rect specifies."
+  },
+  "self_score": {
+   "title": "Self score",
+   "summary": "Then we create a show_score() method to display the rendered score image: def show_score(self): \"\"\"Draw score to the screen.\"\"\" self.screen.blit(self.score_image, self.score_rect) This method draws the score image onscreen at the location score_rect specifies."
+  },
+  "walk": {
+   "title": "Walk",
+   "summary": "Random Walks In this section, we’ll use Python to generate data for a random walk, and then use Matplotlib to create a visually appealing representation of that data."
+  },
+  "plot": {
+   "title": "Plot",
+   "summary": "Plotting a Simple Line Graph Let’s plot a simple line graph using Matplotlib, and then customize it to create a more informative data visualization."
+  },
+  "axis_config": {
+   "title": "Axis config",
+   "summary": "Each axis can be configured in a number of ways, and each configura tion option is stored as an entry in a dictionary."
+  },
+  "roll": {
+   "title": "Roll",
+   "summary": "Rolling Dice with Plotly In this section, we’ll use the Python package Plotly to produce interactive visualizations."
+  },
+  "generating_data": {
+   "title": "Generating Data",
+   "summary": "Figure 15-2: The chart is much easier to read now. mpl_squares.py Generating Data 309 Correcting the Plot But now that we can read the chart better, we see that the data is not plot ted correctly."
+  },
+  "death_valley": {
+   "title": "Death Valley",
+   "summary": "For example, let’s see what happens when we attempt to generate a temperature plot for Death Valley, California."
+  },
+  "highs": {
+   "title": "Highs",
+   "summary": "We then open the file and assign the resulting file sitka_highs.py Downloading Data 335 object to f u."
+  },
+  "high_temperatures": {
+   "title": "High temperatures",
+   "summary": "It includes the day’s high and low temperatures, as well as a number of other measurements from that day."
+  },
+  "weather_simple": {
+   "title": "Weather simple",
+   "summary": "Copy the file sitka_weather_07-2018 _simple.csv into this new folder. (After you download the book’s resources, you’ll have all the files you need for this project.) The weather data in this project was originally downloaded from https://ncdc .noaa.gov/cdo-web/."
+  },
+  "sitka_weather": {
+   "title": "Sitka weather",
+   "summary": "For example, here’s a chunk of weather data in CSV format: \"USW00025333\",\"SITKA AIRPORT, AK US\",\"2018-01-01\",\"0.45\",,\"48\",\"38\" This is an excerpt of some weather data from January 1, 2018 in Sitka, Alaska."
+  },
+  "repo_dict": {
+   "title": "Repo dict",
+   "summary": "The value associated with 'items' is a list containing a number of dictionaries, each of which contains data about an individual Python repository."
+  },
+  "status_code": {
+   "title": "Status code",
+   "summary": "The response object has an attribute called status_code, which tells us whether the request was successful. (A status code of 200 indicates a successful response.) At y we print the value of status_code so we can make sure the call went through successfully."
+  },
+  "response_dict": {
+   "title": "Response dict",
+   "summary": "We store the resulting dictionary in response_dict."
+  },
+  "submission": {
+   "title": "Submission",
+   "summary": "The Hacker News API provides access to data about all submissions and comments on the site, and you can use the API without having to register for a key."
+  },
+  "python_repos": {
+   "title": "Python repos",
+   "summary": "To see what an API call looks like, enter the following into your browser’s address bar and press enter: https://api.github.com/search/repositories?q=language:python&sort=stars This call returns the number of Python projects currently hosted on GitHub, as well as information about the most popular Python repositories."
+  },
+  "learning_logs": {
+   "title": "Learning logs",
+   "summary": "When you look in the project directory now, you’ll see a new folder called learning_logs u."
+  },
+  "topic": {
+   "title": "Topic",
+   "summary": "We’ll build two pages that display data: a page that lists all topics and a page that shows all the entries for a particular topic."
+  },
+  "template": {
+   "title": "Template",
+   "summary": "For each page, we’ll specify a URL pattern, write a view function, and write a template."
+  },
+  "admin_site": {
+   "title": "Admin site",
+   "summary": "The Django Admin Site Django makes it easy to work with your models through the admin site."
+  },
+  "virtual_environment": {
+   "title": "Virtual environment",
+   "summary": "Then you’ll set up a virtual environment in which to build the project."
+  },
+  "entry": {
+   "title": "Entry",
+   "summary": "We’ll give users the ability to add a new topic, add a new entry, and edit their previous entries."
+  },
+  "form": {
+   "title": "Form",
+   "summary": "We don’t want users to interact with the admin site, so we’ll use Django’s formbuilding tools to build pages that allow users to enter data."
+  },
+  "view_function": {
+   "title": "View function",
+   "summary": "Adding a form-based page works in much the same way as the pages we’ve already built: we define a URL, write a view function, and write a template."
+  },
+  "login_required": {
+   "title": "Login required",
+   "summary": "We’ll start by restricting access to certain pages. base.html User Accounts 429 Restricting Access with @login_required Django makes it easy to restrict access to certain pages to logged-in users through the @login_required decorator."
+  },
+  "request": {
+   "title": "Request",
+   "summary": "Here’s the URL pattern for the new_topic page, which you add to learning _logs/urls.py: urlpatterns = [ # Page for adding a new topic path('new_topic/', views.new_topic, name='new_topic'), ] This URL pattern sends requests to the view function new_topic(), which we’ll write next."
+  },
+  "base_html": {
+   "title": "Base html",
+   "summary": "Styling and Deploying an App 439 Figure 20-1 shows what the home page will look like after we apply Bootstrap’s template to base.html and modify index.html slightly."
+  },
+  "header_block": {
+   "title": "Header block",
+   "summary": "The first div element v contains a page_header block."
+  },
+  "navigation": {
+   "title": "Navigation",
+   "summary": "We’ll use the Navbar static template, which provides a simple top navigation bar and a container for the page’s content."
+  },
+  "live_server": {
+   "title": "Live server",
+   "summary": "Deploying Learning Log Now that we have a professional-looking project, let’s deploy it to a live server so anyone with an internet connection can use it."
+  },
+  "push": {
+   "title": "Push",
+   "summary": "We don’t track changes to the local database, because it’s a bad habit: if you’re ever using SQLite on a server, you might accidentally overwrite the live database with your local test database when you push the project to the server."
+  },
+  "install_python": {
+   "title": "install Python",
+   "summary": "Python on macOS The installation instructions in Chapter 1 use the official Python installer at https://python.org/, which I recommend you use unless you have a specific reason not to."
+  },
+  "path_variable": {
+   "title": "Path Variable",
+   "summary": "Adding Python to Your Path Variable It’s annoying to type the full path each time you want to start a Python terminal session, so let’s add the path to the system so you can just use the python command."
+  },
+  "start_python": {
+   "title": "Start python",
+   "summary": "To find it, open your C drive and find the folder that starts with the name Python (you might need to enter the word python in the Windows Explorer search bar to find the right folder, because it might be nested further down)."
+  },
+  "text_editors": {
+   "title": "Text Editors",
+   "summary": "Other Text Editors and IDEs You’ll hear about and see people using a number of other text editors."
+  },
+  "jupyter_notebooks": {
+   "title": "Jupyter Notebooks",
+   "summary": "Jupyter Notebooks Jupyter Notebook is a different kind of tool than traditional text editors or IDEs in that it’s a web app primarily built of blocks; each block is either a code block or a text block."
+  },
+  "code_block": {
+   "title": "Code block",
+   "summary": "Jupyter Notebooks Jupyter Notebook is a different kind of tool than traditional text editors or IDEs in that it’s a web app primarily built of blocks; each block is either a code block or a text block."
+  },
+  "channel": {
+   "title": "Channel",
+   "summary": "If you’re stuck on a problem and searching online isn’t providing answers, asking in an IRC channel might be a good option."
+  },
+  "three_questions": {
+   "title": "Three questions",
+   "summary": "Before you ask for help from anyone else, answer the following three questions clearly: What are you trying to do?"
+  },
+  "official_documentation": {
+   "title": "Official documentation",
+   "summary": "The Official Python Documentation The official Python documentation (https://docs.python.org/) is a bit more hit or miss for beginners, because its purpose is more to document the language than to provide explanations."
+  },
+  "commit": {
+   "title": "Commit",
+   "summary": "Checking Out Previous Commits You can check out any commit in your log, not just the most recent, by including the first six characters of the reference ID instead of a dot."
+  },
+  "branch_master": {
+   "title": "Branch master",
+   "summary": "Checking the status now shows us that we’re on the new master branch with nothing to commit {."
+  },
+  "started_project": {
+   "title": "Started project",
+   "summary": "Started project. git_practice$ When you check out a previous commit, you leave the master branch and enter what Git refers to as a detached HEAD state u."
+  },
+  "master_branch": {
+   "title": "Master branch",
+   "summary": "Started project. git_practice$ When you check out a previous commit, you leave the master branch and enter what Git refers to as a detached HEAD state u."
+  },
+  "practice": {
+   "title": "Practice",
+   "summary": "Using version control takes a bit of practice, but once you start using it you’ll never want to work without it again."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "4": [
+    3
+   ],
+   "5": [
+    3,
+    4
+   ],
+   "6": [
+    3,
+    1
+   ],
+   "7": [
+    3,
+    4
+   ],
+   "8": [
+    3,
+    1
+   ],
+   "9": [
+    3,
+    5
+   ],
+   "10": [
+    3,
+    9
+   ],
+   "11": [
+    3,
+    9
+   ],
+   "12": [
+    3,
+    1
+   ],
+   "13": [
+    3,
+    1
+   ],
+   "14": [
+    3,
+    12
+   ],
+   "16": [
+    3,
+    15
+   ],
+   "17": [
+    16,
+    3
+   ],
+   "18": [
+    16,
+    17
+   ],
+   "19": [
+    3,
+    15
+   ],
+   "20": [
+    3,
+    15
+   ],
+   "21": [
+    3,
+    15
+   ],
+   "22": [
+    3,
+    15
+   ],
+   "23": [
+    22,
+    15
+   ],
+   "24": [
+    22,
+    23
+   ],
+   "26": [
+    3,
+    4
+   ],
+   "27": [
+    3,
+    4
+   ],
+   "28": [
+    3
+   ],
+   "29": [
+    3,
+    16
+   ]
+  },
+  "items": {
+   "hello_world": [
+    "code",
+    "programs"
+   ],
+   "sublime_text": [
+    "programs",
+    "code"
+   ],
+   "hello_python": [
+    "code",
+    "learn"
+   ],
+   "python_work": [
+    "code",
+    "programs"
+   ],
+   "python_interpreter": [
+    "code",
+    "learn"
+   ],
+   "favorite_language": [
+    "code",
+    "programs"
+   ],
+   "variable_names": [
+    "hello_python",
+    "code"
+   ],
+   "python_favorite": [
+    "hello_python",
+    "programs"
+   ],
+   "data_types": [
+    "code",
+    "programs"
+   ],
+   "python_world": [
+    "hello_python",
+    "code"
+   ],
+   "yamaha_suzuki": [
+    "code"
+   ],
+   "honda_yamaha": [
+    "code"
+   ],
+   "print_motorcycles": [
+    "code"
+   ],
+   "motorcycles_honda": [
+    "code"
+   ],
+   "next_trick": [
+    "code"
+   ],
+   "magician": [
+    "code"
+   ],
+   "david_carolina": [
+    "code"
+   ],
+   "alice_david": [
+    "code"
+   ],
+   "requested_toppings": [
+    "code"
+   ],
+   "conditional_test": [
+    "code",
+    "alien_colors"
+   ],
+   "extra_cheese": [
+    "code",
+    "alien_colors"
+   ],
+   "price": [
+    "code",
+    "alien_colors"
+   ],
+   "favorite_languages": [
+    "favorite_language",
+    "code"
+   ],
+   "dictionary": [
+    "favorite_language",
+    "code"
+   ],
+   "current_number": [
+    "code",
+    "programs"
+   ],
+   "enter_quit": [
+    "programs"
+   ],
+   "unconfirmed_users": [
+    "dictionary",
+    "code"
+   ],
+   "user_enters": [
+    "code",
+    "programs"
+   ],
+   "polling_active": [
+    "programs"
+   ],
+   "animal_type": [
+    "code"
+   ],
+   "completed_models": [
+    "code",
+    "exercise"
+   ],
+   "function_call": [
+    "code"
+   ],
+   "unprinted_designs": [
+    "code",
+    "exercise"
+   ],
+   "last_name": [
+    "dictionary"
+   ],
+   "odometer_reading": [
+    "exercise"
+   ],
+   "battery": [
+    "code",
+    "exercise"
+   ],
+   "self_odometer": [
+    "code"
+   ],
+   "class": [
+    "code",
+    "exercise"
+   ],
+   "descriptive_name": [
+    "exercise"
+   ],
+   "file_object": [
+    "code"
+   ],
+   "open_filename": [
+    "code"
+   ],
+   "text_files": [
+    "code"
+   ],
+   "username_json": [
+    "code"
+   ],
+   "stored_username": [
+    "code",
+    "programs"
+   ],
+   "formatted_name": [
+    "last_name",
+    "code"
+   ],
+   "test_case": [
+    "last_name",
+    "code"
+   ],
+   "survey": [
+    "class",
+    "learn"
+   ],
+   "janis_joplin": [
+    "last_name",
+    "code"
+   ],
+   "single_response": [
+    "class",
+    "learn"
+   ],
+   "data": [
+    "learn"
+   ],
+   "project": [
+    "learn"
+   ],
+   "ship": [
+    "class",
+    "code"
+   ],
+   "self": [
+    "class",
+    "code"
+   ],
+   "pygame": [
+    "class",
+    "code"
+   ],
+   "bullets": [
+    "class",
+    "code"
+   ],
+   "rect": [
+    "class",
+    "code"
+   ],
+   "alien": [
+    "self",
+    "rect"
+   ],
+   "fleet": [
+    "self",
+    "rect"
+   ],
+   "available_space": [
+    "self",
+    "rect"
+   ],
+   "self_ship": [
+    "code",
+    "project"
+   ],
+   "ships_left": [
+    "ship",
+    "self"
+   ],
+   "high_score": [
+    "self",
+    "alien"
+   ],
+   "play_button": [
+    "self",
+    "pygame"
+   ],
+   "self_stats": [
+    "self",
+    "pygame"
+   ],
+   "score_self": [
+    "self",
+    "alien"
+   ],
+   "self_score": [
+    "self",
+    "pygame"
+   ],
+   "walk": [
+    "self",
+    "data"
+   ],
+   "plot": [
+    "data",
+    "code"
+   ],
+   "roll": [
+    "data",
+    "class"
+   ],
+   "generating_data": [
+    "data",
+    "code"
+   ],
+   "death_valley": [
+    "data",
+    "plot"
+   ],
+   "highs": [
+    "data",
+    "plot"
+   ],
+   "high_temperatures": [
+    "data",
+    "plot"
+   ],
+   "weather_simple": [
+    "data",
+    "plot"
+   ],
+   "sitka_weather": [
+    "data",
+    "plot"
+   ],
+   "repo_dict": [
+    "project",
+    "dictionary"
+   ],
+   "status_code": [
+    "project",
+    "dictionary"
+   ],
+   "response_dict": [
+    "project",
+    "dictionary"
+   ],
+   "submission": [
+    "dictionary",
+    "data"
+   ],
+   "python_repos": [
+    "project",
+    "dictionary"
+   ],
+   "learning_logs": [
+    "data",
+    "project"
+   ],
+   "topic": [
+    "project",
+    "data"
+   ],
+   "template": [
+    "project",
+    "data"
+   ],
+   "admin_site": [
+    "data",
+    "project"
+   ],
+   "virtual_environment": [
+    "project",
+    "programs"
+   ],
+   "entry": [
+    "topic",
+    "data"
+   ],
+   "form": [
+    "topic",
+    "data"
+   ],
+   "view_function": [
+    "topic",
+    "data"
+   ],
+   "login_required": [
+    "topic",
+    "data"
+   ],
+   "request": [
+    "topic",
+    "data"
+   ],
+   "base_html": [
+    "class",
+    "topic"
+   ],
+   "header_block": [
+    "class",
+    "topic"
+   ],
+   "navigation": [
+    "class",
+    "topic"
+   ],
+   "live_server": [
+    "project",
+    "topic"
+   ],
+   "push": [
+    "project",
+    "topic"
+   ],
+   "path_variable": [
+    "python_interpreter",
+    "programs"
+   ],
+   "start_python": [
+    "python_interpreter",
+    "programs"
+   ],
+   "text_editors": [
+    "code",
+    "sublime_text"
+   ],
+   "jupyter_notebooks": [
+    "code",
+    "sublime_text"
+   ],
+   "code_block": [
+    "code",
+    "sublime_text"
+   ],
+   "channel": [
+    "code"
+   ],
+   "commit": [
+    "project"
+   ],
+   "branch_master": [
+    "data",
+    "project"
+   ],
+   "started_project": [
+    "project"
+   ],
+   "master_branch": [
+    "project"
+   ],
+   "practice": [
+    "data",
+    "project"
+   ]
+  }
+ }
+}

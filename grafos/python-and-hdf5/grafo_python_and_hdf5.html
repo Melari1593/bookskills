@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Python and HDF5 — grafo", "subtitle": "11 capítulos, 49 secciones y 51 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Safari Books, Station"}, "b2": {"name": "Capítulos 5–8: Compression, Create group"}, "b3": {"name": "Capítulos 9–11: Dset dims, Rank rank"}}, "chapters": [{"num": 1, "title": "Preface", "page": 13, "summary": "Over the past several years, Python has emerged as a credible alternative to scientific analysis environments like IDL or MATLAB. Stable core packages now exist for han‐ dling numerical arrays (NumPy), analysis (SciPy), and plotting (matplotlib).", "sections": [{"num": "1.1", "title": "Conventions Used in This Book", "page": 13, "summary": "The following typographical conventions are used in this book: Italic Indicates new terms, URLs, email addresses, filenames, and file extensions. xi Constant width Used for program listings, as well as within…", "items": []}, {"num": "1.2", "title": "Using Code Examples", "page": 14, "summary": "In general, if example code is offered with this book, you may use it in your programs and documentation. You do not need to contact us for permission unless you’re reproducing a significant portion of the code.", "items": ["require_permission"]}, {"num": "1.3", "title": "Safari® Books Online", "page": 14, "summary": "ing authors in technology and business. xii Preface Technology professionals, software developers, web designers, and business and crea‐ tive professionals use Safari Books Online as their primary resource for…", "items": ["safari_books", "books_online"]}, {"num": "1.4", "title": "How to Contact Us", "page": 15, "summary": "Please address comments and questions concerning this book to the publisher: O’Reilly Media, Inc. 1005 Gravenstein Highway North Sebastopol, CA 95472 800-998-9938 (in the United States or Canada) 707-829-0515…", "items": []}], "block": "b1"}, {"num": 2, "title": "Chapter 1. Introduction", "page": 17, "summary": "When I was a graduate student, I had a serious problem: a brand-new dataset, made up of millions of data points collected painstakingly over a full week on a nationally rec‐ ognized plasma research device, that contained values that were much too small.", "sections": [{"num": "2.1", "title": "What Exactly Is HDF5?", "page": 20, "summary": "HDF5 is a great mechanism for storing large numerical arrays of homogenous type, for data models that can be organized hierarchically and benefit from tagging of datasets with arbitrary metadata.", "items": ["station", "wind", "temperature"]}], "block": "b1"}, {"num": 3, "title": "Chapter 2. Getting Started", "page": 23, "summary": "Before we jump into Python code examples, it’s useful to take a few minutes to address how HDF5 itself is organized. Figure 2-1 shows a cartoon of the various logical layers involved when using HDF5.", "sections": [{"num": "3.1", "title": "HDF5 Basics", "page": 23, "summary": "Before we jump into Python code examples, it’s useful to take a few minutes to address how HDF5 itself is organized. Figure 2-1 shows a cartoon of the various logical layers involved when using HDF5.", "items": ["file_name", "file_close", "userblock_size", "dataset_scalar"]}, {"num": "3.2", "title": "Setting Up", "page": 24, "summary": "Over the years, Python has accu‐ mulated a number of features and misfeatures that have been deemed undesirable.", "items": []}, {"num": "3.3", "title": "The HDF5 Tools", "page": 30, "summary": "We’ll be creating a number of files in later chapters, and it’s nice to have an independent way of seeing what they contain.", "items": []}, {"num": "3.4", "title": "Your First HDF5 File", "page": 33, "summary": "Before we get to groups and datasets, let’s start by exploring some of the capabilities of the File object, which will be your entry point into the world of HDF5.", "items": ["user_block"]}], "block": "b1"}, {"num": 4, "title": "Chapter 3. Working with Datasets", "page": 37, "summary": "You can think of them as NumPy arrays that live on disk. Every dataset in HDF5 has a name, a type, and a shape, and supports random access.", "sections": [{"num": "4.1", "title": "Dataset Basics", "page": 37, "summary": "First, let’s create a file so we have somewhere to store our datasets: >>> f = h5py.File(\"testfile.hdf5\") Every dataset in an HDF5 file has a name.", "items": ["dset_resize", "read_direct"]}, {"num": "4.2", "title": "Reading and Writing Data", "page": 43, "summary": "Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays.", "items": ["writing_data", "numpy_array"]}, {"num": "4.3", "title": "Resizing Datasets", "page": 52, "summary": "So far, we’ve established that datasets have a shape and type, which are set when they’re created. However, the shape can be changed, within certain limits.", "items": ["maxshape"]}], "block": "b1"}, {"num": 5, "title": "Chapter 4. How Chunking and Compression Can Help You", "page": 57, "summary": "So far we have avoided talking about exactly how the data you write is stored on disk. Some of the most interesting features in HDF5, including per-dataset compression, are tied up in the details of how data is arranged on disk.", "sections": [{"num": "5.1", "title": "Contiguous Storage", "page": 57, "summary": "Let’s suppose we have a four-element NumPy array of strings: >>> a = np.array([ [\"A\",\"B\"], [\"C\",\"D\"] ]) >>> print a [['A' 'B'] ['C' 'D']] Mathematically, this is a two-dimensional object.", "items": ["dset_chunks"]}, {"num": "5.2", "title": "Chunked Storage", "page": 59, "summary": "What if there were some way to express this in advance? Isn’t there a way to preserve the shape of the dataset, which is semantically important, but tell HDF5 to optimize the dataset for access in 64×64 pixel blocks?", "items": []}, {"num": "5.3", "title": "Setting the Chunk Shape", "page": 61, "summary": "You are certainly free to pick your own chunk shape, although be sure to read about the performance implications later in this chapter.", "items": ["chunk_shape"]}, {"num": "5.4", "title": "Performance Example: Resizable Datasets", "page": 62, "summary": "In the last example of Chapter 3, we discussed some of the performance aspects of resizable datasets. It turns out that with one or two exceptions, HDF5 requires that resizable datasets use chunked storage.", "items": []}, {"num": "5.5", "title": "Filters and Compression", "page": 64, "summary": "If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment.", "items": ["compression", "filters"]}, {"num": "5.6", "title": "Other Filters", "page": 68, "summary": "Party Filters” on page 54) are even faster than LZF. It’s also rare for an application to spend most of its time compressing or decompressing data, so try not to get carried away with speed testing.", "items": ["shuffle_filter"]}, {"num": "5.7", "title": "Third-Party Filters", "page": 70, "summary": "For example, the BLOSC compressor used by the PyTables project is highly tuned for speed. Other filters also exist that are based on the LZO compression system, BZIP2, and more.", "items": []}], "block": "b2"}, {"num": 6, "title": "Chapter 5. Groups, Links, and Iteration: The “H” in HDF5", "page": 71, "summary": "Groups, Links, and Iteration: The “H” in HDF5 So far we’ve seen how to create Dataset objects by giving them a name in the file like myfile[\"dataset1\"] or myfile[\"dataset2\"]. Unless you’re one of those people who stores all their documents on the desktop, you can probably see the flaw in this approach.", "sections": [{"num": "6.1", "title": "The Root Group and Subgroups", "page": 71, "summary": "You may have guessed by now that the File object is itself a group. In this case, it also serves as the root group, named /, our entry point into the file.", "items": ["subgroup"]}, {"num": "6.2", "title": "Group Basics", "page": 72, "summary": "If you remember nothing else from this chapter, remember this: groups work mostly like dictionaries. There are a couple of holes in this abstraction, but on the whole it works surprisingly well.", "items": []}, {"num": "6.3", "title": "Working with Links", "page": 73, "summary": "What does it mean to give an object a name in the file? From the preceding examples, you might think that the name is part of the object, in the same way that the dtype or shape are part of a dataset.", "items": ["create_group", "link", "path"]}, {"num": "6.4", "title": "Iteration and Containership", "page": 81, "summary": "Iteration is a core Python concept, key to writing “Pythonic” code that runs quickly and that your colleagues can understand. It’s also a natural way to explore the contents of groups.", "items": []}, {"num": "6.5", "title": "Multilevel Iteration with the Visitor Pattern", "page": 84, "summary": "Basic iteration works fine for the contents of a single group. But what if you want to iterate over every single object in the file? In the HDF5 world, this is accomplished by visitor iteration.", "items": []}, {"num": "6.6", "title": "Copying Objects", "page": 87, "summary": "HDF5 includes built-in facilities for copying objects from one place to another, freeing you from the tedious job of recursively walking the HDF5 tree, checking for duplicate links, copying over attributes, etc.", "items": ["mygroup"]}, {"num": "6.7", "title": "Object Comparison and Hashing", "page": 88, "summary": "Let’s take a break from links and iteration to discuss a more subtle aspect of how HDF5 behaves.", "items": []}], "block": "b2"}, {"num": 7, "title": "Chapter 6. Storing Metadata with Attributes", "page": 91, "summary": "Groups and datasets are great for keeping data organized in a file. But the feature that really turns HDF5 into a scientific database, instead of just a file format, is attributes. Attributes are pieces of metadata you can stick on objects in the file.", "sections": [{"num": "7.1", "title": "Attribute Basics", "page": 91, "summary": "You can attach attributes to any kind of object that is linked into the HDF5 tree structure: groups, datasets, and even named datatypes.", "items": ["dset_attrs", "scalar_type", "type_native", "dataset_attribute"]}, {"num": "7.2", "title": "Real-World Example: Accelerator Particle Database", "page": 98, "summary": "Here’s an example of how the groups, datasets, and attributes in HDF5 can be combined to solve a real-world data management problem.", "items": ["native_float"]}], "block": "b2"}, {"num": 8, "title": "Chapter 7. More About Types", "page": 103, "summary": "One of the best features of HDF5 is the huge variety of datatypes it supports. In some cases, the HDF5 feature set goes beyond NumPy. To maintain performance and create interoperable files, it’s important to understand exactly what’s going on when you use each type.", "sections": [{"num": "8.1", "title": "The HDF5 Type System", "page": 103, "summary": "As with NumPy, all data in HDF5 has an associated type. The HDF5 type system is quite flexible and includes the usual suspects like integers and floats of various precisions, as well as strings and vector types.", "items": ["dtype_vlen", "dset_dtype"]}, {"num": "8.2", "title": "Integers and Floats", "page": 104, "summary": "HDF5 supports all the NumPy integer sizes (1 byte to 8 bytes), signed and unsigned, little-endian and big-endian.", "items": []}, {"num": "8.3", "title": "Fixed-Length Strings", "page": 105, "summary": "Strings in HDF5 are a bit of a pain; you got a taste of that in Chapter 6. As we’ll see in the next section, most real-world strings don’t fit neatly into a constant amount of storage.", "items": []}, {"num": "8.4", "title": "Variable-Length Strings", "page": 105, "summary": "Variable-Length Strings If you’ve used NumPy for a while, you’re used to one subtle but important aspect of its design: all elements in an array have the same size.", "items": ["special_dtype", "binary_data"]}, {"num": "8.5", "title": "Compound Types", "page": 109, "summary": "For some kinds of data, it makes sense to bundle closely related values together into a single element.", "items": []}, {"num": "8.6", "title": "Complex Numbers", "page": 111, "summary": "Both NumPy and Python itself support complex numbers. These objects consist of two floating-point numbers pasted together, one representing the real part, and one the imaginary part of the number.", "items": ["complex_numbers"]}, {"num": "8.7", "title": "Enumerated Types", "page": 111, "summary": "Those of you who have used C will recognize this next datatype. In the HDF5 world, enumerated types or enums are integer datatypes for which certain values are associated with text tags.", "items": []}, {"num": "8.8", "title": "Booleans", "page": 112, "summary": "When storing Boolean (True/False) flags, people often resort to simply using integers. In Chapter 3, we saw that NumPy natively supports arrays of Booleans.", "items": []}, {"num": "8.9", "title": "The array Type", "page": 113, "summary": "Not often encountered in NumPy code, the array type is a good choice when you want to store multiple values of the same type in a single element.", "items": []}, {"num": "8.10", "title": "Opaque Types", "page": 114, "summary": "It’s rare, but some data simply can’t be represented in any of the NumPy forms (for example, disk images or other binary data that isn’t numeric).", "items": []}, {"num": "8.11", "title": "Dates and Times", "page": 115, "summary": "One frequently asked question is how to express time information in HDF5. At one point there was a datetime type in HDF5, although to my knowledge nobody in the Python world ever used it.", "items": []}], "block": "b2"}, {"num": 9, "title": "Chapter 8. Organizing Data with References, Types, and Dimension Scales", "page": 117, "summary": "Your files aren’t just a collection of groups, datasets, and attributes. Some of the best features in HDF5 are those that help you to express relationships between pieces of your data.", "sections": [{"num": "9.1", "title": "Object References", "page": 117, "summary": "Object References We’ve already seen how links in a group serve to locate objects. But there’s another mechanism that can do this, and crucially, this kind can be stored as data in things like attributes and datasets.", "items": ["dset_dims", "attrs_dataset", "references"]}, {"num": "9.2", "title": "Region References", "page": 120, "summary": "Region references are one of the coolest features of HDF5. These let you store a reference to part of a dataset.", "items": []}, {"num": "9.3", "title": "Named Types", "page": 122, "summary": "There’s one more “linking” concept in HDF5, and it’s much more subtle than either object or region references.", "items": ["named_type"]}, {"num": "9.4", "title": "Dimension Scales", "page": 124, "summary": "Suppose we have a 3D dataset that is the output from an atmospheric simulation, representing temperatures at various points within a volume: >>> dset = f.create_dataset('temperatures', (100,100,100), dtype='f') It’s…", "items": ["dimension_scales"]}], "block": "b3"}, {"num": 10, "title": "Chapter 9. Concurrency: Parallel HDF5, Threading, and Multiprocessing", "page": 129, "summary": "Over the past 10 years or so, parallel code has become crucial to scientific programming. Nearly every modern computer has at least two cores; dedicated workstations are readily available with 12 or more.", "sections": [{"num": "10.1", "title": "Python Parallel Basics", "page": 129, "summary": "Broadly speaking, there are three ways to do concurrent programming in Python: threads, the multiprocessing module, and finally by using bindings for the Message Passing Interface (MPI).", "items": ["rank_rank"]}, {"num": "10.2", "title": "Threading", "page": 130, "summary": "HDF5 has no native support for thread-level parallelism. While you can safely use HDF5 (and h5py) from threaded programs, there will be no performance advantage.", "items": []}, {"num": "10.3", "title": "Multiprocessing", "page": 132, "summary": "Because of the GIL, a threading-based Python program can never use more than the equivalent of one processor’s time. This is an annoyance when it comes to writing native- Python programs for parallel processing.", "items": ["coords"]}, {"num": "10.4", "title": "MPI and Parallel HDF5", "page": 135, "summary": "Figure 9-3 shows how an application works using Parallel HDF5, in contrast to the threading and multiprocessing approaches earlier.", "items": ["comm", "parallel", "processes"]}], "block": "b3"}, {"num": 11, "title": "Chapter 10. Next Steps", "page": 143, "summary": "Now that you have a firm introduction to HDF5, it’s up to you to put that knowledge to use! Asking for Help The Python community is very open, and this extends to users of h5py, NumPy, and SciPy.", "sections": [{"num": "11.1", "title": "Asking for Help", "page": 143, "summary": "The Python community is very open, and this extends to users of h5py, NumPy, and SciPy.", "items": []}, {"num": "11.2", "title": "Contributing", "page": 143, "summary": "As you continue to use HDF5, you may occasionally have a bug to report or a feature request. Both the h5py and PyTables projects are on GitHub and welcome user bug reports and features.", "items": ["particle_database", "accelerator_particle", "parrot_crossbills", "database_example", "text_strings"]}], "block": "b3"}], "items": {"safari_books": {"title": "Safari Books", "summary": "Safari Books Online offers a range of product mixes and pricing programs for organi‐ zations, government agencies, and individuals."}, "books_online": {"title": "Books Online", "summary": "Safari Books Online offers a range of product mixes and pricing programs for organi‐ zations, government agencies, and individuals."}, "require_permission": {"title": "Require permission", "summary": "For example, writing a program that uses several chunks of code from this book does not require permission."}, "station": {"title": "Station", "summary": "For example, our “weather station” code used one group for each station, and separate datasets for each measured parameter, with attributes to hold additional information about what the datasets mean."}, "wind": {"title": "Wind", "summary": "You can simply open the file and explore its contents: >>> f.keys() [u'15', u'big', u'comp'] >>> f[\"/15\"].keys() [u'temperature', u'wind'] What Exactly Is HDF5?"}, "temperature": {"title": "Temperature", "summary": "You can simply open the file and explore its contents: >>> f.keys() [u'15', u'big', u'comp'] >>> f[\"/15\"].keys() [u'temperature', u'wind'] What Exactly Is HDF5?"}, "file_name": {"title": "File name", "summary": "Type: instancemethod Base Class: <type 'instancemethod'> String Form:<unbound method File.close> Namespace: Interactive File: /usr/local/lib/python2.7/dist-packages/h5py/_hl/files.py Definition: h5py.File.close(self) Docstring: Close the file."}, "file_close": {"title": "File close", "summary": "Type: instancemethod Base Class: <type 'instancemethod'> String Form:<unbound method File.close> Namespace: Interactive File: /usr/local/lib/python2.7/dist-packages/h5py/_hl/files.py Definition: h5py.File.close(self) Docstring: Close the file."}, "user_block": {"title": "User block", "summary": "The User Block One interesting feature of HDF5 is that files may be preceeded by arbitrary user data."}, "userblock_size": {"title": "Userblock size", "summary": ""}, "dataset_scalar": {"title": "Dataset scalar", "summary": ""}, "dset_resize": {"title": "Dset resize", "summary": "Let’s create a new four-element dataset to investigate: >>> dset = f.create_dataset('fixed', (2,2)) Looking at the attributes of dset, we see in addition to the .shape attribute, there’s an odd one called maxshape: >>> dset.maxshape There’s also a resize method on the Dataset object."}, "read_direct": {"title": "Read direct", "summary": "For big arrays, the best approach is to read directly into a preallocated NumPy array of the desired type."}, "writing_data": {"title": "Writing Data", "summary": "Reading and Writing Data Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays."}, "maxshape": {"title": "Maxshape", "summary": "Let’s create a new four-element dataset to investigate: >>> dset = f.create_dataset('fixed', (2,2)) Looking at the attributes of dset, we see in addition to the .shape attribute, there’s an odd one called maxshape: >>> dset.maxshape There’s also a resize method on the Dataset object."}, "numpy_array": {"title": "NumPy array", "summary": "Reading and Writing Data Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays."}, "compression": {"title": "Compression", "summary": "Filters and Compression If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment."}, "chunk_shape": {"title": "Chunk shape", "summary": "Setting the Chunk Shape You are certainly free to pick your own chunk shape, although be sure to read about the performance implications later in this chapter."}, "filters": {"title": "Filters", "summary": "Filters and Compression If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment."}, "shuffle_filter": {"title": "SHUFFLE filter", "summary": "Other Filters HDF5 includes some extra goodies like consistency check filters and a rearrangement (SHUFFLE) filter to boost compression performance."}, "dset_chunks": {"title": "Dset chunks", "summary": "We do this by providing a new keyword, chunks, to the create_dataset method: >>> dset = f.create_dataset('chunked', (100,480,640), dtype='i1', chunks= (1,64,64)) Like a dataset’s type, this quantity, the chunk shape, is fixed when the dataset is created and can never be changed."}, "create_group": {"title": "Create group", "summary": "We’ll create a simple file containing a group, and create a hard link to it at /x: >>> f = h5py.File('linksdemo.hdf5','w') >>> grpx = f.create_group('x') >>> grpx.name u'/x' Now we’ll create a second link pointing to the group."}, "subgroup": {"title": "Subgroup", "summary": "The Root Group and Subgroups You may have guessed by now that the File object is itself a group."}, "mygroup": {"title": "Mygroup", "summary": ""}, "link": {"title": "Link", "summary": "Working with Links What does it mean to give an object a name in the file?"}, "path": {"title": "Path", "summary": "Unlike “hard” links, which associate a link name with a particular object in the file, soft links instead store the path to an object."}, "dset_attrs": {"title": "Dset attrs", "summary": "There is also a get method that (unlike the Group version) is a dictionary-style get: >>> dset.attrs.get('run_id') >>> print dset.attrs.get('missing') None Chapter 6: Storing Metadata with Attributes Type Guessing When you create a dataset, you generally specify the data type you want by providing a NumPy dtype object."}, "scalar_type": {"title": "scalar Type", "summary": "So in Python 3, scalar strings are always converted to text strings (type str) when they are read."}, "type_native": {"title": "Type native", "summary": "For integers on 32-bit systems you would get a 32-bit (“na‐ tive”) integer: >>> np.array(144).dtype dtype('int32') This explains the “native int” type for run_id."}, "native_float": {"title": "Native float", "summary": ""}, "dataset_attribute": {"title": "Dataset attribute", "summary": "Attribute Basics You can attach attributes to any kind of object that is linked into the HDF5 tree structure: groups, datasets, and even named datatypes."}, "special_dtype": {"title": "Special dtype", "summary": "The vlen String Data Type First, since NumPy doesn’t support variable-length strings at all, we need to use a special dtype provided by h5py: >>> dt = h5py.special_dtype(vlen=str) >>> dt dtype(('|O4', [(({'type': <type 'str'>}, 'vlen'), '|O4')])) That looks like a mess."}, "dtype_vlen": {"title": "Dtype vlen", "summary": "The vlen String Data Type First, since NumPy doesn’t support variable-length strings at all, we need to use a special dtype provided by h5py: >>> dt = h5py.special_dtype(vlen=str) >>> dt dtype(('|O4', [(({'type': <type 'str'>}, 'vlen'), '|O4')])) That looks like a mess."}, "dset_dtype": {"title": "Dset dtype", "summary": "Let’s use the same dtype to create a dataset in our file: >>> dset = f.create_dataset(\"compound\", (100,), dtype=dt) You’re not limited to a single field when slicing into the dataset."}, "complex_numbers": {"title": "Complex numbers", "summary": "Complex Numbers Both NumPy and Python itself support complex numbers."}, "binary_data": {"title": "Binary data", "summary": "Finally, note that HDF5 will allow you to store raw binary data using the “ASCII” dataset dtype created with special_dtype(vlen=bytes)."}, "dset_dims": {"title": "Dset dims", "summary": "This is the correct place to record which axis is x, y, z, etc.: >>> dset.dims[0].label = \"x\" >>> dset.dims[1].label = \"y\" >>> dset.dims[2].label = \"z\" Now that we’ve covered all the basic constructs, it’s time to talk about one of the thorniest issues when programming with HDF5: concurrency."}, "dimension_scales": {"title": "Dimension Scales", "summary": "Dimension Scales Real-world data comes with units attached."}, "attrs_dataset": {"title": "Attrs dataset", "summary": "Let’s inspect the attributes of the scale_x dataset and see what’s there: >>> for key, val in f['scale_x'].attrs.iteritems(): ... print key, ':', val CLASS : DIMENSION_SCALE NAME : Simulation X (North) axis That’s really it."}, "references": {"title": "References", "summary": "Object References We’ve already seen how links in a group serve to locate objects."}, "named_type": {"title": "Named type", "summary": "Named Types There’s one more “linking” concept in HDF5, and it’s much more subtle than either object or region references."}, "rank_rank": {"title": "Rank rank", "summary": "The COMM_WORLD attribute rank is an integer that identifies the running process."}, "comm": {"title": "Comm", "summary": "Communication between processes all happens though the MPI library, via these objects."}, "parallel": {"title": "Parallel", "summary": "MPI and Parallel HDF5 Figure 9-3 shows how an application works using Parallel HDF5, in contrast to the threading and multiprocessing approaches earlier."}, "coords": {"title": "Coords", "summary": "Since we'll # have 4 processes, this will be in the range 0-3. f = h5py.File('coords.hdf5', driver='mpio', comm=comm) coords_dset = f['coords'] distances_dset = f.create_dataset('distances', (1000,), dtype='f4') idx = rank*250 # This will be our starting index."}, "processes": {"title": "Processes", "summary": "The key difference compared to multi processing is that the processes are peers, unlike the child processes used for the Pool objects we saw earlier."}, "particle_database": {"title": "Particle Database", "summary": ""}, "accelerator_particle": {"title": "Accelerator Particle", "summary": ""}, "parrot_crossbills": {"title": "Parrot crossbills", "summary": "Colophon The animals on the cover of Python and HDF5 are parrot crossbills (Loxia pytyopsitta‐ cus)."}, "database_example": {"title": "Database example", "summary": ""}, "text_strings": {"title": "Text strings", "summary": ""}}, "requires": {"chapters": {"5": [4], "8": [2], "11": [5, 9]}, "items": {"complex_numbers": ["native_float"], "dimension_scales": ["temperature"], "particle_database": ["references", "compression"], "accelerator_particle": ["references", "compression"], "parrot_crossbills": ["references", "compression"], "database_example": ["references", "compression"], "text_strings": ["references", "compression"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

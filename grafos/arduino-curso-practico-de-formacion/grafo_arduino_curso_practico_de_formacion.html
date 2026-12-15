@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Arduino Curso Práctico de formación — grafo", "subtitle": "Óscar Torrente Artero, 12 capítulos, 65 secciones y 65 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Conceptos, Voltaje"}, "b2": {"name": "Capítulos 5–8: Unacadena, Milcd"}, "b3": {"name": "Capítulos 9–12: Micliente, Contiene resistencias"}}, "chapters": [{"num": 1, "title": "Introducción", "page": 14, "summary": "Se presupone que el lector tiene un nivel básico de informática doméstica (por ejemplo, sabe cómo descomprimir un archivo “zip” o cómo crear un acceso directo) pero no más. Por lo tanto, este texto es ideal para todo aquel que no haya programado nunca ni haya realizado ningún circuito eléctrico.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["conceptos", "lector", "texto"]}], "block": "b1"}, {"num": 2, "title": "Capítulo 1", "page": 17, "summary": "Un electrón es una partícula subatómica que posee carga eléctrica negativa. Por lo tanto, debido a la ley física de atracción entre sí de cargas eléctricas de signo opuesto (y de repulsión entre sí de cargas eléctricas de mismo signo), cualquier electrón siempre es atraído por una carga positiva equivalente.", "sections": [{"num": "2.1", "title": "CONCEPTOS TEÓRICOS SOBRE ELECTRICIDAD", "page": 17, "summary": "Un electrón es una partícula subatómica que posee carga eléctrica negativa.", "items": ["pila_bateria"]}, {"num": "2.2", "title": "CIRCUITOS ELÉCTRICOS BÁSICOS", "page": 26, "summary": "Para describir de una forma sencilla y clara la estructura y la composición de un circuito eléctrico se utilizan esquemas gráficos.", "items": ["circuito"]}, {"num": "2.3", "title": "FUENTES DE ALIMENTACIÓN ELÉCTRICA", "page": 34, "summary": "generar la diferencia de potencial necesaria para que fluya la corriente eléctrica por un circuito y así puedan funcionar los dispositivos conectados a este.", "items": ["voltaje", "polo_positivo"]}, {"num": "2.4", "title": "COMPONENTES ELÉCTRICOS", "page": 45, "summary": "De esta manera, y gracias a la Ley de Ohm, podremos distribuir según nos convenga diferentes tensiones y corrientes a lo largo de nuestro circuito.", "items": ["resistencia", "polarizacion_directa", "corriente"]}, {"num": "2.5", "title": "USO DE UNA PLACA DE PROTOTIPADO", "page": 66, "summary": "diferentes maneras de conectar dispositivos mediante una “breadboard”. Ejemplo no 1: en el siguiente diagrama se puede ver cómo se realiza un circuito donde una resistencia y un LED se conectan en serie.", "items": []}, {"num": "2.6", "title": "USO DE UN MULTÍMETRO DIGITAL", "page": 73, "summary": "El multímetro digital es un instrumento que sirve para medir alguna de las tres magnitudes relacionadas por la Ley de Ohm: o bien el voltaje existente entre dos puntos de un circuito, o bien la intensidad de corriente…", "items": []}], "block": "b1"}, {"num": 3, "title": "Capítulo 2", "page": 77, "summary": "Un sistema electrónico es un conjunto de: sensores, circuitería de procesamiento y control, actuadores y fuente de alimentación. Los sensores obtienen información del mundo físico externo y la transforman en una señal eléctrica que puede ser manipulada por la circuitería interna de control.", "sections": [{"num": "3.1", "title": "¿QUÉ ES UN SISTEMA ELECTRÓNICO?", "page": 77, "summary": "Un sistema electrónico es un conjunto de: sensores, circuitería de procesamiento y control, actuadores y fuente de alimentación.", "items": ["microcontrolador_atmega"]}, {"num": "3.2", "title": "¿QUÉ ES UN MICROCONTROLADOR?", "page": 78, "summary": "Un microcontrolador es un circuito integrado o “chip” (es decir, un dispositivo electrónico que integra en un solo encapsulado un gran número de componentes) que tiene la característica de ser programable.", "items": []}, {"num": "3.3", "title": "¿QUÉ ES ARDUINO?", "page": 79, "summary": "Arduino (http://www.arduino.cc) es en realidad tres cosas: Una placa hardware libre que incorpora un microcontrolador reprogramable y una serie de pines-hembra (los cuales están unidos internamente a las patillas de…", "items": []}, {"num": "3.4", "title": "¿CUÁL ES EL ORIGEN DE ARDUINO?", "page": 82, "summary": "Arduino nació en el año 2005 en el Instituto de Diseño Interactivo de Ivrea (Italia), centro académico donde los estudiantes se dedicaban a experimentar con la interacción entre humanos y diferentes dispositivos…", "items": []}, {"num": "3.5", "title": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “SOFTWARE LIBRE”?", "page": 83, "summary": "En párrafos anteriores hemos comentado que Arduino es una placa de “hardware libre” y también “un entorno y lenguaje de programación (es decir, software) libre”.", "items": ["software_libre"]}, {"num": "3.6", "title": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “HARDWARE LIBRE”?", "page": 84, "summary": "El hardware libre (también llamado “open-source” o “de fuente abierta”) comparte muchos de los principios y metodologías del software libre.", "items": ["hardware_libre"]}, {"num": "3.7", "title": "¿POR QUÉ ELEGIR ARDUINO?", "page": 86, "summary": "Existen muchas otras placas de diferentes fabricantes que, aunque incorporan diferentes modelos de microcontroladores, son comparables y ofrecen una funcionalidad más o menos similar a la de las placas Arduino.", "items": []}, {"num": "3.8", "title": "CARACTERÍSTICAS DEL MICRO DE LA PLACA ARDUINO UNO", "page": 87, "summary": "Arduino, cada una con características específicas que hay que conocer para poder elegir el modelo que más nos convenga según el caso.", "items": ["memoria_flash"]}, {"num": "3.9", "title": "¿QUÉ OTRAS CARACTERÍSTICAS TIENE LA PLACA ARDUINO UNO?", "page": 101, "summary": "La placa Arduino UNO, aparte del microcontrolador que incorpora, tiene otras características interesantes a repasar: La alimentación El voltaje de funcionamiento de la placa Arduino (incluyendo el microcontrolador y el…", "items": ["placa_arduino"]}, {"num": "3.10", "title": "¿QUÉ OTRAS PLACAS ARDUINO OFICIALES EXISTEN?", "page": 118, "summary": "A continuación, haremos un breve resumen de las posibilidades que ofrecen las otras placas Arduino oficiales diferentes del modelo UNO.", "items": ["arduino_ethernet"]}, {"num": "3.11", "title": "¿QUÉ “SHIELDS” ARDUINO OFICIALES EXISTEN?", "page": 133, "summary": "Además de las placas Arduino propiamente dichas, también existen los llamados “shields”.", "items": ["shield"]}, {"num": "3.12", "title": "¿QUÉ SHIELDS NO OFICIALES EXISTEN?", "page": 143, "summary": "Existe gran cantidad de shields diseñados y construidos por la comunidad que ofrecen soluciones a necesidades específicas que los shields oficiales no presentan.", "items": []}], "block": "b1"}, {"num": 4, "title": "Capítulo 3", "page": 145, "summary": "Un programa es un conjunto concreto de instrucciones, ordenadas y agrupadas de forma adecuada y sin ambigüedades que pretende obtener un resultado determinado.", "sections": [{"num": "4.1", "title": "¿QUÉ ES UN IDE?", "page": 145, "summary": "Un programa es un conjunto concreto de instrucciones, ordenadas y agrupadas de forma adecuada y sin ambigüedades que pretende obtener un resultado determinado.", "items": ["ubuntu_fedora"]}, {"num": "4.2", "title": "INSTALACIÓN DEL IDE ARDUINO", "page": 146, "summary": "La manera más fácil de instalar el IDE de Arduino en Ubuntu es mediante el uso de su “Centro de Software” (o cualquier otro gestor de paquetes equivalente, tal como Synaptic o apt-get/aptitude).", "items": ["nuestro_usuario", "nuestro_sistema", "software_arduino", "sistema_linux"]}, {"num": "4.3", "title": "PRIMER CONTACTO CON EL IDE", "page": 155, "summary": "Una vez instalado el IDE Arduino (en el sistema que sea), nada más arrancarlo veremos una ventana similar a la siguiente (la captura está realizada utilizando la versión 1.0.2 del IDE, que es la actual a fecha de…", "items": []}, {"num": "4.4", "title": "CONFIGURACIÓN Y COMPROBACIÓN DEL CORRECTOFUNCIONAMIENTO DEL IDE", "page": 162, "summary": "En cualquiera de los programas anteriores no es necesario realizar ninguna configuración especial para que funcionen correctamente con nuestra placa: tan solo se requiere especificar la velocidad (en bits/s) a la que…", "items": []}, {"num": "4.5", "title": "MÁS ALLÁ DEL LENGUAJE ARDUINO: EL LENGUAJE C/C++", "page": 164, "summary": "A lo largo de los párrafos anteriores hemos repetido varias veces la palabra “compilación”, pero no hemos explicado su significado hasta ahora.", "items": []}, {"num": "4.6", "title": "IDEs ALTERNATIVOS AL OFICIAL", "page": 165, "summary": "Hay gente por todo el mundo a la que el IDE oficial de Arduino no le acaba de convencer, por varios motivos: la falta de funcionalidades avanzadas (como el autocompletado de sentencias, por ejemplo) o la dependencia…", "items": []}], "block": "b1"}, {"num": 5, "title": "Capítulo 4", "page": 169, "summary": "Conecta la placa Arduino a tu computador y ejecuta el IDE oficial. Selecciona (si no lo está ya) el tipo de placa adecuado (en el menú Tools->Board) y el puerto USB utilizado (en el menú Tools->Serial port).", "sections": [{"num": "5.1", "title": "MI PRIMER SKETCH ARDUINO", "page": 169, "summary": "Conecta la placa Arduino a tu computador y ejecuta el IDE oficial. Selecciona (si no lo está ya) el tipo de placa adecuado (en el menú Tools->Board) y el puerto USB utilizado (en el menú Tools->Serial port).", "items": ["serial_println"]}, {"num": "5.2", "title": "ESTRUCTURA GENERAL DE UN SKETCH", "page": 170, "summary": "siempre se compone de tres secciones: La sección de declaraciones de variables globales: ubicada directamente al principio del sketch.", "items": []}, {"num": "5.3", "title": "COMENTARIOS", "page": 171, "summary": "(concretamente, son las dos primeras líneas: desde los símbolos /* hasta los símbolos */).", "items": []}, {"num": "5.4", "title": "VARIABLES", "page": 172, "summary": "La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555.", "items": ["valor", "variable", "tipo"]}, {"num": "5.5", "title": "CONSTANTES", "page": 187, "summary": "Es posible declarar una variable de tal forma que consigamos que su valor (del tipo que sea) permanezca siempre inalterado. Es decir, que su valor no se pueda modificar nunca porque esté marcado como de “solo lectura”.", "items": []}, {"num": "5.6", "title": "PARÁMETROS DE UNA INSTRUCCIÓN", "page": 187, "summary": "Antes de empezar a aprender y a utilizar las diferentes instrucciones que ofrece el lenguaje Arduino, debemos tener claro un concepto fundamental: los parámetros de una instrucción.", "items": []}, {"num": "5.7", "title": "VALOR DE RETORNO DE UNA INSTRUCCIÓN", "page": 188, "summary": "Otro concepto fundamental relacionado con las instrucciones del lenguaje Arduino es el de “valor de retorno”.", "items": []}, {"num": "5.8", "title": "LA COMUNICACIÓN SERIE CON LA PLACA ARDUINO", "page": 189, "summary": "ATmega328P dispone de un receptor/transmisor serie de tipo TTL-UART que permite comunicar la placa Arduino UNO con otros dispositivos (normalmente, nuestro computador), para así poder transferir datos entre ambos.", "items": ["void_loop"]}, {"num": "5.9", "title": "INSTRUCCIONES DE GESTIÓN DEL TIEMPO", "page": 200, "summary": "Estas instrucciones no pertenecen a ningún objeto, así que se escriben directamente: millis(): devuelve el número de milisegundos (ms) desde que la placa Arduino empezó a ejecutar el sketch actual.", "items": []}, {"num": "5.10", "title": "INSTRUCCIONES MATEMÁTICAS, TRIGONOMÉTRICAS Y DEPSEUDOALEATORIEDAD", "page": 202, "summary": "transcurrido=fin-inicio; Serial.print(transcurrido); En el código anterior se puede ver una manera de contar el tiempo transcurrido entre dos momentos determinados.", "items": []}, {"num": "5.11", "title": "INSTRUCCIONES DE GESTIÓN DE CADENAS", "page": 207, "summary": "Gracias a ellas se pueden buscar cadenas dentro de otras, sustituir una cadena por otra, unir (“concatenar”) cadenas , conocer su longitud, etc.", "items": ["unacadena"]}, {"num": "5.12", "title": "CREACIÓN DE INSTRUCCIONES (FUNCIONES) PROPIAS", "page": 213, "summary": "escribir repetidas veces en diferentes partes de nuestro sketch. ¿No habría alguna manera para poder invocar a ese conjunto de instrucciones mediante un simple nombre sin tener que volver a escribir todas ellas cada vez?", "items": []}, {"num": "5.13", "title": "BLOQUES CONDICIONALES", "page": 216, "summary": "Un bloque “if” sirve para comprobar si una condición determinada es cierta (”true”,1) o falsa (”false”,0).", "items": ["condicion"]}, {"num": "5.14", "title": "BLOQUES REPETITIVOS (BUCLES)", "page": 223, "summary": "El bloque “while” (“mientras”, en inglés) es un bloque que implementa un bucle; es decir, repite la ejecución de las instrucciones que están dentro de sus llaves de apertura y cierre.", "items": []}], "block": "b2"}, {"num": 6, "title": "Capítulo 5", "page": 232, "summary": "Ya sabemos que una librería sirve para proporcionar funcionalidad extra en nuestros sketches (ofreciendo la posibilidad de manipular datos en diferentes formatos, de gestionar protocolos de comunicación diversos, de interactuar con hardware variado, etc.).", "sections": [{"num": "6.1", "title": "LAS LIBRERÍAS OFICIALES", "page": 232, "summary": "Ya sabemos que una librería sirve para proporcionar funcionalidad extra en nuestros sketches (ofreciendo la posibilidad de manipular datos en diferentes formatos, de gestionar protocolos de comunicación diversos, de…", "items": ["serial_write", "digitalwrite_motorpin", "serial_print"]}, {"num": "6.2", "title": "USO DE PANTALLAS", "page": 237, "summary": "Las podemos clasificar en LCDs de caracteres y LCDs gráficas (estas últimas también llamadas GLCDs).", "items": ["milcd", "libreria", "pantalla"]}, {"num": "6.3", "title": "USO DE LA MEMORIA EEPROM", "page": 271, "summary": "La librería oficial EEPROM consta tan solo de dos funciones: EEPROM.write(): escribe un byte en una celda especificada de la EEPROM.", "items": []}, {"num": "6.4", "title": "USO DE TARJETAS SD", "page": 272, "summary": "Secure Digital (SD) es un formato de tarjeta de memoria no volátil diseñada para ser usada en dispositivos portátiles (teléfonos móviles, cámaras digitales, computadores portátiles, etc.) cuya especificación es…", "items": ["mifichero"]}, {"num": "6.5", "title": "USO DE PUERTOS SERIE SOFTWARE", "page": 285, "summary": "Lo primero que debemos hacer para poder utilizar una pareja de pines extra como RX y TX mediante la librería oficial SoftwareSerial es declarar una variable global de tipo “SoftwareSerial”, que representará dentro de…", "items": []}, {"num": "6.6", "title": "USO DE MOTORES", "page": 288, "summary": "La mayoría de los motores funcionan gracias al principio de inducción. Esto quiere decir que cuando un cable conduce corriente, se genera automáticamente un campo magnético alrededor de él.", "items": []}], "block": "b2"}, {"num": 7, "title": "Capítulo 6", "page": 307, "summary": "Para ello, disponemos de varias funciones que tratan señales de tipo digital (ya sean entradas o salidas) o de tipo analógico (ya sean entradas o salidas).", "sections": [{"num": "7.1", "title": "USO DE LAS ENTRADAS Y SALIDAS DIGITALES", "page": 307, "summary": "Las funciones que nos ofrece el lenguaje Arduino para trabajar con entradas y salidas digitales son: pinMode(): configura un pin digital (cuyo número se ha de especificar como primer parámetro) como entrada o como…", "items": ["pinmode", "senal", "digitalwrite"]}, {"num": "7.2", "title": "USO DE LAS ENTRADAS Y SALIDAS ANALÓGICAS", "page": 334, "summary": "Las funciones que sirven para gestionar entradas y salidas analógicas son las siguientes: analogWrite(): envía un valor de tipo “byte” (especificado como segundo parámetro) que representa una señal PWM, a un pin…", "items": ["analogwrite", "valorpot", "brillo", "entrada_analogica"]}, {"num": "7.3", "title": "CONTROL DE MOTORES DC", "page": 363, "summary": "hablamos de cómo escribir código para controlar motores DC. Esto es porque no existe una librería Arduino específica para ellos, ya que estos dispositivos se pueden controlar con simples señales analógicas.", "items": []}, {"num": "7.4", "title": "EMISIÓN DE SONIDO", "page": 379, "summary": "pulsos eléctricos de una frecuencia suficientemente alta, el zumbador se deformará y volverá a recuperar su forma tan rápido que vibrará, y esa vibración generará una onda de sonido audible.", "items": []}], "block": "b2"}, {"num": 8, "title": "Capítulo 7", "page": 405, "summary": "Más divertido que hacer parpadear LEDs es utilizar sensores de todo tipo para detectar qué está pasando “ahí fuera” y reaccionar en consecuencia.", "sections": [{"num": "8.1", "title": "SENSORES DE LUZ VISIBLE", "page": 406, "summary": "Dependent Resistor”), ya que básicamente se componen de una resistencia que cambia su valor dependiendo de la cantidad de luz que esté incidiendo sobre su superficie.", "items": ["mando_distancia", "break_case", "valorcds", "println_break"]}, {"num": "8.2", "title": "SENSORES DE LUZ INFRARROJA", "page": 420, "summary": "De esta manera, pueden hacerse servir como sensores de luz, aunque, si bien es cierto que existen fotodiodos especialmente sensibles a la luz visible, la gran mayoría lo son sobre todo a la luz infrarroja.", "items": []}, {"num": "8.3", "title": "SENSORES DE TEMPERATURA", "page": 437, "summary": "manera que su resistencia cambia drásticamente, de tal manera que pueden cambiar 100 ohmios o más por grado centígrado.", "items": []}, {"num": "8.4", "title": "SENSORES DE HUMEDAD", "page": 449, "summary": "temperatura y humedad RHT03 de Maxdetect (http://www.humiditycn.com) , el cual se distribuye (además de muchos otros) en Sparkfun con no de producto 10167 y en Adafruit (aquí con el nombre de DHT22 y con no de producto…", "items": []}, {"num": "8.5", "title": "SENSORES DE DISTANCIA", "page": 454, "summary": "elevada para poder ser escuchado por el oído humano) a través de un transductor (uno de los cilindros que se aprecian en la figura lateral) y espera a que este ultrasonido rebote sobre un objeto y vuelva, retorno que…", "items": ["sensor"]}, {"num": "8.6", "title": "SENSOR DE INCLINACIÓN", "page": 466, "summary": "conductivos de manera que cuando el sensor se orienta con este extremo hacia abajo, la masa rueda hacia los polos y los cierra.", "items": []}, {"num": "8.7", "title": "SENSORES DE MOVIMIENTO", "page": 468, "summary": "En este apartado hablaremos concretamente de los sensores “PIR” (del inglés “Pyroelectric passive InfraRed sensors”).", "items": ["modo_hardware"]}, {"num": "8.8", "title": "SENSORES DE CONTACTO", "page": 475, "summary": "Son básicamente un resistor que cambia su resistencia dependiendo de la fuerza a la que es sometido (concretamente, su resistencia disminuye a mayor fuerza recibida).", "items": ["resistencia_pull_down"]}, {"num": "8.9", "title": "SENSORES DE SONIDO", "page": 484, "summary": "eléctricas de tipo analógico; es decir, un micrófono.", "items": []}], "block": "b2"}, {"num": 9, "title": "Capítulo 8", "page": 494, "summary": "Arduino con otras placas (o computadores) conectados a redes de diferentes tipos: concretamente a redes Ethernet cableadas, redes Wi-Fi y redes Bluetooth. El objetivo es controlar y transferir información entre estos dispositivos de forma remota.", "sections": [{"num": "9.1", "title": "CONCEPTOS BÁSICOS SOBRE REDES", "page": 494, "summary": "Un dato que siempre ha de tener asignado una placa/shield Arduino Ethernet para que esta tenga conectividad a la red es una dirección IP.", "items": ["placa_shield", "ethernet_begin", "nombre_valor"]}, {"num": "9.2", "title": "USO DE LA PLACA/SHIELD ARDUINO ETHERNET", "page": 501, "summary": "Para que una placa Arduino Ethernet (o el shield Ethernet o alguna otra placa/shield que incorpore el mismo chip Wiznet W5100) pueda empezar a utilizar una red TCP/IP, lo primero que se ha de hacer es asignarle una…", "items": ["micliente", "servidor", "shield_arduino", "println"]}, {"num": "9.3", "title": "COMUNICACIÓN A TRAVÉS DE WI-FI", "page": 547, "summary": "El funcionamiento aparente de una red Wi-Fi es muy similar al de una red Ethernet, solo que sin cables.", "items": []}, {"num": "9.4", "title": "COMUNICACIÓN A TRAVÉS DE BLUETOOTH", "page": 558, "summary": "Bluetooth (http://www.bluetooth.org) es el nombre de una especificación industrial (estandarizada oficialmente con el nombre de IEEE 802.15.1) que define las características de un tipo de redes inalámbricas de corto…", "items": []}], "block": "b3"}, {"num": 10, "title": "Apéndice A", "page": 566, "summary": "Existen muchas tiendas online donde podemos adquirir los distintos modelos de placas y shields Arduino. Las variaciones de precio suelen ser de unos pocos euros y el servicio en general es bueno en todas, así que la elección de una u otra se suele basar principalmente en la experiencia personal de cada uno.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["contiene_resistencias", "placas_shields", "http_store"]}], "block": "b3"}, {"num": 11, "title": "Apéndice B", "page": 572, "summary": "A a \" B b C c $ D d % E e & F f ́ G g ( H h ) I i * J j + K k , L l CÓDIGOS IMPRIMIBLES DE LA TABLA ASCII Si se quiere conocer la tabla ASCII al completo (y sus diferentes ampliaciones), se puede consultar http://www.asciitable.com.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["numerico_caracter", "codigo_numerico"]}], "block": "b3"}, {"num": 12, "title": "Apéndice C", "page": 574, "summary": "Una vez finalizada la lectura de este libro, ¡esto no ha hecho más que empezar! Las posibilidades que se abren a partir de ahora son realmente casi infinitas. No obstante, el lector necesitará otros recursos de información para progresar.", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["vease", "indice_analitico", "atmega_atmega"]}], "block": "b3"}], "items": {"conceptos": {"title": "Conceptos", "summary": "El texto se ha escrito facilitando al lector autodidacta una asimilación gradual de los conceptos y procedimientos necesarios para ir avanzando poco a poco y con seguridad a lo largo de los diferentes capítulos, desde el primero hasta el último."}, "lector": {"title": "Lector", "summary": "Se presupone que el lector tiene un nivel básico de informática doméstica (por ejemplo, sabe cómo descomprimir un archivo “zip” o cómo crear un acceso directo) pero no más."}, "texto": {"title": "Texto", "summary": "Por lo tanto, este texto es ideal para todo aquel que no haya programado nunca ni haya realizado ningún circuito eléctrico."}, "voltaje": {"title": "Voltaje", "summary": "La industria internacional sigue unas normas comunes de estandarización para la fabricación de pilas de tipo alcalino y baterías de tipo Ni-Cd/NiMH que definen unos determinados tamaños, formas y voltajes preestablecidos, de manera que se puedan utilizar sin problemas en cualquier aparato eléctrico a nivel mundial."}, "pila_bateria": {"title": "Pila batería", "summary": "FUENTES DE ALIMENTACIÓN ELÉCTRICA Tipos de pilas/baterías Llamamos fuente de alimentación eléctrica al elemento responsable de generar la diferencia de potencial necesaria para que fluya la corriente eléctrica por un circuito y así puedan funcionar los dispositivos conectados a este."}, "resistencia": {"title": "Resistencia", "summary": "COMPONENTES ELÉCTRICOS Resistencias Un resistor o resistencia es un componente electrónico utilizado simplemente para añadir, como su nombre indica, una resistencia eléctrica entre dos puntos de un circuito."}, "polo_positivo": {"title": "Polo positivo", "summary": "Conexiones de varias pilas/baterías Ya hemos visto en diagramas anteriores que el símbolo que se suele utilizar en el diseño de circuitos electrónicos para representar una pila o batería es: donde la parte más larga (y a veces pintada más gruesa) del dibujo representa el polo positivo de la fuente."}, "polarizacion_directa": {"title": "Polarización directa", "summary": "Este hecho hace que el diodo tenga dos posiciones posibles: a favor de la corriente (llamada “polarización directa”) o en contra (“polarización inversa”)."}, "corriente": {"title": "Corriente", "summary": "De esta manera, y gracias a la Ley de Ohm, podremos distribuir según nos convenga diferentes tensiones y corrientes a lo largo de nuestro circuito."}, "circuito": {"title": "Circuito", "summary": "CIRCUITOS ELÉCTRICOS BÁSICOS Representación gráfica de circuitos Para describir de una forma sencilla y clara la estructura y la composición de un circuito eléctrico se utilizan esquemas gráficos."}, "shield": {"title": "Shield", "summary": "Además de las placas Arduino propiamente dichas, también existen los llamados “shields”."}, "placa_arduino": {"title": "placa Arduino", "summary": "¿QUÉ OTRAS CARACTERÍSTICAS TIENE LA PLACA ARDUINO UNO?"}, "microcontrolador_atmega": {"title": "Microcontrolador atmega", "summary": "El modelo del microcontrolador El microcontrolador que lleva la placa Arduino UNO es el modelo ATmega328P de la marca Atmel."}, "memoria_flash": {"title": "memoria Flash", "summary": "En el caso del ATmega328P tenemos: Memoria Flash: memoria persistente donde se almacena permanentemente el programa que ejecuta el microcontrolador (hasta una nueva reescritura si se da el caso)."}, "software_libre": {"title": "Software libre", "summary": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “SOFTWARE LIBRE”?"}, "hardware_libre": {"title": "Hardware libre", "summary": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “HARDWARE LIBRE”?"}, "arduino_ethernet": {"title": "Arduino Ethernet", "summary": "Evidentemente, solo con disponer de un zócalo RJ-45 la placa Arduino Ethernet no es capaz “por arte de magia” de comunicarse dentro de una red."}, "nuestro_usuario": {"title": "Nuestro usuario", "summary": "CAPÍTULO 3: SOFTWARE ARDUINO Para lograrlo, en Ubuntu simplemente tendremos que tener la precaución de añadir nuestro usuario al grupo de usuarios predefinido “dialout”."}, "nuestro_sistema": {"title": "Nuestro sistema", "summary": "Para saber de manera rápida si nuestro sistema Linux es de 32 bits o de 64 bits podemos abrir un terminal y escribir el siguiente comando: getconf LONG_BIT La salida que obtengamos como resultado de ejecutar el comando anterior será “32” si nuestro sistema es de 32 bits y “64” si nuestro sistema es de 64 bits."}, "software_arduino": {"title": "SOFTWARE ARDUINO", "summary": "INSTALACIÓN DEL IDE ARDUINO Ubuntu La manera más fácil de instalar el IDE de Arduino en Ubuntu es mediante el uso de su “Centro de Software” (o cualquier otro gestor de paquetes equivalente, tal como Synaptic o apt-get/aptitude)."}, "ubuntu_fedora": {"title": "Ubuntu fedora", "summary": "CAPÍTULO 3: SOFTWARE ARDUINO Al igual que ocurría con Ubuntu, Fedora divide el entorno de programación Arduino en dos paquetes: “arduino” y “arduino-core”."}, "sistema_linux": {"title": "sistema Linux", "summary": "Cualquier sistema Linux Para instalar el IDE de Arduino en una distribución cualquiera de Linux, debemos ir a http://arduino.cc/en/Main/Software, la página de descargas oficial de Arduino."}, "unacadena": {"title": "Unacadena", "summary": "Es decir, escribir una declaración como esta: String unacadena=”hola qué tal”;."}, "serial_println": {"title": "Serial println", "summary": "Ejemplo 4.1: Crea un nuevo sketch con el siguiente contenido. /*Declaración e inicialización de una variable global llamada “mivariable” */ int mivariable=555; Serial.println(mivariable); mivariable=mivariable+1; Pulsa en el botón “Verify” y seguidamente en el botón “Upload”."}, "valor": {"title": "Valor", "summary": "VARIABLES La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555."}, "variable": {"title": "Variable", "summary": "VARIABLES La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555."}, "condicion": {"title": "Condición", "summary": "BLOQUES CONDICIONALES Los bloques “if” y “if/else” Un bloque “if” sirve para comprobar si una condición determinada es cierta (”true”,1) o falsa (”false”,0)."}, "tipo": {"title": "Tipo", "summary": "VARIABLES La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555."}, "void_loop": {"title": "Void loop", "summary": "Y finalmente, ya en la sección “void loop()”, primero enviábamos el valor actual de la variable a nuestro computador (que se supone que es el dispositivo conectado vía USB al canal serie abierto)."}, "milcd": {"title": "Milcd", "summary": "Por ejemplo, una posible declaración para una LCD de 4 bits sin uso del pin “rw” podría ser: LiquidCrystal milcd(12, 11, 5, 4, 3, 2);."}, "serial_write": {"title": "Serial write", "summary": "Tan solo es cuestión de enviarles mediante Serial.write() algunos comandos propios específicos para cada acción que deseemos realizar (activar luz de fondo, limpiar pantalla, posicionar el cursor, etc.), y mediante Serial.print() el texto a imprimir."}, "libreria": {"title": "Librería", "summary": "Todos ellos son compatibles con la librería “LiquidCrystal” oficial de Arduino."}, "digitalwrite_motorpin": {"title": "Digitalwrite motorpin", "summary": ""}, "pantalla": {"title": "Pantalla", "summary": "USO DE PANTALLAS Las pantallas de cristal líquido (LCDs) Las pantallas de cristal líquido (en inglés “Liquid Crystal Displays” –LCDs– ) ofrecen una manera muy rápida y vistosa mostrar mensajes."}, "serial_print": {"title": "Serial print", "summary": "Tan solo es cuestión de enviarles mediante Serial.write() algunos comandos propios específicos para cada acción que deseemos realizar (activar luz de fondo, limpiar pantalla, posicionar el cursor, etc.), y mediante Serial.print() el texto a imprimir."}, "mifichero": {"title": "Mifichero", "summary": "Además, los nombres de ficheros son case-insensitive; es decir: es lo mismo “mifichero.txt” que “mifichero.TXT” que “mifichero.tXt”."}, "analogwrite": {"title": "analogWrite", "summary": "Por defecto, esta resolución es de 8 bits (es decir, que con analogWrite() se pueden escribir valores entre 0 y 255), pero la placa Arduino Due dispone de dos conversores digital-analógicos que permiten trabajar con una resolución de hasta 12 bits."}, "valorpot": {"title": "valorPot", "summary": "Notar que no se ha utilizado la función pinMode() como hasta ahora porque los pines-hembra analógicos de la placa Arduino solo pueden ser de entrada. int valorPot=0; valorPot=analogRead(2); Serial.println(valorPot); De todas formas, tendría más gracia observar el valor analógico correspondiente a esa lectura."}, "pinmode": {"title": "pinMode", "summary": "En las páginas siguientes se irán viendo ejemplos de uno y de lo otro. digitalRead(): devuelve el valor leído del pin digital (configurado como entrada mediante pinMode()) cuyo número se haya especificado como parámetro."}, "senal": {"title": "Señal", "summary": "El pin al que se le envía la señal se especifica como primer parámetro (escribiendo su número) y el valor concreto de esta señal se especifica como segundo parámetro (escribiendo la constante predefinida HIGH o bien la constante predefinida LOW, ambas de tipo “int”)."}, "digitalwrite": {"title": "digitalWrite", "summary": "Otra forma alternativa de activar la resistencia “pull-up”, diferente de la descrita en el párrafo anterior, es utilizar la constante INPUT y además la función digitalWrite() de una forma muy concreta –ver siguiente párrafo–."}, "brillo": {"title": "Brillo", "summary": "La idea es utilizar el “Serial monitor” para enviar a la placa Arduino un comando determinado que especifique qué LED en concreto queremos manipular (indicado por la letra “r”, “g” o “b”) y qué cantidad de brillo le queremos asignar (indicado por un valor entre 0 y 255)."}, "entrada_analogica": {"title": "Entrada analógica", "summary": "Las salidas analógicas se han de generar utilizando solamente los pines digitales PWM. analogRead(): devuelve el valor leído del pin de entrada analógico cuyo número (0, 1, 2...) se ha especificado como parámetro."}, "sensor": {"title": "Sensor", "summary": "SENSORES DE DISTANCIA El sensor Ping))) El sensor digital de distancia Ping)))TM de Parallax es capaz de medir distancias entre aproximadamente 3 cm y 3 m."}, "mando_distancia": {"title": "Mando distancia", "summary": "De hecho, cualquier dispositivo que funcione con un “mando a distancia” funciona de forma parecida porque en su parte frontal he de tener un sensor de infrarrojos (también llamados sensores “IR”, del inglés “infra-red”) que reciba las señales infrarrojas emitidas por el mando."}, "break_case": {"title": "Break case", "summary": ""}, "modo_hardware": {"title": "Modo hardware", "summary": "Concretamente, se puede establecer comunicación con este componente de dos formas diferentes: en “modo hardware” y en “modo serie”."}, "resistencia_pull_down": {"title": "Resistencia pull-down", "summary": "Además, un punto entre la resistencia “pull-down” (fija) y la resistencia FSR (variable) lo debemos conectar a una entrada analógica de la placa Arduino."}, "valorcds": {"title": "Valorcds", "summary": "Es decir, “brilloLED” ha de ser mayor cuanto menor sea el valor de “valorcds”."}, "println_break": {"title": "Println break", "summary": ""}, "micliente": {"title": "Micliente", "summary": "En cualquier caso, este objeto “EthernetClient” ha de ser previamente declarado (en el ámbito donde se desee de nuestro sketch) mediante la sintaxis: EthernetClient micliente; (suponiendo que llamamos “micliente” a dicho objeto)."}, "placa_shield": {"title": "Placa shield", "summary": "CONCEPTOS BÁSICOS SOBRE REDES Dirección IP Un dato que siempre ha de tener asignado una placa/shield Arduino Ethernet para que esta tenga conectividad a la red es una dirección IP."}, "servidor": {"title": "Servidor", "summary": "Esta forma de escribir la función Ethernet.begin() –es decir, tan solo especificando la dirección MAC y ya está– provoca que la placa/shield solicite vía DHCP una ip a algún servidor existente en la red local."}, "ethernet_begin": {"title": "Ethernet begin", "summary": "Para ello escribiremos dentro del “setup()” de nuestro código la función Ethernet.begin()."}, "shield_arduino": {"title": "shield Arduino", "summary": "En los modelos más modernos del shield Arduino Ethernet, esta dirección viene impresa en una etiqueta, y por tanto, se ha de poner ese valor, pero en shields más antiguos se puede elegir una cualquiera."}, "println": {"title": "Println", "summary": "Esto significa que no habrá que indicar nada especial en el navegador para visualizarla aparte de especificar la ip/nombre de la placa.*/ micliente.println(); /*El código HTML está formado por una serie de \"etiquetas\" que indican el tipo de contenido que se va a mostrar."}, "nombre_valor": {"title": "Nombre valor", "summary": "El parámetro “name” del botón sirve para indicar el nombre del dato que se enviará, y el parámetro “value” sirve para indicar su valor."}, "contiene_resistencias": {"title": "Contiene resistencias", "summary": ""}, "placas_shields": {"title": "Placas shields", "summary": "Existen muchas tiendas online donde podemos adquirir los distintos modelos de placas y shields Arduino."}, "http_store": {"title": "Http store", "summary": "El primer sitio donde podemos ir es la tienda oficial de Arduino: http://store.arduino.cc."}, "numerico_caracter": {"title": "numérico Carácter", "summary": "Código numérico Carácter Código numérico Carácter Código numérico Carácter !"}, "codigo_numerico": {"title": "Código numérico", "summary": "Código numérico Carácter Código numérico Carácter Código numérico Carácter !"}, "vease": {"title": "Véase", "summary": "Véase XMEGA AVR, 64 AVR109, 84 avrdude, 134, 140 avr-libc, 133 B backpack, 231 batería, 18 baudio, 145 bias, 473 bit, 76 ÍNDICE ANALÍTICO BJT, 40 boolean, 160 bootloader, 76, 83 botón de reinicio, 100 bounce, 312 breadboard, 46 BSSID, 535 buffer, 179, 180, 271 by-pass."}, "indice_analitico": {"title": "ÍNDICE ANALÍTICO", "summary": "Véase XMEGA AVR, 64 AVR109, 84 avrdude, 134, 140 avr-libc, 133 B backpack, 231 batería, 18 baudio, 145 bias, 473 bit, 76 ÍNDICE ANALÍTICO BJT, 40 boolean, 160 bootloader, 76, 83 botón de reinicio, 100 bounce, 312 breadboard, 46 BSSID, 535 buffer, 179, 180, 271 by-pass."}, "atmega_atmega": {"title": "Atmega atmega", "summary": ""}}, "requires": {"chapters": {"3": [2, 1], "4": [3, 1], "5": [1, 3], "6": [5, 2], "7": [5, 2], "8": [7, 5], "9": [5, 3], "10": [8, 3], "12": [2, 7]}, "items": {"shield": ["corriente", "circuito"], "placa_arduino": ["voltaje", "circuito"], "memoria_flash": ["circuito", "voltaje"], "arduino_ethernet": ["voltaje", "circuito"], "nuestro_usuario": ["placa_arduino"], "nuestro_sistema": ["placa_arduino"], "software_arduino": ["placa_arduino"], "sistema_linux": ["placa_arduino"], "valor": ["placa_arduino", "texto"], "variable": ["placa_arduino", "texto"], "tipo": ["placa_arduino", "texto"], "void_loop": ["placa_arduino", "texto"], "milcd": ["shield", "placa_arduino"], "serial_write": ["placa_arduino", "tipo"], "libreria": ["shield", "placa_arduino"], "digitalwrite_motorpin": ["placa_arduino", "tipo"], "pantalla": ["shield", "placa_arduino"], "serial_print": ["placa_arduino", "tipo"], "mifichero": ["valor", "tipo"], "analogwrite": ["valor", "voltaje"], "valorpot": ["valor", "voltaje"], "pinmode": ["resistencia", "valor"], "senal": ["resistencia", "valor"], "digitalwrite": ["resistencia", "valor"], "brillo": ["valor", "voltaje"], "entrada_analogica": ["valor", "voltaje"], "sensor": ["senal", "placa_arduino"], "mando_distancia": ["valor", "resistencia"], "break_case": ["valor", "resistencia"], "modo_hardware": ["senal", "placa_arduino"], "resistencia_pull_down": ["resistencia", "valor"], "valorcds": ["valor", "resistencia"], "println_break": ["valor", "resistencia"], "micliente": ["shield", "placa_arduino"], "placa_shield": ["valor", "shield"], "servidor": ["shield", "placa_arduino"], "ethernet_begin": ["valor", "shield"], "shield_arduino": ["shield", "placa_arduino"], "println": ["shield", "placa_arduino"], "nombre_valor": ["valor", "shield"], "contiene_resistencias": ["sensor", "placa_arduino"], "placas_shields": ["sensor", "placa_arduino"], "http_store": ["sensor", "placa_arduino"], "vease": ["voltaje", "senal"], "indice_analitico": ["voltaje", "senal"], "atmega_atmega": ["voltaje", "senal"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

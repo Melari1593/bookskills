@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1: Organic Perfume:</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–2: Drops, Pour soap</data>
+      <data key="pagina"></data>
+      <data key="resumen">Organic Perfume: The Complete Beginners Guide &amp; 50 Best Recipes For Making Heavenly, Non-Toxic Organic DIY Perfumes From Your Home! Table of Contents Introduction Chapter 1 – What is Organic Perfume Chapter 2 – How is Organic Perfume Made?</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–2: Drops, Pour soap</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Parte 2: Melt and Pour Soap</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–2: Drops, Pour soap</data>
+      <data key="pagina"></data>
+      <data key="resumen">Melt and Pour is one of the most common techniques for making soap, and arguably the easiest. To make this soap, you’ll need: Melt and pour soap base Microwaveable bowl Knife Rubbing alcohol Spray bottle Soap mold Adding fragrance oil or a colorant is completely optional, but an easy way to customize your soap. 1.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–2: Drops, Pour soap</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="drops">
+      <data key="label">Drops</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Start with a limit of 5 to 10 drops of oil in total and use a mixture of top, middle and base notes.</data>
+    </node>
+    <node id="sweet">
+      <data key="label">Sweet</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Sweet Almond Oil A thick, sweet nutty oil that is highly moisturising and removes impurities from the skin.</data>
+    </node>
+    <node id="ylang_ylang">
+      <data key="label">Ylang Ylang</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Ylang Ylang – Intense floral fragrance very similar to jasmine.</data>
+    </node>
+    <node id="everyday_blend">
+      <data key="label">Everyday Blend</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Anger Bergamot x 6 drops Ylang Ylang x 2 drops Jasmine x 2 drops Everyday Blends 35.</data>
+    </node>
+    <node id="orange_essential">
+      <data key="label">Orange Essential</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Popular essential oils used for top notes are:- Anise, Basil, Bay (Bay Laurel), Bergamot, Citronella, Eucalyptus, Galbanum, Grapefruit, Lavender, Lemon, Lemongrass, Lime, Orange, peppermint, Petitgrain, Spearmint, Tagetes and Tangerine.</data>
+    </node>
+    <node id="pour_soap">
+      <data key="label">Pour soap</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Melt and Pour Soap Melt and Pour is one of the most common techniques for making soap, and arguably the easiest.</data>
+    </node>
+    <node id="goat_milk">
+      <data key="label">Goat milk</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Goat Milk Soap There are two ways to make soap using goat milk, and you just learned how to do both of them!</data>
+    </node>
+    <node id="soap_base">
+      <data key="label">Soap base</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">To make this soap, you’ll need: Melt and pour soap base Microwaveable bowl Knife Rubbing alcohol Spray bottle Soap mold Adding fragrance oil or a colorant is completely optional, but an easy way to customize your soap. 1.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="drops"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="sweet"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="ylang_ylang"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1.1" target="everyday_blend"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.1" target="orange_essential"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e7" source="2.1" target="pour_soap"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2.1" target="goat_milk"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2.1" target="soap_base"><data key="relacion">presenta</data></edge>
+  </graph>
+</graphml>

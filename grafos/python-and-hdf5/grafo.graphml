@@ -1,0 +1,904 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Preface</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">13</data>
+      <data key="resumen">Over the past several years, Python has emerged as a credible alternative to scientific analysis environments like IDL or MATLAB. Stable core packages now exist for han‐ dling numerical arrays (NumPy), analysis (SciPy), and plotting (matplotlib).</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Conventions Used in This Book</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">13</data>
+      <data key="resumen">The following typographical conventions are used in this book: Italic Indicates new terms, URLs, email addresses, filenames, and file extensions. xi Constant width Used for program listings, as well as within…</data>
+    </node>
+    <node id="1.2">
+      <data key="label">Using Code Examples</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">14</data>
+      <data key="resumen">In general, if example code is offered with this book, you may use it in your programs and documentation. You do not need to contact us for permission unless you’re reproducing a significant portion of the code.</data>
+    </node>
+    <node id="1.3">
+      <data key="label">Safari® Books Online</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">14</data>
+      <data key="resumen">ing authors in technology and business. xii Preface Technology professionals, software developers, web designers, and business and crea‐ tive professionals use Safari Books Online as their primary resource for…</data>
+    </node>
+    <node id="1.4">
+      <data key="label">How to Contact Us</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">15</data>
+      <data key="resumen">Please address comments and questions concerning this book to the publisher: O’Reilly Media, Inc. 1005 Gravenstein Highway North Sebastopol, CA 95472 800-998-9938 (in the United States or Canada) 707-829-0515…</data>
+    </node>
+    <node id="2">
+      <data key="label">Chapter 1. Introduction</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">17</data>
+      <data key="resumen">When I was a graduate student, I had a serious problem: a brand-new dataset, made up of millions of data points collected painstakingly over a full week on a nationally rec‐ ognized plasma research device, that contained values that were much too small.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">What Exactly Is HDF5?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">20</data>
+      <data key="resumen">HDF5 is a great mechanism for storing large numerical arrays of homogenous type, for data models that can be organized hierarchically and benefit from tagging of datasets with arbitrary metadata.</data>
+    </node>
+    <node id="3">
+      <data key="label">Chapter 2. Getting Started</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">23</data>
+      <data key="resumen">Before we jump into Python code examples, it’s useful to take a few minutes to address how HDF5 itself is organized. Figure 2-1 shows a cartoon of the various logical layers involved when using HDF5.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">HDF5 Basics</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">23</data>
+      <data key="resumen">Before we jump into Python code examples, it’s useful to take a few minutes to address how HDF5 itself is organized. Figure 2-1 shows a cartoon of the various logical layers involved when using HDF5.</data>
+    </node>
+    <node id="3.2">
+      <data key="label">Setting Up</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">24</data>
+      <data key="resumen">Over the years, Python has accu‐ mulated a number of features and misfeatures that have been deemed undesirable.</data>
+    </node>
+    <node id="3.3">
+      <data key="label">The HDF5 Tools</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">30</data>
+      <data key="resumen">We’ll be creating a number of files in later chapters, and it’s nice to have an independent way of seeing what they contain.</data>
+    </node>
+    <node id="3.4">
+      <data key="label">Your First HDF5 File</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">33</data>
+      <data key="resumen">Before we get to groups and datasets, let’s start by exploring some of the capabilities of the File object, which will be your entry point into the world of HDF5.</data>
+    </node>
+    <node id="4">
+      <data key="label">Chapter 3. Working with Datasets</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">37</data>
+      <data key="resumen">You can think of them as NumPy arrays that live on disk. Every dataset in HDF5 has a name, a type, and a shape, and supports random access.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Dataset Basics</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">37</data>
+      <data key="resumen">First, let’s create a file so we have somewhere to store our datasets: &gt;&gt;&gt; f = h5py.File("testfile.hdf5") Every dataset in an HDF5 file has a name.</data>
+    </node>
+    <node id="4.2">
+      <data key="label">Reading and Writing Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">43</data>
+      <data key="resumen">Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays.</data>
+    </node>
+    <node id="4.3">
+      <data key="label">Resizing Datasets</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–4: Safari Books, Station</data>
+      <data key="pagina">52</data>
+      <data key="resumen">So far, we’ve established that datasets have a shape and type, which are set when they’re created. However, the shape can be changed, within certain limits.</data>
+    </node>
+    <node id="5">
+      <data key="label">Chapter 4. How Chunking and Compression Can Help You</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">57</data>
+      <data key="resumen">So far we have avoided talking about exactly how the data you write is stored on disk. Some of the most interesting features in HDF5, including per-dataset compression, are tied up in the details of how data is arranged on disk.</data>
+    </node>
+    <node id="5.1">
+      <data key="label">Contiguous Storage</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">57</data>
+      <data key="resumen">Let’s suppose we have a four-element NumPy array of strings: &gt;&gt;&gt; a = np.array([ ["A","B"], ["C","D"] ]) &gt;&gt;&gt; print a [['A' 'B'] ['C' 'D']] Mathematically, this is a two-dimensional object.</data>
+    </node>
+    <node id="5.2">
+      <data key="label">Chunked Storage</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">59</data>
+      <data key="resumen">What if there were some way to express this in advance? Isn’t there a way to preserve the shape of the dataset, which is semantically important, but tell HDF5 to optimize the dataset for access in 64×64 pixel blocks?</data>
+    </node>
+    <node id="5.3">
+      <data key="label">Setting the Chunk Shape</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">61</data>
+      <data key="resumen">You are certainly free to pick your own chunk shape, although be sure to read about the performance implications later in this chapter.</data>
+    </node>
+    <node id="5.4">
+      <data key="label">Performance Example: Resizable Datasets</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">62</data>
+      <data key="resumen">In the last example of Chapter 3, we discussed some of the performance aspects of resizable datasets. It turns out that with one or two exceptions, HDF5 requires that resizable datasets use chunked storage.</data>
+    </node>
+    <node id="5.5">
+      <data key="label">Filters and Compression</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">64</data>
+      <data key="resumen">If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment.</data>
+    </node>
+    <node id="5.6">
+      <data key="label">Other Filters</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">68</data>
+      <data key="resumen">Party Filters” on page 54) are even faster than LZF. It’s also rare for an application to spend most of its time compressing or decompressing data, so try not to get carried away with speed testing.</data>
+    </node>
+    <node id="5.7">
+      <data key="label">Third-Party Filters</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">70</data>
+      <data key="resumen">For example, the BLOSC compressor used by the PyTables project is highly tuned for speed. Other filters also exist that are based on the LZO compression system, BZIP2, and more.</data>
+    </node>
+    <node id="6">
+      <data key="label">Chapter 5. Groups, Links, and Iteration: The “H” in HDF5</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">71</data>
+      <data key="resumen">Groups, Links, and Iteration: The “H” in HDF5 So far we’ve seen how to create Dataset objects by giving them a name in the file like myfile["dataset1"] or myfile["dataset2"]. Unless you’re one of those people who stores all their documents on the desktop, you can probably see the flaw in this approach.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">The Root Group and Subgroups</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">71</data>
+      <data key="resumen">You may have guessed by now that the File object is itself a group. In this case, it also serves as the root group, named /, our entry point into the file.</data>
+    </node>
+    <node id="6.2">
+      <data key="label">Group Basics</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">72</data>
+      <data key="resumen">If you remember nothing else from this chapter, remember this: groups work mostly like dictionaries. There are a couple of holes in this abstraction, but on the whole it works surprisingly well.</data>
+    </node>
+    <node id="6.3">
+      <data key="label">Working with Links</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">73</data>
+      <data key="resumen">What does it mean to give an object a name in the file? From the preceding examples, you might think that the name is part of the object, in the same way that the dtype or shape are part of a dataset.</data>
+    </node>
+    <node id="6.4">
+      <data key="label">Iteration and Containership</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">81</data>
+      <data key="resumen">Iteration is a core Python concept, key to writing “Pythonic” code that runs quickly and that your colleagues can understand. It’s also a natural way to explore the contents of groups.</data>
+    </node>
+    <node id="6.5">
+      <data key="label">Multilevel Iteration with the Visitor Pattern</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">84</data>
+      <data key="resumen">Basic iteration works fine for the contents of a single group. But what if you want to iterate over every single object in the file? In the HDF5 world, this is accomplished by visitor iteration.</data>
+    </node>
+    <node id="6.6">
+      <data key="label">Copying Objects</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">87</data>
+      <data key="resumen">HDF5 includes built-in facilities for copying objects from one place to another, freeing you from the tedious job of recursively walking the HDF5 tree, checking for duplicate links, copying over attributes, etc.</data>
+    </node>
+    <node id="6.7">
+      <data key="label">Object Comparison and Hashing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">88</data>
+      <data key="resumen">Let’s take a break from links and iteration to discuss a more subtle aspect of how HDF5 behaves.</data>
+    </node>
+    <node id="7">
+      <data key="label">Chapter 6. Storing Metadata with Attributes</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">91</data>
+      <data key="resumen">Groups and datasets are great for keeping data organized in a file. But the feature that really turns HDF5 into a scientific database, instead of just a file format, is attributes. Attributes are pieces of metadata you can stick on objects in the file.</data>
+    </node>
+    <node id="7.1">
+      <data key="label">Attribute Basics</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">91</data>
+      <data key="resumen">You can attach attributes to any kind of object that is linked into the HDF5 tree structure: groups, datasets, and even named datatypes.</data>
+    </node>
+    <node id="7.2">
+      <data key="label">Real-World Example: Accelerator Particle Database</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">98</data>
+      <data key="resumen">Here’s an example of how the groups, datasets, and attributes in HDF5 can be combined to solve a real-world data management problem.</data>
+    </node>
+    <node id="8">
+      <data key="label">Chapter 7. More About Types</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">103</data>
+      <data key="resumen">One of the best features of HDF5 is the huge variety of datatypes it supports. In some cases, the HDF5 feature set goes beyond NumPy. To maintain performance and create interoperable files, it’s important to understand exactly what’s going on when you use each type.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">The HDF5 Type System</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">103</data>
+      <data key="resumen">As with NumPy, all data in HDF5 has an associated type. The HDF5 type system is quite flexible and includes the usual suspects like integers and floats of various precisions, as well as strings and vector types.</data>
+    </node>
+    <node id="8.2">
+      <data key="label">Integers and Floats</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">104</data>
+      <data key="resumen">HDF5 supports all the NumPy integer sizes (1 byte to 8 bytes), signed and unsigned, little-endian and big-endian.</data>
+    </node>
+    <node id="8.3">
+      <data key="label">Fixed-Length Strings</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">105</data>
+      <data key="resumen">Strings in HDF5 are a bit of a pain; you got a taste of that in Chapter 6. As we’ll see in the next section, most real-world strings don’t fit neatly into a constant amount of storage.</data>
+    </node>
+    <node id="8.4">
+      <data key="label">Variable-Length Strings</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">105</data>
+      <data key="resumen">Variable-Length Strings If you’ve used NumPy for a while, you’re used to one subtle but important aspect of its design: all elements in an array have the same size.</data>
+    </node>
+    <node id="8.5">
+      <data key="label">Compound Types</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">109</data>
+      <data key="resumen">For some kinds of data, it makes sense to bundle closely related values together into a single element.</data>
+    </node>
+    <node id="8.6">
+      <data key="label">Complex Numbers</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">111</data>
+      <data key="resumen">Both NumPy and Python itself support complex numbers. These objects consist of two floating-point numbers pasted together, one representing the real part, and one the imaginary part of the number.</data>
+    </node>
+    <node id="8.7">
+      <data key="label">Enumerated Types</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">111</data>
+      <data key="resumen">Those of you who have used C will recognize this next datatype. In the HDF5 world, enumerated types or enums are integer datatypes for which certain values are associated with text tags.</data>
+    </node>
+    <node id="8.8">
+      <data key="label">Booleans</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">112</data>
+      <data key="resumen">When storing Boolean (True/False) flags, people often resort to simply using integers. In Chapter 3, we saw that NumPy natively supports arrays of Booleans.</data>
+    </node>
+    <node id="8.9">
+      <data key="label">The array Type</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">113</data>
+      <data key="resumen">Not often encountered in NumPy code, the array type is a good choice when you want to store multiple values of the same type in a single element.</data>
+    </node>
+    <node id="8.10">
+      <data key="label">Opaque Types</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">114</data>
+      <data key="resumen">It’s rare, but some data simply can’t be represented in any of the NumPy forms (for example, disk images or other binary data that isn’t numeric).</data>
+    </node>
+    <node id="8.11">
+      <data key="label">Dates and Times</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 5–8: Compression, Create group</data>
+      <data key="pagina">115</data>
+      <data key="resumen">One frequently asked question is how to express time information in HDF5. At one point there was a datetime type in HDF5, although to my knowledge nobody in the Python world ever used it.</data>
+    </node>
+    <node id="9">
+      <data key="label">Chapter 8. Organizing Data with References, Types, and Dimension Scales</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">117</data>
+      <data key="resumen">Your files aren’t just a collection of groups, datasets, and attributes. Some of the best features in HDF5 are those that help you to express relationships between pieces of your data.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">Object References</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">117</data>
+      <data key="resumen">Object References We’ve already seen how links in a group serve to locate objects. But there’s another mechanism that can do this, and crucially, this kind can be stored as data in things like attributes and datasets.</data>
+    </node>
+    <node id="9.2">
+      <data key="label">Region References</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">120</data>
+      <data key="resumen">Region references are one of the coolest features of HDF5. These let you store a reference to part of a dataset.</data>
+    </node>
+    <node id="9.3">
+      <data key="label">Named Types</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">122</data>
+      <data key="resumen">There’s one more “linking” concept in HDF5, and it’s much more subtle than either object or region references.</data>
+    </node>
+    <node id="9.4">
+      <data key="label">Dimension Scales</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">124</data>
+      <data key="resumen">Suppose we have a 3D dataset that is the output from an atmospheric simulation, representing temperatures at various points within a volume: &gt;&gt;&gt; dset = f.create_dataset('temperatures', (100,100,100), dtype='f') It’s…</data>
+    </node>
+    <node id="10">
+      <data key="label">Chapter 9. Concurrency: Parallel HDF5, Threading, and Multiprocessing</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">129</data>
+      <data key="resumen">Over the past 10 years or so, parallel code has become crucial to scientific programming. Nearly every modern computer has at least two cores; dedicated workstations are readily available with 12 or more.</data>
+    </node>
+    <node id="10.1">
+      <data key="label">Python Parallel Basics</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">129</data>
+      <data key="resumen">Broadly speaking, there are three ways to do concurrent programming in Python: threads, the multiprocessing module, and finally by using bindings for the Message Passing Interface (MPI).</data>
+    </node>
+    <node id="10.2">
+      <data key="label">Threading</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">130</data>
+      <data key="resumen">HDF5 has no native support for thread-level parallelism. While you can safely use HDF5 (and h5py) from threaded programs, there will be no performance advantage.</data>
+    </node>
+    <node id="10.3">
+      <data key="label">Multiprocessing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">132</data>
+      <data key="resumen">Because of the GIL, a threading-based Python program can never use more than the equivalent of one processor’s time. This is an annoyance when it comes to writing native- Python programs for parallel processing.</data>
+    </node>
+    <node id="10.4">
+      <data key="label">MPI and Parallel HDF5</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">135</data>
+      <data key="resumen">Figure 9-3 shows how an application works using Parallel HDF5, in contrast to the threading and multiprocessing approaches earlier.</data>
+    </node>
+    <node id="11">
+      <data key="label">Chapter 10. Next Steps</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">143</data>
+      <data key="resumen">Now that you have a firm introduction to HDF5, it’s up to you to put that knowledge to use! Asking for Help The Python community is very open, and this extends to users of h5py, NumPy, and SciPy.</data>
+    </node>
+    <node id="11.1">
+      <data key="label">Asking for Help</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">143</data>
+      <data key="resumen">The Python community is very open, and this extends to users of h5py, NumPy, and SciPy.</data>
+    </node>
+    <node id="11.2">
+      <data key="label">Contributing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 9–11: Dset dims, Rank rank</data>
+      <data key="pagina">143</data>
+      <data key="resumen">As you continue to use HDF5, you may occasionally have a bug to report or a feature request. Both the h5py and PyTables projects are on GitHub and welcome user bug reports and features.</data>
+    </node>
+    <node id="safari_books">
+      <data key="label">Safari Books</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Safari Books Online offers a range of product mixes and pricing programs for organi‐ zations, government agencies, and individuals.</data>
+    </node>
+    <node id="books_online">
+      <data key="label">Books Online</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Safari Books Online offers a range of product mixes and pricing programs for organi‐ zations, government agencies, and individuals.</data>
+    </node>
+    <node id="require_permission">
+      <data key="label">Require permission</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, writing a program that uses several chunks of code from this book does not require permission.</data>
+    </node>
+    <node id="station">
+      <data key="label">Station</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, our “weather station” code used one group for each station, and separate datasets for each measured parameter, with attributes to hold additional information about what the datasets mean.</data>
+    </node>
+    <node id="wind">
+      <data key="label">Wind</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You can simply open the file and explore its contents: &gt;&gt;&gt; f.keys() [u'15', u'big', u'comp'] &gt;&gt;&gt; f["/15"].keys() [u'temperature', u'wind'] What Exactly Is HDF5?</data>
+    </node>
+    <node id="temperature">
+      <data key="label">Temperature</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You can simply open the file and explore its contents: &gt;&gt;&gt; f.keys() [u'15', u'big', u'comp'] &gt;&gt;&gt; f["/15"].keys() [u'temperature', u'wind'] What Exactly Is HDF5?</data>
+    </node>
+    <node id="file_name">
+      <data key="label">File name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Type: instancemethod Base Class: &lt;type 'instancemethod'&gt; String Form:&lt;unbound method File.close&gt; Namespace: Interactive File: /usr/local/lib/python2.7/dist-packages/h5py/_hl/files.py Definition: h5py.File.close(self) Docstring: Close the file.</data>
+    </node>
+    <node id="file_close">
+      <data key="label">File close</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Type: instancemethod Base Class: &lt;type 'instancemethod'&gt; String Form:&lt;unbound method File.close&gt; Namespace: Interactive File: /usr/local/lib/python2.7/dist-packages/h5py/_hl/files.py Definition: h5py.File.close(self) Docstring: Close the file.</data>
+    </node>
+    <node id="user_block">
+      <data key="label">User block</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The User Block One interesting feature of HDF5 is that files may be preceeded by arbitrary user data.</data>
+    </node>
+    <node id="userblock_size">
+      <data key="label">Userblock size</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="dataset_scalar">
+      <data key="label">Dataset scalar</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="dset_resize">
+      <data key="label">Dset resize</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s create a new four-element dataset to investigate: &gt;&gt;&gt; dset = f.create_dataset('fixed', (2,2)) Looking at the attributes of dset, we see in addition to the .shape attribute, there’s an odd one called maxshape: &gt;&gt;&gt; dset.maxshape There’s also a resize method on the Dataset object.</data>
+    </node>
+    <node id="read_direct">
+      <data key="label">Read direct</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For big arrays, the best approach is to read directly into a preallocated NumPy array of the desired type.</data>
+    </node>
+    <node id="writing_data">
+      <data key="label">Writing Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Reading and Writing Data Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays.</data>
+    </node>
+    <node id="maxshape">
+      <data key="label">Maxshape</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s create a new four-element dataset to investigate: &gt;&gt;&gt; dset = f.create_dataset('fixed', (2,2)) Looking at the attributes of dset, we see in addition to the .shape attribute, there’s an odd one called maxshape: &gt;&gt;&gt; dset.maxshape There’s also a resize method on the Dataset object.</data>
+    </node>
+    <node id="numpy_array">
+      <data key="label">NumPy array</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Reading and Writing Data Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays.</data>
+    </node>
+    <node id="compression">
+      <data key="label">Compression</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Filters and Compression If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment.</data>
+    </node>
+    <node id="chunk_shape">
+      <data key="label">Chunk shape</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Setting the Chunk Shape You are certainly free to pick your own chunk shape, although be sure to read about the performance implications later in this chapter.</data>
+    </node>
+    <node id="filters">
+      <data key="label">Filters</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Filters and Compression If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment.</data>
+    </node>
+    <node id="shuffle_filter">
+      <data key="label">SHUFFLE filter</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Other Filters HDF5 includes some extra goodies like consistency check filters and a rearrangement (SHUFFLE) filter to boost compression performance.</data>
+    </node>
+    <node id="dset_chunks">
+      <data key="label">Dset chunks</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We do this by providing a new keyword, chunks, to the create_dataset method: &gt;&gt;&gt; dset = f.create_dataset('chunked', (100,480,640), dtype='i1', chunks= (1,64,64)) Like a dataset’s type, this quantity, the chunk shape, is fixed when the dataset is created and can never be changed.</data>
+    </node>
+    <node id="create_group">
+      <data key="label">Create group</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll create a simple file containing a group, and create a hard link to it at /x: &gt;&gt;&gt; f = h5py.File('linksdemo.hdf5','w') &gt;&gt;&gt; grpx = f.create_group('x') &gt;&gt;&gt; grpx.name u'/x' Now we’ll create a second link pointing to the group.</data>
+    </node>
+    <node id="subgroup">
+      <data key="label">Subgroup</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Root Group and Subgroups You may have guessed by now that the File object is itself a group.</data>
+    </node>
+    <node id="mygroup">
+      <data key="label">Mygroup</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="link">
+      <data key="label">Link</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Working with Links What does it mean to give an object a name in the file?</data>
+    </node>
+    <node id="path">
+      <data key="label">Path</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Unlike “hard” links, which associate a link name with a particular object in the file, soft links instead store the path to an object.</data>
+    </node>
+    <node id="dset_attrs">
+      <data key="label">Dset attrs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">There is also a get method that (unlike the Group version) is a dictionary-style get: &gt;&gt;&gt; dset.attrs.get('run_id') &gt;&gt;&gt; print dset.attrs.get('missing') None Chapter 6: Storing Metadata with Attributes Type Guessing When you create a dataset, you generally specify the data type you want by providing a NumPy dtype object.</data>
+    </node>
+    <node id="scalar_type">
+      <data key="label">scalar Type</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">So in Python 3, scalar strings are always converted to text strings (type str) when they are read.</data>
+    </node>
+    <node id="type_native">
+      <data key="label">Type native</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For integers on 32-bit systems you would get a 32-bit (“na‐ tive”) integer: &gt;&gt;&gt; np.array(144).dtype dtype('int32') This explains the “native int” type for run_id.</data>
+    </node>
+    <node id="native_float">
+      <data key="label">Native float</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="dataset_attribute">
+      <data key="label">Dataset attribute</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Attribute Basics You can attach attributes to any kind of object that is linked into the HDF5 tree structure: groups, datasets, and even named datatypes.</data>
+    </node>
+    <node id="special_dtype">
+      <data key="label">Special dtype</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The vlen String Data Type First, since NumPy doesn’t support variable-length strings at all, we need to use a special dtype provided by h5py: &gt;&gt;&gt; dt = h5py.special_dtype(vlen=str) &gt;&gt;&gt; dt dtype(('|O4', [(({'type': &lt;type 'str'&gt;}, 'vlen'), '|O4')])) That looks like a mess.</data>
+    </node>
+    <node id="dtype_vlen">
+      <data key="label">Dtype vlen</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The vlen String Data Type First, since NumPy doesn’t support variable-length strings at all, we need to use a special dtype provided by h5py: &gt;&gt;&gt; dt = h5py.special_dtype(vlen=str) &gt;&gt;&gt; dt dtype(('|O4', [(({'type': &lt;type 'str'&gt;}, 'vlen'), '|O4')])) That looks like a mess.</data>
+    </node>
+    <node id="dset_dtype">
+      <data key="label">Dset dtype</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s use the same dtype to create a dataset in our file: &gt;&gt;&gt; dset = f.create_dataset("compound", (100,), dtype=dt) You’re not limited to a single field when slicing into the dataset.</data>
+    </node>
+    <node id="complex_numbers">
+      <data key="label">Complex numbers</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Complex Numbers Both NumPy and Python itself support complex numbers.</data>
+    </node>
+    <node id="binary_data">
+      <data key="label">Binary data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Finally, note that HDF5 will allow you to store raw binary data using the “ASCII” dataset dtype created with special_dtype(vlen=bytes).</data>
+    </node>
+    <node id="dset_dims">
+      <data key="label">Dset dims</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This is the correct place to record which axis is x, y, z, etc.: &gt;&gt;&gt; dset.dims[0].label = "x" &gt;&gt;&gt; dset.dims[1].label = "y" &gt;&gt;&gt; dset.dims[2].label = "z" Now that we’ve covered all the basic constructs, it’s time to talk about one of the thorniest issues when programming with HDF5: concurrency.</data>
+    </node>
+    <node id="dimension_scales">
+      <data key="label">Dimension Scales</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Dimension Scales Real-world data comes with units attached.</data>
+    </node>
+    <node id="attrs_dataset">
+      <data key="label">Attrs dataset</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s inspect the attributes of the scale_x dataset and see what’s there: &gt;&gt;&gt; for key, val in f['scale_x'].attrs.iteritems(): ... print key, ':', val CLASS : DIMENSION_SCALE NAME : Simulation X (North) axis That’s really it.</data>
+    </node>
+    <node id="references">
+      <data key="label">References</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Object References We’ve already seen how links in a group serve to locate objects.</data>
+    </node>
+    <node id="named_type">
+      <data key="label">Named type</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Named Types There’s one more “linking” concept in HDF5, and it’s much more subtle than either object or region references.</data>
+    </node>
+    <node id="rank_rank">
+      <data key="label">Rank rank</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The COMM_WORLD attribute rank is an integer that identifies the running process.</data>
+    </node>
+    <node id="comm">
+      <data key="label">Comm</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Communication between processes all happens though the MPI library, via these objects.</data>
+    </node>
+    <node id="parallel">
+      <data key="label">Parallel</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">MPI and Parallel HDF5 Figure 9-3 shows how an application works using Parallel HDF5, in contrast to the threading and multiprocessing approaches earlier.</data>
+    </node>
+    <node id="coords">
+      <data key="label">Coords</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Since we'll # have 4 processes, this will be in the range 0-3. f = h5py.File('coords.hdf5', driver='mpio', comm=comm) coords_dset = f['coords'] distances_dset = f.create_dataset('distances', (1000,), dtype='f4') idx = rank*250 # This will be our starting index.</data>
+    </node>
+    <node id="processes">
+      <data key="label">Processes</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The key difference compared to multi processing is that the processes are peers, unlike the child processes used for the Pool objects we saw earlier.</data>
+    </node>
+    <node id="particle_database">
+      <data key="label">Particle Database</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="accelerator_particle">
+      <data key="label">Accelerator Particle</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="parrot_crossbills">
+      <data key="label">Parrot crossbills</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Colophon The animals on the cover of Python and HDF5 are parrot crossbills (Loxia pytyopsitta‐ cus).</data>
+    </node>
+    <node id="database_example">
+      <data key="label">Database example</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="text_strings">
+      <data key="label">Text strings</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1" target="1.2"><data key="relacion">contiene</data></edge>
+    <edge id="e2" source="1.2" target="require_permission"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1" target="1.3"><data key="relacion">contiene</data></edge>
+    <edge id="e4" source="1.3" target="safari_books"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.3" target="books_online"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="1" target="1.4"><data key="relacion">contiene</data></edge>
+    <edge id="e7" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e8" source="2.1" target="station"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2.1" target="wind"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="2.1" target="temperature"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e12" source="3.1" target="file_name"><data key="relacion">presenta</data></edge>
+    <edge id="e13" source="3.1" target="file_close"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="3.1" target="userblock_size"><data key="relacion">presenta</data></edge>
+    <edge id="e15" source="3.1" target="dataset_scalar"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="3" target="3.2"><data key="relacion">contiene</data></edge>
+    <edge id="e17" source="3" target="3.3"><data key="relacion">contiene</data></edge>
+    <edge id="e18" source="3" target="3.4"><data key="relacion">contiene</data></edge>
+    <edge id="e19" source="3.4" target="user_block"><data key="relacion">presenta</data></edge>
+    <edge id="e20" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e21" source="4.1" target="dset_resize"><data key="relacion">presenta</data></edge>
+    <edge id="e22" source="4.1" target="read_direct"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="4" target="4.2"><data key="relacion">contiene</data></edge>
+    <edge id="e24" source="4.2" target="writing_data"><data key="relacion">presenta</data></edge>
+    <edge id="e25" source="4.2" target="numpy_array"><data key="relacion">presenta</data></edge>
+    <edge id="e26" source="4" target="4.3"><data key="relacion">contiene</data></edge>
+    <edge id="e27" source="4.3" target="maxshape"><data key="relacion">presenta</data></edge>
+    <edge id="e28" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e29" source="5.1" target="dset_chunks"><data key="relacion">presenta</data></edge>
+    <edge id="e30" source="5" target="5.2"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="5" target="5.3"><data key="relacion">contiene</data></edge>
+    <edge id="e32" source="5.3" target="chunk_shape"><data key="relacion">presenta</data></edge>
+    <edge id="e33" source="5" target="5.4"><data key="relacion">contiene</data></edge>
+    <edge id="e34" source="5" target="5.5"><data key="relacion">contiene</data></edge>
+    <edge id="e35" source="5.5" target="compression"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="5.5" target="filters"><data key="relacion">presenta</data></edge>
+    <edge id="e37" source="5" target="5.6"><data key="relacion">contiene</data></edge>
+    <edge id="e38" source="5.6" target="shuffle_filter"><data key="relacion">presenta</data></edge>
+    <edge id="e39" source="5" target="5.7"><data key="relacion">contiene</data></edge>
+    <edge id="e40" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e41" source="6.1" target="subgroup"><data key="relacion">presenta</data></edge>
+    <edge id="e42" source="6" target="6.2"><data key="relacion">contiene</data></edge>
+    <edge id="e43" source="6" target="6.3"><data key="relacion">contiene</data></edge>
+    <edge id="e44" source="6.3" target="create_group"><data key="relacion">presenta</data></edge>
+    <edge id="e45" source="6.3" target="link"><data key="relacion">presenta</data></edge>
+    <edge id="e46" source="6.3" target="path"><data key="relacion">presenta</data></edge>
+    <edge id="e47" source="6" target="6.4"><data key="relacion">contiene</data></edge>
+    <edge id="e48" source="6" target="6.5"><data key="relacion">contiene</data></edge>
+    <edge id="e49" source="6" target="6.6"><data key="relacion">contiene</data></edge>
+    <edge id="e50" source="6.6" target="mygroup"><data key="relacion">presenta</data></edge>
+    <edge id="e51" source="6" target="6.7"><data key="relacion">contiene</data></edge>
+    <edge id="e52" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e53" source="7.1" target="dset_attrs"><data key="relacion">presenta</data></edge>
+    <edge id="e54" source="7.1" target="scalar_type"><data key="relacion">presenta</data></edge>
+    <edge id="e55" source="7.1" target="type_native"><data key="relacion">presenta</data></edge>
+    <edge id="e56" source="7.1" target="dataset_attribute"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="7" target="7.2"><data key="relacion">contiene</data></edge>
+    <edge id="e58" source="7.2" target="native_float"><data key="relacion">presenta</data></edge>
+    <edge id="e59" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e60" source="8.1" target="dtype_vlen"><data key="relacion">presenta</data></edge>
+    <edge id="e61" source="8.1" target="dset_dtype"><data key="relacion">presenta</data></edge>
+    <edge id="e62" source="8" target="8.2"><data key="relacion">contiene</data></edge>
+    <edge id="e63" source="8" target="8.3"><data key="relacion">contiene</data></edge>
+    <edge id="e64" source="8" target="8.4"><data key="relacion">contiene</data></edge>
+    <edge id="e65" source="8.4" target="special_dtype"><data key="relacion">presenta</data></edge>
+    <edge id="e66" source="8.4" target="binary_data"><data key="relacion">presenta</data></edge>
+    <edge id="e67" source="8" target="8.5"><data key="relacion">contiene</data></edge>
+    <edge id="e68" source="8" target="8.6"><data key="relacion">contiene</data></edge>
+    <edge id="e69" source="8.6" target="complex_numbers"><data key="relacion">presenta</data></edge>
+    <edge id="e70" source="8" target="8.7"><data key="relacion">contiene</data></edge>
+    <edge id="e71" source="8" target="8.8"><data key="relacion">contiene</data></edge>
+    <edge id="e72" source="8" target="8.9"><data key="relacion">contiene</data></edge>
+    <edge id="e73" source="8" target="8.10"><data key="relacion">contiene</data></edge>
+    <edge id="e74" source="8" target="8.11"><data key="relacion">contiene</data></edge>
+    <edge id="e75" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e76" source="9.1" target="dset_dims"><data key="relacion">presenta</data></edge>
+    <edge id="e77" source="9.1" target="attrs_dataset"><data key="relacion">presenta</data></edge>
+    <edge id="e78" source="9.1" target="references"><data key="relacion">presenta</data></edge>
+    <edge id="e79" source="9" target="9.2"><data key="relacion">contiene</data></edge>
+    <edge id="e80" source="9" target="9.3"><data key="relacion">contiene</data></edge>
+    <edge id="e81" source="9.3" target="named_type"><data key="relacion">presenta</data></edge>
+    <edge id="e82" source="9" target="9.4"><data key="relacion">contiene</data></edge>
+    <edge id="e83" source="9.4" target="dimension_scales"><data key="relacion">presenta</data></edge>
+    <edge id="e84" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e85" source="10.1" target="rank_rank"><data key="relacion">presenta</data></edge>
+    <edge id="e86" source="10" target="10.2"><data key="relacion">contiene</data></edge>
+    <edge id="e87" source="10" target="10.3"><data key="relacion">contiene</data></edge>
+    <edge id="e88" source="10.3" target="coords"><data key="relacion">presenta</data></edge>
+    <edge id="e89" source="10" target="10.4"><data key="relacion">contiene</data></edge>
+    <edge id="e90" source="10.4" target="comm"><data key="relacion">presenta</data></edge>
+    <edge id="e91" source="10.4" target="parallel"><data key="relacion">presenta</data></edge>
+    <edge id="e92" source="10.4" target="processes"><data key="relacion">presenta</data></edge>
+    <edge id="e93" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e94" source="11" target="11.2"><data key="relacion">contiene</data></edge>
+    <edge id="e95" source="11.2" target="particle_database"><data key="relacion">presenta</data></edge>
+    <edge id="e96" source="11.2" target="accelerator_particle"><data key="relacion">presenta</data></edge>
+    <edge id="e97" source="11.2" target="parrot_crossbills"><data key="relacion">presenta</data></edge>
+    <edge id="e98" source="11.2" target="database_example"><data key="relacion">presenta</data></edge>
+    <edge id="e99" source="11.2" target="text_strings"><data key="relacion">presenta</data></edge>
+    <edge id="e100" source="4" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e101" source="2" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e102" source="5" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e103" source="9" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e104" source="native_float" target="complex_numbers"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e105" source="temperature" target="dimension_scales"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e106" source="references" target="particle_database"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e107" source="compression" target="particle_database"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e108" source="references" target="accelerator_particle"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e109" source="compression" target="accelerator_particle"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e110" source="references" target="parrot_crossbills"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e111" source="compression" target="parrot_crossbills"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e112" source="references" target="database_example"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e113" source="compression" target="database_example"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e114" source="references" target="text_strings"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e115" source="compression" target="text_strings"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

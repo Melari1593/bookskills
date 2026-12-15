@@ -1,0 +1,251 @@
+{
+ "meta": {
+  "title": "Higher Order Fourier Analysis (Terence Tao) — grafo",
+  "subtitle": "4 capítulos, 4 secciones y 18 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–4: Material, Asymptotically equidistributed"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Preface",
+   "page": 10,
+   "summary": "Traditionally, Fourier analysis has been focused on the analysis of functions in terms of linear phase functions such as the sequence n \u0002→e(αn) := e2πiαn.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "material",
+      "fourier_analysis",
+      "higher_order"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Chapter 1. Higher order Fourier analysis",
+   "page": 12,
+   "summary": "(Linear) Fourier analysis can be viewed as a tool to study an arbitrary function f on (say) the integers Z, by looking at how such a function correlates with linear phases such as n \u0002→e(ξn), where e(x) := e2πix is the fundamental character, and ξ ∈R is a frequency.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "asymptotically_equidistributed",
+      "polynomial",
+      "function",
+      "show",
+      "degree",
+      "fstr_fsml",
+      "case"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Chapter 2. Related articles",
+   "page": 140,
+   "summary": "There is a close relationship between finitary (or “hard”, or “quantitative”) analysis, and infinitary (or “soft”, or “qualitative”) analysis; see e.g. [Ta2008, §1.3, 1.5] or [Ta2010b, §2.11].",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "inner_product",
+      "space",
+      "uncertainty_principle",
+      "limit",
+      "algebraic",
+      "fourier_transform",
+      "standard"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Back Cover",
+   "page": 202,
+   "summary": "many contexts, uses linear phase functions to study functions. Some questions, such as problems involving arithmetic progressions, naturally lead to the use of quadratic or higher order phases.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "theory"
+     ]
+    }
+   ],
+   "block": "b1"
+  }
+ ],
+ "items": {
+  "material": {
+   "title": "Material",
+   "summary": "In accordance with this complementary intention of this text, we also present certain approaches to the material that is not explicitly present in the literature, such as the abstract approach to Gowers-type norms (Section 2.2) or the ultrafilter approach to equidistribution (Section 1.1.3)."
+  },
+  "fourier_analysis": {
+   "title": "Fourier analysis",
+   "summary": "Preface Traditionally, Fourier analysis has been focused on the analysis of functions in terms of linear phase functions such as the sequence n \u0002→e(αn) := e2πiαn."
+  },
+  "higher_order": {
+   "title": "Higher order",
+   "summary": "In recent years, though, applications have arisen—particularly in connection with problems involving linear patterns such as arithmetic progressions—in which it has been necessary to go beyond the linear phases, replacing them to higher order functions such as quadratic phases n \u0002→e(αn2)."
+  },
+  "asymptotically_equidistributed": {
+   "title": "Asymptotically equidistributed",
+   "summary": "In particular, we say that the sequence x: N →X is asymptotically equidistributed on N with respect to a reference Borel probability measure μ on X if the μN converge in the vague topology to μ or, in other words, that En∈[N]f(x(n)) = f dμN → f dμ for all continuous scalar-valued functions f ∈C(X)."
+  },
+  "polynomial": {
+   "title": "Polynomial",
+   "summary": "Equidistribution of polynomial sequences in tori (Linear) Fourier analysis can be viewed as a tool to study an arbitrary function f on (say) the integers Z, by looking at how such a function correlates with linear phases such as n \u0002→e(ξn), where e(x) := e2πix is the fundamental character, and ξ ∈R is a frequency."
+  },
+  "function": {
+   "title": "Function",
+   "summary": "Equidistribution of polynomial sequences in tori (Linear) Fourier analysis can be viewed as a tool to study an arbitrary function f on (say) the integers Z, by looking at how such a function correlates with linear phases such as n \u0002→e(ξn), where e(x) := e2πix is the fundamental character, and ξ ∈R is a frequency."
+  },
+  "show": {
+   "title": "Show",
+   "summary": "The two regimes are not directly equivalent, but are closely related: the single-scale theory can be usually used to derive analogous results in the asymptotic regime, and conversely the arguments in the asymptotic regime can serve as a simplified model to show the way to proceed in the single-scale regime."
+  },
+  "degree": {
+   "title": "Degree",
+   "summary": "Let s ≥ 1 be an integer, and let P(n) = αsns + · · · + α0 be a polynomial of degree s with α0, . . . , αs ∈Td."
+  },
+  "fstr_fsml": {
+   "title": "Fstr fsml",
+   "summary": "Setting fstr := E(f|Bk), fsml := E(f|Bk+1)−E(f|Bk), fpsd := f −E(f|Bk+1), we obtain the claim."
+  },
+  "case": {
+   "title": "Case",
+   "summary": "The theory of equidistribution of polynomial orbits was developed in the linear case by Dirichlet and Kronecker, and in the polynomial case by Weyl."
+  },
+  "inner_product": {
+   "title": "Inner product",
+   "summary": "Higher order Hilbert spaces Recall that a (complex, semi-definite) inner product space is a complex vector space V equipped with a sesquilinear form ⟨, ⟩: V × V →C which is conjugate symmetric, in the sense that ⟨w, v⟩= ⟨v, w⟩for all v, w ∈V , and non-negative in the sense that ⟨v, v⟩≥0 for all v ∈V ."
+  },
+  "space": {
+   "title": "Space",
+   "summary": "A key stage in any such compactness argument is the following: one has a sequence Xn of “quantitative” or “finitary” objects or spaces, and one has to somehow end up with a “qualitative” or “infinitary” limit object X or limit space."
+  },
+  "uncertainty_principle": {
+   "title": "Uncertainty principle",
+   "summary": "The fundamental connection between the two is the Fourier inversion formula. (xii) The uncertainty principle."
+  },
+  "limit": {
+   "title": "Limit",
+   "summary": "Ultralimit analysis and quantitative algebraic geometry There is a close relationship between finitary (or “hard”, or “quantitative”) analysis, and infinitary (or “soft”, or “qualitative”) analysis; see e.g. [Ta2008, §1.3, 1.5] or [Ta2010b, §2.11]."
+  },
+  "algebraic": {
+   "title": "Algebraic",
+   "summary": "Ultralimit analysis and quantitative algebraic geometry There is a close relationship between finitary (or “hard”, or “quantitative”) analysis, and infinitary (or “soft”, or “qualitative”) analysis; see e.g. [Ta2008, §1.3, 1.5] or [Ta2010b, §2.11]."
+  },
+  "fourier_transform": {
+   "title": "Fourier transform",
+   "summary": "A typical example is U 2(G) for a finite abelian G, which is the space of all functions f : G →C with the norm ∥f∥U2(G) = ∥ˆf∥l4( ˆG) where ˆG is the Pontraygin dual of G (i.e., the space of homomorphisms ξ : x \u0002→ξ · x from G to R/Z) and ˆf(ξ) := Ex∈Gf(x)e(−ξ · x) is the Fourier transform."
+  },
+  "standard": {
+   "title": "Standard",
+   "summary": "Ultralimit analysis is very closely related to non-standard analysis; see [Ta2008, §1.5] for further discussion."
+  },
+  "theory": {
+   "title": "Theory",
+   "summary": "Gowers, in groundbreaking work, developed many of the basic concepts of this theory in order to give a new, quantitative proof of Szemerédi’s theorem on arithmetic progressions."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "2": [
+    1
+   ],
+   "3": [
+    2,
+    1
+   ],
+   "4": [
+    1
+   ]
+  },
+  "items": {
+   "asymptotically_equidistributed": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "polynomial": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "function": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "show": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "degree": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "fstr_fsml": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "case": [
+    "fourier_analysis",
+    "higher_order"
+   ],
+   "inner_product": [
+    "function",
+    "case"
+   ],
+   "space": [
+    "function",
+    "case"
+   ],
+   "uncertainty_principle": [
+    "function",
+    "case"
+   ],
+   "limit": [
+    "function",
+    "case"
+   ],
+   "algebraic": [
+    "function",
+    "case"
+   ],
+   "fourier_transform": [
+    "function",
+    "case"
+   ],
+   "standard": [
+    "function",
+    "case"
+   ],
+   "theory": [
+    "higher_order",
+    "fourier_analysis"
+   ]
+  }
+ }
+}

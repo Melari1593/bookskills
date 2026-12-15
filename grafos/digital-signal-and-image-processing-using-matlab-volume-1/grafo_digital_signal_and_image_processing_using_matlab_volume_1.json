@@ -1,0 +1,1336 @@
+{
+ "meta": {
+  "title": "Digital Signal and Image Processing using MATLAB, Volume 1 — grafo",
+  "subtitle": "rard Blanchet G&eacute, 14 capítulos, 65 secciones y 76 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "introduccion": {
+   "name": "Introducción"
+  },
+  "cierre": {
+   "name": "Cierre"
+  },
+  "part_i_deterministic_sig": {
+   "name": "Part I: Deterministic Signals"
+  },
+  "part_ii_random_signals": {
+   "name": "Part II: Random Signals"
+  },
+  "part_iii_appendices": {
+   "name": "Part III: Appendices"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Foreword",
+   "page": 13,
+   "summary": "Simulation is an essential tool in any field related to engineering techniques, whether it is used for teaching purposes or in research and development. When teaching technical subjects, lab works play an important role, as important as exercise sessions in helping students assimilate theory.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Basic concepts of DSIP",
+     "page": 13,
+     "summary": "The recent technical evolutions, along with their successions of technological feats and price drops have allowed systems based on micro-controllers and microprocessors to dominate the field of signal and image…",
+     "items": [
+      "exercise_sessions",
+      "linear_filtering",
+      "image_processing"
+     ]
+    },
+    {
+     "num": "1.2",
+     "title": "As a Conclusion",
+     "page": 16,
+     "summary": "One of the issues raised by many of those who use signal processing has to do with the artificial aspect introduced by simulation.",
+     "items": []
+    }
+   ],
+   "block": "introduccion"
+  },
+  {
+   "num": 2,
+   "title": "Notations and Abbreviations",
+   "page": 17,
+   "summary": "(a, b] t5(t) Re(z) Im(z) i or j x(t) ;=: XU) (x*y)(t) when o otherwise sin( 7fX) 1TX when x E A o otherwise {x: a < x :::; b} It I < T/2 (indicator function of A) Dirac distribution when t E IR Kronecker symbol when t E Z real part of z imaginary part of z V-I Fourier transform continuous time convolution 1. x(u)y(t…",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "fourier_transform",
+      "discrete",
+      "function"
+     ]
+    }
+   ],
+   "block": "cierre"
+  },
+  {
+   "num": 3,
+   "title": "Introduction to MATLAB",
+   "page": 21,
+   "summary": "In this book the name MATLAB® (short for Matrix Laboratory) will refer to: the program launched by using the command matlab in Dos or Unix environments, or by clicking on its icon in a graphic environment such as xU, Windows, MacOS, etc. or the language defined by a vocabulary and syntax rules.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "1 Variables and constants",
+     "page": 24,
+     "summary": "Current Folder !Itl ~ Users ~ blanchet ~ Documents ~ MATLAB II N;l~ '\" calculTFO.ai t:I calculTFD.m t) essaLm €I hyst2.m €I mafonc.m €I myfunc.m €I myfunc2.m t:I myprog.m .JJ. myprog.mt) myprog2.m ~ myprog2.m- €I…",
+     "items": [
+      "command_window",
+      "character_string",
+      "users_blanchet",
+      "line_vector"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "2 Operations and functions",
+     "page": 31,
+     "summary": "The third parameter (2) that is part of the instruction ce1l2struct indicates the dimension of langcell that needs to be taken into account to define the number of fields.",
+     "items": [
+      "matrix"
+     ]
+    },
+    {
+     "num": "3.3",
+     "title": "3 Programming structures",
+     "page": 39,
+     "summary": "In this example, the values of the complex roots of the polynomial a(x) = x 2 + X + 1 are obtained with roots (a) .",
+     "items": []
+    },
+    {
+     "num": "3.4",
+     "title": "4 Graphically displaying results",
+     "page": 41,
+     "summary": "tic \"starts the clock\", toe stops it and displays the time duration since tic. The instruction e=a . ~ 2 returns a matrix e identical to the matrix b.",
+     "items": []
+    },
+    {
+     "num": "3.5",
+     "title": "6 Input/output",
+     "page": 49,
+     "summary": "As an example, let us consider the text (x, y, 'text') command. It allows the user to add text to a graph, placed at coordinates (x, y).",
+     "items": []
+    },
+    {
+     "num": "3.6",
+     "title": "7 Program writing",
+     "page": 50,
+     "summary": "- load, save to load or save parts of the variables in a file, or all of them, in a format specific to MATLAB®. It is recommended that the MATLAB® version is checked using the backup data.",
+     "items": []
+    }
+   ],
+   "block": "cierre"
+  },
+  {
+   "num": 4,
+   "title": "Chapter 1: Signal Fundamentals",
+   "page": 57,
+   "summary": "Although this work is mainly focused on discrete-time signals, a discussion of continuous-time signals cannot be avoided, for at least two reasons: - the first reason is that the quantities we will be using - taken from numeric sequences - are taken from continuous-time signal sampling.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "1.1 The concept of signal",
+     "page": 57,
+     "summary": "A deterministic continuous-time signal is defined as a function of the real time variable t : Signal = function x(t), t E lR The space made up of these functions is completed by the Dirac pulse distribution, or J (t)…",
+     "items": [
+      "signal_fundamentals",
+      "complex_exponentials",
+      "vector_space"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "1. 2 The concept of system",
+     "page": 62,
+     "summary": "In the literature, the transformation that associates the output signal y(t) of the complex gain filter -jsign(J) with the real signal x(t) is called the Hilbert transform.",
+     "items": []
+    },
+    {
+     "num": "4.3",
+     "title": "1.3 Summary",
+     "page": 64,
+     "summary": "The following table contains some definitions and properties that will be used throughout the next lessons. The properties corresponding to the discrete time are also shown.",
+     "items": []
+    }
+   ],
+   "block": "part_i_deterministic_sig"
+  },
+  {
+   "num": 5,
+   "title": "Chapter 2: Discrete Time Signals and Sampling",
+   "page": 67,
+   "summary": "Signal processing consists of handling data in order to extract information considered relevant, or to modify them so as to give them useful properties: extracting, for example, information on a plane's speed or distance from a RADAR signal, making an old and decayed sound recording clearer, synthesizing a sentence…",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "2.1 Fundamentals of sampling",
+     "page": 68,
+     "summary": "converter, or ADC, which samples the value of the input voltage at regular intervals - every Ts seconds - and provides a coded representation at the output.",
+     "items": [
+      "fmax_fmin",
+      "sampling_frequency",
+      "sample_sequence"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "2.2 Plotting a signal as a function of time",
+     "page": 82,
+     "summary": "The sampling theorem makes it possible to go from a continuous-time signal to a sequence of values obtained by using a filter with a gain equal to 1 in the band (-Fs/2,Fs/2), followed by a sampling procedure at a…",
+     "items": []
+    },
+    {
+     "num": "5.3",
+     "title": "2.3 Spectral representation",
+     "page": 84,
+     "summary": "The main goal in the spectral study of a signal is to find out how to decompose this signal as a sum of sines.",
+     "items": [
+      "imaginary_parts",
+      "discrete_time_fourier"
+     ]
+    }
+   ],
+   "block": "part_i_deterministic_sig"
+  },
+  {
+   "num": 6,
+   "title": "Chapter 3: Spectral Observation",
+   "page": 97,
+   "summary": "The purpose of this chapter is to introduce the reader to the two following fundamental concepts: - the accuracy of the frequency measurement when the DFT is used to evaluate a signal's DTFT.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "3.1 Spectral accuracy and resolution",
+     "page": 97,
+     "summary": "The purpose of this chapter is to introduce the reader to the two following fundamental concepts: - the accuracy of the frequency measurement when the DFT is used to evaluate a signal's DTFT.",
+     "items": [
+      "spectral_observation",
+      "plot_freq",
+      "frequency_resolution"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "3.2 Short term Fourier transform",
+     "page": 106,
+     "summary": "Consider, for n E {O, .. . , N - 1}, the two following expressions of the Hamming window: ( 2Kn) ( 2Kn ) wp(n) = 0.54 - 0.46 cos Nand ws(n) = 0.54 - 0.46 cos N _ 1 The first one, indexed with a P, is periodic with…",
+     "items": []
+    },
+    {
+     "num": "6.3",
+     "title": "3.3 Summing up",
+     "page": 110,
+     "summary": "The following exercise illustrates on one hand the sampling effects with the possible presence of aliasing and on the other hand the effects of truncation with the presence of ripples.",
+     "items": []
+    },
+    {
+     "num": "6.4",
+     "title": "3.4 Application examples and exercises",
+     "page": 112,
+     "summary": "Consider a B band, continuous-time real signal m(t), that is to say a signal whose Fourier transform M(F) is equal to zero for IFI > B.",
+     "items": [
+      "modulation_index",
+      "frequency_deviation"
+     ]
+    }
+   ],
+   "block": "part_i_deterministic_sig"
+  },
+  {
+   "num": 7,
+   "title": "Chapter 4: Linear Filters",
+   "page": 117,
+   "summary": "When building a model to describe the behavior of some of the most commonly used systems, we often rely on the superposition principle. It amounts to assuming linearity (the use of Kirchoff's laws are an example) .",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "4.1 Definitions and properties",
+     "page": 117,
+     "summary": "When building a model to describe the behavior of some of the most commonly used systems, we often rely on the superposition principle.",
+     "items": [
+      "bibo_stable"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "4.2 The z-transform",
+     "page": 122,
+     "summary": "An important tool used in discrete-time linear-filtering is the z-transform for which we will give the definition, the main properties and a description of how it is used in a filtering context.",
+     "items": []
+    },
+    {
+     "num": "7.3",
+     "title": "4.3 Transforms and linear filtering",
+     "page": 125,
+     "summary": "We will refer to the transforms of the sequences {x(n)}, {yen)} and {hen)} as Xz(z), Yz(z) and Hz(z) respectively, and to their DTFTs as X(f), Y(f) and H(f) (we will assume that all these functions exist, and in…",
+     "items": []
+    },
+    {
+     "num": "7.4",
+     "title": "4.4 Difference equations and rational TF filters",
+     "page": 127,
+     "summary": "Consider this difference equation (d. e.): Yn + alYn-l + ... + apYn-P = boxn + b1xn-l + ... + bQxn-Q We will assume that the x( n) are known (n E Z) and that we want to calculate the y(n).",
+     "items": [
+      "transfer_function",
+      "convergence_area"
+     ]
+    },
+    {
+     "num": "7.5",
+     "title": "4.5 Connection between gain and poles/zeros",
+     "page": 137,
+     "summary": "conditions can then be expressed: A(l) > 0, A( -1) < ° A(-l) > ° when n odd when n even ao> lanl Ibol > Ibn-II Exercise 4.2 (Purely recursive first order filter) (see p. 417) Consider the purely recursive first order…",
+     "items": [
+      "unit_circle",
+      "complex_plane"
+     ]
+    },
+    {
+     "num": "7.6",
+     "title": "4.6 Minimum phase filters",
+     "page": 146,
+     "summary": "Minimum phase filters have some optimality properties, particularly in terms of response time. Before studying these properties the reader must first be introduced to the concept of all-pass filters.",
+     "items": []
+    },
+    {
+     "num": "7.7",
+     "title": "4.7 Filter design methods",
+     "page": 151,
+     "summary": "The methods explained in this paragraph make it relatively easy to design the most common filters. We will only be using the window method and the methods taken from \"discrete-time\" to \"continuous-time\" transformations.",
+     "items": [
+      "impulse_response",
+      "filter"
+     ]
+    },
+    {
+     "num": "7.8",
+     "title": "4.8 Oversampling and undersampling",
+     "page": 169,
+     "summary": "The oversampling and undersampling operations play an important role in digital signal processing.",
+     "items": []
+    }
+   ],
+   "block": "part_i_deterministic_sig"
+  },
+  {
+   "num": 8,
+   "title": "Chapter 5: An Introduction to Image Processing",
+   "page": 177,
+   "summary": "This chapter provides the reader with a few elements on image processing with MATLAB@, which comes equipped with 2D (two dimension) functions, necessary when working in this field, a field not too different from 1D signal processing.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "5.1 Introduction",
+     "page": 177,
+     "summary": "This chapter provides the reader with a few elements on image processing with MATLAB@, which comes equipped with 2D (two dimension) functions, necessary when working in this field, a field not too different from 1D…",
+     "items": [
+      "axis_image",
+      "subplot_imagesc"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "5.2 Color spaces",
+     "page": 185,
+     "summary": "SYNOPSIS: pixr=ANDLOG(pix1,pix2) (UINT8) pix1 first image (gray palette) pix2 = second image (gray palette) (UINT8) pixr = image result (UINT8) %!===============================================! if (nargin<2),…",
+     "items": [
+      "color"
+     ]
+    },
+    {
+     "num": "8.3",
+     "title": "5.3 Geometric transformations of an image",
+     "page": 194,
+     "summary": "The simple geometric transformations, such as translations, rotations and torsions are problematic because of the \"integer\" nature of the pixels' position in an image (Figure 5.11).",
+     "items": []
+    },
+    {
+     "num": "8.4",
+     "title": "5.4 Frequential content of an image",
+     "page": 200,
+     "summary": "Just as it was done for 1D discrete-time signals, we are going to define the Fourier transform X(v, /.1) of an image, referred to as the 2D-DTFT.",
+     "items": []
+    },
+    {
+     "num": "8.5",
+     "title": "5.5 Linear filtering",
+     "page": 206,
+     "summary": "The filter2 function, used for 2D filtering, is available in the basic version of MATLAB®. This function uses the 2D-convolution function, the command line of which is, in MATLAB®, c=conv2 Ca, b).",
+     "items": [
+      "derivative_filter",
+      "test_image"
+     ]
+    },
+    {
+     "num": "8.6",
+     "title": "5.6 Other operations on images",
+     "page": 215,
+     "summary": "As it was the case with one dimension signals, the undersampling has to meet some conditions to avoid the aliasing phenomenon.",
+     "items": [
+      "pixc",
+      "gray"
+     ]
+    },
+    {
+     "num": "8.7",
+     "title": "5.7 JPEG lossy compression",
+     "page": 235,
+     "summary": "The JPEG format (Joint Photographic Experts Group) for coding image files is widely used because of the compression rates it can achieve without significant Figure 5.40 - Effects of erosion and dilation: original,…",
+     "items": []
+    }
+   ],
+   "block": "part_i_deterministic_sig"
+  },
+  {
+   "num": 9,
+   "title": "Chapter 6: Random Variables",
+   "page": 245,
+   "summary": "In many practical circumstances, the phenomena observed show important variations, when in fact the relevant information itself has not changed.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "6.1 Random phenomena in signal processing",
+     "page": 245,
+     "summary": "In many practical circumstances, the phenomena observed show important variations, when in fact the relevant information itself has not changed.",
+     "items": []
+    },
+    {
+     "num": "9.2",
+     "title": "6.2 Basic concepts of random variables",
+     "page": 246,
+     "summary": "They will be studied in Chapter 7, but we will first give a quick overview of the main properties of random variables.",
+     "items": [
+      "random_variable",
+      "discrete_random",
+      "marginal_probability"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "6.3 Common probability distributions",
+     "page": 255,
+     "summary": "Definition 6.15 A random variable X is said to be uniformly distributed on (a, b) with b > a if its probability density function has the expression: Px(x) = (b _ a)-ll(x E (a, b)) = { (b - a)-l for x E (a, b) otherwise…",
+     "items": [
+      "probability_distribution",
+      "probability_density"
+     ]
+    },
+    {
+     "num": "9.4",
+     "title": "6.4 Generating an r. v. with any type of p.d",
+     "page": 264,
+     "summary": "called the 100a % confidence ellipse of the variable X. By making the variable change Y = C - l / 2 (X - rn) , show that s -2Iog(1- a); [ ] T [ 2.3659 2. we assume rn = 0 0 ,C = -0.3787 -0.3787] and a = 0.95.",
+     "items": []
+    },
+    {
+     "num": "9.5",
+     "title": "6.5 Uniform quantization",
+     "page": 270,
+     "summary": "Quantization provides a non-trivial example using the concepts explained in this chapter. The practical implications of the results are fundamental.",
+     "items": []
+    }
+   ],
+   "block": "part_ii_random_signals"
+  },
+  {
+   "num": 10,
+   "title": "Chapter 7: Random Processes",
+   "page": 273,
+   "summary": "At the beginning of Chapter 6, we pointed out that the concept of random variable was needed to describe with a model the variability of certain phenomena said to be random. Speech signal observed at a microphone's output is an example.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "7.1 Introduction",
+     "page": 273,
+     "summary": "At the beginning of Chapter 6, we pointed out that the concept of random variable was needed to describe with a model the variability of certain phenomena said to be random.",
+     "items": []
+    },
+    {
+     "num": "10.2",
+     "title": "7.2 Wide-sense stationary processes",
+     "page": 274,
+     "summary": "In some processings involving random processes, particularly in linear filtering, the signals are assumed to be stationary, and only the first and second order Chapter 7 - Random Processes 273 moments are taken into…",
+     "items": [
+      "random_process",
+      "covariance_function",
+      "auto_covariance",
+      "covariance_matrix",
+      "zero_mean",
+      "processes"
+     ]
+    },
+    {
+     "num": "10.3",
+     "title": "7.3 Estimating the covariance",
+     "page": 290,
+     "summary": "In practice, the covariance functions are not known, and we are faced with the problem of estimating them.",
+     "items": []
+    },
+    {
+     "num": "10.4",
+     "title": "7 .4 Filtering formulae for WSS random processes",
+     "page": 298,
+     "summary": "COMMENT: in the correlation calculation, each of the terms can be interpreted as a convolution, hence the idea to use the DFT for calculating the sequence of the covariance.",
+     "items": []
+    },
+    {
+     "num": "10.5",
+     "title": "7.5 MA, AR and ARMA time series",
+     "page": 304,
+     "summary": "The search for models to describe random processes is at the core of signal processing, and the applications cover most of the applied fields.",
+     "items": [
+      "order_stationary"
+     ]
+    }
+   ],
+   "block": "part_ii_random_signals"
+  },
+  {
+   "num": 11,
+   "title": "Chapter 8: Spectra Estimation",
+   "page": 315,
+   "summary": "The object of this chapter is mainly a discussion of the power spectral density's (psd) estimation. In this field, it is customary to separate two cases: - when the statistical properties of the observation depend on a finite, and usually small number of parameters, the model is said to be parametric.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "8.1 Non-parametric estimation of the psd",
+     "page": 315,
+     "summary": "The object of this chapter is mainly a discussion of the power spectral density's (psd) estimation.",
+     "items": [
+      "spectra_estimation",
+      "bartlett_window",
+      "covariance_coefficients",
+      "estimate"
+     ]
+    },
+    {
+     "num": "11.2",
+     "title": "8.2 AR estimation",
+     "page": 327,
+     "summary": "The object of this section is to study methods for estimating the coefficients of an AR-model from the observed data X(O) , . .. , X(N - 1), and correlatively for estimating the dsp of this sample.",
+     "items": []
+    },
+    {
+     "num": "11.3",
+     "title": "8.3 Estimating the amplitudes and the frequencies",
+     "page": 332,
+     "summary": "This formula is obtained by replacing the model's parameters with the estimated parameters in expression 7.58. This spectral estimation method is sometimes called the high-resolution method.",
+     "items": []
+    },
+    {
+     "num": "11.4",
+     "title": "8.4 Periodograms and the resolution limit",
+     "page": 338,
+     "summary": "When P is greater than 1, it becomes difficult to maximize the function K(h, ... ,jp) with respect to the frequencies h, ... , jp, whether in the real case with expression 8.22, or in the complex case with expression…",
+     "items": [
+      "periodogram",
+      "lbloc",
+      "maxima"
+     ]
+    }
+   ],
+   "block": "part_ii_random_signals"
+  },
+  {
+   "num": 12,
+   "title": "Chapter 9: The Least Squares Method",
+   "page": 351,
+   "summary": "In this chapter, we are going to present a series of techniques based on minimizing mean square criteria to solve linear problems. But first we are going to state a fundamental theorem, called the projection theorem.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "9.1 The projection theorem",
+     "page": 351,
+     "summary": "In this chapter, we are going to present a series of techniques based on minimizing mean square criteria to solve linear problems. But first we are going to state a fundamental theorem, called the projection theorem.",
+     "items": [
+      "projection_theorem"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "9.2 The least squares method",
+     "page": 355,
+     "summary": "Gauss came up with the idea of the \"least squares\" method and used it to study the movement of the planetsl .",
+     "items": [
+      "squares_estimator"
+     ]
+    },
+    {
+     "num": "12.3",
+     "title": "9.3 Linear predictions of the WSS processes",
+     "page": 364,
+     "summary": "The Yule-Walker equations, laid down on page 307, relate the parameters (aI, ... , ap, (}\"2) of an AR process defined by the recursive equation 7.54 to its covariance coefficients.",
+     "items": []
+    },
+    {
+     "num": "12.4",
+     "title": "9.4 Wiener filtering",
+     "page": 368,
+     "summary": "Consider the diagram in Figure 9.6. y(n) ~'(n) ~(n) ~g(n) + x(n) t - Figure 9.6 - The Wiener filter Let y(n) be the observation signal and x(n) the desired signal. x(n) and y(n) are assumed to be zero-mean, WSS, real…",
+     "items": [
+      "wiener_filter",
+      "gradient_algorithm",
+      "initial_value",
+      "wiener_solution"
+     ]
+    },
+    {
+     "num": "12.5",
+     "title": "9.5 The LMS (least mean square) algorithm",
+     "page": 381,
+     "summary": "We now come back to equation 9.33, which gives us the Wiener filter.",
+     "items": [
+      "square_deviation"
+     ]
+    }
+   ],
+   "block": "part_ii_random_signals"
+  },
+  {
+   "num": 13,
+   "title": "Chapter 10: Hints and Solutions",
+   "page": 401,
+   "summary": "Because Fs = 500 Hz is greater than twice the signal's frequency (that is, 2 x 200 Hz), the sampling makes it possible to perfectly reconstruct the signal. Hence we end up with the same sine at the 200 Hz frequency; 2. because Fs = 250 Hz is smaller than twice the signal's frequency, the sampling introduces aliasing.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "H2 Discrete time signals and sampling",
+     "page": 401,
+     "summary": "Because Fs = 500 Hz is greater than twice the signal's frequency (that is, 2 x 200 Hz), the sampling makes it possible to perfectly reconstruct the signal.",
+     "items": [
+      "colormap_cmap",
+      "xcolor_ycolor",
+      "imagesc_pixc",
+      "subplot_plot"
+     ]
+    },
+    {
+     "num": "13.2",
+     "title": "H3 Spectral observation",
+     "page": 407,
+     "summary": "The expression of X (f) is: 2. let us assume that fo » liN, h » l i N and Ifo - h i » liN.",
+     "items": []
+    },
+    {
+     "num": "13.3",
+     "title": "H4 Linear filters",
+     "page": 417,
+     "summary": "This filter calculates the mean of the last M values of the input signal. This operation smooths the signal and eliminates the rapid fluctuations corresponding to the high frequencies.",
+     "items": [
+      "nfft",
+      "freq"
+     ]
+    },
+    {
+     "num": "13.4",
+     "title": "H5 An introduction to image processing",
+     "page": 439,
+     "summary": "Logical functions: function pixr=FoncLog(pix1,ffl,pix2) %!==================================================! %!",
+     "items": [
+      "pixr"
+     ]
+    },
+    {
+     "num": "13.5",
+     "title": "H6 Random variables",
+     "page": 462,
+     "summary": "By using the indicated variable change Y = C - 1/ 2 (X - m ), then by changing over to the polar coordinates, we successively get: hence s = -2 log(1 - a); II %===== cellconf . m N=200; alpha=0.95; s=-2*log(1-alpha);…",
+     "items": []
+    },
+    {
+     "num": "13.6",
+     "title": "H7 Random processes",
+     "page": 468,
+     "summary": "1. {B (n)} is a sequence of N Gaussian, centered random variables, uncorrelated, and is therefore independent.",
+     "items": []
+    },
+    {
+     "num": "13.7",
+     "title": "H8 Spectra estimation",
+     "page": 474,
+     "summary": "1. welch function: function [sf,gamma]=welch(x,lnwin,wtype ,Lfft ,beta) %!=====================================================! %!",
+     "items": []
+    },
+    {
+     "num": "13.8",
+     "title": "H9 The least squares method",
+     "page": 477,
+     "summary": "The following program allows us to test the LMS algorithm: II %===== identlms. m %===== channel identification h=[l 0.6 0 .3]'; P=length(h); % theoretical channel N=4000; % number of steps %===== signal generation…",
+     "items": []
+    }
+   ],
+   "block": "part_iii_appendices"
+  },
+  {
+   "num": 14,
+   "title": "Chapter 11: Appendix",
+   "page": 481,
+   "summary": "Property 11.1 The main properties of the DFT are listed below: - X (J) is bounded, continuous, tends towards 0 at infinity and belongs to L2 (JR); - the Fourier transform is linear; - expansion/compression of time: the Fourier transform of x(at) is I;IX(J/a); - delay: the Fourier transform of x(t - to) is X(J)…",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "A1 Fourier transform",
+     "page": 481,
+     "summary": "Property 11.1 The main properties of the DFT are listed below: - X (J) is bounded, continuous, tends towards 0 at infinity and belongs to L2 (JR); - the Fourier transform is linear; - expansion/compression of time: the…",
+     "items": [
+      "telecommunication_ellipses",
+      "transform_property"
+     ]
+    },
+    {
+     "num": "14.2",
+     "title": "A2 Discrete time Fourier transform",
+     "page": 482,
+     "summary": "Property 11.2 Let X(f) and Y(f) be the DTFTs of the sequences {x(n)} and {y(n)} respectively.",
+     "items": []
+    },
+    {
+     "num": "14.3",
+     "title": "A3 Discrete Fourier transform",
+     "page": 483,
+     "summary": "Property 11.3 The main properties of the DFT are listed below: 1. linearity: ax(n) + by(n) ~ aX(k) + bY(k),- 2. time-shift: x((n - p) mod N) ~ X(k)e-2j7rpk/N,- 3. time reversal: x( ( -n) mod N) ~ X (( - k) mod N),- 4.…",
+     "items": []
+    },
+    {
+     "num": "14.4",
+     "title": "A4 z-Transform",
+     "page": 484,
+     "summary": "P rop erty 11.4 Let XI(z) and X 2(z) be the z-transforms of the sequences {Xl (n)} and {X2 (n)} respectively, and VI and V 2 their convergence areas.",
+     "items": [
+      "collection_pedagogique",
+      "stochastic_processes",
+      "prentice_hall"
+     ]
+    }
+   ],
+   "block": "part_iii_appendices"
+  }
+ ],
+ "items": {
+  "exercise_sessions": {
+   "title": "Exercise sessions",
+   "summary": "When teaching technical subjects, lab works play an important role, as important as exercise sessions in helping students assimilate theory."
+  },
+  "linear_filtering": {
+   "title": "Linear filtering",
+   "summary": "Filtering and Elements of Filter Design Linear filtering was originally used to extract relevant signals from noise."
+  },
+  "image_processing": {
+   "title": "Image processing",
+   "summary": "Basic concepts of DSIP The recent technical evolutions, along with their successions of technological feats and price drops have allowed systems based on micro-controllers and microprocessors to dominate the field of signal and image processing, at the expense of analog processing."
+  },
+  "fourier_transform": {
+   "title": "Fourier Transform",
+   "summary": ""
+  },
+  "discrete": {
+   "title": "Discrete",
+   "summary": ""
+  },
+  "function": {
+   "title": "Function",
+   "summary": ""
+  },
+  "command_window": {
+   "title": "Command window",
+   "summary": "With Windows, the userpath command can also be used, unless the Start in field in the Properties dialog box window is already initialized with an access path."
+  },
+  "character_string": {
+   "title": "Character string",
+   "summary": "Character strings can also be assigned to the elements of a matrix."
+  },
+  "users_blanchet": {
+   "title": "Users blanchet",
+   "summary": "The answer is shown in Figure 2. ('\\ n ('\\ MATlAB 7.12.0 (R20 11a) ~ 0 el d' ... ~ .., c:'\" .. 00 ~ [{Users/ blanchet/Docur:.:J D Ii!ll ~ Shortcuts (fI How to Add (fI What', New ~ Q) New to MArLAR?"
+  },
+  "line_vector": {
+   "title": "Line vector",
+   "summary": "A scalar is a 1 x 1 matrix, a column vector is a matrix with only one column, and a line vector a matrix with only one line."
+  },
+  "matrix": {
+   "title": "Matrix",
+   "summary": "Operations and functions Matrix operations The main matrix operations are the following: - the (+, x) operations, sum and multiplication of two matrices."
+  },
+  "signal_fundamentals": {
+   "title": "Signal Fundamentals",
+   "summary": "Fourier transform The spectral contents X(f) of the function x (t) ELl (IR) n L 2 (IR) can be represented by an integral that uses complex exponentials, an integral we will call Fourier transform: Chapter 1 - Signal Fundamentals 59 IX(j)1 is called spectrum of x(t)."
+  },
+  "complex_exponentials": {
+   "title": "Complex exponentials",
+   "summary": "Fourier transform The spectral contents X(f) of the function x (t) ELl (IR) n L 2 (IR) can be represented by an integral that uses complex exponentials, an integral we will call Fourier transform: Chapter 1 - Signal Fundamentals 59 IX(j)1 is called spectrum of x(t)."
+  },
+  "vector_space": {
+   "title": "Vector space",
+   "summary": ""
+  },
+  "fmax_fmin": {
+   "title": "Fmax - Fmin",
+   "summary": "The following example illustrates the case of a real band-pass signal, therefore (B = [-Fmax , -Fmin]U[Fmin, Fmax]) band-limited."
+  },
+  "imaginary_parts": {
+   "title": "Imaginary parts",
+   "summary": "Using the FFT, digitally verify hermitian symmetry properties by plotting: 1. the modulus and the phase of its DTFT for P = 10, 2. and the imaginary and real parts of the DTFT."
+  },
+  "sampling_frequency": {
+   "title": "Sampling frequency",
+   "summary": "Ts is called the sampling period and Fs = 11Ts the sampling frequency."
+  },
+  "discrete_time_fourier": {
+   "title": "discrete-time Fourier",
+   "summary": "It is exactly what the Discrete- Time Fourier Transform (definition 2.2) does, as well, in fact, as the Fourier transform for continuous-time functions. 2.3.1 Discrete-time Fourier transform (DTFT) The sampling period Ts appears in the DTFT's expression in definition 2.4."
+  },
+  "sample_sequence": {
+   "title": "Sample sequence",
+   "summary": "The sample sequence measured at the frequency Fs = 11Ts is denoted by xs(n) = x(nTs)."
+  },
+  "spectral_observation": {
+   "title": "Spectral Observation",
+   "summary": "Chapter 3 Spectral Observation The purpose of this chapter is to introduce the reader to the two following fundamental concepts: - the accuracy of the frequency measurement when the DFT is used to evaluate a signal's DTFT."
+  },
+  "plot_freq": {
+   "title": "Plot freq",
+   "summary": "This program plots the spectrum of a signal modulated in frequency by a sine with a frequency of Fm = 5 kHz and for a carrier frequency Fa = 2 MHz."
+  },
+  "modulation_index": {
+   "title": "Modulation index",
+   "summary": "We call amplitude modulation (AM)l the operation that generates: x(t) = (1 + km(t)) cos(27rFot) Fa is called the carrier frequency. k refers to a positive constant called the modulation index, and is chosen so as to have Ikm(t)1 < 1."
+  },
+  "frequency_deviation": {
+   "title": "Frequency deviation",
+   "summary": "This is why t::.F is called the frequency deviation."
+  },
+  "frequency_resolution": {
+   "title": "Frequency resolution",
+   "summary": "For signals sampled at a frequency of Fs (in Hz), this leads to a accuracy of Fs/ L Hz. 3.1.3 Frequency resolution Accuracy must not be confused with the ability to distinguish (or separate) two close frequencies in a signal."
+  },
+  "impulse_response": {
+   "title": "Impulse response",
+   "summary": "Going from the continuous-time filter to the discrete-time filter Consider a filter whose impulse response is h(t) with the continuous-time input signal x(t)."
+  },
+  "unit_circle": {
+   "title": "Unit circle",
+   "summary": "Under these conditions, the poles are inside the unit circle."
+  },
+  "filter": {
+   "title": "Filter",
+   "summary": "4.7 Filter design methods The methods explained in this paragraph make it relatively easy to design the most common filters."
+  },
+  "transfer_function": {
+   "title": "Transfer function",
+   "summary": "Using the delay property, we get: which leads us to: The system relating the sequence y(n) to the sequence x(n) is therefore a linear filter with the transfer function Hz(z)."
+  },
+  "complex_plane": {
+   "title": "Complex plane",
+   "summary": "Connection between gain and poles/zeros The positions of the poles and zeros in the complex plane can easily be used to determine the shape of the gain."
+  },
+  "convergence_area": {
+   "title": "Convergence area",
+   "summary": "We write the successive expressions: y( -1) y( -2) -y(O)/a + x( -l)/a y(0)/a2 - x( -1)/a2 + x( -2)/a y( -p) (-l)Py(O)/aP + (-1)p-1 X ( -l)/aP + ... + x( -p)/a In an equivalent way, we can define the convergence area of the z-transform of the sequence {y( n)} we wish to determine."
+  },
+  "bibo_stable": {
+   "title": "BIBO stable",
+   "summary": "Theorem 4.2 A linear filter is BIBO stable if and only if its impulse response {h( n)} verifies: LnEZ Ih(n)1 < +00 HINTS: let us first assume that Lk Ih(k)1 = M < +00."
+  },
+  "pixc": {
+   "title": "Pixc",
+   "summary": "Image on the right: oversampling by a factor of 4 in both directions function pixcR=bilintrimg(pixc,Rintx,Rinty) %!==============================================! %!"
+  },
+  "axis_image": {
+   "title": "Axis image",
+   "summary": "One way of avoiding this phenomenon is by completing the image with K zeros along the horizontal axis, and L zeros along the vertical axis."
+  },
+  "subplot_imagesc": {
+   "title": "Subplot imagesc",
+   "summary": ""
+  },
+  "color": {
+   "title": "Color",
+   "summary": "Color spaces There is considerable literature - [25], [24], [14], etc. - on aspects related to representations of color images."
+  },
+  "derivative_filter": {
+   "title": "Derivative filter",
+   "summary": "Thus, to perform a 2D-derivative, you can use a first derivative filter along the horizontal direction, and a second one along the vertical direction."
+  },
+  "test_image": {
+   "title": "Test image",
+   "summary": "Exercise 5.4 (The rectangular filter) (see p. 442) Consider the rectangular filter defined by: h =~ 1 [11111] Write a program that: 1. performs the filtering of the test image; 2. performs the same filtering using two separate ID filterings."
+  },
+  "gray": {
+   "title": "Gray",
+   "summary": "The entire image is covered, and for each pixel (n, m) with a level of gray k, the entry for h(k) in the array H is incremented."
+  },
+  "random_variable": {
+   "title": "Random variable",
+   "summary": "They will be studied in Chapter 7, but we will first give a quick overview of the main properties of random variables."
+  },
+  "probability_distribution": {
+   "title": "Probability distribution",
+   "summary": "If a i- 0, it can be shown that the probability distribution has a probability density function with the expression: ((x-m)2) px(x) = aV2ii exp - 2a2 We also check that its mean is equal to m and its variance to a 2 ."
+  },
+  "probability_density": {
+   "title": "Probability density",
+   "summary": "Its probability density function is shown in Figure 6.2."
+  },
+  "discrete_random": {
+   "title": "Discrete random",
+   "summary": "From a practical point of view, it is often enough to distinguish two situations, that is whether the set of possible values of the random experiment is discrete or continuous."
+  },
+  "marginal_probability": {
+   "title": "Marginal probability",
+   "summary": "Property 6.1 (Marginal probability distribution) Let X and Y be two discrete random variables, with possible values {ao, ... , an, ... } and {bo, ... , bk, ... } respectively, and with their joint probability distribution characterized by pxy(n, k)."
+  },
+  "random_process": {
+   "title": "Random process",
+   "summary": "7.2 Wide-sense stationary processes In some processings involving random processes, particularly in linear filtering, the signals are assumed to be stationary, and only the first and second order Chapter 7 - Random Processes 273 moments are taken into account."
+  },
+  "covariance_function": {
+   "title": "Covariance function",
+   "summary": "This quantity, which depends on the time t, is a deterministic function of t, which will be denoted by: mx(t) = lE {X(t)} Definition 7.3 (Autocovariance function) Let X(t) be a random process."
+  },
+  "order_stationary": {
+   "title": "Order stationary",
+   "summary": "W(n.:....) -----3,~~ X(n) Figure 7.8 - Generating an AR process It can be shown [4] that the recursive equation 7.52 has a single solution X(n), second order stationary if and only if the denominator polynomial 7.53 is different from 0 for Izl = 1 (no poles on the unit circle)."
+  },
+  "auto_covariance": {
+   "title": "Auto covariance",
+   "summary": "This quantity, which depends on the time t, is a deterministic function of t, which will be denoted by: mx(t) = lE {X(t)} Definition 7.3 (Autocovariance function) Let X(t) be a random process."
+  },
+  "covariance_matrix": {
+   "title": "Covariance matrix",
+   "summary": "We are going to determine the covariance matrix at any K consecutive times of the process."
+  },
+  "zero_mean": {
+   "title": "Zero-mean",
+   "summary": "We will often be dealing with zero-mean processes."
+  },
+  "processes": {
+   "title": "Processes",
+   "summary": "7.2 Wide-sense stationary processes In some processings involving random processes, particularly in linear filtering, the signals are assumed to be stationary, and only the first and second order Chapter 7 - Random Processes 273 moments are taken into account."
+  },
+  "spectra_estimation": {
+   "title": "Spectra Estimation",
+   "summary": "Chapter 8 Spectra Estimation The object of this chapter is mainly a discussion of the power spectral density's (psd) estimation."
+  },
+  "periodogram": {
+   "title": "Periodogram",
+   "summary": "However, if the differences between the frequencies are greater than 2/ N, the method whereby the P maxima of the periodogram are determined is a quite efficient method."
+  },
+  "lbloc": {
+   "title": "Lbloc",
+   "summary": ""
+  },
+  "bartlett_window": {
+   "title": "Bartlett window",
+   "summary": "Any of the rectangular, Hamming or Bartlett, windows may be used by assigning to fentype one of the three values I r I, I h I or I b I ."
+  },
+  "maxima": {
+   "title": "Maxima",
+   "summary": "However, if the differences between the frequencies are greater than 2/ N, the method whereby the P maxima of the periodogram are determined is a quite efficient method."
+  },
+  "covariance_coefficients": {
+   "title": "Covariance coefficients",
+   "summary": "Knowing the spectrum requires the estimation of an infinity of parameters, that is the set of covariance coefficients."
+  },
+  "estimate": {
+   "title": "Estimate",
+   "summary": "Non-parametric estimation of the psd Estimation from the autocovariance function We have seen that expressions 7.33 can be used to estimate R(k) from a series of N observations X(1), .. . , X(N)."
+  },
+  "wiener_filter": {
+   "title": "Wiener filter",
+   "summary": "9.4 Wiener filtering Consider the diagram in Figure 9.6. y(n) ~'(n) ~(n) ~g(n) + x(n) t - Figure 9.6 - The Wiener filter Let y(n) be the observation signal and x(n) the desired signal. x(n) and y(n) are assumed to be zero-mean, WSS, real random processes with stationary covariances."
+  },
+  "gradient_algorithm": {
+   "title": "Gradient algorithm",
+   "summary": "It can however be avoided by implementing the gradient algorithm."
+  },
+  "square_deviation": {
+   "title": "Square deviation",
+   "summary": "Once the value of f.L is set, the results are presented by displaying the evolution, in dB, of the square of the instantaneous square deviation p( n) = e2(n)."
+  },
+  "projection_theorem": {
+   "title": "Projection theorem",
+   "summary": "But first we are going to state a fundamental theorem, called the projection theorem."
+  },
+  "initial_value": {
+   "title": "Initial value",
+   "summary": "Study of equation 9.37 We are going to determine the expression of the solution g(n) to equation 9.37 as a function of the initial value g(O) and of the matrix A = 1 - pR."
+  },
+  "squares_estimator": {
+   "title": "Squares estimator",
+   "summary": "Based on the N observations {y(1), .. . , y(N)}, the least squares estimator is the value of h that minimizes the square deviation: J(h) = L Iy(n) - s(n;hW = (y - S(hO))H(y - s(ho)) n = l where y = [y(1), ... , y(N)]T and s(ho) = [s(1 ; ho), . . . , s(N; hO)]T."
+  },
+  "wiener_solution": {
+   "title": "Wiener solution",
+   "summary": "Comments The criterion J(g) is shaped like a bowl, the bottom of which corresponds to the Wiener solution we wish to reach."
+  },
+  "colormap_cmap": {
+   "title": "Colormap cmap",
+   "summary": ""
+  },
+  "xcolor_ycolor": {
+   "title": "Xcolor ycolor",
+   "summary": ""
+  },
+  "imagesc_pixc": {
+   "title": "Imagesc pixc",
+   "summary": ""
+  },
+  "pixr": {
+   "title": "Pixr",
+   "summary": "Logical functions: function pixr=FoncLog(pix1,ffl,pix2) %!==================================================! %!"
+  },
+  "subplot_plot": {
+   "title": "Subplot plot",
+   "summary": "Type: %===== cpablim.m Fs=10000; Fc=1000; fcr=Fc/Fs; T=1000; w=sqrt(10)*randn(1,T); B=rif(50,fcr); x=filter(B,l,w); subplot(211); plot(w); grid; subplot(212); plot(x); grid The trajectory of x is less \"chaotic\" than that of w."
+  },
+  "nfft": {
+   "title": "Nfft",
+   "summary": ""
+  },
+  "freq": {
+   "title": "Freq",
+   "summary": "This operation smooths the signal and eliminates the rapid fluctuations corresponding to the high frequencies."
+  },
+  "telecommunication_ellipses": {
+   "title": "Telecommunication ellipses",
+   "summary": ""
+  },
+  "collection_pedagogique": {
+   "title": "Collection Pedagogique",
+   "summary": ""
+  },
+  "transform_property": {
+   "title": "transform Property",
+   "summary": "A2 Discrete time Fourier transform Property 11.2 Let X(f) and Y(f) be the DTFTs of the sequences {x(n)} and {y(n)} respectively."
+  },
+  "stochastic_processes": {
+   "title": "Stochastic Processes",
+   "summary": "Stochastic Processes in Information and Dynamical Systems."
+  },
+  "prentice_hall": {
+   "title": "Prentice Hall",
+   "summary": "Prentice Hall, Englewood Cliffs, NJ, USA, 2nd edition, 1991. [18] P."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "3": [
+    2,
+    1
+   ],
+   "4": [
+    2
+   ],
+   "5": [
+    2
+   ],
+   "6": [
+    2,
+    5
+   ],
+   "7": [
+    2,
+    1
+   ],
+   "8": [
+    2,
+    7
+   ],
+   "9": [
+    2,
+    3
+   ],
+   "10": [
+    7,
+    2
+   ],
+   "11": [
+    10,
+    7
+   ],
+   "12": [
+    10,
+    7
+   ],
+   "13": [
+    8,
+    7
+   ],
+   "14": [
+    7,
+    2
+   ]
+  },
+  "items": {
+   "command_window": [
+    "image_processing",
+    "function"
+   ],
+   "character_string": [
+    "image_processing",
+    "function"
+   ],
+   "users_blanchet": [
+    "image_processing",
+    "function"
+   ],
+   "line_vector": [
+    "image_processing",
+    "function"
+   ],
+   "matrix": [
+    "function"
+   ],
+   "signal_fundamentals": [
+    "function",
+    "fourier_transform"
+   ],
+   "complex_exponentials": [
+    "function",
+    "fourier_transform"
+   ],
+   "vector_space": [
+    "function",
+    "fourier_transform"
+   ],
+   "fmax_fmin": [
+    "function",
+    "fourier_transform"
+   ],
+   "imaginary_parts": [
+    "function",
+    "discrete"
+   ],
+   "sampling_frequency": [
+    "function",
+    "fourier_transform"
+   ],
+   "discrete_time_fourier": [
+    "function",
+    "discrete"
+   ],
+   "sample_sequence": [
+    "function",
+    "fourier_transform"
+   ],
+   "modulation_index": [
+    "function"
+   ],
+   "frequency_deviation": [
+    "function"
+   ],
+   "impulse_response": [
+    "function",
+    "discrete"
+   ],
+   "unit_circle": [
+    "function"
+   ],
+   "filter": [
+    "function",
+    "discrete"
+   ],
+   "transfer_function": [
+    "function"
+   ],
+   "complex_plane": [
+    "function"
+   ],
+   "convergence_area": [
+    "function"
+   ],
+   "bibo_stable": [
+    "function",
+    "discrete"
+   ],
+   "pixc": [
+    "function",
+    "filter"
+   ],
+   "axis_image": [
+    "function",
+    "image_processing"
+   ],
+   "subplot_imagesc": [
+    "function",
+    "image_processing"
+   ],
+   "color": [
+    "function",
+    "matrix"
+   ],
+   "derivative_filter": [
+    "filter",
+    "function"
+   ],
+   "test_image": [
+    "filter",
+    "function"
+   ],
+   "gray": [
+    "function",
+    "filter"
+   ],
+   "random_variable": [
+    "function",
+    "matrix"
+   ],
+   "probability_distribution": [
+    "function",
+    "matrix"
+   ],
+   "probability_density": [
+    "function",
+    "matrix"
+   ],
+   "discrete_random": [
+    "function",
+    "matrix"
+   ],
+   "marginal_probability": [
+    "function",
+    "matrix"
+   ],
+   "random_process": [
+    "function",
+    "matrix"
+   ],
+   "covariance_function": [
+    "function",
+    "matrix"
+   ],
+   "order_stationary": [
+    "function",
+    "filter"
+   ],
+   "auto_covariance": [
+    "function",
+    "matrix"
+   ],
+   "covariance_matrix": [
+    "function",
+    "matrix"
+   ],
+   "zero_mean": [
+    "function",
+    "matrix"
+   ],
+   "processes": [
+    "function",
+    "matrix"
+   ],
+   "spectra_estimation": [
+    "function",
+    "filter"
+   ],
+   "periodogram": [
+    "function",
+    "complex_exponentials"
+   ],
+   "lbloc": [
+    "function",
+    "complex_exponentials"
+   ],
+   "bartlett_window": [
+    "function",
+    "filter"
+   ],
+   "maxima": [
+    "function",
+    "complex_exponentials"
+   ],
+   "covariance_coefficients": [
+    "function",
+    "filter"
+   ],
+   "estimate": [
+    "function",
+    "filter"
+   ],
+   "wiener_filter": [
+    "filter",
+    "matrix"
+   ],
+   "gradient_algorithm": [
+    "filter",
+    "matrix"
+   ],
+   "square_deviation": [
+    "filter",
+    "matrix"
+   ],
+   "projection_theorem": [
+    "zero_mean",
+    "random_variable"
+   ],
+   "initial_value": [
+    "filter",
+    "matrix"
+   ],
+   "squares_estimator": [
+    "matrix",
+    "function"
+   ],
+   "wiener_solution": [
+    "filter",
+    "matrix"
+   ],
+   "colormap_cmap": [
+    "function",
+    "filter"
+   ],
+   "xcolor_ycolor": [
+    "function",
+    "filter"
+   ],
+   "imagesc_pixc": [
+    "function",
+    "filter"
+   ],
+   "pixr": [
+    "pixc",
+    "filter"
+   ],
+   "subplot_plot": [
+    "function",
+    "filter"
+   ],
+   "nfft": [
+    "filter",
+    "function"
+   ],
+   "freq": [
+    "filter",
+    "function"
+   ],
+   "telecommunication_ellipses": [
+    "fourier_transform"
+   ],
+   "collection_pedagogique": [
+    "function",
+    "filter"
+   ],
+   "transform_property": [
+    "fourier_transform"
+   ],
+   "stochastic_processes": [
+    "function",
+    "filter"
+   ],
+   "prentice_hall": [
+    "function",
+    "filter"
+   ]
+  }
+ }
+}

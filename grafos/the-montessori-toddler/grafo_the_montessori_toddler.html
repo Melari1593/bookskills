@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Montessori Toddler — grafo", "subtitle": "Simone Davies, 14 capítulos, 69 secciones y 64 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: TODDLERS Toddlers, Sensitive periods"}, "b2": {"name": "Capítulos 6–10: Clear action, Potty toilet"}, "b3": {"name": "Capítulos 11–14: Observe, Maria Montessori"}}, "chapters": [{"num": 1, "title": "CHAPTER 1: Introduction", "page": 10, "summary": "THE WAY WE SEE TODDLERS Toddlers are misunderstood humans. There are not many good examples of how to be with toddlers in a loving, patient, supportive way. They start to walk, they start to explore, they’re only just learning to communicate with words, and they don’t have a whole lot of impulse control.", "sections": [{"num": "1.1", "title": "Let's change the way we see toddlers", "page": 11, "summary": "There are not many good examples of how to be with toddlers in a loving, patient, supportive way.", "items": ["toddlers_toddlers", "daily_life", "montessori_approach", "classes"]}, {"num": "1.2", "title": "Why I love toddlers", "page": 13, "summary": "Most Montessori teachers have a favorite age to work with. Toddlers can be hard work, they are emotional, and they do not always listen to us.", "items": []}, {"num": "1.3", "title": "What we need to know about toddlers", "page": 15, "summary": "Toddlers need to say “no.” One of the most important developmental phases a toddler passes through is the “crisis of self-affirmation.” Between 18 months and 3 years, children realize that their identity is separate…", "items": ["toddlers_love"]}, {"num": "1.4", "title": "Parenting the Montessori toddler", "page": 17, "summary": "When I first came to Montessori, I confess, my interest might have been considered superficial. I was attracted to the Montessori environments and activities.", "items": []}, {"num": "1.5", "title": "Getting the most out of this book", "page": 19, "summary": "Or just open it at a page that interests you and find something practical that you can use today. Sometimes figuring out where to start can be overwhelming.", "items": []}], "block": "b1"}, {"num": 2, "title": "CHAPTER 2: Introduction to Montessori", "page": 20, "summary": "Maria Montessori was one of the first female doctors in Italy in the late 1800s. She worked at a clinic in Rome, tending to the poor and their children. She not only treated her patients’ health but also provided them with care and clothing.", "sections": [{"num": "2.1", "title": "A brief history of Montessori", "page": 21, "summary": "Maria Montessori was one of the first female doctors in Italy in the late 1800s. She worked at a clinic in Rome, tending to the poor and their children.", "items": ["montessori_schools"]}, {"num": "2.2", "title": "Traditional education vs Montessori education", "page": 22, "summary": "In traditional education, the teacher generally stands at the front of the classroom, decides what the children need to learn, and teaches the children what they need to know: a top-down approach.", "items": ["montessori_education", "traditional_education"]}, {"num": "2.3", "title": "Some Montessori principles", "page": 23, "summary": "I run eight classes a week at Jacaranda Tree Montessori. Much of my “work” is done before the children arrive. I prepare the environment with a lot of care and attention.", "items": ["sensitive_periods", "prepared_environment"]}], "block": "b1"}, {"num": 3, "title": "CHAPTER 3: Montessori Activities for Toddlers", "page": 31, "summary": "\u0007What makes an activity Montessori? \u0007How to show the child an activity \u0007General principles to keep in mind \u0007How to set up an activity \u0007Types of activities \u0007Eye-hand coordination \u0007Music and movement \u0007Practical life \u0007Arts and crafts \u0007Language \u0007An extra note on the outdoors and nature \u0007What about non-Montessori toys?", "sections": [{"num": "3.1", "title": "Montessori activities for the whole child", "page": 33, "summary": "Often the easiest way to begin with Montessori at home is to start with activities. Montessori activities are based on developing the whole child.", "items": ["montessori_activities"]}, {"num": "3.2", "title": "What makes an activity Montessori?", "page": 34, "summary": "For example, putting a ball into a box through a small hole allows the child to master this one skill.", "items": []}, {"num": "3.3", "title": "How to show the child an activity", "page": 35, "summary": "In Montessori teacher training, we learn to show children how to do each activity in the classroom by giving them “a presentation.” In a presentation, each activity is broken into little steps, from taking the tray to…", "items": []}, {"num": "3.4", "title": "General principles to keep in mind", "page": 36, "summary": "Let them take the time to choose for themselves rather than suggesting or leading the play. Let them pick from activities they are working to master—nothing too easy or too difficult.", "items": ["activity"]}, {"num": "3.5", "title": "How to set up an activity", "page": 40, "summary": "Toddlers generally choose what to play with according to what looks interesting to them in the moment.", "items": []}, {"num": "3.6", "title": "Types of activities", "page": 43, "summary": "Toddlers are constantly refining their grasp and practicing working with two hands together.", "items": ["object", "practical_life", "months", "hands_together", "play_dough"]}, {"num": "3.7", "title": "An extra note on the outdoors and nature", "page": 69, "summary": "“Let the children be free; encourage them; let them run outside when it is raining; let them remove their shoes when they find a puddle of water; and, when the grass of the meadows is damp with dew, let them run on it…", "items": []}, {"num": "3.8", "title": "What about non-Montessori toys?", "page": 71, "summary": "There is a difference between a Montessori classroom and a Montessori home.", "items": []}], "block": "b1"}, {"num": 4, "title": "CHAPTER 4: Setting Up the Home", "page": 73, "summary": "\u0007Bedroom \u0007Bathroom \u0007Arts and crafts area \u0007Cozy place for reading \u0007Outside \u0007General principles to keep in mind \u0007Tackling the clutter \u0007Making it cozy \u0007Setting up our home to save us work \u0007Sharing spaces \u0007Small spaces \u0007The importance of the home environment \u0007Home tour SETTING UP MONTESSORI-STYLE SPACES Walk into a…", "sections": [{"num": "4.1", "title": "Setting up Montessori-style spaces", "page": 75, "summary": "Walk into a Montessori classroom for the first time, and it is immediately apparent that the space has been beautifully arranged with the children’s needs in mind.", "items": []}, {"num": "4.2", "title": "Room by room", "page": 76, "summary": "Let’s look at the different areas of our home and see how these principles can be applied. (For a resource list, see page 226.) These are only ideas and are not prescriptive.", "items": ["higher_shelves", "small_table"]}, {"num": "4.3", "title": "General principles to keep in mind", "page": 82, "summary": "Some may be thinking, I could never keep such a tidy house. The first step is to reduce the number of toys, books, and arts and crafts materials, and the general mess that accumulates in our homes.", "items": ["younger_sibling", "spaces"]}, {"num": "4.4", "title": "The importance of the home environment", "page": 85, "summary": "These ideas should help inspire us to reduce the chaos and create more engaging spaces for our child.", "items": []}, {"num": "4.5", "title": "Home tour", "page": 88, "summary": "Let’s take a look at Anna’s Montessori home in Austria. Everything is set out at the child’s height, and the space is simple and beautiful.", "items": ["crafts_area"]}], "block": "b1"}, {"num": 5, "title": "CHAPTER 5: Raising a Curious Child Who Feels Seen and Heard", "page": 93, "summary": "\u0007Time \u0007A safe and secure base \u0007Fostering a sense of wonder \u0007Seven principles for curious humans \u0007Follow the child \u0007Encourage hands-on learning \u0007Include the child in daily life \u0007Go slow \u0007Help me to help myself \u0007Encourage creativity \u0007Observation PA R T T WO ACC EP T I N G O U R C H I LD FO R W H O T H E Y A R E \u0007Give…", "sections": [{"num": "5.1", "title": "PART ONE: Encouraging curiosity in our child", "page": 95, "summary": "As we discussed in chapter 2, Montessori teachers do not believe a child is a vessel to be filled with facts. The child genuinely loves learning, making discoveries for themselves, and coming up with creative solutions.", "items": ["rich_learning", "five_ingredients", "encourage_creativity", "significance_belonging", "seven_principles"]}, {"num": "5.2", "title": "PART TWO: Acceepting our child for who they are", "page": 108, "summary": "Toddlers want to feel significant, they want to feel like they belong, and they want to be accepted for who they are.", "items": []}], "block": "b1"}, {"num": 6, "title": "CHAPTER 6: Nurturing Cooperation and Responsibility In Our Child", "page": 115, "summary": "\u0007Ways to involve our child \u0007How we can talk to help them listen \u0007Managing expectations \u0007Bonus—Write a note PA R T T WO S E T T I N G LI M I T S 120 \u0007It’s okay to set limits \u0007Be clear on the limits \u0007Follow through with kind and clear action \u0007Acknowledge negative feelings \u0007Dealing with tantrums \u0007Reconnecting once they…", "sections": [{"num": "6.1", "title": "PART ONE: Cultivating Cooperation", "page": 117, "summary": "Cultivating cooperation in a toddler is a tricky thing. Toddlers are naturally curious, they are impulsive, and they are servants to their will.", "items": ["cultivating_cooperation"]}, {"num": "6.2", "title": "PART TWO: Setting Limits", "page": 129, "summary": "Cooperation can be cultivated without resorting to threats, bribes, and punishments. But if our child is still not cooperating, then it’s time to learn about setting limits.", "items": ["clear_action", "setting_limits", "calm_place", "negative_feelings"]}], "block": "b2"}, {"num": 7, "title": "CHAPTER 7: Putting It Into Practice", "page": 143, "summary": "\u0007Sleeping 150 \u0007Brushing teeth PA R T T WO D E A LI N G W I T H C H A N G E S \u0007Toileting \u0007Saying goodbye to pacifiers \u0007Siblings PA R T T H R E E U S EFU L S K I LL S FO R O U R TO D D LER S TO LE A R N \u0007Sharing \u0007Learning how to interrupt an adult \u0007Skills for introverted toddlers \u0007A hitting/biting/pushing/throwing…", "sections": [{"num": "7.1", "title": "PART ONE: Daily Care", "page": 145, "summary": "I believe that we can take many of the daily struggles of life with a toddler and possibly even transform them into peaceful moments of connection.", "items": ["potty_toilet", "fall_asleep", "potty_change", "hitting_biting", "teeth"]}, {"num": "7.2", "title": "PART TWO: Dealing with Changes", "page": 160, "summary": "The period when a toddler learns how to use the toilet does not have to be dreaded. After all, it is a completely natural part of being a human.", "items": []}, {"num": "7.3", "title": "PART THREE: Useful Skills for Our Toddlers to Learn", "page": 170, "summary": "When our child was a baby, they may have easily handed things to us or, when something was taken out of their hand, they may have simply turned around to find something else to play with.", "items": ["situations", "nervous_system"]}], "block": "b2"}, {"num": 8, "title": "CHAPTER 8: Being the Adult", "page": 185, "summary": "184 Slow down 186 Be the child’s guide Use our home as a helper 188 Be honest 188 Take responsibility for our life and choices 189 Learn from our mistakes 190 Celebrate where we are 190 Self-awareness Keep practicing PREPARATION OF THE ADULT Dr.", "sections": [{"num": "8.1", "title": "Preparation of the adult", "page": 187, "summary": "Montessori was well aware of the work we need to do on ourselves. How can we stay calm with an unpredictable toddler in the home?", "items": []}, {"num": "8.2", "title": "Physical self-care", "page": 188, "summary": "We do best when we keep our bodies, our minds, and our souls strong and healthy. To nurture our families, we must also nurture ourselves.", "items": []}, {"num": "8.3", "title": "Cultivate a learning mind-set", "page": 189, "summary": "We don’t undertake any paid job without some training, and we expect that our child’s schoolteachers will continue their professional development.", "items": ["learning_mind_set"]}, {"num": "8.4", "title": "Start and end the day right", "page": 189, "summary": "My morning and evening rituals probably have the biggest effect on how I show up as a parent. It’s not strict, but it’s fairly consistent most days.", "items": []}, {"num": "8.5", "title": "Practice presence", "page": 191, "summary": "It’s difficult to stay present when we are trying to be all things to all people and being pulled in lots of directions as adults with lots of commitments, including as parents.", "items": ["present_moment"]}, {"num": "8.6", "title": "Observation", "page": 192, "summary": "As discussed in chapter 5, observation is a tool Montessori teachers use a lot. We discussed how we can make factual observations at home, too, to allow us to let go of judgment, bias, and other analysis.", "items": []}, {"num": "8.7", "title": "Fill our emotional bucket and our child’s", "page": 192, "summary": "Our emotional bucket is full when we feel safe, secure, loved, and accepted. When we neglect our emotional buckets, we become more reactive.", "items": ["emotional_bucket"]}, {"num": "8.8", "title": "Slow down", "page": 193, "summary": "Going slowly is a tool we can use in our daily life to live with more ease with a toddler, older children, and our family. We speed through our days, often worried we’ll miss out on something.", "items": []}, {"num": "8.9", "title": "Be the child's guide", "page": 195, "summary": "When my son was 1 year old, I read the book How to Talk So Kids Will Listen and Listen So Kids Will Talk. (I’ve referred to it throughout this book, if that is any indication of what an effect it had, and continues to…", "items": []}, {"num": "8.10", "title": "Use our home as a helper", "page": 196, "summary": "Just as a Montessori teacher uses the classroom environment as the second teacher (see chapter 2), we can set up our homes to help us as well.", "items": []}, {"num": "8.11", "title": "Be honest", "page": 197, "summary": "Our children learn more from watching us than from us telling them how to behave. We want them to learn that being truthful is an important value in our home.", "items": []}, {"num": "8.12", "title": "Take responsibility for our life and choices", "page": 197, "summary": "There are many things that are difficult or challenging about life that we cannot change. But we can acknowledge it when some of life’s headaches are a result of choices we’ve made.", "items": ["cannot_change", "choices"]}, {"num": "8.13", "title": "Learn from our mistakes", "page": 198, "summary": "When we make a mistake, it is easy to blame someone or something else. For example, our toddler drove us crazy so we lost our temper, or the map was not clear so we went the wrong way.", "items": []}, {"num": "8.14", "title": "Celebrate where we are", "page": 199, "summary": "We can be so busy trying to improve things that we forget to reflect on the present.", "items": []}, {"num": "8.15", "title": "Self-awareness", "page": 199, "summary": "To parent in this way takes an increasing amount of self-awareness. In our Montessori training, this is part of self-observation.", "items": []}, {"num": "8.16", "title": "Keep practicing", "page": 200, "summary": "Being this way with our child is like learning a new language and takes a whole lot of practice. I’m still practicing, and my children are becoming young adults, and I’ve been working as a Montessori teacher for years.", "items": []}], "block": "b2"}, {"num": 9, "title": "CHAPTER 9: Working Together", "page": 201, "summary": "Parents are people, too Preferring one parent The key to working together as a family Getting family on board 199 Grandparents and caregivers 200 When there is conflict in the family 201 Divorce does not have to be a dirty word WHAT ABOUT EVERYONE ELSE?", "sections": [{"num": "9.1", "title": "What about everyone else?", "page": 203, "summary": "There are many ways of being in a family—married, partners, single parent, living with grandparents, opposite or same-sex parents, divorced, from different cultural backgrounds, and so on.", "items": ["extended_family"]}, {"num": "9.2", "title": "Parents are people, too", "page": 204, "summary": "It is easy to end up making life all about the children. We put our own needs on hold or feel guilty if we do something for ourselves.", "items": []}, {"num": "9.3", "title": "Preferring one parent", "page": 204, "summary": "Toddlers and children may go through phases of favoring one parent. They want only this parent to bathe them, read to them, dress them, or tuck them into bed.", "items": []}, {"num": "9.4", "title": "The key to working together as a family", "page": 205, "summary": "I believe the key to working together as a family is to recognize that each one of us has needs and to be creative in finding ways to make sure everyone’s needs are met.", "items": ["working_together", "partner"]}, {"num": "9.5", "title": "Getting family on board", "page": 206, "summary": "It is impossible to change someone else: not our children, our partner, or our family. I often think the best thing we can do is to keep practicing.", "items": []}, {"num": "9.6", "title": "Grandparents and caregivers", "page": 208, "summary": "If you are a grandparent or caregiver, this section is for you. You can apply any of the techniques mentioned in this book.", "items": []}, {"num": "9.7", "title": "When there is conflict in the family", "page": 209, "summary": "To help us communicate our concerns and hear the concerns of the other member(s) of the family, try this active listening exercise. All that is needed is to ask the other party if they have twenty minutes.", "items": ["five_minutes", "conflict"]}, {"num": "9.8", "title": "Divorce does not have to be a dirty word", "page": 210, "summary": "When parents decide to separate, it is possible to transition to an amicable family arrangement where the child simply has two parents living in different homes.", "items": []}], "block": "b2"}, {"num": 10, "title": "CHAPTER 10: What's Next", "page": 212, "summary": "Here are a few tips for those families who will be getting ready for preschool or school soon, particularly if the child will be going to a Montessori school. The first thing is to practice skills of independence.", "sections": [{"num": "10.1", "title": "Getting ready for preschool/school", "page": 213, "summary": "Here are a few tips for those families who will be getting ready for preschool or school soon, particularly if the child will be going to a Montessori school.", "items": []}, {"num": "10.2", "title": "The coming years", "page": 214, "summary": "Montessori developed an overview of a child’s development from the age of 0 to 24 years based on her scientific observations. It may be a surprise that she considered us children until the age of 24.", "items": ["second_plane", "stable_period", "fourth_plane"]}, {"num": "10.3", "title": "It's time for peace", "page": 218, "summary": "When we become parents, we begin to realize how the current education system is failing our children.", "items": []}], "block": "b2"}, {"num": 11, "title": "Real Stories: Home Tours and Quotes from Montessori Families", "page": 220, "summary": "Mininimoo \u0007Canada Beth, Anthony, and Quentin Our Montessori Life \u0007USA Amy, James, Charlotte, and Simon Midwest Montessori \u0007My family Simone, Oliver, and Emma Australia and the Netherlands \u0007My classroom Jacaranda Tree Montessori Amsterdam, the Netherlands “No matter how much you read, I always recommend parents attend…", "sections": [{"num": "11.1", "title": "AUSTRALIA: Kylie, Aaron, Caspar, Otis, and Otto: How We Montessori", "page": 221, "summary": "He loves to bake sweets, and he gets so much enjoyment from cooking for his family. He loves getting messy with his art, and he loves being around his family.", "items": ["observe"]}, {"num": "11.2", "title": "MONGOLIA: Enerel, Bayanaa, Nimo, and Odi: Mininimoo", "page": 222, "summary": "“I think teaching about discipline is much more important than the activities. We, as parents, also gain discipline throughout the process.", "items": []}, {"num": "11.3", "title": "CANADA: Beth, Anthony, and Quentin: Our Montessori Life", "page": 223, "summary": "Of course Montessori was the perfect and gentle answer.” “Above all, Montessori has at its center peace education. It is a pedagogy that has at its foundation the teaching of peace for the next generations.", "items": ["learning"]}, {"num": "11.4", "title": "USA: Amy, James, Charlotte, and Simon: Midwest Montessori", "page": 224, "summary": "Aside from watching them, I love spending time with them outdoors (either in nature or on the streets or in parks), reading books, listening and making music, and all things practical life.” “There is such care and…", "items": ["environment"]}, {"num": "11.5", "title": "MY FAMILY: Simone, Oliver, and Emma: Australia and the Netherlands", "page": 225, "summary": "When we see the world through their eyes, we gain so much understanding and respect. And this will help you guide and support the child.” “I wanted my children to love learning, not to just pass tests.", "items": []}, {"num": "11.6", "title": "MY CLASSROOM: Jacaranda Tree Montessori: Amsterdam, the Netherlands", "page": 226, "summary": "environment, set up exactly for their age with everything accessible for them. The adults learn to observe the children, ask questions, and meet like-minded families.", "items": []}], "block": "b3"}, {"num": 12, "title": "Further Reading", "page": 227, "summary": "The Formation of Man, Maria Montessori, Association Montessori Internationale, 2007 The Secret of Childhood, Maria Montessori, Fides Publishers, 1966 The Discovery of the Child, Maria Montessori, Ballantine Books, 1986 Maria Montessori Speaks to Parents, Maria Montessori, Montessori-Pierson Publishing Company, 2017…", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["maria_montessori", "children"]}], "block": "b3"}, {"num": 13, "title": "Thank-Yous", "page": 229, "summary": "I have so much gratitude and appreciation for . . . HIYOKO—I could not have asked for a more amazing illustrator for this project. I never could have dreamed that this book could be so beautiful.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["thank", "work"]}], "block": "b3"}, {"num": 14, "title": "Appendix", "page": 232, "summary": "See through our child’s eyes Denying: “Don’t worry about it. It’s just a bump.” See the situation from their perspective/ acknowledge their feelings: “Was that a shock?", "sections": [{"num": "14.1", "title": "Instead of this, say that", "page": 233, "summary": "See through our child’s eyes Denying: “Don’t worry about it. It’s just a bump.” See the situation from their perspective/ acknowledge their feelings: “Was that a shock?", "items": ["environment_months", "self_months", "movement_months"]}, {"num": "14.2", "title": "Where to find Montessori materials and furniture", "page": 235, "summary": "Sources for materials and furniture will vary from country to country. However, here are some suggestions of places to get started.", "items": []}, {"num": "14.3", "title": "About Montessori schools", "page": 237, "summary": "Because the name Montessori was never copyrighted, there is a wide range of so-called Montessori schools, and it can be difficult to know which are genuinely applying the principles and theories of Dr.", "items": []}, {"num": "14.4", "title": "Feelings and needs", "page": 241, "summary": "I have learned a lot from the Nonviolent Communication courses run by Yoram Mosenzon from connecting2life.net. I asked him if I could include his feelings and needs tables in this book, and he kindly agreed.", "items": []}, {"num": "14.5", "title": "Play-dough recipe", "page": 243, "summary": "To make the best play dough, you usually have to cook it, which gets very messy. We just stir the ingredients, add the boiling water, mix for a few minutes until it’s cool, then knead.", "items": []}, {"num": "14.6", "title": "List of Montessori activities for toddlers", "page": 244, "summary": "• Playing musical instruments • Listening to beautiful music (preferably not as background music but as the focus) • Dancing and moving to explore and stretch the body • Singing • Music and movement All ages Books •…", "items": ["eyehand_coordination", "grossmotor_movement"]}], "block": "b3"}], "items": {"toddlers_toddlers": {"title": "TODDLERS Toddlers", "summary": "LET’S CHANGE THE WAY WE SEE TODDLERS Toddlers are misunderstood humans."}, "toddlers_love": {"title": "Toddlers love", "summary": "Babies gurgle and we can gurgle back; young toddlers will babble and we can show an interest in what they are saying; older toddlers love asking and answering questions; and we can give rich language, even to these young children, to absorb like a sponge."}, "daily_life": {"title": "Daily life", "summary": "You can start small—work with what you already have, put away some of the toys you already have so that you can rotate them, start to really observe the children as they follow their interests—and gradually you’ll find yourself incorporating more and more Montessori ideas into your home and daily life."}, "montessori_approach": {"title": "Montessori approach", "summary": "I learned so much about the Montessori approach in these classes and about toddlers."}, "classes": {"title": "Classes", "summary": "We put our names on the waiting list for the school and joined the parent-toddler classes."}, "sensitive_periods": {"title": "Sensitive periods", "summary": "Sensitive periods When a child shows a particular interest in one area—for example, movement, language, math, reading—it is known as a sensitive period."}, "montessori_education": {"title": "Montessori education", "summary": "TRADITIONAL EDUCATION vs MONTESSORI EDUCATION In traditional education, the teacher generally stands at the front of the classroom, decides what the children need to learn, and teaches the children what they need to know: a top-down approach."}, "montessori_schools": {"title": "Montessori schools", "summary": "Montessori schools and training programs are now on every continent except Antarctica."}, "traditional_education": {"title": "Traditional education", "summary": "TRADITIONAL EDUCATION vs MONTESSORI EDUCATION In traditional education, the teacher generally stands at the front of the classroom, decides what the children need to learn, and teaches the children what they need to know: a top-down approach."}, "prepared_environment": {"title": "Prepared environment", "summary": "Prepared environment I run eight classes a week at Jacaranda Tree Montessori."}, "activity": {"title": "Activity", "summary": "Let them work with the activity as long as they like As the child is mastering an activity, we do not want to rush them to finish—even if a sibling is waiting."}, "object": {"title": "Object", "summary": "Posting activities With posting activities the child learns to release an object into a container and begins to understand object permanence (i.e., when something goes away, it can come back)."}, "practical_life": {"title": "Practical life", "summary": "Overgrown gardens make fun hiding spots, too. 03 / PRACTICAL LIFE ACTIVITIES OF DAILY LIFE AROUND THE HOME Most parents notice that toddlers love to help around the home, participating in activities that have to do with looking after ourselves and our environment."}, "montessori_activities": {"title": "Montessori activities", "summary": "MONTESSORI ACTIVITIES FOR THE WHOLE CHILD Often the easiest way to begin with Montessori at home is to start with activities."}, "months": {"title": "Months", "summary": "Up to 12 months, a baby will be able to remove large rings from a peg and start to replace them."}, "hands_together": {"title": "Hands together", "summary": "TYPES OF ACTIVITIES 01 / EYE-HAND COORDINATION Toddlers are constantly refining their grasp and practicing working with two hands together."}, "play_dough": {"title": "Play dough", "summary": "Clay, play dough, and kinetic sand are lovely creative mediums for toddlers."}, "crafts_area": {"title": "Crafts area", "summary": "ARTS AND CRAFTS AREA This arts and crafts area is set up for an older toddler."}, "younger_sibling": {"title": "Younger sibling", "summary": "Find a new home for them or keep them aside for a younger sibling."}, "higher_shelves": {"title": "Higher shelves", "summary": "If we have more than one child, we can use lower shelves for the younger child’s activities and higher shelves for older children’s activities."}, "spaces": {"title": "Spaces", "summary": "Remember, we want our homes to be “yes” spaces that are safe for our toddlers to explore."}, "small_table": {"title": "Small table", "summary": "Small table and chair, preferably by a window—cut the legs down if needed so the child can put their feet flat on the floor."}, "rich_learning": {"title": "Rich learning", "summary": "A rich learning environment For a child to develop curiosity in the world around them and a desire to learn, we must provide a rich learning environment and time to explore it."}, "five_ingredients": {"title": "Five ingredients", "summary": "As parents we can also encourage curiosity in our children at home with five ingredients."}, "encourage_creativity": {"title": "Encourage creativity", "summary": "Prepare ourselves to encourage creativity—allow time and be open to allowing mess and exploration; prepare a space that is okay to get dirty; relax, join in, and create together."}, "significance_belonging": {"title": "Significance belonging", "summary": "GIVE TODDLERS SIGNIFICANCE, BELONGING, AND ACCEPTANCE FOR WHO THEY ARE Seeing the world through our toddler’s eyes helps us see their perspective."}, "seven_principles": {"title": "SEVEN PRINCIPLES", "summary": "SEVEN PRINCIPLES FOR CURIOUS HUMANS When we ensure these five ingredients are available to our child, they have a strong base from which to become curious about the world around them and develop the ability to think and do things for themselves."}, "clear_action": {"title": "Clear action", "summary": "FOLLOW THROUGH WITH KIND AND CLEAR ACTION “If you say it, mean it."}, "setting_limits": {"title": "Setting limits", "summary": "PART TWO SETTING LIMITS HELPING OUR CHILD TAKE RESPONSIBILITY Cooperation can be cultivated without resorting to threats, bribes, and punishments."}, "cultivating_cooperation": {"title": "CULTIVATING COOPERATION", "summary": "PART ONE CULTIVATING COOPERATION WHEN YOUR CHILD WON’T LISTEN TO YOU Cultivating cooperation in a toddler is a tricky thing."}, "calm_place": {"title": "Calm place", "summary": "Setting up a calm space In Positive Discipline: The First Three Years, Jane Nelsen talks about setting up a calm space for an older toddler around 3 years old, a place with some of their favorite things where they can go anytime they need to calm down."}, "negative_feelings": {"title": "Negative feelings", "summary": "Instead, stay calm and say, for example, “You want to have fun right now, but I can’t let you hurt your brother.” ACKNOWLEDGE NEGATIVE FEELINGS They will probably be unhappy about a limit being set, so we acknowledge their feelings and see things from their perspective."}, "potty_toilet": {"title": "Potty toilet", "summary": "We can offer a potty/toilet when we change their diaper, never forcing them, but making it part of the daily rhythm."}, "situations": {"title": "Situations", "summary": "They may need some guidance, for example, to help them with some words or to learn from situations that come up."}, "fall_asleep": {"title": "Fall asleep", "summary": "Then give only as much help as they need to fall asleep."}, "potty_change": {"title": "Potty change", "summary": "We can offer a potty/toilet when we change their diaper, never forcing them, but making it part of the daily rhythm."}, "nervous_system": {"title": "Nervous system", "summary": "Just before mealtime, give them something hard to snack on before they get too hungry (good for relaxing their nervous system)."}, "hitting_biting": {"title": "Hitting biting", "summary": "A HITTING/BITING/PUSHING/ THROWING PHASE Toddlers are learning how to communicate."}, "teeth": {"title": "Teeth", "summary": "Allow around an hour to have a bath, brush teeth, read some books, and talk about all the things that happened that day."}, "emotional_bucket": {"title": "Emotional bucket", "summary": "FILL OUR EMOTIONAL BUCKET AND OUR CHILD’S We all have an emotional bucket."}, "cannot_change": {"title": "Cannot change", "summary": "TAKE RESPONSIBILITY FOR OUR LIFE AND CHOICES There are many things that are difficult or challenging about life that we cannot change."}, "present_moment": {"title": "Present moment", "summary": "Right now, here, in the present moment, there is nothing to worry about."}, "learning_mind_set": {"title": "Learning mind-set", "summary": "CULTIVATE A LEARNING MIND-SET We don’t undertake any paid job without some training, and we expect that our child’s schoolteachers will continue their professional development."}, "choices": {"title": "Choices", "summary": "TAKE RESPONSIBILITY FOR OUR LIFE AND CHOICES There are many things that are difficult or challenging about life that we cannot change."}, "five_minutes": {"title": "Five minutes", "summary": "For the first five minutes, the other person can talk about whatever is bothering them."}, "extended_family": {"title": "Extended family", "summary": "No matter what our family constellation, we live in the context of the people around us as well—an extended family."}, "working_together": {"title": "Working together", "summary": "THE KEY TO WORKING TOGETHER AS A FAMILY I believe the key to working together as a family is to recognize that each one of us has needs and to be creative in finding ways to make sure everyone’s needs are met."}, "partner": {"title": "Partner", "summary": "Working with our partner I truly think that, with some flexibility and understanding, everyone’s needs can be met."}, "conflict": {"title": "Conflict", "summary": "WHEN THERE IS CONFLICT IN THE FAMILY To help us communicate our concerns and hear the concerns of the other member(s) of the family, try this active listening exercise."}, "second_plane": {"title": "Second plane", "summary": "Childhood (6 to 12 years): the second plane of development Where the first-plane child was working on physical and biological independence, the second-plane child is working on their mental independence."}, "stable_period": {"title": "Stable period", "summary": "There is not so much rapid growth in this period, so it might be nice for parents to hear that this is a more stable period and the child is less volatile."}, "fourth_plane": {"title": "Fourth plane", "summary": "Maturity (18 to 24 years): the fourth plane of development Dr."}, "observe": {"title": "Observe", "summary": "He is still very snuggly, and we love to curl up together with a good book.” “The thing that resonates the most about the Montessori approach is the way parents are taught to observe and follow the child."}, "environment": {"title": "Environment", "summary": "Once I have prepared their environment, I absolutely love just sitting back and watching them at work."}, "learning": {"title": "Learning", "summary": "So much natural learning happens when outside.” “We looked for a way to help our child meet his needs, on a holistic, individual level."}, "maria_montessori": {"title": "Maria Montessori", "summary": ""}, "children": {"title": "Children", "summary": "When I reached out to the families whose homes and children are featured in this book, they unhesitatingly offered to share their photos and lives with us."}, "thank": {"title": "Thank", "summary": "THANK-YOUS I have so much gratitude and appreciation for . . ."}, "work": {"title": "Work", "summary": "ALEXIS—What a pleasure and honor to have Alexis and her brain working on this book with me."}, "environment_months": {"title": "Environment months", "summary": ""}, "eyehand_coordination": {"title": "Eyehand coordination", "summary": ""}, "self_months": {"title": "Self months", "summary": ""}, "movement_months": {"title": "Movement months", "summary": ""}, "grossmotor_movement": {"title": "Grossmotor movement", "summary": ""}}, "requires": {"chapters": {"2": [1], "3": [1], "5": [3, 1], "7": [3, 1], "8": [1], "12": [11], "13": [12], "14": [3, 11]}, "items": {"sensitive_periods": ["daily_life"], "prepared_environment": ["daily_life"], "object": ["daily_life", "toddlers_love"], "practical_life": ["daily_life", "toddlers_love"], "months": ["daily_life", "toddlers_love"], "hands_together": ["daily_life", "toddlers_love"], "play_dough": ["daily_life", "toddlers_love"], "rich_learning": ["activity", "daily_life"], "five_ingredients": ["activity", "daily_life"], "encourage_creativity": ["activity", "daily_life"], "significance_belonging": ["activity", "daily_life"], "seven_principles": ["activity", "daily_life"], "potty_toilet": ["months"], "situations": ["activity"], "fall_asleep": ["months"], "potty_change": ["months"], "nervous_system": ["activity"], "hitting_biting": ["months"], "teeth": ["months"], "maria_montessori": ["learning"], "children": ["learning"], "thank": ["children", "learning"], "work": ["children", "learning"], "eyehand_coordination": ["months", "environment"], "grossmotor_movement": ["months", "environment"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

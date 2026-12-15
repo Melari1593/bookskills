@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "The Manga Guide to Calculus — grafo", "subtitle": "Hiroyuki Kojima, 11 capítulos, 56 secciones y 38 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Manga, Branch office"}, "b2": {"name": "Capítulos 5–8: Fundamental Theorem, Growth rate"}, "b3": {"name": "Capítulos 9–11: Implicit function, Thus"}}, "chapters": [{"num": 1, "title": "Preface", "page": 13, "summary": "The first type is someone who just loves manga and thinks, “Calculus illustrated with manga? Awesome!” If you are this type of person, you should immediately take this book to the cashier— you won’t regret it.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["manga", "calculus"]}], "block": "b1"}, {"num": 2, "title": "Prologue:What Is A Function?", "page": 14, "summary": "does and why it is useful in the world, you will never really understand or use it freely. You will simply fall into a miserable state of memorizing formulas and rules.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["branch_office", "lunch", "prologue"]}], "block": "b1"}, {"num": 3, "title": "Chapter 1: Let’s Differentiate a Function!", "page": 28, "summary": "P(x) cannot be expressed by a known function, but it is still a function. If you could find a way to predict P(7), the stock price in July, you could make a big profit. Exercise Find an equation that expresses the frequency of z chirps/minute of a cricket at x°F.", "sections": [{"num": "3.1", "title": "Approximating with Functions", "page": 30, "summary": "Glimpse To: Editors Subject: Today’s Headlines A Bear Rampages in a House Again—No Injuries The Reputation of Sanda-cho Watermelons Improves in the Prefecture Conk It’s not like a summit meeting will be held around here.", "items": ["weight_gain"]}, {"num": "3.2", "title": "Calculating the Relative Error", "page": 41, "summary": "The relative error gives the ratio of the difference between the values of f(x) and g(x) to the variation of x when x is changed.", "items": ["relative_error"]}, {"num": "3.3", "title": "The Derivative in Action!", "page": 46, "summary": "The Derivative in Action! 33 Amalgamated Cola now airs the TV commercial for 4 hours per month. And since f( ) , the company makes a profit of 4 billion yen.", "items": ["hundred_million"]}, {"num": "3.4", "title": "Calculating the Derivative", "page": 53, "summary": "Let’s find the imitating linear function g(x) = kx + l of function f(x) at x = a.", "items": []}, {"num": "3.5", "title": "Summary", "page": 54, "summary": "The calculation of a limit that appears in calculus is simply a formula calculating an error. • A limit is used to obtain a derivative. • The derivative is the slope of the tangent line at a given point. • The…", "items": []}, {"num": "3.6", "title": "Exercises", "page": 55, "summary": "g(x) = f′(a) (x − a) + f(a) is then the approximate linear function of f(x). f′(x), which expresses the slope of the line tangent to f(x) at the point (x, f(x)), is called the derivative of f(x), because it is derived…", "items": []}], "block": "b1"}, {"num": 4, "title": "Chapter 2: Let’s Learn Differentiation Techniques!", "page": 56, "summary": "Criminal Charges Brought Against Megatrox Construction Contract Violates Antitrust Laws I suppose you want to write a big story someday? You two must have got some really exciting scoops when you were at the main office.", "sections": [{"num": "4.1", "title": "The Sum Rule of Differentiation", "page": 61, "summary": "Doubtful Noriko Wants a Scoop! \u0018\u0018 \u0018﻿﻿ 47 That is, the derivative of a function is equal to the sum of the derivatives of the functions that compose it.", "items": []}, {"num": "4.2", "title": "The Product Rule of Differentiation", "page": 67, "summary": "Since we are approximating, we can throw that term out.", "items": ["product_rule", "market_price"]}, {"num": "4.3", "title": "Differentiating Polynomials", "page": 74, "summary": "The newspaper wants to ask you a few questions about that article you wrote. The Asagake Times main office They want to know more about your sources and any background information.", "items": []}, {"num": "4.4", "title": "Finding Maxima and Minima", "page": 78, "summary": "Ooh! * Maximum Minimum Something like a roler coaster track Maxima and minima are where a function changes from a decrease to an increase or vice versa.", "items": ["finding_maxima", "bubble", "energy"]}, {"num": "4.5", "title": "Using the Mean Value Theorem", "page": 86, "summary": "We saw before that the derivative is the coefficient of x in the approximate linear function that imitates function f(x) in the vicinity of x = a.", "items": []}, {"num": "4.6", "title": "Using the Quotient Rule of Differentiation", "page": 88, "summary": "If we know this, we’ll be able to apply the product rule to h(x).", "items": []}, {"num": "4.7", "title": "Calculating Derivatives of Composite Functions", "page": 89, "summary": "Let’s obtain the formula for the derivative of h(x) = g( f(x)). Near x = a, ( ) ≈ And near y = b, g y g b g b ( ) ≈ We now substitute b = f(a) and y = f(x) in the last expression.", "items": []}, {"num": "4.8", "title": "Calculating Derivatives of Inverse Functions", "page": 89, "summary": "Let’s use the above formula to find the formula for the derivative of x = g(y), the inverse function of y = f(x). Since x = g( f(x)) for any x, differentiating both sides of this expression gives 1 = g ′( f(x)) f ′(x).", "items": []}], "block": "b1"}, {"num": 5, "title": "Chapter 3: Let’s Integrate a Function!", "page": 90, "summary": "constant can be factored out. xn (Power) nx )′ = The exponent becomes the coefficient, reducing the degree by 1. Sum }′ = ′( ) + The derivative of a sum is the sum of the derivatives. Product f x g x x g x f x g }′ = The sum of the products with each function differentiated in turn.", "sections": [{"num": "5.1", "title": "Exercises", "page": 90, "summary": "Calculate the maximum value of g(x) = x2(1 − x)3 in the interval 0 ≤ x ≤ 1. Hey, did you read the article in today’s newspaper?", "items": ["total_amount"]}, {"num": "5.2", "title": "Illustrating the Fundamental Theorem of Calculus", "page": 96, "summary": "expressed as Now Noriko, what is the amount of alcohol in grams contained in this shochu with hot water? The total amount of alcohol equals the density multiplied by the volume of the container.", "items": ["stepwise_function", "base_area"]}, {"num": "5.3", "title": "Using the Fundamental Theorem of Calculus", "page": 105, "summary": "The symbol is used to express the amount of change. In other words, it is, for example, (x1 – x0) or (x2 – x1) . Using the Fundamental Theorem of Calculus Oh, simple!", "items": ["definite_integral"]}, {"num": "5.4", "title": "Applying the Fundamental Theorem", "page": 115, "summary": "In economics, the intersection of the supply and demand curves is said to... determine the price and quantity at which companies produce and sell goods.", "items": ["fundamental_theorem"]}, {"num": "5.5", "title": "Review of the Fundamental Theorem of Calculus", "page": 124, "summary": "These expressions mean the following. (Differentiated function) dx = Difference of the original function between b and a It also means graphically that Area surrounded by the differentiated function and the x-axis,…", "items": []}, {"num": "5.6", "title": "Formula of the Substitution Rule of Integration", "page": 125, "summary": "When a function of y is substituted for variable x as x = g(y), how do we express S f x dx a definite integral with respect to x, as a definite integral with respect to y?", "items": []}, {"num": "5.7", "title": "The Power Rule of Integration", "page": 126, "summary": "In the example above we remembered that 5y4 is the derivative of y5 to finish the problem.", "items": []}, {"num": "5.8", "title": "Exercises", "page": 127, "summary": "Write an expression of the definite integral which calculates the area surrounded by the graph of y = f(x) = x2 − 3x and the x-axis. b.", "items": []}], "block": "b2"}, {"num": 6, "title": "Chapter 4: Let's Learn Integration Techniques!", "page": 128, "summary": "It was nice of you to call and let me know you might be running late. Yeah...since I have a cell phone, I can’t really get away from you. Using Trigonometric Functions * Yukata is traditional Japanese summer wear.", "sections": [{"num": "6.1", "title": "Using Trigonometric Functions", "page": 130, "summary": "Thumpa Thumpa Thump Oh, it's nice to live in Sanda-Cho! Using Trigonometric Functions 117 When I was a cub reporter, there wasn’t such a convenience.", "items": ["trigonometric_functions"]}, {"num": "6.2", "title": "Using Integrals with Trigonometric Functions", "page": 139, "summary": "Now, we are going to look at cos θ in terms of calculus! Seki, your actions are totally different from what you say. In fact, integrals are easier to obtain than derivatives.", "items": []}, {"num": "6.3", "title": "Using Exponential and Logarithmic Functions", "page": 145, "summary": "PCs and the Internet have really changed reporters’ work. By the way... the information handled by computers is expressed in terms of two digits: 0 and 1 , or sequences of bits.", "items": ["growth_rate", "logarithmic_functions", "exponential_function", "inverse_function"]}, {"num": "6.4", "title": "Summary of Exponential and Logarithmic Functions", "page": 154, "summary": "is thought to be the growth rate. v y = f(x) which satisfies = 1 is the function that has a constant growth rate of 1.", "items": []}, {"num": "6.5", "title": "More Applications of the Fundamental Theorem", "page": 156, "summary": "Other functions can be expressed in the form of f(x) = xα. For such functions in general, the formula we found earlier holds true.", "items": []}], "block": "b2"}, {"num": 7, "title": "Chapter 5: Let’s Learn About Taylor Expansions!", "page": 158, "summary": "We then get: sin π π π Rearranging it further by pulling out the negatives, we find: sin π π π And you can see here that we have the original integral, but now we have it in terms that we can actually solve!", "sections": [{"num": "7.1", "title": "Exercises", "page": 158, "summary": "Calculate cos x π Obtain such x that makes f(x) = xex minimum. Calculate A clue: Suppose f(x) = x2 and g(x) = ln x, and use integration by parts.", "items": ["obtain_taylor"]}, {"num": "7.2", "title": "Imitating with Polynomials", "page": 161, "summary": "This is the same data that you used in your article, isn’t it? We received the document itself from a whistleblower. We've already checked its credibility with other sources.", "items": []}, {"num": "7.3", "title": "How to Obtain a Taylor Expansion", "page": 169, "summary": "Substituting x = 0 in the above equation and noting f(0) = a0, we find that the 0th-degree coefficient a0 is f(0).", "items": []}, {"num": "7.4", "title": "Taylor Expansion of Various Functions", "page": 174, "summary": "2 ,... ′′( ) = − ′′′( ) = × − ,... x ... [2] Taylor Expansion of Exponential Function ex If we set f x ex ′′( ) = ′′′( ) = ,... So, from n x Substituting x = 1, we get In Chapter 4, we learned that e is about 2.7.", "items": []}, {"num": "7.5", "title": "What Does Taylor Expansion Tell Us?", "page": 175, "summary": "What Does Taylor Expansion Tell Us? y = x 1 Linear approx. 0th degree approx. 2 Quadratic approx. 3 Cubic approx. y = f(x) Taylor expansion replaces complicated functions with polynomials.", "items": ["taylor_expansion", "expansion_tell", "normal_distribution", "getting_heads"]}], "block": "b2"}, {"num": 8, "title": "Chapter 6: Let’s Learn About Partial Differentiation!", "page": 192, "summary": "Obtain the Taylor expansion of f(x) = e−x at x = 0. Obtain the quadratic approximation of f x at x = 0. Derive for yourself the formula for the Taylor expansion of f(x) centered at x = 1, which is given on page 159.", "sections": [{"num": "8.1", "title": "What Are Multivariable Functions?", "page": 192, "summary": "Obtain the Taylor expansion of f(x) = e−x at x = 0. Obtain the quadratic approximation of f x at x = 0. Derive for yourself the formula for the Taylor expansion of f(x) centered at x = 1, which is given on page 159.", "items": []}, {"num": "8.2", "title": "The Basics of Variable Linear Functions", "page": 196, "summary": "Seki, x is excellent writing, y is hard-hitting reporting, and z is transfer to the main office. Well, I don’t know the reasons for my transfer yet.", "items": []}, {"num": "8.3", "title": "Tanaka School Sunday", "page": 203, "summary": "coordinate system, what does it look like, Kakeru? Now, if we make the plane OACB with this straw mat... If you can solve the problem, let’s steam and eat them.", "items": []}, {"num": "8.4", "title": "Partial Differentiation", "page": 205, "summary": "Let’s explore the differentiation of two-variable functions. Since we now know that a linear two-variable function appears to be a plane, we can imitate more complicated two-variable functions.", "items": ["partial_derivative", "partial_differentiation", "direction"]}, {"num": "8.5", "title": "Total Differentials", "page": 211, "summary": "is called the partial differential function of z = f(x, y) with respect to y and is expressed by any of the following: x y ) ∂ Obtaining the partial derivatives of a function is called partially differentiating it.", "items": []}, {"num": "8.6", "title": "Conditions for Extrema", "page": 213, "summary": "If we look at that mountain as a twovariable function, its top is a maximum.", "items": []}, {"num": "8.7", "title": "Applying Partial Differentiation to Economics", "page": 216, "summary": "It’s strange that the ratio was constant, even though the economic situation was changing every minute. You want to know what the production function f(L, K) that brings this result looks like, don’t you?", "items": []}, {"num": "8.8", "title": "The Chain Rule", "page": 220, "summary": "We have seen single-variable composite functions before (page 14). g y g f x g f x )′ = We assume that z is a two-variable function of x and y, expressed as z = f(x, y), and that x and y are both single-variable…", "items": ["factory", "two_variable_function"]}], "block": "b2"}, {"num": 9, "title": "Epilogue:What Is Mathematics for?", "page": 232, "summary": "A point (x, y) for which a two-variable function f(x, y) is equal to constant c describes a graph given by f(x, y) = c. When a part of the graph is viewed as a single-variable function y = h(x), it is called an implicit function.", "sections": [{"num": "9.1", "title": "Derivatives of Implicit Functions", "page": 232, "summary": "A point (x, y) for which a two-variable function f(x, y) is equal to constant c describes a graph given by f(x, y) = c.", "items": ["implicit_function"]}, {"num": "9.2", "title": "Exercises", "page": 232, "summary": "Under the gravitational acceleration g, the period T of a pendulum having length L is given by L = 2π (the gravitational acceleration g is known to vary depending on the height from the ground).", "items": []}], "block": "b3"}, {"num": 10, "title": "Appendix A: Solutions to Exercises", "page": 238, "summary": "Well, then, Noriko, suppose the horizon is the x-axis... Hee hee Solutions to Exercises Prologue Substituting in Chapter 1 a. f(5) = g(5) = 50 b. f′(5) = 8 lim lim lim li ε ε ε ε ε ε ε ε ε ε ε → → → m ε ε ε → Thus, the derivative of f(x) is f′(x) = 3x2.", "sections": [{"num": "10.1", "title": "Chapter 1", "page": 239, "summary": "ε ε ε ε ε ε ε ε ε ε → → → m ε ε ε → Thus, the derivative of f(x) is f′(x) = 3x2.", "items": []}, {"num": "10.2", "title": "Chapter 2", "page": 239, "summary": "When x < −2, f′(x) > 0, when −2 < x < 2, f′(x) < 0, and when x > 2, f′(x) > 0. Thus at x = −2, we have a maximum with f(−2) = 16, and at x = 2, we have a maximum with f(2) = −16.", "items": ["thus"]}, {"num": "10.3", "title": "Chapter 3", "page": 240, "summary": "The area between the graph of y = f(x) = x2 − 3x and the x-axis equals ∫x xdx b. ∫x xdx", "items": []}, {"num": "10.4", "title": "Chapter 4", "page": 241, "summary": ")′ )′ sin Since tan tan tan )′ = π π From ′( ) = ( )′ )′ = x e xe x e the minimum is ) = − Setting f(x) = x2 and g(x) = ln x, integrate by parts. xdx )′ 228 Appendix A Thus, xdx xdx xdx + 1", "items": []}, {"num": "10.5", "title": "Chapter 5", "page": 242, "summary": "0) = − ′′( ) = ′′′( ) = − Differentiate ( ) = ( ′( ) = ( ′′( ) = sin sin co s sin ) + ( from f ′′( ) = Proceed in exactly the same way as on page 155 by differentiating f(x) repeatedly.", "items": []}, {"num": "10.6", "title": "Chapter 6", "page": 243, "summary": "For f(x, y) = x2 + 2xy + 3y2, fx = 2x + 2y, and fy = 2x + 6y.", "items": []}], "block": "b3"}, {"num": 11, "title": "Appendix B: Main Formulas, Theorems, and Functions Covered in this Book", "page": 244, "summary": "The equation of a line that has slope m and passes through a point (a, b): m x Differentiation Differential Coefficients → hlim Derivatives → hlim Other notations for derivatives dy df d dx f x Constant Multiples }′ = Derivatives of nth-degree Functions nx }′ = 232 Appendix B Sum Rule of Differentiation }′ = ′( ) +…", "sections": [{"num": "11.1", "title": "Linear Equations (Linear Functions)", "page": 245, "summary": "The equation of a line that has slope m and passes through a point (a, b): m x", "items": ["functions_derivatives"]}, {"num": "11.2", "title": "Differentiation", "page": 245, "summary": "dy df d dx f x Constant Multiples }′ = Derivatives of nth-degree Functions nx }′ = 232 Appendix B Sum Rule of Differentiation }′ = ′( ) + Product Rule of Differentiation f x g x x g x f x g }′ = Quotient Rule of…", "items": []}, {"num": "11.3", "title": "Derivatives of Popular Functions", "page": 246, "summary": "}′ = Main Formulas, Theorems, and Functions Covered in This Book 233 Exponential Functions }′ = Logarithmic Functions log x }′ = 1", "items": []}, {"num": "11.4", "title": "Integrals", "page": 247, "summary": "f x dx Sum of Definite Integrals f x dx g x dx } Constant Multiples of Definite Integrals f x dx f x dx Substitution of Integrals When x = g(y), b = g(β ), a = g(α ) f x dx f g y g y dy ∫α β Integration by Parts x g x…", "items": ["definite_integrals"]}, {"num": "11.5", "title": "Taylor Expansion", "page": 248, "summary": "", "items": []}, {"num": "11.6", "title": "Partial Derivatives", "page": 248, "summary": "f x y k k lim lim Total Differentials dz y dy = ∂ + ∂ Formula of Chain Rule When z = f(x, y), x = a(t), y = b(t) dz dt da dt db dt = ∂ + ∂ algebra, 74, 173, 201 antiderivatives, 90, 112, 143 antitrust laws, 44, 46–47,…", "items": ["two_variable_functions"]}], "block": "b3"}], "items": {"manga": {"title": "Manga", "summary": "Preface There are some things that only manga can do."}, "calculus": {"title": "Calculus", "summary": "The first type is someone who just loves manga and thinks, “Calculus illustrated with manga?"}, "branch_office": {"title": "Branch office", "summary": "It’s a branch office, but it’s still the real Asagake Times."}, "lunch": {"title": "Lunch", "summary": ""}, "prologue": {"title": "Prologue", "summary": "Prologue: What Is A Function? 2 Prologue The Asagake Times’s Sanda-cho Office must be around here."}, "relative_error": {"title": "Relative error", "summary": "Calculating the Relative Error 27 While we wait for Futoshi, I’ll tell you about relative error, which is also important."}, "hundred_million": {"title": "Hundred million", "summary": "Hmm. 1-minute commercial = ¥10 million ( ) = 20 hundred million yen 1-min commercial = ¥10 million It's sooo good!"}, "weight_gain": {"title": "Weight gain", "summary": "Now, let’s imitate his weight gain with y = ax2 + bx + c But he suddenly began to gain weight again after a bad break-up."}, "product_rule": {"title": "Product Rule", "summary": "The Product Rule of Differentiation 53 Only one function?"}, "finding_maxima": {"title": "Finding Maxima", "summary": "This means that we can find maxima or minima by finding values of a that satisfy f ′(a) = 0."}, "bubble": {"title": "Bubble", "summary": "So, the energy of a bubble decreases in proportion to its volume ( 4 πr , with r being the radius)."}, "market_price": {"title": "Market price", "summary": "That’s right.* Companies in a perfectly competitive market accept the commodity price determined by the market and continue to produce and supply their product as long as they make profits."}, "energy": {"title": "Energy", "summary": "So, the energy of a bubble decreases in proportion to its volume ( 4 πr , with r being the radius)."}, "fundamental_theorem": {"title": "Fundamental Theorem", "summary": "Applying the Fundamental Theorem 101 ...So you’re talking about supply and demand, right?"}, "definite_integral": {"title": "Definite integral", "summary": "Yank! p(x) ∫0 9p(x)dx Definite integral, you are wonderful!"}, "total_amount": {"title": "Total amount", "summary": "Integration allows us to find the total amount of CO2 in the air."}, "stepwise_function": {"title": "Stepwise function", "summary": "We can start by imitating the function with a stepwise function and calculate using the same method we did in step 2."}, "base_area": {"title": "Base area", "summary": "Illustrating the Fundamental Theorem of Calculus Height: 9 cm Base area: 20 cm2 Hot water Illustrating the Fundamental Theorem of Calculus 83 Suppose p(x) is expressed as Now Noriko, what is the amount of alcohol in grams contained in this shochu with hot water?"}, "growth_rate": {"title": "Growth rate", "summary": "In the 1950s in Japan, we had a high rate of economic growth: about 10 percent a year."}, "logarithmic_functions": {"title": "Logarithmic Functions", "summary": "Using Exponential and Logarithmic Functions 131 Okay."}, "trigonometric_functions": {"title": "Trigonometric Functions", "summary": "Using Trigonometric Functions * Yukata is traditional Japanese summer wear."}, "exponential_function": {"title": "Exponential function", "summary": "Using Exponential and Logarithmic Functions 131 Okay."}, "inverse_function": {"title": "Inverse function", "summary": "You know, there is a function called an inverse function, which turns what you called patterns back into bits."}, "taylor_expansion": {"title": "Taylor Expansion", "summary": "What Does Taylor Expansion Tell Us? 161 What Does Taylor Expansion Tell Us? y = x 1 Linear approx. 0th degree approx. 2 Quadratic approx. 3 Cubic approx. y = f(x) Taylor expansion replaces complicated functions with polynomials."}, "expansion_tell": {"title": "Expansion Tell", "summary": "What Does Taylor Expansion Tell Us? 161 What Does Taylor Expansion Tell Us? y = x 1 Linear approx. 0th degree approx. 2 Quadratic approx. 3 Cubic approx. y = f(x) Taylor expansion replaces complicated functions with polynomials."}, "normal_distribution": {"title": "Normal distribution", "summary": "Drooped What Does Taylor Expansion Tell Us? 165 When we analyze uncertain things using probability, we most frequently use the normal distribution."}, "getting_heads": {"title": "Getting heads", "summary": "The graph on top shows the probability of getting heads when 20 coins are flipped at once, plotted with the number of heads on the horizontal axis and the probability on the vertical axis."}, "obtain_taylor": {"title": "Obtain taylor", "summary": "How to Obtain a Taylor Expansion 155 How to Obtain a Taylor Expansion When we have a x a x a x a x let’s find the coefficient an."}, "factory": {"title": "Factory", "summary": "Here, we have a factory from which waste is released as a result of production of commodities."}, "partial_derivative": {"title": "Partial derivative", "summary": "This fx is called “the partial derivative of f in the direction of x”."}, "partial_differentiation": {"title": "Partial Differentiation", "summary": "Partial Differentiation 191 Oh, there’s the first period bell!"}, "direction": {"title": "Direction", "summary": "This fx is called “the partial derivative of f in the direction of x”."}, "two_variable_function": {"title": "Two-variable function", "summary": "The Chain Rule We have seen single-variable composite functions before (page 14). g y g f x g f x )′ = We assume that z is a two-variable function of x and y, expressed as z = f(x, y), and that x and y are both single-variable functions of t, expressed as x = a(t) and y = b(t), respectively."}, "implicit_function": {"title": "Implicit function", "summary": "Derivatives of Implicit Functions A point (x, y) for which a two-variable function f(x, y) is equal to constant c describes a graph given by f(x, y) = c."}, "thus": {"title": "Thus", "summary": "Thus at x = −2, we have a maximum with f(−2) = 16, and at x = 2, we have a maximum with f(2) = −16."}, "functions_derivatives": {"title": "Functions derivatives", "summary": ""}, "definite_integrals": {"title": "Definite Integrals", "summary": ""}, "two_variable_functions": {"title": "Two-variable functions", "summary": "See also two-variable functions composite functions, 75, 76 computer bits, 131–132 conditions for extrema theorem, 64, 199–201."}}, "requires": {"chapters": {"2": [1], "3": [2], "5": [1], "6": [1, 5], "8": [3], "11": [1, 6]}, "items": {"branch_office": ["calculus", "manga"], "lunch": ["calculus", "manga"], "prologue": ["calculus", "manga"], "fundamental_theorem": ["calculus"], "definite_integral": ["calculus"], "stepwise_function": ["calculus"], "base_area": ["calculus"], "growth_rate": ["calculus"], "logarithmic_functions": ["calculus"], "exponential_function": ["calculus"], "inverse_function": ["calculus"], "partial_derivative": ["relative_error"], "partial_differentiation": ["relative_error"], "direction": ["relative_error"], "two_variable_functions": ["manga", "calculus"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

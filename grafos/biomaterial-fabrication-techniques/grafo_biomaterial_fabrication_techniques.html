@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Biomaterial Fabrication Techniques — grafo", "subtitle": "Adnan Haider y Sajjad Haider, 16 capítulos, 80 secciones y 79 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: License Agreement"}, "b2": {"name": "Capítulos 5–8: Natural Sciences, Http"}, "b3": {"name": "Capítulos 9–12: Centrifugal spinning, Electrospun nanofibers"}, "b4": {"name": "Capítulos 13–16: Salt leaching, Hydrogen bonding"}}, "chapters": [{"num": 1, "title": "Title", "page": 2, "summary": "& Sajjad Haider Department of Chemical Engineering King Saud University Riyadh Saudi Arabia Biomaterial Fabrication Techniques Editors: Adnan Haider and Sajjad Haider ISBN (Online): 978-981-5050-47-9 ISBN (Paperback): 978-981-5050-49-3 © 2022, Bentham Books imprint.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 2, "title": "End User License Agreement", "page": 4, "summary": "This is an agreement between you and Bentham Science Publishers Ltd. Please read this License Agreement carefully before using the ebook/echapter/ejournal (“Work”). Your use of the Work constitutes your agreement to the terms and conditions set forth in this License Agreement.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["license_agreement", "publication_conflict", "science_publishers", "bentham_science", "interest_acknowledgement"]}], "block": "b1"}, {"num": 3, "title": "Foreword", "page": 13, "summary": "This book provides an up-to-date, comprehensive, and authoritative overview of advancements in scaffold manufacture and uses in tissue engineering, combining the foundations for a wide understanding of scaffolds for tissue growth and development.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 4, "title": "Preface", "page": 14, "summary": "This book is a collection of research and review articles from various parts of the world, highlighting the pivotal importance of biomaterials and their potential biomedical application. The articles link new findings and critically review the fundamental concepts and principles that are making the base of innovation.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 5, "title": "List of Contributors", "page": 15, "summary": "Preston Institute of Nanoscience and Technology, Preston University Kohat, Islamabad Campus, Islamabad, Pakistan Adeeb Shehzad Department of Biomedical Engineering & Sciences, School of Mechanical and Manufacturing Engineering, National University of Science & Technology, Islamabad, Pakistan Aliyah Putranto Faculty…", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["natural_sciences", "life_sciences", "university_korea"]}], "block": "b2"}, {"num": 6, "title": "Introduction to Biomaterials and Scaffolds for Tissue Engineering", "page": 18, "summary": "1 Medical Research Council Centre for Medical Mycology, University of Exeter, Geoffrey Pope Building, Stocker Road, EX4 4QD, Exeter, UK 2 Department of Biological Sciences, National University of Medical Sciences, Rawalpindi, Punjab, Pakistan Abstract: Biomaterials are essential elements in various fields, especially…", "sections": [{"num": "6.1", "title": "Khalil K. Hussain1,* and Muhammad Naeem2", "page": 18, "summary": "1 Medical Research Council Centre for Medical Mycology, University of Exeter, Geoffrey Pope Building, Stocker Road, EX4 4QD, Exeter, UK 2 Department of Biological Sciences, National University of Medical Sciences,…", "items": []}, {"num": "6.2", "title": "BIOMATERIALS FOR SCAFFOLD FABRICATION", "page": 20, "summary": "As mentioned earlier, biomaterials play an important role in tissue replacement and regeneration. So far, various types of materials have been synthesised and used as scaffolds in TE.", "items": ["scaffold_fabrication", "laser_sintering", "rapid_prototyping"]}, {"num": "6.3", "title": "CONCLUSION AND FUTURE DIRECTIONS", "page": 31, "summary": "In recent decades, TE has become an active area of research that has led to the discovery of novel biomaterials for scaffold fabrication.", "items": []}, {"num": "6.4", "title": "CONFLICT OF INTEREST", "page": 31, "summary": "The author declares no conflict of interest, financial or otherwise.", "items": []}, {"num": "6.5", "title": "ACKNOWLEDGEMENT", "page": 31, "summary": "Bandeira, \"Biopharmaceutical products and biomaterials of the Amazon region used in dentistry\", Biomaterial-supported Tissue Reconstruction or Regeneration, pp. 113-126, 2018.", "items": ["http", "pmid", "tissue_reconstruction", "bone_tissue"]}], "block": "b2"}, {"num": 7, "title": "Biocomposites for Tissue Engineering", "page": 41, "summary": "1 Department of Pharmacy, Kohat University of Science and Technology, Kohat, Pakistan 2 Department of Chemistry, Kohat University of Science and Technology, Kohat, Pakistan Abstract: The goal of tissue engineering is to restore damaged tissue by combining cells with biomimetic material to initiate the growth of new…", "sections": [{"num": "7.1", "title": "Amjad Khan1,* and Naeem Khan2", "page": 41, "summary": "1 Department of Pharmacy, Kohat University of Science and Technology, Kohat, Pakistan 2 Department of Chemistry, Kohat University of Science and Technology, Kohat, Pakistan Abstract: The goal of tissue engineering is…", "items": ["ilyas_sapuan"]}, {"num": "7.2", "title": "INTRODUCTION", "page": 41, "summary": "Biocomposites are composite materials composed of single- or multiphase material derived from natural sources, such as plant fibers, flax, cotton, or fibers from wood, waste paper, or food crop byproducts [1 - 5].", "items": ["biomimetic_material"]}, {"num": "7.3", "title": "SCAFFOLDS FOR TISSUE ENGINEERING", "page": 43, "summary": "Scaffolds are intended to be implanted in an anatomical location in the body, and their structure should be suitable for the intended site of implantation.", "items": []}, {"num": "7.4", "title": "BIOMATERIALS FOR SCAFFOLD PREPARATION", "page": 45, "summary": "The successful replacement or regeneration of a tissue depends on the nature of the biomaterial used in tissue engineering, as it interacts with the site of implantation and directly affects the process of tissue…", "items": ["mechanical_strength", "biological_fluids"]}, {"num": "7.5", "title": "TECHNIQUES USED FOR THE PREPARATION OF SCAFFOLDS", "page": 53, "summary": "The properties of scaffolds depend on the type of biomaterial and the process used to produce it.", "items": []}, {"num": "7.6", "title": "CONCLUSION", "page": 56, "summary": "Biomaterials are becoming increasingly important in tissue engineering due to their biomimetic nature, modifiable properties, and broad applicability.", "items": []}, {"num": "7.7", "title": "CONFLICT OF INTEREST", "page": 56, "summary": "The authors declare no conflict of interest, financial or otherwise.", "items": []}, {"num": "7.8", "title": "ACKNOWLEDGEMENT", "page": 56, "summary": "Dorozhkin, \"Biocomposites and Hybrid Biomaterials Based on CaPO 4\", Calcium Orthophosphate-Based Bioceramics and Biocomposite, no. Mar, pp. 287-374, 2016. [http://dx.doi.org/10.1002/9783527699315.ch20] A.", "items": ["sugar_palm"]}], "block": "b2"}, {"num": 8, "title": "Freeze Drying: A Versatile Technique for Fabrication of Porous Biomaterials", "page": 63, "summary": "Drying: A Versatile Technique for Fabrication of Porous Biomaterials Shaukat Khan1,*, Muhammad Umar Aslam Khan2,3,4 and Zahoor Ullah5 1 Materials Science Institute, the PCFM and GDHPRC Laboratory, School of Chemistry, Sun Yatsen University, Guangzhou 510275, PR China 2 BioInspired Device and Tissue Engineering…", "sections": [{"num": "8.1", "title": "Shaukat Khan1,*, Muhammad Umar Aslam Khan2,3,4 and Zahoor Ullah5", "page": 63, "summary": "1 Materials Science Institute, the PCFM and GDHPRC Laboratory, School of Chemistry, Sun Yatsen University, Guangzhou 510275, PR China 2 BioInspired Device and Tissue Engineering Research Group, School of Biomedical…", "items": []}, {"num": "8.2", "title": "INTRODUCTION", "page": 64, "summary": "In recent decades, researchers have shown great interest in the fabrication of three-dimensional (3D) scaffolds for various biomedical applications, including tissue engineering.Various fabrication methods are based on…", "items": ["porous_materials"]}, {"num": "8.3", "title": "THE FREEZE-DRYING PROCESS", "page": 65, "summary": "A typical freeze dryer contains refrigeration, vacuum and control systems, a product chamber, and a condenser.", "items": []}, {"num": "8.4", "title": "CONTROLLED FREEZING", "page": 65, "summary": "The freezing step determines the morphology of the porous materials produced. During this step, the frozen solvent crystals grow, excluding the solute particles, until the sample is completely frozen.", "items": []}, {"num": "8.5", "title": "POROUS STRUCTURES", "page": 67, "summary": "Water-based systems are the most intensively studied systems for the preparation of porous materials by freeze-drying.", "items": ["directional_freezing", "aligned_porous", "liquid_nitrogen", "aligned_pores", "freeze_drying"]}, {"num": "8.6", "title": "MICRO- AND NANOWIRES", "page": 75, "summary": "A fibrous PLA network scaffold was prepared by thermally induced gelation, solvent exchange and freeze-drying.", "items": []}, {"num": "8.7", "title": "CONCLUSION AND PROSPECTS", "page": 79, "summary": "This chapter is mainly devoted to the synthesis of porous and micro- and nanostructured biomaterials by freeze-drying. These materials can be easily synthesized by processing their solutions, colloids and emulsions.", "items": []}, {"num": "8.8", "title": "CONFLICT OF INTEREST", "page": 79, "summary": "The authors declare no conflict of interest, financial or otherwise.", "items": []}, {"num": "8.9", "title": "ACKNOWLEDGEMENT", "page": 79, "summary": "Rainer, \"Combined additive manufacturing approaches in tissue engineering\", Acta Biomater., vol. 24, pp. 1-11, 2015.", "items": ["spray_freezing"]}], "block": "b2"}, {"num": 9, "title": "Centrifugal and Solution Blow Spinning Techniques in Tissue Engineering", "page": 89, "summary": "Khan1,3, Sajjad Haider4, Mohsin Ali Raza5, Rashid Amin6, Saqlain A.", "sections": [{"num": "9.1", "title": "Muhammad Umar Aslam Khan1,*, Saiful Izwan Abd. Razak1,2, Rawaiz Khan1,3, Sajjad Haider4, Mohsin Ali Raza5, Rashid Amin6, Saqlain A. Shah7 and Anwarul Hasan8,9", "page": 89, "summary": "Khan1,3, Sajjad Haider4, Mohsin Ali Raza5, Rashid Amin6, Saqlain A.", "items": []}, {"num": "9.2", "title": "INTRODUCTION", "page": 90, "summary": "Electrospinning is a well-known technique for the production of nanofibers to prepare scaffolds for tissue engineering.", "items": []}, {"num": "9.3", "title": "CONVENTIONAL FABRICATION TECHNIQUES", "page": 91, "summary": "The fibrous material can be produced by a number of conventional techniques. In the late 19th century, Lord Rayleigh produced nanofibers through a technique known as electrospinning.", "items": ["centrifugal_spinning", "nanofibers", "spinning_head", "rotational_speed", "diameter"]}, {"num": "9.4", "title": "BRIEF INTRODUCTION OF SBS", "page": 105, "summary": "Recently, nanomaterials have gained popularity due to their multifunctional behavior and advanced properties in the fields of environment, energy storage, nanomedicine, etc.", "items": []}, {"num": "9.5", "title": "APPLICATION IN TISSUE ENGINEERING", "page": 105, "summary": "Electrospinning offers an easier and more cost-effective way to fabricate scaffolds with contiguous pore size and submicron fibre diameters than self-assembly and phase separation. 3D scaffolds have been developed as…", "items": []}, {"num": "9.6", "title": "CONCLUSION AND PROSPECTS", "page": 108, "summary": "Considering the importance of nanofibers in current research and applications, we have designed this chapter to provide an overview of the different processes used to produce nanofibers.", "items": []}, {"num": "9.7", "title": "CONFLICT OF INTEREST", "page": 108, "summary": "The authors declare no conflict of interest, financial or otherwise.", "items": []}, {"num": "9.8", "title": "ACKNOWLEDGEMENT", "page": 108, "summary": "Amin, \"Synthesis and characterization of silver-coated polymeric scaffolds for bone tissue engineering: antibacterial and in vivo evaluation of cytotoxicity and biocompatibility\", ACS Omega, vol. 6, no. 6, pp.…", "items": ["blow_spinning", "solution_blow"]}], "block": "b3"}, {"num": 10, "title": "Electrospun Nanofibers Scaffolds: Fabrication, Characterization and Biomedical Applications", "page": 120, "summary": "Oshi1, Abdul Muhaymin2, Ammara Safdar2, Meshal Gul3, Kainat Tufail3, Fazli Khuda3, Sultan Ullah4, Fakhar-ud-Din5, Fazli Subhan6 and Muhammad Naeem6,* 1 Department of Pharmaceutics, Faculty of Pharmacy, Omdurman Islamic University, Omdurman, Sudan 2 Preston Institute of Nanoscience and Technology, Preston University…", "sections": [{"num": "10.1", "title": "Murtada A. Oshi1, Abdul Muhaymin2, Ammara Safdar2, Meshal Gul3, Kainat Tufail3, Fazli Khuda3, Sultan Ullah4, Fakhar-ud-Din5, Fazli Subhan6 and Muhammad Naeem6,*", "page": 120, "summary": "Oshi1, Abdul Muhaymin2, Ammara Safdar2, Meshal Gul3, Kainat Tufail3, Fazli Khuda3, Sultan Ullah4, Fakhar-ud-Din5, Fazli Subhan6 and Muhammad Naeem6,* 1 Department of Pharmaceutics, Faculty of Pharmacy, Omdurman Islamic…", "items": []}, {"num": "10.2", "title": "INTRODUCTION", "page": 121, "summary": "Nanotechnology deals with the fabrication of materials ranging from 1 nm to about 1000 nm (nanomaterials) and represents one of the newest approaches in medicine and science.", "items": ["taylor_cone", "single_dichloromethane", "electrospinning", "single_dimethylformamide", "polyvinyl_acetate", "drug_delivery"]}, {"num": "10.3", "title": "CONCLUSION", "page": 140, "summary": "Electrospinning is a simple, innovative, adaptable, and cost-effective technology for producing nonwoven fibers with high and adaptable porosity and large surface area.", "items": []}, {"num": "10.4", "title": "CONFLICT OF INTEREST", "page": 140, "summary": "The author declares no conflict of interest, financial or otherwise.", "items": []}, {"num": "10.5", "title": "ACKNOWLEDGEMENT", "page": 140, "summary": "Ciancaglini, \"Biomedical applications of nanotechnology\", Biophys.", "items": ["electrospun_nanofibers"]}], "block": "b3"}, {"num": 11, "title": "3D Printed Biomaterials and their Scaffolds for Biomedical Engineering", "page": 150, "summary": "Tiwari2, Raees Khan1, Siomar de Castro Soares3, Asmat Ullah Khan4, Vasco Azevedo2 and Syed Babar Jamal1,* 1 Department of Biological Sciences, National University of Medical Sciences, Rawalpindi, Pakistan 2 PG Program in Bioinformatics, Institute of Biological Sciences, Federal University of Minas Gerais, Belo…", "sections": [{"num": "11.1", "title": "Rabail Zehra Raza1, Arun Kumar Jaiswal2,3, Muhammad Faheem1, Sandeep Tiwari2, Raees Khan1, Siomar de Castro Soares3, Asmat Ullah Khan4, Vasco Azevedo2 and Syed Babar Jamal1,*", "page": 150, "summary": "Tiwari2, Raees Khan1, Siomar de Castro Soares3, Asmat Ullah Khan4, Vasco Azevedo2 and Syed Babar Jamal1,* 1 Department of Biological Sciences, National University of Medical Sciences, Rawalpindi, Pakistan 2 PG Program…", "items": []}, {"num": "11.2", "title": "INTRODUCTION", "page": 151, "summary": "Tissue engineering (TE) has greatly changed the need to design complicated 3D biomedical devices.", "items": ["binder_jetting", "material_extrusion"]}, {"num": "11.3", "title": "HEALTHCARE APPLICATIONS", "page": 162, "summary": "TE is crucial for replacing injured, damaged and non-functioning tissue with biocompatible implants.", "items": ["surgical_instruments", "implant", "tablets"]}, {"num": "11.4", "title": "CONFLICT OF INTEREST", "page": 170, "summary": "The author declares no conflict of interest, financial or otherwise. ACKNOWLEDGEMENTS SBJ acknowledges the contribution of all the co-authors.", "items": ["printed", "bioprinting"]}], "block": "b3"}, {"num": 12, "title": "Fabrication of Photosensitive Polymers-based Biomaterials through Multiphoton Lithography", "page": 183, "summary": "1 Department of Chemistry, King Abdulaziz University, Jeddah 21589, Saudi Arabia 2 Biofuels Institute, School of the Environment and Safety Engineering, Jiangsu University, Zhenjiang 212013, PR China 3 Division of Biosciences, Department of Life Sciences, College of Health and Life Sciences, Brunel University London,…", "sections": [{"num": "12.1", "title": "Mohammad Sherjeel Javed Khan1, Sehrish Manan2, Ronan R. McCarthy3 and Muhammad Wajid Ullah2,*", "page": 183, "summary": "1 Department of Chemistry, King Abdulaziz University, Jeddah 21589, Saudi Arabia 2 Biofuels Institute, School of the Environment and Safety Engineering, Jiangsu University, Zhenjiang 212013, PR China 3 Division of…", "items": []}, {"num": "12.2", "title": "INTRODUCTION", "page": 183, "summary": "The emergence of the polymer industry in the early 1950s led to the synthesis of several new products for everyday use [1 - 3].", "items": ["photo_polymerization", "precursor_solution"]}, {"num": "12.3", "title": "MULTIPHOTON LITHOGRAPHIC PHOTOPOLYMERIZATION", "page": 186, "summary": "Maria Goeppert-Mayer was the first to propose the theory of multiphoton excitation.", "items": ["multiphoton"]}, {"num": "12.4", "title": "MULTIPHOTON POLYMERIZATION TOOLS FOR THE SYNTHESIS OF BIOMATERIALS", "page": 188, "summary": "Researchers working on the preparation of biomaterials by MPL using the different polymer systems can use commercial LSM or self-built devices.", "items": []}, {"num": "12.5", "title": "CHEMISTRY OF MPL PHOTOPOLYMERIZATION", "page": 188, "summary": "The most important requirement for photo polymerization is the precursor solution, which should contain a photo initiator, an efficient monomer or macromer, and a light source for excitation.", "items": ["polymerization_reaction", "free_radicals", "viable_cells"]}, {"num": "12.6", "title": "PHOTOCHEMICAL DECOMPOSITION AND POLYMERIZATION", "page": 194, "summary": "Hundreds of light-mediated reactions are involved in the synthesis and degradation of polymers. This section addresses various subsets of these chemical methods carried out in the biological environment.", "items": []}, {"num": "12.7", "title": "APPLICATIONS", "page": 197, "summary": "A previous study addressed the preparation of non-biological materials by MPL polymerization [107].", "items": []}, {"num": "12.8", "title": "LIMITATIONS OF MPL TO BIOLOGICAL DESIGN", "page": 199, "summary": "MPL photo polymerization-assisted synthesis of materials requires an energy balance to start the polymerization reaction.", "items": []}, {"num": "12.9", "title": "CONCLUSIONS", "page": 200, "summary": "PEG-assisted hydrogels, it has been reported that energy higher than 2.3 nJ leads to cavitation of highly water-swollen gels [138].", "items": []}, {"num": "12.10", "title": "CONFLICT OF INTEREST", "page": 201, "summary": "The author declares no conflict of interest, financial or otherwise.", "items": []}, {"num": "12.11", "title": "ACKNOWLEDGEMENT", "page": 201, "summary": "Soutis, Polymer Composites in the Aerospace Industry.", "items": ["bacterial_cellulose"]}], "block": "b3"}, {"num": 13, "title": "Particulate Leaching (Salt Leaching) Technique for Fabrication of Biomaterials", "page": 212, "summary": "Perintis Kemerdekaan Km 1, Makassar 90245, Republic of Indonesia Abstract: The most important characteristic of a scaffold used in tissue engineering is the possession of appropriate physical and mechanical properties to support or restore the biological function of damaged or degenerated tissue.", "sections": [{"num": "13.1", "title": "Nurhasni Hasan1,*, Aliyah Putranto1, Sumarheni and Andi Arjuna1", "page": 212, "summary": "Perintis Kemerdekaan Km 1, Makassar 90245, Republic of Indonesia Abstract: The most important characteristic of a scaffold used in tissue engineering is the possession of appropriate physical and mechanical properties…", "items": ["leaching_salt"]}, {"num": "13.2", "title": "INTRODUCTION", "page": 212, "summary": "Tissue engineering is a discipline of biomedical engineering that aims to facilitate cell ingrowth or replace damaged or diseased tissue with a combination of bioactive molecules, biomaterials, and cells or engineered…", "items": []}, {"num": "13.3", "title": "PARTICULATE LEACHING (SALT LEACHING) TECHNIQUE", "page": 213, "summary": "The technique of particle leaching (salt leaching) involves the use of polymers or a combination of polymers and salt particles of a specific size to produce a suitable scaffold for tissue engineering.", "items": ["salt_leaching", "leaching_technique"]}, {"num": "13.4", "title": "PHYSICAL AND MECHANICAL CHARACTERISTICS", "page": 222, "summary": "A scaffold produced by particulate leaching (salt leaching) was reported to have a thickness of less than 3 mm. The average pore diameter has been reported to be up to 500 μm [32].", "items": []}, {"num": "13.5", "title": "BIOMATERIALS PREPARED WITH PARTICULATE LEACHING TECHNIQUE", "page": 223, "summary": "A modification of the conventional salt leaching technique was developed to improve the current scaffold design by controlling the parameters affecting pore size, porosity, pore interconnectivity, and pore properties…", "items": ["nacl_bone"]}, {"num": "13.6", "title": "POROUS 3D SCAFFOLD APPLICATIONS WITH SALT LEACHING TECHNIQUE", "page": 227, "summary": "The new gold standard for the treatment of bone defects (e.g., autologous bone grafts) is limited by the lack of donor sources, the body's response to the graft, and, most importantly, the patient's resources [58].", "items": []}, {"num": "13.7", "title": "FUTURE PROSPECT", "page": 229, "summary": "Future research should focus on modifying the salt leaching technique to improve the physical properties of the scaffold for better application or efficiency in tissue engineering.", "items": []}, {"num": "13.8", "title": "CONCLUDING REMARK", "page": 229, "summary": "The purpose of this chapter was to describe how particulate leaching (salt leaching) is used to prepare biomaterials for tissue engineering, as well as new discoveries in the methods and polymers used.", "items": []}, {"num": "13.9", "title": "CONFLICT OF INTEREST", "page": 230, "summary": "The author declares no conflict of interest, financial or otherwise.", "items": []}, {"num": "13.10", "title": "ACKNOWLEDGEMENT", "page": 230, "summary": "Olbricht, Building drug delivery into tissue engineering design, [http://dx.doi.org/10.1038/nrd744] N. Lim, \"Scaffolding Biomaterials\", In: Composite Synthetic Scaffolds for Tissue Engineering and Regenerative Medicine.", "items": ["particulate_leaching"]}], "block": "b4"}, {"num": 14, "title": "Principles of Supra Molecular Self Assembly and Use of Fiber mesh Scaffolds in the Fabrication of Biomaterials", "page": 235, "summary": "1 School of Life Sciences, College of Natural Sciences, Kyungpook National University, 41566, Korea 2 Department of Pharmacy, Faculty of Life and Environmental Sciences, University of Peshawar 25120, Khyber Pakhtunkhwa, Pakistan 3 Department of Pharmacy, CECOS University, Peshawar, Pakistan 4 Department of Biomedical…", "sections": [{"num": "14.1", "title": "Haseeb Ahsan1,2, Salman Ul Islam1,3, Muhammad Bilal Ahmed1, Adeeb Shehzad4, Mazhar Ul Islam5, Young Sup Lee1 and Jong Kyung Sonn1,*", "page": 235, "summary": "1 School of Life Sciences, College of Natural Sciences, Kyungpook National University, 41566, Korea 2 Department of Pharmacy, Faculty of Life and Environmental Sciences, University of Peshawar 25120, Khyber…", "items": []}, {"num": "14.2", "title": "INTRODUCTION TO SELF ASSEMBLY", "page": 236, "summary": "In the recent past, nanotechnology has emerged as a potential area for the development of advanced, innovative techniques in various fields, including tissue engineering and regenerative medicine.", "items": []}, {"num": "14.3", "title": "DESIGNING SUPRAMOLECULAR BIOMATERIALS", "page": 240, "summary": "Designing and synthesizing biomaterials by self-assembly is a simple and inexpensive technique [25].", "items": ["amino_acids"]}, {"num": "14.4", "title": "SELF-ASSEMBLY OF CARBON-BASED NANOSTRUCTURED MATERIALS", "page": 244, "summary": "These are graphene-based sheets that are rolled or stacked into carbon nanotubes. These nanotubes can be either single-walled or multi-walled [85].", "items": []}, {"num": "14.5", "title": "FIBERMESH SCAFFOLDS IN TISSUE ENGINEERING", "page": 245, "summary": "Scaffold-based tissue engineering techniques have been shown to be quite effective in regenerating, healing, and actively repairing body parts such as skin and bone.", "items": ["mesh_scaffolds", "fiber_meshes"]}, {"num": "14.6", "title": "CHITOSAN FIBER MESH SCAFFOLDS", "page": 248, "summary": "Chitosan has been shown to bind excellently to a range of microbial and mammalian cells, which is why it has numerous applications for drug delivery, space-filling implants, and wound dressings [107 - 109].", "items": []}, {"num": "14.7", "title": "CHITOSAN/POLYCAPROLACTONE (CHT/PCL) BLEND FIBER MESH SCAFFOLDS", "page": 249, "summary": "Due to its structural similarity to various glycosaminoglycans found in cartilage, chitosan remains the most important candidate [115].", "items": []}, {"num": "14.8", "title": "CONCLUDING REMARKS", "page": 249, "summary": "The fundamental need for comprehensive biomaterials research in tissue engineering is to develop replacement organs/tissues or design a scaffold of scaffolds containing cells for tissue regeneration/healing.", "items": []}, {"num": "14.9", "title": "CONFLICT OF INTEREST", "page": 250, "summary": "The author declares no conflict of interest, financial or otherwise.", "items": []}, {"num": "14.10", "title": "ACKNOWLEDGEMENT", "page": 250, "summary": "Goldberg, \"Principles of cartilage repair and regeneration\", Clin. Res., no. 342, pp. 254-269, 1997. [http://dx.doi.org/10.1097/00003086-199709000-00033] [PMID: 9308548] J.", "items": ["hydrogen_bonding", "peptide", "self_assembly", "self_assembling"]}], "block": "b4"}, {"num": 15, "title": "Solvent Casting and Melt Molding Techniques for Fabrication of Biomaterials", "page": 260, "summary": "1 Department of Chemical Engineering, College of Engineering, Dhofar University, Salalah 211, Sultanate of Oman 2 Biofuels Institute, School of the Environment and Safety Engineering, Jiangsu University, Zhenjiang 212013, PR China 3 Department of Biomedical Engineering, Huazhong University of Science and Technology,…", "sections": [{"num": "15.1", "title": "Atiya Fatima1, Md. Wasi Ahmed1, Muhammad Wajid Ullah2,3, Sehrish Manan2,3, Shaukat Khan1, Aref Ahmad Wazwaz1 and Mazhar Ul-Islam1,*", "page": 260, "summary": "1 Department of Chemical Engineering, College of Engineering, Dhofar University, Salalah 211, Sultanate of Oman 2 Biofuels Institute, School of the Environment and Safety Engineering, Jiangsu University, Zhenjiang…", "items": []}, {"num": "15.2", "title": "INTRODUCTION", "page": 260, "summary": "Tissue engineering provides an innovative platform focused on developing scaffolds with biological and mechanical properties to overcome serious medical problems, such as tissue loss or damage and organ failure.", "items": ["injection_molding", "solvent_casting", "scaffolds", "compression_molding", "particle_leaching", "foam_injection", "melt_casting"]}, {"num": "15.3", "title": "CONCLUSION AND FUTURE REMARKS", "page": 274, "summary": "Scaffold development has become an important component of tissue engineering. Scaffolds must support the biological functions of the tissue and provide mechanical strength.", "items": []}, {"num": "15.4", "title": "CONFLICT OF INTEREST", "page": 274, "summary": "The author declares no conflict of interest, financial or otherwise. ACKNOWLEDGEMENTS This work has been supported by the “The Research Council (TRC)” Oman through Block Research Funding Program (BFP/RGP/EBR/20/261).", "items": []}], "block": "b4"}, {"num": 16, "title": "Subject Index", "page": 283, "summary": "acrylic 108 aspartic 225 carboxylic 254 citric 37 folic 117 glycolic 122, 123, 197, 207, 251 hyaluronic 177 hydrochloric 123 lactic 12, 104, 197, 198, 208, 231, 247 nucleic 224 polylactic 5, 32, 114, 121, 142 poly glycolic (PGA) 5, 32, 197, 212, 251 polyacrylic 83, 177 polyglycolic 5, 197 tannic 232 tranexamic 107…", "sections": [{"num": "16.1", "title": "Ideas clave", "summary": "", "items": ["biomaterial_fabrication", "index_biomaterial", "subject_index", "techniques_haider", "method_process"]}], "block": "b4"}], "items": {"license_agreement": {"title": "License Agreement", "summary": "End User License Agreement (for non-institutional, personal use) This is an agreement between you and Bentham Science Publishers Ltd."}, "publication_conflict": {"title": "Publication conflict", "summary": ""}, "science_publishers": {"title": "Science Publishers", "summary": "End User License Agreement (for non-institutional, personal use) This is an agreement between you and Bentham Science Publishers Ltd."}, "bentham_science": {"title": "Bentham Science", "summary": "End User License Agreement (for non-institutional, personal use) This is an agreement between you and Bentham Science Publishers Ltd."}, "interest_acknowledgement": {"title": "Interest acknowledgement", "summary": ""}, "natural_sciences": {"title": "Natural Sciences", "summary": ""}, "life_sciences": {"title": "Life Sciences", "summary": "McCarthy Division of Biosciences, Department of Life Sciences, College of Health and Life Sciences, Brunel University London, Uxbridge UB8 3PH, UK v Saiful Izwan Abd."}, "university_korea": {"title": "University korea", "summary": ""}, "http": {"title": "Http", "summary": "BoD–Books on Demand, 2019. [http://dx.doi.org/10.5772/intechopen.77756] M."}, "pmid": {"title": "PMID", "summary": "Cell Biol., vol. 15, no. 12, pp. 786-801, 2014. [http://dx.doi.org/10.1038/nrm3904] [PMID: 25415508] F.J."}, "scaffold_fabrication": {"title": "Scaffold fabrication", "summary": "BIOMATERIALS FOR SCAFFOLD FABRICATION As mentioned earlier, biomaterials play an important role in tissue replacement and regeneration."}, "laser_sintering": {"title": "Laser sintering", "summary": "These methods mainly include stereolithography, fused deposition modelling (FDM), selective laser sintering (SLS), and 3D printing (3DP) [71, 97]."}, "tissue_reconstruction": {"title": "Tissue Reconstruction", "summary": "Bandeira, \"Biopharmaceutical products and biomaterials of the Amazon region used in dentistry\", Biomaterial-supported Tissue Reconstruction or Regeneration, pp. 113-126, 2018."}, "rapid_prototyping": {"title": "Rapid prototyping", "summary": "In general, these fabrication techniques are classified into three categories: (I) porogen-based techniques, (II) woven or nonwoven fiber fabrication techniques, and (II) rapid prototyping [46]."}, "bone_tissue": {"title": "Bone tissue", "summary": "Boccaccini, \"Biodegradable and bioactive porous polymer/inorganic composite scaffolds for bone tissue engineering\", Biomaterials, vol. 27, no. 18, pp. [http://dx.doi.org/10.1016/j.biomaterials.2006.01.039] [PMID: 16504284] A."}, "sugar_palm": {"title": "Sugar palm", "summary": "Jumaidin, \"Effect of sugar palm nanofibrillated cellulose concentrations on morphological, mechanical and physical properties of biodegradable films based on agro-waste sugar palm (Arenga pinnata (Wurmb.) Merr) starch\", J."}, "mechanical_strength": {"title": "Mechanical strength", "summary": "The mechanical strength of alumina can be increased by reducing its particle size and porosity."}, "biological_fluids": {"title": "Biological fluids", "summary": "Carbon is used to increase mechanical strength, but it makes scaffolds susceptible to corrosion because it forms carbides in biological fluids."}, "ilyas_sapuan": {"title": "Ilyas sapuan", "summary": ""}, "biomimetic_material": {"title": "Biomimetic material", "summary": "The aim of tissue engineering is to restore damaged tissue based on the combination of cells with biomimetic material."}, "directional_freezing": {"title": "Directional freezing", "summary": "Therefore, to produce scaffolds with highly organized and lined-up pores, the directional freezing method is used [20 - 22]."}, "aligned_porous": {"title": "Aligned porous", "summary": "Composite scaffolds of PVA and polypyrrole (PPy) were prepared by directional freeze-drying with prior vapor deposition polymerization of pyrrole on aligned porous PVA-FeCl3 [32]."}, "liquid_nitrogen": {"title": "Liquid nitrogen", "summary": "Porous chitosan scaffolds were prepared by freeze-drying the chitosan solution in acetic acid (0.2 mol/L), which was frozen in glass tubes by immersion in liquid nitrogen [26]."}, "spray_freezing": {"title": "Spray freezing", "summary": "Williams III, \"A novel particle engineering technology: spray-freezing into liquid\", Int."}, "aligned_pores": {"title": "Aligned pores", "summary": "PVA scaffolds with aligned pores were prepared by directional freezing of a 5 wt% aqueous solution."}, "porous_materials": {"title": "Porous materials", "summary": "For example, nanoparticles and porous materials have been obtained by combining emulsion and freezing techniques, nanofibers and microwires by controlled freezing of polymer solutions, and colloidal suspensions and microparticles by spray freeze-drying."}, "freeze_drying": {"title": "Freeze-drying", "summary": "POROUS STRUCTURES Aqueous Solutions Water-based systems are the most intensively studied systems for the preparation of porous materials by freeze-drying."}, "centrifugal_spinning": {"title": "Centrifugal spinning", "summary": "Centrifugal spinning is also known as rotary spinning or rotary jet spinning."}, "nanofibers": {"title": "Nanofibers", "summary": "In the late 19th century, Lord Rayleigh produced nanofibers through a technique known as electrospinning."}, "spinning_head": {"title": "Spinning head", "summary": "The temperature of the spinning head is usually maintained at 900- 1100°C to keep the glass in its liquid state."}, "rotational_speed": {"title": "Rotational speed", "summary": "Operating parameters such as rotational speed, spinneret diameter, nozzle ii. diameter and distance between nozzle and collector."}, "blow_spinning": {"title": "Blow spinning", "summary": "Trebbin, \"Solution blow spinning of polymer/nanocomposite micro-/nanofibers with tunable diameters and morphologies using a gas dynamic virtual nozzle\", Sci."}, "solution_blow": {"title": "Solution blow", "summary": "Trebbin, \"Solution blow spinning of polymer/nanocomposite micro-/nanofibers with tunable diameters and morphologies using a gas dynamic virtual nozzle\", Sci."}, "diameter": {"title": "Diameter", "summary": "The diameter of the whipped electrically charged jet decreases from several hundred micrometres to a few nanometers."}, "electrospun_nanofibers": {"title": "Electrospun nanofibers", "summary": "Klingner, \"A review on electrospun polymeric nanofibers: Production parameters and potential applications\", Polymer Testing, vol. 90, p. 106647, 2020. [http://dx.doi.org/10.1016/j.polymertesting.2020.106647] S."}, "taylor_cone": {"title": "Taylor cone", "summary": "The fiber jets are generated from the Taylor cone (formed at the tip of the metallic needle) when high electrostatic forces overcome the cohesive forces [13]."}, "single_dichloromethane": {"title": "Single Dichloromethane", "summary": ""}, "electrospinning": {"title": "Electrospinning", "summary": "Electrospun nanofibers (ESNFs) are an example of nanomaterials that are mostly fabricated via the electrospinning technique [2]."}, "single_dimethylformamide": {"title": "Single Dimethylformamide", "summary": ""}, "polyvinyl_acetate": {"title": "Polyvinyl acetate", "summary": ""}, "drug_delivery": {"title": "Drug delivery", "summary": "Due to their unique physicochemical properties and biocompatibility, nanomaterials have increasingly been used in a variety of biological applications, including drug delivery, wound healing, and tissue engineering [1]."}, "printed": {"title": "Printed", "summary": "Khairuzzaman, \"A new chapter in pharmaceutical manufacturing: 3D-printed drug products\", Adv."}, "bioprinting": {"title": "Bioprinting", "summary": "Jorcano, \"3D bioprinting of functional human skin: production and in vivo analysis\"., Biofabrication, vol. 9, no. 1, p. 015006, 2016. [http://dx.doi.org/10.1088/1758-5090/9/1/015006] [PMID: 27917823] S."}, "binder_jetting": {"title": "Binder jetting", "summary": "Widely used 3DP technologies such as material jetting, photopolymerization, binder jetting, powder bed fusion and material extrusion are shown in Fig. (1a) [22]."}, "material_extrusion": {"title": "Material extrusion", "summary": "Widely used 3DP technologies such as material jetting, photopolymerization, binder jetting, powder bed fusion and material extrusion are shown in Fig. (1a) [22]."}, "surgical_instruments": {"title": "Surgical instruments", "summary": "Surgical Tools Recent developments in radiologic imaging have greatly facilitated the CAD reconstruction of a patient's anatomy and allow for the customization of patientspecific surgical instruments [151]."}, "implant": {"title": "Implant", "summary": "HEALTHCARE APPLICATIONS TE is crucial for replacing injured, damaged and non-functioning tissue with biocompatible implants."}, "tablets": {"title": "Tablets", "summary": "Drugs are administered through two possible routes: oral tablets and implanted devices, both of which ensure a certain rate of release of the drug in the body."}, "photo_polymerization": {"title": "Photo polymerization", "summary": "To this end, advances in photophysics and synthetic chemistry are leading to the synthesis of polymers in a controlled environment, e.g., the initiation and propagation of the polymerization reaction in the presence of light [18, 19]."}, "polymerization_reaction": {"title": "Polymerization reaction", "summary": "A polymerization reaction proceeds via a chain or a gradual growth mechanism [69]."}, "free_radicals": {"title": "Free radicals", "summary": "The excited photoinitiators, denoted as PI*, are either directly dissociated into one or more first-order radicals (PI type-I) or lead to a bimolecular reaction where PI* reacts with a second molecule and produces a free radical (PI type-II) [69]."}, "multiphoton": {"title": "Multiphoton", "summary": "MULTIPHOTON LITHOGRAPHIC PHOTOPOLYMERIZATION Maria Goeppert-Mayer was the first to propose the theory of multiphoton excitation."}, "viable_cells": {"title": "Viable cells", "summary": "Moreover, when preparing hydrogels for cell encapsulation, the polymerization reaction should be carried out under strict physiological conditions: human body temperature (37°C), pH (7.4), oxygen content (5%), and buffer salts, especially in the presence of viable cells [74]."}, "precursor_solution": {"title": "Precursor solution", "summary": "The conventional photo polymerization reaction for material synthesis is usually carried out by the light-induced radical polymerization [20], which requires a suitable light source and at least one precursor solution consisting of a multifunctional monomer and a photo initiator."}, "bacterial_cellulose": {"title": "Bacterial cellulose", "summary": "Sun, \"Effective Drug Carrier Based on Polyethylenimine-Functionalized Bacterial Cellulose with Controllable Release Properties\", ACS Appl."}, "salt_leaching": {"title": "Salt leaching", "summary": "PARTICULATE LEACHING (SALT LEACHING) TECHNIQUE The technique of particle leaching (salt leaching) involves the use of polymers or a combination of polymers and salt particles of a specific size to produce a suitable scaffold for tissue engineering."}, "leaching_technique": {"title": "Leaching technique", "summary": "PARTICULATE LEACHING (SALT LEACHING) TECHNIQUE The technique of particle leaching (salt leaching) involves the use of polymers or a combination of polymers and salt particles of a specific size to produce a suitable scaffold for tissue engineering."}, "leaching_salt": {"title": "Leaching salt", "summary": "One example is the particulate leaching (salt leaching) technique."}, "nacl_bone": {"title": "NaCl Bone", "summary": ""}, "particulate_leaching": {"title": "Particulate leaching", "summary": "Lopresti, Using Taguchi method for the optimization of processing variables to prepare porous scaffolds by combined melt mixing/particulate leaching., vol. 131, pp."}, "hydrogen_bonding": {"title": "Hydrogen bonding", "summary": "Trievel, \"Carbon-oxygen hydrogen bonding in biological structure and function\", J."}, "peptide": {"title": "Peptide", "summary": "Yan, \"Peptide self-assembly: thermodynamics and kinetics\", Chem."}, "amino_acids": {"title": "Amino acids", "summary": "Surfactant-Like Peptides These were designed by Zhang's group, with the sequence of amino acids being the most important factor in determining the degree of their amphiphilic nature."}, "self_assembly": {"title": "Self-assembly", "summary": "Yan, \"Peptide self-assembly: thermodynamics and kinetics\", Chem."}, "mesh_scaffolds": {"title": "Mesh scaffolds", "summary": "FIBERMESH SCAFFOLDS IN TISSUE ENGINEERING Scaffold-based tissue engineering techniques have been shown to be quite effective in regenerating, healing, and actively repairing body parts such as skin and bone."}, "fiber_meshes": {"title": "Fiber meshes", "summary": "Fiber meshes are a novel technique that either individual fibers are used to fabricate 3-D scaffolds or scaffolds are fabricated by the interweaving of fibers [99]."}, "self_assembling": {"title": "Self-assembling", "summary": "Zhang, \"Controlled release of functional proteins through designer self-assembling peptide nanofiber hydrogel scaffold\", Proc."}, "injection_molding": {"title": "Injection molding", "summary": "Melt casting techniques such as additive extrusion or injection molding techniques are widely used in the development of solid implants such as plates, rods, and screws, and are also used in dentistry."}, "solvent_casting": {"title": "Solvent casting", "summary": "The conventional fabrication technologies, such as solvent casting and melt casting techniques, have numerous limitations; nevertheless, their simple protocols have promoted their use."}, "scaffolds": {"title": "Scaffolds", "summary": "INTRODUCTION Tissue engineering provides an innovative platform focused on developing scaffolds with biological and mechanical properties to overcome serious medical problems, such as tissue loss or damage and organ failure."}, "compression_molding": {"title": "Compression molding", "summary": "The compression molding process, the injection molding process, and the extrusion process constitute the three main aspects of melt molding technology."}, "particle_leaching": {"title": "Particle leaching", "summary": "Fig. (1) shows a generalized diagram depicting the technique of solvent casting with particle leaching to develop scaffolds."}, "foam_injection": {"title": "Foam injection", "summary": "Injection Molding/Gas Foaming Gas-assisted injection molding creates porous scaffolds by flowing gas through the matrix and forming voids."}, "melt_casting": {"title": "Melt casting", "summary": "The conventional fabrication technologies, such as solvent casting and melt casting techniques, have numerous limitations; nevertheless, their simple protocols have promoted their use."}, "biomaterial_fabrication": {"title": "Biomaterial Fabrication", "summary": ""}, "index_biomaterial": {"title": "Index Biomaterial", "summary": ""}, "subject_index": {"title": "Subject Index", "summary": ""}, "techniques_haider": {"title": "Techniques Haider", "summary": ""}, "method_process": {"title": "Method process", "summary": ""}}, "requires": {"chapters": {"7": [6], "8": [6, 7], "9": [6], "10": [6, 9], "11": [6, 10], "12": [6, 10], "13": [6, 9], "14": [6, 9], "15": [6, 13], "16": [15, 10]}, "items": {"sugar_palm": ["http", "pmid"], "mechanical_strength": ["scaffold_fabrication"], "biological_fluids": ["scaffold_fabrication"], "biomimetic_material": ["scaffold_fabrication", "bone_tissue"], "directional_freezing": ["mechanical_strength"], "aligned_porous": ["mechanical_strength"], "liquid_nitrogen": ["mechanical_strength"], "spray_freezing": ["http", "pmid"], "aligned_pores": ["mechanical_strength"], "freeze_drying": ["mechanical_strength"], "blow_spinning": ["http", "pmid"], "solution_blow": ["http", "pmid"], "electrospun_nanofibers": ["http", "nanofibers"], "taylor_cone": ["nanofibers", "diameter"], "single_dichloromethane": ["nanofibers", "diameter"], "electrospinning": ["nanofibers", "diameter"], "single_dimethylformamide": ["nanofibers", "diameter"], "polyvinyl_acetate": ["nanofibers", "diameter"], "drug_delivery": ["nanofibers", "diameter"], "printed": ["http", "pmid"], "bioprinting": ["http", "pmid"], "binder_jetting": ["electrospinning"], "material_extrusion": ["electrospinning"], "surgical_instruments": ["drug_delivery"], "implant": ["drug_delivery"], "tablets": ["drug_delivery"], "photo_polymerization": ["drug_delivery"], "precursor_solution": ["drug_delivery"], "bacterial_cellulose": ["http", "pmid"], "salt_leaching": ["electrospinning", "diameter"], "leaching_technique": ["electrospinning", "diameter"], "leaching_salt": ["mechanical_strength"], "nacl_bone": ["bone_tissue", "mechanical_strength"], "particulate_leaching": ["http", "bone_tissue"], "hydrogen_bonding": ["http", "pmid"], "peptide": ["http", "pmid"], "amino_acids": ["drug_delivery", "nanofibers"], "self_assembly": ["http", "pmid"], "mesh_scaffolds": ["mechanical_strength"], "fiber_meshes": ["mechanical_strength"], "self_assembling": ["http", "pmid"], "injection_molding": ["particulate_leaching", "mechanical_strength"], "solvent_casting": ["particulate_leaching", "mechanical_strength"], "scaffolds": ["particulate_leaching", "mechanical_strength"], "compression_molding": ["particulate_leaching", "mechanical_strength"], "particle_leaching": ["particulate_leaching", "mechanical_strength"], "foam_injection": ["particulate_leaching", "mechanical_strength"], "melt_casting": ["particulate_leaching", "mechanical_strength"], "biomaterial_fabrication": ["scaffolds", "nanofibers"], "index_biomaterial": ["scaffolds", "nanofibers"], "subject_index": ["scaffolds", "nanofibers"], "techniques_haider": ["scaffolds", "nanofibers"], "method_process": ["scaffolds", "nanofibers"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

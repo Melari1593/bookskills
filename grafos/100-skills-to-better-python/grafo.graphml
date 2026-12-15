@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1 (pág. 1): Preface:</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulo 1: Module</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Preface: As a beginner in programming, often one way or another, we stumble across Python as a go-to multifunctional powerhouse. Like the other languages, we also see that there is no prescribed course that will guarantee you to be a successful Python programmer.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulo 1: Module</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="module">
+      <data key="label">Module</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This will be followed by a comprehensive explanation of essential modules and packages offered by either Python or 3rd party open source organizations.</data>
+    </node>
+    <node id="write_program">
+      <data key="label">Write program</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">With a given number n, write a program to generate a dictionary that contains (i, i*i) such that i is an number between 1 and n (both included). and then the program should print the dictionary. 2.</data>
+    </node>
+    <node id="list">
+      <data key="label">List</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Write a program which accepts a sequence of comma-separated numbers from console/user and generates a list and a tuple which contains every number. 3.</data>
+    </node>
+    <node id="function">
+      <data key="label">Function</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Preface: As a beginner in programming, often one way or another, we stumble across Python as a go-to multifunctional powerhouse.</data>
+    </node>
+    <node id="data">
+      <data key="label">Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Advanced: The following programs are implementations of Non-primitive data structures.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="module"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="write_program"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="list"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1.1" target="function"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.1" target="data"><data key="relacion">presenta</data></edge>
+  </graph>
+</graphml>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Habitos Millonarios — grafo", "subtitle": "Dean Graziosi, 42 capítulos, 42 secciones y 124 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–7: Espaguetis albóndigas, Clase media"}, "b2": {"name": "Capítulos 8–14: Escuela secundaria, Palabras"}, "b3": {"name": "Capítulos 15–21: Pueda, Héroe interior"}, "b4": {"name": "Capítulos 22–28: Personas adecuadas, Necesitan perder"}, "b5": {"name": "Capítulos 29–35: Estás haciendo, Alarma"}, "b6": {"name": "Capítulos 36–42: Peor situación, Trucos"}}, "chapters": [{"num": 1, "title": "RECETAS AHORRA TIEMPO", "summary": "Tener las recetas adecuadas puede llevarlo al éxito rápidamente. Si desea recrear para sus amigos y familiares el delicioso sabor de los espaguetis y las albóndigas de su restaurante italiano favorito, hay muchas maneras de hacerlo.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["espaguetis_albondigas", "pequenos_cambios", "receta"]}], "block": "b1"}, {"num": 2, "title": "PRODUCTIVIDAD VS. INGRESOS", "summary": "Al hacer mi investigación para este libro, una estadística sobre productividad me llamó más la atención. Si observa el siguiente gráfico, verá que durante muchos años la productividad y los salarios aumentaron unilateralmente en un ángulo pronunciado de 45 grados.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["clase_media", "problema_desaparece", "grafico"]}], "block": "b1"}, {"num": 3, "title": "NO DEJES IR LA RUEDA", "summary": "Quiero terminar este capítulo con una historia que he estado compartiendo durante años. Imagine que un granjero se levanta todos los días y pone su grano en la parte trasera del tractor. Pone el tractor en marcha, se adentra una milla en el pasto para alimentar a las vacas y todas vienen corriendo.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["tractor", "personas_exitosas", "rueda"]}], "block": "b1"}, {"num": 4, "title": "OBTENGA CLARO DONDE QUIERE IR", "summary": "Aquí hay una historia que le ayudará a pensar en dónde quiere terminar, en comparación con el lugar donde no. Un querido amigo llevó a un grupo de 18 niños de la iglesia en un viaje de aventura a Durango, Colorado, donde planeaban hacer rafting en aguas bravas.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["mirar_hacia", "punto_positivo", "solucion_dirigirse"]}], "block": "b1"}, {"num": 5, "title": "VAMOS A PROFUNDIZAR SIETE NIVELES", "summary": "Hace unos ocho años contraté a un consultor llamado Joe Stump para que me ayudara a involucrar más a mis estudiantes y lectores en lo que hago y enseño. Joe fue increíble en lo que hace y no fue barato contratarlo, pero sabía que valía la pena para mis estudiantes y mis clientes.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["siete_niveles", "aire_libre", "ayudara", "importante", "estudiantes"]}], "block": "b1"}, {"num": 6, "title": "ANCLAJE DEL PROCESO", "summary": "En un momento de mi vida, estaba en el escenario hablando en un evento todos los meses, año tras año. Durante ese tiempo, hice el ejercicio profundo de siete niveles prácticamente cada vez que estaba en el escenario.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["noticias", "villano", "permitira_escapar", "negatividad_avanzar", "limpieza_cognitiva"]}], "block": "b1"}, {"num": 7, "title": "TODOS SON BUENOS EN ALGO", "summary": "Un querido amigo mío, Ned Hallowell, es uno de los principales médicos de Estados Unidos y un experto en el tema del TDA. Phil o en El show de Oprah Winfrey numerosas veces. Oprah, de hecho, lo llama el médico de ADD número uno del mundo.", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["malos_consejos", "mama", "debilidades", "bueno", "siendo"]}], "block": "b1"}, {"num": 8, "title": "HACIENDO LO QUE HACEN", "summary": "De niños se nos enseña a hacer fila y hacer lo que hacen los demás.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["escuela_secundaria", "villano_interior", "gusta"]}], "block": "b2"}, {"num": 9, "title": "ELIGE TUS PALABRAS", "summary": "¿Has pensado alguna vez en lo que te dice la gente o en lo que les dices? ¿Alguna vez ha considerado cómo estas declaraciones afectan la vida de las personas? Las palabras pueden alimentar al villano interior o pueden matarlo de hambre.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["palabras", "dice_estoy", "estoy_abrumado", "dice_fantastico", "emociones_negativas"]}], "block": "b2"}, {"num": 10, "title": "LA HISTORIA DE GENA", "summary": "Una de mis alumnas, Gena, es una dama increíble que eventualmente se convirtió en una querida amiga. Cuando conocí a Gena, tenía una historia muy específica que se contaba a sí misma sobre quién era en ese momento de su vida y quién creía que podría ser en algún momento en el futuro.", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["dinero_extra", "vieja_historia", "cambiar"]}], "block": "b2"}, {"num": 11, "title": "DESCUBRIENDO TU HISTORIA", "summary": "Para desarrollar las historias y eliminar las creencias autolimitantes de su vida, debemos mover algunas de ellas al primer plano de su mente. Para hacer esto, piense en qué área de su vida desea experimentar el mayor avance.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["creencias", "historia_negativa", "historias"]}], "block": "b2"}, {"num": 12, "title": "PRUEBA QUE NO ES VERDAD", "summary": "Para deshacerse de su vieja historia para siempre, ¡encuentre pruebas de que es un montón de basura!", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["historia"]}], "block": "b2"}, {"num": 13, "title": "DILO EN VOZ ALTA", "summary": "Debido al proceso que hemos atravesado hasta ahora en este capítulo y cómo hemos enmarcado “tu historia”, otra forma de deshacerte de tu vieja historia es simplemente decirla en voz alta y escuchar lo tonta que suena.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["vida"]}], "block": "b2"}, {"num": 14, "title": "HORA DE CAMBIAR TU HISTORIA", "summary": "Imagina que estás en una casa llena de viejos recuerdos de tu vida, y algunos son buenos recuerdos, pero otros son esas historias negativas que te recuerdan cosas malas que sucedieron en el pasado.", "sections": [{"num": "14.1", "title": "Ideas clave", "summary": "", "items": ["pasado"]}], "block": "b2"}, {"num": 15, "title": "ESCRIBE TU NUEVA HISTORIA", "summary": "Mientras elabora esta nueva historia, haga lo contrario de lo que hicimos antes y encuentre pruebas de que su nueva historia es cierta. Busque en Internet para obtener pruebas, pregunte a amigos exitosos, busque un mentor o hable con uno de mis entrenadores capacitados.", "sections": [{"num": "15.1", "title": "Ideas clave", "summary": "", "items": ["pueda", "alguien"]}], "block": "b3"}, {"num": 16, "title": "COMPARA TUS DOS HISTORIAS", "summary": "Por último, una vez que haya escrito su nueva historia, compárela con la historia anterior. Vea cuán radicalmente diferente será el resultado de su vida no solo cambiando una historia o una creencia, sino también cambiando todas las historias que no sirven a sus superiores. propósito o su verdadero \"por qué\".", "sections": [{"num": "16.1", "title": "Ideas clave", "summary": "", "items": ["heroe_interior", "confianza", "coraje", "cargo", "compromiso"]}], "block": "b3"}, {"num": 17, "title": "UNA CUENTA DE DOS FOTOS", "summary": "Este próximo ejercicio puede parecer un poco trabajo, pero con el esfuerzo se obtienen resultados. Y es un ejercicio que te ayudará a generar un impulso instantáneo de confianza en cualquier momento que lo necesites. (Puede descargar el plano \"Two Pics\" en www.thebetterlife.com en la pestaña \"Recursos del libro\").", "sections": [{"num": "17.1", "title": "Ideas clave", "summary": "", "items": ["imagen_digital", "version", "heroe"]}], "block": "b3"}, {"num": 18, "title": "FRASE DE PODER", "summary": "Aquí tienes otro hábito para cambiar tu estado de ánimo y desarrollar tu confianza al instante. Tony Robbins me enseñó este ejercicio junto con muchas otras grandes lecciones hace más de 15 años, y transformó mi vida.", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": ["puedo_superar", "frases_poderosas", "encanta", "estado_mental", "lista"]}], "block": "b3"}, {"num": 19, "title": "EMPUJANDO EL MIEDO", "summary": "Pasar del jardín de infancia al primer grado da miedo. Graduarse del grado 12 y llegar a la universidad da miedo.", "sections": [{"num": "19.1", "title": "Ideas clave", "summary": "", "items": ["habilidad_unica", "habilidades_unico", "peligros"]}], "block": "b3"}, {"num": 20, "title": "EL HUECO", "summary": "Ahora que comprende el valor de trabajar en su área de habilidad única, verá cuánto más fácil y suave puede ser el viaje cuando está trabajando en cosas que encienden la pasión y obtienen mayores controles.", "sections": [{"num": "20.1", "title": "Ideas clave", "summary": "", "items": ["estoy_gordo", "version_ideal", "sacar_metas"]}], "block": "b3"}, {"num": 21, "title": "EL COMPUESTO DE DINERO", "summary": "Déjame hacerte una pregunta: ¿Qué importancia tienen la atracción y la persuasión en la búsqueda de más éxito y más riqueza? Para mí, van más allá de los ingredientes cruciales.", "sections": [{"num": "21.1", "title": "Ideas clave", "summary": "", "items": ["tomen_medidas", "marketing_ventas", "atraccion"]}], "block": "b3"}, {"num": 22, "title": "LA GENTE QUIERE SER ENTENDIDA", "summary": "Entonces, ¿cómo puedo persuadir a otros para que trabajen para mí, sigan mi consejo, me compren o aprendan de mí? ¿Y cómo atraigo a las personas adecuadas a estas situaciones?", "sections": [{"num": "22.1", "title": "Ideas clave", "summary": "", "items": ["personas_adecuadas", "sienta_comprendido", "transparente", "escasez", "trato"]}], "block": "b4"}, {"num": 23, "title": "VENDE GENTE LO QUE QUIEREN", "summary": "He visto grandes empresas y nuevas empresas que fracasan con pasión, empresas con mucho dinero recaudado nunca despegan y los inventos fracasan porque los inventores estaban seguros de que habían creado algo que la gente compraría porque era absolutamente necesario.", "sections": [{"num": "23.1", "title": "Ideas clave", "summary": "", "items": ["necesitan_perder", "perder_peso", "querian"]}], "block": "b4"}, {"num": 24, "title": "CUENTA HISTORIAS", "summary": "Notarás que a lo largo de este libro utilizo muchos ejemplos de la vida real para ilustrar los puntos que estoy tratando de exponer. Y eso es porque creo que los ejemplos —anécdotas, historias de casos, historias— son una parte esencial de la persuasión.", "sections": [{"num": "24.1", "title": "Ideas clave", "summary": "", "items": ["hombre_lobo", "maton", "contar"]}], "block": "b4"}, {"num": 25, "title": "NO VENDAS PASADA LA VENTA", "summary": "No estoy hablando solo de negocios, sino incluso de niño cuando convenciste a tus padres de llevarte a algún lugar, dejarte en casa de un amigo o quedarte despierto hasta tarde.", "sections": [{"num": "25.1", "title": "Ideas clave", "summary": "", "items": ["habito_secreto", "nunca_supe", "gente_olvida", "despues", "posventa"]}], "block": "b4"}, {"num": 26, "title": "ACAMPAR", "summary": "Mi hijo usó la frase \"falla épica\" la semana pasada. He escuchado ese término durante años, pero sabes que cuando tu hijo de siete años lo usa, ¡es oficialmente una frase de moda!", "sections": [{"num": "26.1", "title": "Ideas clave", "summary": "", "items": ["acampar", "cliente", "quieren"]}], "block": "b4"}, {"num": 27, "title": "RECIPROCIDAD", "summary": "¿Cuál es la definición de reciprocidad y cómo encaja con la relación “después de la venta”? Primero, en el diccionario puede decir una cosa, pero yo creo en una definición algo diferente; llamémoslo reciprocidad sin ataduras.", "sections": [{"num": "27.1", "title": "Ideas clave", "summary": "", "items": ["cola_larga", "reciprocidad", "carta"]}], "block": "b4"}, {"num": 28, "title": "NO ASUMIR", "summary": "Otro gran error que puede cometer después del sí es asumir que sabe lo que la gente piensa o siente. Hacemos eso en nuestra vida personal y en los negocios, y puede costarle dinero y generar un estrés injustificado.", "sections": [{"num": "28.1", "title": "Ideas clave", "summary": "", "items": ["felicidad", "pensar_demasiado", "podria_salir", "resultado_positivo", "requisito_previo"]}], "block": "b4"}, {"num": 29, "title": "OBSERVE OTROS TRABAJOS PARA GRATITUD", "summary": "Sé que hablamos antes sobre la gratitud, pero quiero darles algunas ideas adicionales para ser conscientes de ello y expresarlo. Ya sea que esté expresando su agradecimiento por algo grande o pequeño, necesita encontrar una manera de hacer que este sentimiento se extienda al mundo.", "sections": [{"num": "29.1", "title": "Ideas clave", "summary": "", "items": ["estas_haciendo", "gratitud"]}], "block": "b5"}, {"num": 30, "title": "CONFIGURAR ALARMAS DE GRATITUD", "summary": "Dado que los teléfonos celulares pueden hacer casi todo en la vida, excepto ir al baño por ti, me encanta usar la alarma diaria para recordarme que debo estar agradecido. Este es un pequeño truco genial que aprendí de mi buen amigo Brendon Burchard.", "sections": [{"num": "30.1", "title": "Ideas clave", "summary": "", "items": ["alarma"]}], "block": "b5"}, {"num": 31, "title": "ALMACENAMIENTO EN EFECTIVO", "summary": "Confía en mí en este caso: debes convertir el dinero en un hábito. No me importa si gana $ 500 a la semana o $ 500,000 a la semana, ahorre algo. Hay ciertas personas en el mundo, y tal vez conozcas a algunas, que gastarán tanto dinero como ganen y más.", "sections": [{"num": "31.1", "title": "Ideas clave", "summary": "", "items": ["semana", "familia", "dinero"]}], "block": "b5"}, {"num": 32, "title": "INVIERTE EN TI MISMO", "summary": "Realmente creo que morimos cuando dejamos de aprender. Cuando se trata de la vida, estamos subiendo o deslizándonos. Si desea ganar más dinero y tener más dinero en la jubilación, más tiempo para usted y más libertad, nunca deje de invertir en usted mismo.", "sections": [{"num": "32.1", "title": "Ideas clave", "summary": "", "items": ["rapido", "energia", "habito"]}], "block": "b5"}, {"num": 33, "title": "PREGUNTE A LA GENTE FELIZ", "summary": "Cada vez que veo gente que siempre está de buen humor, siempre sonriendo y siempre encuentra lo bueno en las cosas, entablo una conversación con ellos. Le diré: \"¿Qué haces para ser feliz?\" Como habrás adivinado en este punto, me encanta preguntarle a la gente qué los hace felices.", "sections": [{"num": "33.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b5"}, {"num": 34, "title": "VAYA A SU LUGAR FELIZ", "summary": "Hablé de esto en el capítulo del hábito de la felicidad, pero este hábito de éxito se reduce a un lugar o pensamiento feliz en particular. A veces nos encontramos en problemas y necesitamos trucos rápidos para liberarnos de nuestros estados de ánimo negativos y enderezar nuestras mentes y almas.", "sections": [{"num": "34.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b5"}, {"num": 35, "title": "VIVE MUCHO Y PROSPERA", "summary": "Esta frase de la firma de Star Trek vale la pena aplicarlo a tu vida. Si no tienes un cuerpo sano, es difícil tener una vida sana y pensamientos sanos. Un proverbio indio dice: \"Una persona sana tiene mil deseos, pero una persona enferma solo tiene uno\".", "sections": [{"num": "35.1", "title": "Ideas clave", "summary": "", "items": ["ejercicio"]}], "block": "b5"}, {"num": 36, "title": "NO JUZGUE", "summary": "Pero cuando la gente me pregunta sobre los momentos de mi vida en los que ocurrieron los cambios o cambios más importantes, siempre reflexiono sobre los momento en el que dejo de hacer juicios por completo.", "sections": [{"num": "36.1", "title": "Ideas clave", "summary": "", "items": ["peor_situacion", "sienta_deprimido", "sentirse_triste"]}], "block": "b6"}, {"num": 37, "title": "HAZ LO MEJOR SIEMPRE", "summary": "Conozco a muchas personas que odian lo que hacen para ganarse la vida; Sueñan, tienen esperanzas y se esfuerzan al máximo por encontrar la carrera o el negocio que conocen. ellos amarán.", "sections": [{"num": "37.1", "title": "Ideas clave", "summary": "", "items": ["trucos", "habitos", "empresa"]}], "block": "b6"}, {"num": 38, "title": "PRIMEROS PASOS", "summary": "¿Alguna vez ha intentado convencerse a sí mismo para cambiar a través de pura fuerza de voluntad o charlas de ánimo? Ese enfoque generalmente puede funcionar por un tiempo, pero no es suficiente.", "sections": [{"num": "38.1", "title": "Ideas clave", "summary": "", "items": ["sprint", "asistente_personal", "mirando_hacia"]}], "block": "b6"}, {"num": 39, "title": "TIENE UN POTENCIAL MASIVO", "summary": "Quizás estés pensando para ti mismo, “Dean no me conoce. Esto puede funcionar para otras personas, pero no estoy seguro de que funcione para alguien como yo \". Bueno, aquí está la verdad: tienes un potencial increíble.", "sections": [{"num": "39.1", "title": "Ideas clave", "summary": "", "items": ["manera_incorrecta", "determinacion", "pitcheo"]}], "block": "b6"}, {"num": 40, "title": "EL MEJOR RETO DE VIDA", "summary": "Sé que quieres más y estás dispuesto a dedicar tiempo para lograrlo. La prueba de eso está frente a ti, y si eres persistente en leer un libro hasta el final, dice mucho sobre ti y tu futuro.", "sections": [{"num": "40.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b6"}, {"num": 41, "title": "AHORA ES TU TIEMPO", "summary": "Sé que este puede parecer un momento loco para estar vivo, pero en realidad, ahora es el mejor momento de la historia para poner en práctica estos hábitos de éxito. Recuerde, la incertidumbre, las guerras, las depresiones, la opresión, las epidemias y los “tiempos locos” han existido durante miles de años.", "sections": [{"num": "41.1", "title": "Ideas clave", "summary": "", "items": ["pensamiento_binario", "productividad", "preocupacion", "productivo", "redes_sociales", "bienes_raices", "disciplina"]}], "block": "b6"}, {"num": 42, "title": "UNA", "summary": "Responsabilidad, 83 - 84 AGREGAR, como \"cerebro de Ferrari\", 44 - 46 Asesoramiento, perjudicial, 49 - 52 Relación postventa, 147 - 164 \"Acampar\" en la mente de las personas para, 153 - 156 manejar los sentimientos de las personas con, 147 - 151 relaciones frente a transacciones, 160 - 161 resistir las suposiciones…", "sections": [{"num": "42.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b6"}], "items": {"espaguetis_albondigas": {"title": "Espaguetis albóndigas", "summary": "Si desea recrear para sus amigos y familiares el delicioso sabor de los espaguetis y las albóndigas de su restaurante italiano favorito, hay muchas maneras de hacerlo."}, "pequenos_cambios": {"title": "Pequeños cambios", "summary": "Aquí está mi promesa para ti: tengo recetas que te ayudarán a hacer pequeños cambios en tus hábitos que, a su vez, te harán irreconocible para ti mismo en el futuro."}, "receta": {"title": "Receta", "summary": "RECETAS AHORRA TIEMPO Tener las recetas adecuadas puede llevarlo al éxito rápidamente."}, "clase_media": {"title": "Clase media", "summary": "La clase media está siendo expulsada y, a partir de este gráfico, es obvio que esto no es solo una teoría."}, "problema_desaparece": {"title": "Problema desaparece", "summary": "Si tiene facturas por las que está estresado, corta un cheque y ese problema desaparece."}, "grafico": {"title": "Gráfico", "summary": "Si observa el siguiente gráfico, verá que durante muchos años la productividad y los salarios aumentaron unilateralmente en un ángulo pronunciado de 45 grados."}, "tractor": {"title": "Tractor", "summary": "Imagine que un granjero se levanta todos los días y pone su grano en la parte trasera del tractor."}, "personas_exitosas": {"title": "Personas exitosas", "summary": "Como dice John Paul DeJoria, \"La diferencia entre las personas exitosas y las personas fracasadas es que las personas exitosas hacen las cosas que las personas fracasadas no quieren hacer\"."}, "rueda": {"title": "Rueda", "summary": "NO DEJES IR LA RUEDA Quiero terminar este capítulo con una historia que he estado compartiendo durante años."}, "mirar_hacia": {"title": "Mirar hacia", "summary": "MIRAR HACIA ATRÁS DESDE EL FUTURO Sabemos que el establecimiento de objetivos es posiblemente el paso más importante para el éxito."}, "punto_positivo": {"title": "Punto positivo", "summary": "El guía siguió martillando en sus cabezas una idea: el \"punto positivo\"."}, "solucion_dirigirse": {"title": "Solución dirigirse", "summary": "Con este punto positivo para guiarlos, sus mentes se enfocaron en la solución (dirigirse hacia un claro) en lugar de en el obstáculo (chocar contra las rocas)."}, "siete_niveles": {"title": "Siete niveles", "summary": "VAMOS A PROFUNDIZAR SIETE NIVELES Hace unos ocho años contraté a un consultor llamado Joe Stump para que me ayudara a involucrar más a mis estudiantes y lectores en lo que hago y enseño."}, "aire_libre": {"title": "Aire libre", "summary": "Joe Stump; mi buen amigo, Joe Polish, que había hecho la presentación; algunos miembros del equipo; y yo estaba sentado en una mesa al aire libre en mi antigua casa en Scottsdale, Arizona."}, "ayudara": {"title": "Ayudara", "summary": "VAMOS A PROFUNDIZAR SIETE NIVELES Hace unos ocho años contraté a un consultor llamado Joe Stump para que me ayudara a involucrar más a mis estudiantes y lectores en lo que hago y enseño."}, "importante": {"title": "Importante", "summary": "Ahora déjame preguntarte esto: Por qué ¿Es importante para usted lograr que sus estudiantes se involucren más, que comprendan más, que superen los obstáculos, que tomen medidas y que vean el siguiente nivel de vida?"}, "estudiantes": {"title": "Estudiantes", "summary": "VAMOS A PROFUNDIZAR SIETE NIVELES Hace unos ocho años contraté a un consultor llamado Joe Stump para que me ayudara a involucrar más a mis estudiantes y lectores en lo que hago y enseño."}, "noticias": {"title": "Noticias", "summary": "EL VILLANO CRECE DE TU PASADO Comencemos con uno de los factores externos que alimentan a este parásito que roba el éxito: mirar, escuchar y leer las noticias."}, "villano": {"title": "Villano", "summary": "Como parte de ese \"cómo\", debe ser consciente de que hay un villano oculto dentro de usted y que está trabajando en contra de sus objetivos."}, "permitira_escapar": {"title": "Permitirá escapar", "summary": "Te permitirá escapar del arrastre de la negatividad y avanzar en una dirección positiva. y vas al gimnasio?"}, "negatividad_avanzar": {"title": "Negatividad avanzar", "summary": "Te permitirá escapar del arrastre de la negatividad y avanzar en una dirección positiva. y vas al gimnasio?"}, "limpieza_cognitiva": {"title": "Limpieza cognitiva", "summary": "Sea lo que sea, supongo que un año sabático de las noticias, mientras participa en actividades alternativas, funcionará como una \"limpieza\" cognitiva."}, "malos_consejos": {"title": "Malos consejos", "summary": "\" Tenía todos esos años de malos consejos sentado allí, y luego los vi desvanecerse mientras cambiaba su enfoque de la debilidad a la fuerza."}, "mama": {"title": "Mamá", "summary": "Mamá y papá piensan que te están protegiendo del fracaso."}, "debilidades": {"title": "Debilidades", "summary": "Pude comenzar las cosas rápidamente y lograrlas rápidamente, Muchos adultos inadvertidamente despojan a los niños de su confianza y sus habilidades debido a esta insistencia en abordar sus debilidades."}, "bueno": {"title": "Bueno", "summary": "TODOS SON BUENOS EN ALGO Un querido amigo mío, Ned Hallowell, es uno de los principales médicos de Estados Unidos y un experto en el tema del TDA."}, "siendo": {"title": "Siendo", "summary": "Creo que los demás pueden haber pensado que estaba siendo grosero."}, "escuela_secundaria": {"title": "Escuela secundaria", "summary": "Se nos enseña a sacar buenas notas, seguir a las multitudes, hacer lo que es popular en ese momento, ir a la escuela secundaria, ingresar a una universidad, luego encontrar un trabajo, comenzar un 401 (k), ahorrar nuestro dinero y, con suerte, jubilarnos con lo suficiente para hacernos morir sin correr fuera."}, "villano_interior": {"title": "Villano interior", "summary": "Ya sea que alimenten al villano interior o nos den poder, nos atacan sin parar."}, "gusta": {"title": "Gusta", "summary": "Verás todas las posturas y estilos, pero tu subconsciente te dará pistas sobre lo que te gusta y lo que te repele."}, "palabras": {"title": "Palabras", "summary": "ELIGE TUS PALABRAS ¿Has pensado alguna vez en lo que te dice la gente o en lo que les dices?"}, "dice_estoy": {"title": "Dice estoy", "summary": "Piense en lo que sucede cuando le dice a alguien: \"Estoy tan estresado y abrumado\"."}, "estoy_abrumado": {"title": "Estoy abrumado", "summary": "Piense en lo que sucede cuando le dice a alguien: \"Estoy tan estresado y abrumado\"."}, "dice_fantastico": {"title": "Dice fantástico", "summary": "Joel es alguien a quien conocí en los últimos años, y cada vez que lo veo y le pregunto cómo está, siempre dice: \"¡Fantástico!\" Joel tiene alrededor de 70 años y lo veo animarse cada vez que dice: \"¡Fantástico!\" ¡Lo hace lucir vital, comprometido e intensamente vivo!"}, "emociones_negativas": {"title": "Emociones negativas", "summary": "Absolutamente puede optar por desempoderar las palabras que causan emociones negativas."}, "dinero_extra": {"title": "Dinero extra", "summary": "Mientras su esposo trabajaba duro fuera de la casa en su trabajo, Gena dirigía la casa y administraba a la familia con gran diligencia: organizando, programando, cuidando a su esposo, Nick, dando lecciones de piano para ganar algo de dinero extra cuando podía, y básicamente ser supermamá."}, "vieja_historia": {"title": "Vieja historia", "summary": "Y cuando su esposo, Nick, se acercó a ella y le dijo: “Necesitamos ganar algo de dinero extra para manejar los crecientes costos de la universidad y las bodas de nuestras hijas”, la vieja “historia” de Gena ganó fuerza."}, "cambiar": {"title": "Cambiar", "summary": "Gena reconoció que si cambiaba su historia, podía cambiar su presente y su futuro."}, "creencias": {"title": "Creencias", "summary": "DESCUBRIENDO TU HISTORIA Para desarrollar las historias y eliminar las creencias autolimitantes de su vida, debemos mover algunas de ellas al primer plano de su mente."}, "historia_negativa": {"title": "Historia negativa", "summary": "Ahora piense en las historias que le vinieron a la cabeza y complete la hoja de ejercicios \"Historia negativa\" en www.thebetterlife.com en la pestaña \"Recursos del libro\"."}, "historias": {"title": "Historias", "summary": "DESCUBRIENDO TU HISTORIA Para desarrollar las historias y eliminar las creencias autolimitantes de su vida, debemos mover algunas de ellas al primer plano de su mente."}, "historia": {"title": "Historia", "summary": "PRUEBA QUE NO ES VERDAD Para deshacerse de su vieja historia para siempre, ¡encuentre pruebas de que es un montón de basura!"}, "vida": {"title": "Vida", "summary": "Diga en voz alta: \"No tengo una buena vida porque [complete el espacio en blanco con su razón]\"."}, "pasado": {"title": "Pasado", "summary": "HORA DE CAMBIAR TU HISTORIA Imagina que estás en una casa llena de viejos recuerdos de tu vida, y algunos son buenos recuerdos, pero otros son esas historias negativas que te recuerdan cosas malas que sucedieron en el pasado."}, "pueda": {"title": "Pueda", "summary": "Cuando crea que lo ha perfeccionado, envíelo por correo electrónico a su teléfono y cópielo y péguelo en la aplicación de notas para que pueda leerlo todos los días."}, "alguien": {"title": "Alguien", "summary": "Además, busque a alguien en su vida a quien pueda contarle su nueva historia y que la apreciaría, alguien que le sonría y le animara en lugar de burlarse de ella y llamarle soñador."}, "heroe_interior": {"title": "Héroe interior", "summary": "Capítulo 5 DESPIERTA AL HÉROE INTERIOR “De ninguna manera vas a tener un éxito duradero a gran escala sin confianza, porque sin confianza no vas a conseguir grandes acción."}, "confianza": {"title": "Confianza", "summary": "Capítulo 5 DESPIERTA AL HÉROE INTERIOR “De ninguna manera vas a tener un éxito duradero a gran escala sin confianza, porque sin confianza no vas a conseguir grandes acción."}, "coraje": {"title": "Coraje", "summary": "Cuando el villano está a cargo, es el polo opuesto, robándote el coraje, la energía y la confianza para hacer los cambios hacia tu mejor yo."}, "cargo": {"title": "Cargo", "summary": "El héroe interior representa todo tu potencial, tu mejor tú, el diseñado por Dios que te hizo especial, ilimitado y el que necesita estar a cargo de tu vida."}, "compromiso": {"title": "Compromiso", "summary": "Ya ha demostrado su compromiso al leer este libro y participar en los ejercicios que le he recomendado."}, "imagen_digital": {"title": "Imagen digital", "summary": "Empiece por encontrar una foto suya poco favorecedora; puede ser una imagen digital en su teléfono inteligente o una foto antigua que haya guardado en una caja de zapatos."}, "version": {"title": "Versión", "summary": "Esta imagen va a representar la versión de ti que está dejando que el villano controle tu vida."}, "heroe": {"title": "Héroe", "summary": "Podría ser de una época en la que eras el héroe brillante o el que más ganaba o simplemente estaba completamente vivo."}, "puedo_superar": {"title": "Puedo superar", "summary": "Empecé a decirme a mí mismo: “Si puedo superar esto, puedo superar cualquier cosa."}, "frases_poderosas": {"title": "Frases poderosas", "summary": "Comencé a usar otras frases poderosas para empoderar mi vida a partir de ese momento y nunca me detuve."}, "encanta": {"title": "Encanta", "summary": "Pero cambié mi estado mental, y lo cambié por completo, y lo único que provocó ese cambio fue el encantamiento de Tony y lo que llamé mi frase personal de poder."}, "estado_mental": {"title": "Estado mental", "summary": "Pero cambié mi estado mental, y lo cambié por completo, y lo único que provocó ese cambio fue el encantamiento de Tony y lo que llamé mi frase personal de poder."}, "lista": {"title": "Lista", "summary": "Mi mayor flujo de ingresos en ese momento se detuvo de la noche a la mañana, ¡y esta es solo la lista corta!"}, "habilidad_unica": {"title": "Habilidad única", "summary": "La habilidad única y mucho de lo que comparto aquí es una vez más una maravillosa creación de Dan Sullivan."}, "habilidades_unico": {"title": "Habilidades único", "summary": "Y la forma de hacerlo es creando tu círculo de habilidades único."}, "peligros": {"title": "Peligros", "summary": "Una forma es la \"Conversación de DOS\", que significa Peligros, Oportunidades, Fortalezas."}, "estoy_gordo": {"title": "Estoy gordo", "summary": "Si estás entrenando al equipo de las ligas menores de tu hijo y miras hacia abajo y ves una pequeña barriga debajo, no te castigas y dices: “Uf, estoy gordo."}, "version_ideal": {"title": "Versión ideal", "summary": "Piensa en esto: ¿Sabes por qué la persona ideal y esa versión perfecta de ti mismo están ahí?"}, "sacar_metas": {"title": "Sacar metas", "summary": "El secreto es sacar metas de la versión ideal de ti, pero nunca te compares con el ideal."}, "tomen_medidas": {"title": "Tomen medidas", "summary": "Si no tiene la capacidad de atraer las oportunidades y las personas adecuadas, y si no tiene la capacidad de persuadir a los demás y a usted mismo para que tomen medidas, entonces simplemente tiene una buena idea que nunca cobrará impulso."}, "marketing_ventas": {"title": "Marketing ventas", "summary": "Vayamos al grano: la atracción y la persuasión son en realidad formas más elegantes de decir marketing y ventas."}, "atraccion": {"title": "Atracción", "summary": "EL COMPUESTO DE DINERO Déjame hacerte una pregunta: ¿Qué importancia tienen la atracción y la persuasión en la búsqueda de más éxito y más riqueza?"}, "personas_adecuadas": {"title": "Personas adecuadas", "summary": "¿Y cómo atraigo a las personas adecuadas a estas situaciones?"}, "sienta_comprendido": {"title": "Sienta comprendido", "summary": "\"La gente aprenderá de usted, lo escuchará, lo amará, le comprará y lo contratará cuando se sienta comprendido, no cuando lo entienda\"."}, "transparente": {"title": "Transparente", "summary": "Continuó: “Al ser honesto, transparente y un hombre de palabra, se aprovecharán de usted."}, "escasez": {"title": "Escasez", "summary": "LOS CONJUNTOS DE ESCARCIDAD NO VENDEN En esencia, las personas tienen una mentalidad de escasez o un punto de vista de abundancia."}, "trato": {"title": "Trato", "summary": "Por el contrario, las personas que poseen una confianza tranquila, cierran tratos, tienen excelentes relaciones y grandes amigos, todos \"lo entienden\"; Entienden que comprender a los demás es la clave de su éxito."}, "necesitan_perder": {"title": "Necesitan perder", "summary": "Hay muchas personas que necesitan perder peso, pero en realidad quieren comer alimentos grasos, helado y demasiado pan."}, "perder_peso": {"title": "Perder peso", "summary": "Hay muchas personas que necesitan perder peso, pero en realidad quieren comer alimentos grasos, helado y demasiado pan."}, "querian": {"title": "Querían", "summary": "¿Y luego lo entregamos con un error épico porque lo que realmente querían era algo completamente diferente?"}, "hombre_lobo": {"title": "Hombre lobo", "summary": "Él dijo que no, y luego mi hija Breana aguzó el oído y dijo: \"No, ¿quién es Toof, papá?\" “Toof es el hombre lobo de un diente."}, "maton": {"title": "Matón", "summary": "Al igual que en todas partes, en todas las escuelas y durante cada período de la vida, había un matón que se metía con él."}, "contar": {"title": "Contar", "summary": "Sin embargo, para que estas historias sean herramientas de ventas efectivas, debe contarlas de la manera correcta."}, "habito_secreto": {"title": "Hábito secreto", "summary": "Este hábito secreto del éxito es manejar los sentimientos de las personas después del \"sí\"."}, "nunca_supe": {"title": "Nunca supe", "summary": "Nunca vi a dónde iba el dinero, nunca obtuve fotografías de escuelas y nunca supe de los niños a los que ayudó."}, "gente_olvida": {"title": "Gente olvida", "summary": "La gente olvida lo que haces para ganarte la vida."}, "despues": {"title": "Después", "summary": "Cuando desee persuadir a alguien para que actúe, que compre su producto, que le preste dinero en el banco o que obtenga dinero privado para financiar su negocio, no venda después de la venta."}, "posventa": {"title": "Posventa", "summary": "Es un hábito que distingue a las personas superexitosas, ya que les ayuda a comprender lo que debe suceder después del sí: la relación posventa, los sentimientos posventa y la reciprocidad posventa."}, "acampar": {"title": "Acampar", "summary": "ACAMPAR Mi hijo usó la frase \"falla épica\" la semana pasada."}, "cliente": {"title": "Cliente", "summary": "Aquí está la definición de un fracaso épico en la vida y en los negocios: cuando no “acampe” en la mente de su cliente, o su cónyuge, o sus hijos, o sus empleados, o su empleador, ¡ha fallado épicamente!"}, "quieren": {"title": "Quieren", "summary": "Dejas de prestar atención a sus miedos, a lo que quieren y a lo que necesitan de ti."}, "cola_larga": {"title": "Cola larga", "summary": "La construcción de reciprocidad fomenta una relación de cola larga."}, "reciprocidad": {"title": "Reciprocidad", "summary": "RECIPROCIDAD ¿Cuál es la definición de reciprocidad y cómo encaja con la relación “después de la venta”?"}, "carta": {"title": "Carta", "summary": "Por ejemplo, si alquila una de mis 400 casas en todo el país, cuando paga el alquiler a tiempo durante seis meses, recibe una carta que incluye una tarjeta de Starbucks de $ 50."}, "felicidad": {"title": "Felicidad", "summary": "Capítulo 9 EL PODER DE LA FELICIDAD “Si realmente prestas atención a servir, crear y hacer las cosas que quieres hacer, no tienes espacio para escuchar esa historia negativa."}, "pensar_demasiado": {"title": "Pensar demasiado", "summary": "Lo que hizo que mis nervios empeoraran fue pensar demasiado."}, "podria_salir": {"title": "Podría salir", "summary": "¿Cuántas veces te quedas atascado pensando en lo que podría salir mal en el futuro?"}, "resultado_positivo": {"title": "Resultado positivo", "summary": "HÁBITO DE FELICIDAD # 4: ENFOCARSE EN UN RESULTADO POSITIVO Esta es una forma poderosa de traer felicidad a su vida y obtener lo que desea por adelantado."}, "requisito_previo": {"title": "Requisito previo", "summary": "¿Qué pasa si la felicidad es el requisito previo para todo lo demás?"}, "estas_haciendo": {"title": "Estás haciendo", "summary": "Estás ocupado, estás haciendo 10 cosas a la vez y encontrar la gratitud no siempre es lo primero en tu mente."}, "gratitud": {"title": "Gratitud", "summary": "OBSERVE OTROS TRABAJOS PARA GRATITUD ¿Qué diablos significa eso?"}, "alarma": {"title": "Alarma", "summary": "CONFIGURAR ALARMAS DE GRATITUD Dado que los teléfonos celulares pueden hacer casi todo en la vida, excepto ir al baño por ti, me encanta usar la alarma diaria para recordarme que debo estar agradecido."}, "semana": {"title": "Semana", "summary": "No me importa si gana $ 500 a la semana o $ 500,000 a la semana, ahorre algo."}, "familia": {"title": "Familia", "summary": "Posee la tranquilidad de saber que usted y su familia estarán bien hasta que se recupere."}, "dinero": {"title": "Dinero", "summary": "ALMACENAMIENTO EN EFECTIVO Confía en mí en este caso: debes convertir el dinero en un hábito."}, "rapido": {"title": "Rápido", "summary": "REBOTE RÁPIDO He tenido éxito por muchas razones, pero mi capacidad para recuperarme rápidamente de los reveses está cerca de la parte superior de la lista."}, "energia": {"title": "Energía", "summary": "APROVECHA ENERGÍA DE NUESTRAS SONRISAS FRECUENTES Soy optimista y amo a la gente; Es tan simple como eso."}, "habito": {"title": "Hábito", "summary": "ENCUENTRA LO BUENO EN LO MALO Si puede crear el hábito de encontrar el bien cuando las cosas van mal, su vida se transformará."}, "ejercicio": {"title": "Ejercicio", "summary": "Para vivir mucho y prosperar, debes hacer ejercicio."}, "peor_situacion": {"title": "Peor situación", "summary": "Adquiera el hábito de ayudar a quienes están en peor situación que usted, y más aún cuando se sienta deprimido."}, "sienta_deprimido": {"title": "Sienta deprimido", "summary": "Adquiera el hábito de ayudar a quienes están en peor situación que usted, y más aún cuando se sienta deprimido."}, "sentirse_triste": {"title": "Sentirse triste", "summary": "Pero es imposible sentirse triste o deprimido y agradecido al mismo tiempo."}, "trucos": {"title": "Trucos", "summary": "Me encanta compartir ejemplos de mi propia vida que revelan el poder de los hábitos de éxito correctos o \"trucos\", ya que se han convertido en parte de mi vida y mi rutina."}, "habitos": {"title": "Hábitos", "summary": "Aunque no le guste una tarea o un trabajo en particular, hágalo sorprendentemente bien y los hábitos adquiridos no tendrán precio."}, "empresa": {"title": "Empresa", "summary": "En ese momento dirigía una empresa de tamaño decente y le iba bastante bien en el ámbito de la nutrición."}, "sprint": {"title": "Sprint", "summary": "Así que aquí se explica cómo iniciar un sprint pequeño y factible."}, "asistente_personal": {"title": "Asistente personal", "summary": "Se dio cuenta de que gran parte de su tiempo lo consumía el trabajo ajetreado, y una de sus primeras acciones enumeradas fue contratar a un gran asistente personal para que le quitara todo lo que no tenía que ver con ganar dinero."}, "mirando_hacia": {"title": "Mirando hacia", "summary": "Para ayudarlo a tener aún más claridad sobre cómo hacer este sprint, responda las siguientes preguntas por escrito desde la perspectiva de 90 días en el futuro, mirando hacia atrás: ¿Qué sucedió específicamente durante los últimos 90 días?"}, "manera_incorrecta": {"title": "Manera incorrecta", "summary": "MEJORES PRÁCTICAS Michael Jordan es el mejor jugador de baloncesto que jamás haya jugado este deporte, y dijo: “Puedes practicar el tiro ocho horas al día, pero si tu técnica es incorrecta, entonces todo lo que te conviertes es muy bueno lanzando de la manera incorrecta."}, "determinacion": {"title": "Determinación", "summary": "Usan la determinación para obtener los resultados que desean en lugar de quedarse al margen deseando ser \"dotados\"."}, "pitcheo": {"title": "Pitcheo", "summary": "El segundo año, se trasladó al pitcheo de los niños (en lugar del pitcheo de los entrenadores)."}, "pensamiento_binario": {"title": "Pensamiento binario", "summary": "El pensamiento binario es como el código binario (que se compone de unos y ceros)."}, "productividad": {"title": "Productividad", "summary": "PRODUCTIVIDAD Y ARTE DE LOGRO Antes de comenzar esta nueva sección adicional sobre productividad, quiero preguntarles algo a todos los que lean esto."}, "preocupacion": {"title": "Preocupación", "summary": "Incluyen: Falta de un plan Falta de habilidad Falta de confianza Miedo o preocupación por \"¿y si?\" Falta de un objetivo Falta de perfeccionismo del sistema Dilación Distracciones Aprendiendo a través de su propia prueba y error Entonces, ¿cómo se superan las barreras monetarias?"}, "productivo": {"title": "Productivo", "summary": "Si quieres dominar la productividad como millonarios, multimillonarios y algunas de las mentes más brillantes del planeta, debes practicar ser más productivo cada día."}, "redes_sociales": {"title": "Redes sociales", "summary": "Pasan horas publicando en las redes sociales para \"hacer que su marca se vea bien\"."}, "bienes_raices": {"title": "Bienes raíces", "summary": "Y luego, ¿qué pasa si las regulaciones en mi estado no me permiten invertir en bienes raíces de esta manera?"}, "disciplina": {"title": "Disciplina", "summary": "A lo largo de este libro le he mostrado que debe poder cultivar la disciplina para mantener el control de su vida."}}, "requires": {"chapters": {"6": [5], "7": [6], "8": [6], "9": [6, 8], "10": [7, 6], "11": [7, 6], "12": [11, 10], "13": [12, 7], "14": [12, 13], "15": [13, 12], "16": [15, 10], "17": [16, 13], "18": [16, 17], "19": [15, 13], "20": [17, 13], "21": [15, 13], "22": [15, 13], "23": [13], "24": [12, 11], "25": [15, 13], "27": [13, 26], "28": [18, 15], "29": [13], "31": [16], "32": [7, 15], "34": [32], "35": [32, 15], "36": [32, 31], "37": [32, 31], "38": [37, 13], "39": [37, 32], "40": [13, 38], "41": [32, 31]}, "items": {"noticias": ["importante", "siete_niveles"], "villano": ["importante", "siete_niveles"], "permitira_escapar": ["importante", "siete_niveles"], "negatividad_avanzar": ["importante", "siete_niveles"], "limpieza_cognitiva": ["importante", "siete_niveles"], "malos_consejos": ["villano", "estudiantes"], "mama": ["villano", "estudiantes"], "debilidades": ["villano", "estudiantes"], "bueno": ["villano", "estudiantes"], "siendo": ["villano", "estudiantes"], "escuela_secundaria": ["villano"], "villano_interior": ["villano"], "gusta": ["villano"], "palabras": ["villano", "villano_interior"], "dice_estoy": ["villano", "villano_interior"], "estoy_abrumado": ["villano", "villano_interior"], "dice_fantastico": ["villano", "villano_interior"], "emociones_negativas": ["villano", "villano_interior"], "dinero_extra": ["villano", "bueno"], "vieja_historia": ["villano", "bueno"], "cambiar": ["villano", "bueno"], "creencias": ["villano", "bueno"], "historia_negativa": ["villano", "bueno"], "historias": ["villano", "bueno"], "historia": ["vieja_historia", "historias"], "vida": ["historia", "bueno"], "pasado": ["historia", "vida"], "pueda": ["historia", "vida"], "alguien": ["historia", "vida"], "heroe_interior": ["vida", "villano"], "confianza": ["vida", "villano"], "coraje": ["vida", "villano"], "cargo": ["vida", "villano"], "compromiso": ["vida", "villano"], "imagen_digital": ["vida", "villano"], "version": ["vida", "villano"], "heroe": ["vida", "villano"], "puedo_superar": ["vida", "confianza"], "frases_poderosas": ["vida", "confianza"], "encanta": ["vida", "confianza"], "estado_mental": ["vida", "confianza"], "lista": ["vida", "confianza"], "habilidad_unica": ["vida", "alguien"], "habilidades_unico": ["vida", "alguien"], "peligros": ["vida", "alguien"], "estoy_gordo": ["vida", "version"], "version_ideal": ["vida", "version"], "sacar_metas": ["vida", "version"], "tomen_medidas": ["vida", "alguien"], "marketing_ventas": ["vida", "alguien"], "atraccion": ["vida", "alguien"], "personas_adecuadas": ["vida", "alguien"], "sienta_comprendido": ["vida", "alguien"], "transparente": ["vida", "alguien"], "escasez": ["vida", "alguien"], "trato": ["vida", "alguien"], "necesitan_perder": ["vida", "pueda"], "perder_peso": ["vida", "pueda"], "querian": ["vida", "pueda"], "hombre_lobo": ["historias", "historia"], "maton": ["historias", "historia"], "contar": ["historias", "historia"], "habito_secreto": ["vida", "alguien"], "nunca_supe": ["vida", "alguien"], "gente_olvida": ["vida", "alguien"], "despues": ["vida", "alguien"], "posventa": ["vida", "alguien"], "acampar": ["vida", "despues"], "cliente": ["vida", "despues"], "quieren": ["vida", "despues"], "cola_larga": ["vida", "cliente"], "reciprocidad": ["vida", "cliente"], "carta": ["vida", "cliente"], "felicidad": ["vida", "lista"], "pensar_demasiado": ["vida", "lista"], "podria_salir": ["vida", "lista"], "resultado_positivo": ["vida", "lista"], "requisito_previo": ["vida", "lista"], "estas_haciendo": ["vida"], "gratitud": ["vida"], "semana": ["confianza", "vida"], "familia": ["confianza", "vida"], "dinero": ["confianza", "vida"], "rapido": ["vida", "bueno"], "energia": ["vida", "bueno"], "habito": ["vida", "bueno"], "ejercicio": ["vida", "habito"], "peor_situacion": ["gratitud", "vida"], "sienta_deprimido": ["gratitud", "vida"], "sentirse_triste": ["gratitud", "vida"], "trucos": ["vida", "historias"], "habitos": ["vida", "historias"], "empresa": ["vida", "historias"], "sprint": ["vida", "habitos"], "asistente_personal": ["vida", "habitos"], "mirando_hacia": ["vida", "habitos"], "manera_incorrecta": ["habitos", "vida"], "determinacion": ["habitos", "vida"], "pitcheo": ["habitos", "vida"], "pensamiento_binario": ["vida", "habitos"], "productividad": ["vida", "habitos"], "preocupacion": ["vida", "habitos"], "productivo": ["vida", "habitos"], "redes_sociales": ["vida", "habitos"], "bienes_raices": ["vida", "habitos"], "disciplina": ["vida", "habitos"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

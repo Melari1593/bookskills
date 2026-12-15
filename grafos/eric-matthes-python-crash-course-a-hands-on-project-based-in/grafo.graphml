@@ -1,0 +1,2605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Brief Contents</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">12</data>
+      <data key="resumen">Chapter 15: Generating Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 305 Chapter 16: Downloading Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 333 Chapter 17: Working with APIs . . . . . . . . . . . . . . . . . . . . . . . . . . .…</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Preface to the Second Edition</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">29</data>
+      <data key="resumen">The response to the first edition of Python Crash Course has been overwhelmingly positive. More than 500,000 copies are in print, including translations in eight languages. I’ve received letters and emails from readers as young as 10, as well as from retirees who want to learn to program in their free time.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Who Is This Book For?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">36</data>
+      <data key="resumen">The goal of this book is to bring you up to speed with Python as quickly as possible so you can build programs that work—games, data visualizations, and web applications—while developing a foundation in programming…</data>
+    </node>
+    <node id="2.2">
+      <data key="label">What Can You Expect to Learn?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">36</data>
+      <data key="resumen">The purpose of this book is to make you a good programmer in general and a good Python programmer in particular.</data>
+    </node>
+    <node id="2.3">
+      <data key="label">Online Resources</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">37</data>
+      <data key="resumen">You can find all the supplementary resources for the book online at https:// nostarch.com/pythoncrashcourse2e/ or http://ehmatthes.github.io/pcc_2e/.</data>
+    </node>
+    <node id="2.4">
+      <data key="label">Why Python?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">38</data>
+      <data key="resumen">Every year I consider whether to continue using Python or whether to move on to a different language—perhaps one that’s newer to the programming world.</data>
+    </node>
+    <node id="3">
+      <data key="label">Part I: Basics</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">39</data>
+      <data key="resumen">In Chapter 1 you’ll install Python on your computer and run your first program, which prints the message Hello world! to the screen. In Chapter 2 you’ll learn to store information in variables and work with text and numerical values.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="4">
+      <data key="label">Chapter 1: Getting Started</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">41</data>
+      <data key="resumen">Setting Up Your Programming Environment Python differs slightly on different operating systems, so you’ll need to keep a few considerations in mind. In the following sections, we’ll make sure Python is set up correctly on your system.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">Setting Up Your Programming Environment</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">41</data>
+      <data key="resumen">Python differs slightly on different operating systems, so you’ll need to keep a few considerations in mind. In the following sections, we’ll make sure Python is set up correctly on your system.</data>
+    </node>
+    <node id="4.2">
+      <data key="label">Python on Different Operating Systems</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">43</data>
+      <data key="resumen">Python is a cross-platform programming language, which means it runs on all the major operating systems. Any Python program you write should run on any modern computer that has Python installed.</data>
+    </node>
+    <node id="4.3">
+      <data key="label">Running a Hello World Program</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">47</data>
+      <data key="resumen">With a recent version of Python and Sublime Text installed, you’re almost ready to run your first Python program written in a text editor.</data>
+    </node>
+    <node id="4.4">
+      <data key="label">Troubleshooting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">49</data>
+      <data key="resumen">If you can’t get hello_world.py to run, here are a few remedies you can try that are also good general solutions for any programming problem: When a program contains a significant error, Python displays a traceback,…</data>
+    </node>
+    <node id="4.5">
+      <data key="label">Running Python Programs from a Terminal</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">50</data>
+      <data key="resumen">Most of the programs you write in your text editor you’ll run directly from the editor. But sometimes it’s useful to run programs from a terminal instead.</data>
+    </node>
+    <node id="4.6">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">51</data>
+      <data key="resumen">In this chapter, you learned a bit about Python in general, and you installed Python on your system if it wasn’t already there. You also installed a text editor to make it easier to write Python code.</data>
+    </node>
+    <node id="5">
+      <data key="label">Chapter 2: Variables and Simple Data Types</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">53</data>
+      <data key="resumen">In this chapter you’ll learn about the different kinds of data you can work with in your Python programs. You’ll also learn how to use variables to represent data in your programs. What Really Happens When You Run hello_world.py Let’s take a closer look at what Python does when you run hello_world.py.</data>
+    </node>
+    <node id="5.1">
+      <data key="label">What Really Happens When You Run hello_world.py</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">53</data>
+      <data key="resumen">Let’s take a closer look at what Python does when you run hello_world.py.</data>
+    </node>
+    <node id="5.2">
+      <data key="label">Variables</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">54</data>
+      <data key="resumen">Add a new line at the beginning of the file, and modify the second line: message = "Hello Python world!" print(message) Run this program to see what happens.</data>
+    </node>
+    <node id="5.3">
+      <data key="label">Strings</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">57</data>
+      <data key="resumen">Because most programs define and gather some sort of data, and then do something useful with it, it helps to classify different types of data.</data>
+    </node>
+    <node id="5.4">
+      <data key="label">Numbers</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">63</data>
+      <data key="resumen">represent data in visualizations, store information in web applications, and so on. Python treats numbers in several different ways, depending on how they’re being used.</data>
+    </node>
+    <node id="5.5">
+      <data key="label">Comments</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">67</data>
+      <data key="resumen">Comments are an extremely useful feature in most programming languages. Everything you’ve written in your programs so far is Python code.</data>
+    </node>
+    <node id="5.6">
+      <data key="label">The Zen of Python</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">68</data>
+      <data key="resumen">The Python community’s philosophy is contained in “The Zen of Python” by Tim Peters. You can access this brief set of principles for writing good Python code by entering import this into your interpreter.</data>
+    </node>
+    <node id="5.7">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Exercise, Crash Course</data>
+      <data key="pagina">70</data>
+      <data key="resumen">In this chapter you learned to work with variables. You learned to use descriptive variable names and how to resolve name errors and syntax errors when they arise.</data>
+    </node>
+    <node id="6">
+      <data key="label">Chapter 3: Introducing Lists</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">71</data>
+      <data key="resumen">one of Python’s most powerful features readily accessible to new programmers, and they tie together many important concepts in programming. A list is a collection of items in a particular order.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">What Is a List?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">71</data>
+      <data key="resumen">A list is a collection of items in a particular order. You can make a list that includes the letters of the alphabet, the digits from 0–9, or the names of all the people in your family.</data>
+    </node>
+    <node id="6.2">
+      <data key="label">Changing, Adding, and Removing Elements</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">74</data>
+      <data key="resumen">Most lists you create will be dynamic, meaning you’ll build a list and then add and remove elements from it as your program runs its course.</data>
+    </node>
+    <node id="6.3">
+      <data key="label">Organizing a List</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">81</data>
+      <data key="resumen">Often, your lists will be created in an unpredictable order, because you can’t always control the order in which your users provide their data.</data>
+    </node>
+    <node id="6.4">
+      <data key="label">Avoiding Index Errors When Working with Lists</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">84</data>
+      <data key="resumen">One type of error is common to see when you’re working with lists for the first time.</data>
+    </node>
+    <node id="6.5">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">86</data>
+      <data key="resumen">In this chapter you learned what lists are and how to work with the individual items in a list. You learned how to define a list and how to add and remove elements.</data>
+    </node>
+    <node id="7">
+      <data key="label">Chapter 4: Working with Lists</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">87</data>
+      <data key="resumen">In this chapter you’ll learn how to loop through an entire list using just a few lines of code regardless of how long the list is. Looping allows you to take the same action, or set of actions, with every item in a list.</data>
+    </node>
+    <node id="7.1">
+      <data key="label">Looping Through an Entire List</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">87</data>
+      <data key="resumen">You’ll often want to run through all entries in a list, performing the same task with each item.</data>
+    </node>
+    <node id="7.2">
+      <data key="label">Avoiding Indentation Errors</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">91</data>
+      <data key="resumen">Python uses indentation to determine how a line, or group of lines, is related to the rest of the program.</data>
+    </node>
+    <node id="7.3">
+      <data key="label">Making Numerical Lists</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">95</data>
+      <data key="resumen">For example, you’ll need to keep track of the positions of each character in a game, and you might want to keep track of a player’s high scores as well.</data>
+    </node>
+    <node id="7.4">
+      <data key="label">Working with Part of a List</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">99</data>
+      <data key="resumen">In Chapter 3 you learned how to access single elements in a list, and in this chapter you’ve been learning how to work through all the elements in a list.</data>
+    </node>
+    <node id="7.5">
+      <data key="label">Tuples</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">103</data>
+      <data key="resumen">Lists work well for storing collections of items that can change throughout the life of a program.</data>
+    </node>
+    <node id="7.6">
+      <data key="label">Styling Your Code</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">106</data>
+      <data key="resumen">Now that you’re writing longer programs, ideas about how to style your code are worthwhile to know. Take the time to make your code as easy as possible to read.</data>
+    </node>
+    <node id="7.7">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">108</data>
+      <data key="resumen">In this chapter you learned how to work efficiently with the elements in a list.</data>
+    </node>
+    <node id="8">
+      <data key="label">Chapter 5: if Statements</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">109</data>
+      <data key="resumen">Python’s if statement allows you to examine the current state of a program and respond appropriately to that state. In this chapter you’ll learn to write conditional tests, which allow you to check any condition of interest.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">A Simple Example</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">110</data>
+      <data key="resumen">The following short example shows how if tests let you respond to special situations correctly. Imagine you have a list of cars and you want to print out the name of each car.</data>
+    </node>
+    <node id="8.2">
+      <data key="label">Conditional Tests</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">110</data>
+      <data key="resumen">At the heart of every if statement is an expression that can be evaluated as True or False and is called a conditional test.</data>
+    </node>
+    <node id="8.3">
+      <data key="label">if Statements</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">116</data>
+      <data key="resumen">When you understand conditional tests, you can start writing if statements. Several different kinds of if statements exist, and your choice of which to use depends on the number of conditions you need to test.</data>
+    </node>
+    <node id="8.4">
+      <data key="label">Using if Statements with Lists</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">123</data>
+      <data key="resumen">You can do some interesting work when you combine lists and if statements. You can watch for special values that need to be treated differently than other values in the list.</data>
+    </node>
+    <node id="8.5">
+      <data key="label">Styling Your if Statements</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">128</data>
+      <data key="resumen">In every example in this chapter, you’ve seen good styling habits. The only recommendation PEP 8 provides for styling conditional tests is to use a single space around comparison operators, such as ==, &gt;=, &lt;=.</data>
+    </node>
+    <node id="8.6">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">128</data>
+      <data key="resumen">In this chapter you learned how to write conditional tests, which always evaluate to True or False. You learned to write simple if statements, if-else chains, and if-elif-else chains.</data>
+    </node>
+    <node id="9">
+      <data key="label">Chapter 6: Dictionaries</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">129</data>
+      <data key="resumen">in a dictionary and how to modify that information. Because dictionaries can store an almost limitless amount of information, I’ll show you how to loop through the data in a dictionary.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">A Simple Dictionary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">130</data>
+      <data key="resumen">Consider a game featuring aliens that can have different colors and point values.</data>
+    </node>
+    <node id="9.2">
+      <data key="label">Working with Dictionaries</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">130</data>
+      <data key="resumen">A dictionary in Python is a collection of key-value pairs. Each key is connected to a value, and you can use a key to access the value associated with that key.</data>
+    </node>
+    <node id="9.3">
+      <data key="label">Looping Through a Dictionary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">137</data>
+      <data key="resumen">A single Python dictionary can contain just a few key-value pairs or millions of pairs. Because a dictionary can contain large amounts of data, Python lets you loop through a dictionary.</data>
+    </node>
+    <node id="9.4">
+      <data key="label">Nesting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">144</data>
+      <data key="resumen">Sometimes you’ll want to store multiple dictionaries in a list, or a list of items as a value in a dictionary.</data>
+    </node>
+    <node id="9.5">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">150</data>
+      <data key="resumen">In this chapter you learned how to define a dictionary and how to work with the information stored in a dictionary.</data>
+    </node>
+    <node id="10">
+      <data key="label">Chapter 7: User Input and while Loops</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">151</data>
+      <data key="resumen">program to answer this question, you need to know the user’s age before you can provide an answer. The program will need to ask the user to enter, or input, their age; once the program has this input, it can compare it to the voting age to determine if the user is old enough and then report the result.</data>
+    </node>
+    <node id="10.1">
+      <data key="label">How the input() Function Works</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">152</data>
+      <data key="resumen">The input() function pauses your program and waits for the user to enter some text. Once Python receives the user’s input, it assigns that input to a variable to make it convenient for you to work with.</data>
+    </node>
+    <node id="10.2">
+      <data key="label">Introducing while Loops</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">156</data>
+      <data key="resumen">The for loop takes a collection of items and executes a block of code once for each item in the collection. In contrast, the while loop runs as long as, or while, a certain condition is true.</data>
+    </node>
+    <node id="10.3">
+      <data key="label">Using a while Loop with Lists and Dictionaries</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">162</data>
+      <data key="resumen">So far, we’ve worked with only one piece of user information at a time. We received the user’s input and then printed the input or a response to it.</data>
+    </node>
+    <node id="10.4">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Yamaha suzuki, Foods</data>
+      <data key="pagina">165</data>
+      <data key="resumen">In this chapter you learned how to use input() to allow users to provide their own information in your programs.</data>
+    </node>
+    <node id="11">
+      <data key="label">Chapter 8: Functions</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">167</data>
+      <data key="resumen">When you want to perform a particular task that you’ve defined in a function, you call the function responsible for it.</data>
+    </node>
+    <node id="11.1">
+      <data key="label">Defining a Function</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">168</data>
+      <data key="resumen">Here’s a simple function named greet_user() that prints a greeting: u def greet_user(): v """Display a simple greeting.""" w print("Hello!") x greet_user() This example shows the simplest structure of a function.</data>
+    </node>
+    <node id="11.2">
+      <data key="label">Passing Arguments</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">169</data>
+      <data key="resumen">Because a function definition can have multiple parameters, a function call may need multiple arguments. You can pass arguments to your functions in a number of ways.</data>
+    </node>
+    <node id="11.3">
+      <data key="label">Return Values</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">175</data>
+      <data key="resumen">A function doesn’t always have to display its output directly. Instead, it can process some data and then return a value or set of values.</data>
+    </node>
+    <node id="11.4">
+      <data key="label">Passing a List</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">181</data>
+      <data key="resumen">You’ll often find it useful to pass a list to a function, whether it’s a list of names, numbers, or more complex objects, such as dictionaries.</data>
+    </node>
+    <node id="11.5">
+      <data key="label">Passing an Arbitrary Number of Arguments</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">185</data>
+      <data key="resumen">Fortunately, Python allows a function to collect an arbitrary number of arguments from the calling statement. For example, consider a function that builds a pizza.</data>
+    </node>
+    <node id="11.6">
+      <data key="label">Storing Your Functions in Modules</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">188</data>
+      <data key="resumen">One advantage of functions is the way they separate blocks of code from your main program. By using descriptive names for your functions, your main program will be much easier to follow.</data>
+    </node>
+    <node id="11.7">
+      <data key="label">Styling Functions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">192</data>
+      <data key="resumen">You need to keep a few details in mind when you’re styling functions. Functions should have descriptive names, and these names should use lowercase letters and underscores.</data>
+    </node>
+    <node id="11.8">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">193</data>
+      <data key="resumen">In this chapter you learned how to write functions and to pass arguments so that your functions have access to the information they need to do their work.</data>
+    </node>
+    <node id="12">
+      <data key="label">Chapter 9: Classes</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">195</data>
+      <data key="resumen">In object-oriented programming you write classes that represent real-world things and situations, and you create objects based on these classes. When you write a class, you define the general behavior that a whole category of objects can have.</data>
+    </node>
+    <node id="12.1">
+      <data key="label">Creating and Using a Class</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">196</data>
+      <data key="resumen">Let’s start by writing a simple class, Dog, that represents a dog—not one dog in particular, but any dog.</data>
+    </node>
+    <node id="12.2">
+      <data key="label">Working with Classes and Instances</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">200</data>
+      <data key="resumen">You can use classes to represent many real-world situations. Once you write a class, you’ll spend most of your time working with instances created from that class.</data>
+    </node>
+    <node id="12.3">
+      <data key="label">Inheritance</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">205</data>
+      <data key="resumen">You don’t always have to start from scratch when writing a class. If the class you’re writing is a specialized version of another class you wrote, you can use inheritance.</data>
+    </node>
+    <node id="12.4">
+      <data key="label">Importing Classes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">212</data>
+      <data key="resumen">As you add more functionality to your classes, your files can get long, even when you use inheritance properly. In keeping with the overall philosophy of Python, you’ll want to keep your files as uncluttered as possible.</data>
+    </node>
+    <node id="12.5">
+      <data key="label">The Python Standard Library</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">218</data>
+      <data key="resumen">The Python standard library is a set of modules included with every Python installation.</data>
+    </node>
+    <node id="12.6">
+      <data key="label">Styling Classes</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">219</data>
+      <data key="resumen">A few styling issues related to classes are worth clarifying, especially as your programs become more complicated. To do this, capitalize the first letter of each word in the name, and don’t use underscores.</data>
+    </node>
+    <node id="12.7">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">220</data>
+      <data key="resumen">In this chapter you learned how to write your own classes. You learned how to store information in a class using attributes and how to write methods that give your classes the behavior they need.</data>
+    </node>
+    <node id="13">
+      <data key="label">Chapter 10: Files and Exceptions</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">221</data>
+      <data key="resumen">so your programs can quickly analyze lots of data. You’ll learn to handle errors so your programs don’t crash when they encounter unexpected situations. You’ll learn about exceptions, which are special objects Python creates to manage errors that arise while a program is running.</data>
+    </node>
+    <node id="13.1">
+      <data key="label">Reading from a File</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">222</data>
+      <data key="resumen">An incredible amount of data is available in text files. Text files can contain weather data, traffic data, socioeconomic data, literary works, and more.</data>
+    </node>
+    <node id="13.2">
+      <data key="label">Writing to a File</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">229</data>
+      <data key="resumen">One of the simplest ways to save data is to write it to a file. When you write text to a file, the output will still be available after you close the terminal containing your program’s output.</data>
+    </node>
+    <node id="13.3">
+      <data key="label">Exceptions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">232</data>
+      <data key="resumen">Python uses special objects called exceptions to manage errors that arise during a program’s execution. Whenever an error occurs that makes Python unsure what to do next, it creates an exception object.</data>
+    </node>
+    <node id="13.4">
+      <data key="label">Storing Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">240</data>
+      <data key="resumen">Many of your programs will ask users to input certain kinds of information. You might allow users to store preferences in a game or provide data for a visualization.</data>
+    </node>
+    <node id="13.5">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">246</data>
+      <data key="resumen">In this chapter, you learned how to work with files. You learned to read an entire file at once and read through a file’s contents one line at a time.</data>
+    </node>
+    <node id="14">
+      <data key="label">Chapter 11: Testing Your Code</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">247</data>
+      <data key="resumen">new code as you add it to make sure your changes don’t break your program’s existing behavior. Every programmer makes mistakes, so every programmer must test their code often, catching problems before users encounter them.</data>
+    </node>
+    <node id="14.1">
+      <data key="label">Testing a Function</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">248</data>
+      <data key="resumen">Here’s a simple function that takes in a first and last name, and returns a neatly formatted full name: name def get_formatted_name(first, last): _function.py """Generate a neatly formatted full name.""" full_name =…</data>
+    </node>
+    <node id="14.2">
+      <data key="label">Testing a Class</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">254</data>
+      <data key="resumen">In the first part of this chapter, you wrote tests for a single function. You’ll use classes in many of your own programs, so it’s helpful to be able to prove that your classes work correctly.</data>
+    </node>
+    <node id="14.3">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">260</data>
+      <data key="resumen">In this chapter you learned to write tests for functions and classes using tools in the unittest module.</data>
+    </node>
+    <node id="15">
+      <data key="label">Part II: Projects</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina">261</data>
+      <data key="resumen">to start building interactive and meaningful projects. Creating your own projects will teach you new skills and solidify your understanding of the concepts introduced in Part I. Part II contains three types of projects, and you can choose to do any or all of these projects in whichever order you like.</data>
+    </node>
+    <node id="15.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–15: Animal type, Odometer reading</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="16">
+      <data key="label">Chapter 12: A Ship that Fires Bullets</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">265</data>
+      <data key="resumen">We’ll use Pygame, a collection of fun, power ful Python modules that manage graphics, animation, and even sound, making it easier for you to build sophisticated games. With Pygame handling tasks like drawing images to the screen, you can focus on the higher-level logic of game dynamics.</data>
+    </node>
+    <node id="16.1">
+      <data key="label">Planning Your Project</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">266</data>
+      <data key="resumen">When you’re building a large project, it’s important to prepare a plan before you begin to write code. Your plan will keep you focused and make it more likely that you’ll complete the project.</data>
+    </node>
+    <node id="16.2">
+      <data key="label">Installing Pygame</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">266</data>
+      <data key="resumen">The pip module helps you down load and install Python packages.</data>
+    </node>
+    <node id="16.3">
+      <data key="label">Starting the Game Project</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">267</data>
+      <data key="resumen">We’ll begin building the game by creating an empty Pygame window. Later, we’ll draw the game elements, such as the ship and the aliens, on this win dow.</data>
+    </node>
+    <node id="16.4">
+      <data key="label">Adding the Ship Image</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">270</data>
+      <data key="resumen">To draw the player’s ship on the screen, we’ll load an image and then use the Pygame blit() method to draw the image. When you’re choosing artwork for your games, be sure to pay attention to licensing.</data>
+    </node>
+    <node id="16.5">
+      <data key="label">Refactoring: The _check_events() and _update_screen() Methods</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">274</data>
+      <data key="resumen">In large projects, you’ll often refactor code you’ve written before adding more code. Refactoring simplifies the structure of the code you’ve already written, making it easier to build on.</data>
+    </node>
+    <node id="16.6">
+      <data key="label">Piloting the Ship</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">276</data>
+      <data key="resumen">Next, we’ll give the player the ability to move the ship right and left. We’ll write code that responds when the player presses the right or left arrow key.</data>
+    </node>
+    <node id="16.7">
+      <data key="label">A Quick Recap</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">283</data>
+      <data key="resumen">In the next section, we’ll add the ability to shoot bullets, which involves add ing a new file called bullet.py and making some modifications to some of the files we’re already using.</data>
+    </node>
+    <node id="16.8">
+      <data key="label">Shooting Bullets</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">284</data>
+      <data key="resumen">We’ll write code that fires a bullet, which is represented by a small rectangle, when the player presses the space bar. Bullets will then travel straight up the screen until they disappear off the top of the screen.</data>
+    </node>
+    <node id="16.9">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">291</data>
+      <data key="resumen">In this chapter, you learned to make a plan for a game and learned the basic structure of a game written in Pygame.</data>
+    </node>
+    <node id="17">
+      <data key="label">Chapter 13: Aliens!</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">293</data>
+      <data key="resumen">In this chapter, we’ll add aliens to Alien Invasion. We’ll add one alien near the top of the screen and then generate a whole fleet of aliens. We’ll make the fleet advance sideways and down, and we’ll get rid of any aliens hit by a bullet.</data>
+    </node>
+    <node id="17.1">
+      <data key="label">Reviewing the Project</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">294</data>
+      <data key="resumen">When you’re beginning a new phase of development on a large project, it’s always a good idea to revisit your plan and clarify what you want to accomplish with the code you’re about to write.</data>
+    </node>
+    <node id="17.2">
+      <data key="label">Creating the First Alien</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">294</data>
+      <data key="resumen">Placing one alien on the screen is like placing a ship on the screen. Each alien’s behavior is controlled by a class called Alien, which we’ll structure like the Ship class.</data>
+    </node>
+    <node id="17.3">
+      <data key="label">Building the Alien Fleet</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">297</data>
+      <data key="resumen">To draw a fleet, we need to figure out how many aliens can fit across the screen and how many rows of aliens can fit down the screen.</data>
+    </node>
+    <node id="17.4">
+      <data key="label">Making the Fleet Move</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">303</data>
+      <data key="resumen">Now let’s make the fleet of aliens move to the right across the screen until it hits the edge, and then make it drop a set amount and move in the other direction.</data>
+    </node>
+    <node id="17.5">
+      <data key="label">Shooting Aliens</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">306</data>
+      <data key="resumen">We’ve built our ship and a fleet of aliens, but when the bullets reach the aliens, they simply pass through because we aren’t checking for collisions.</data>
+    </node>
+    <node id="17.6">
+      <data key="label">Ending the Game</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">310</data>
+      <data key="resumen">What’s the fun and challenge in a game if you can’t lose? If the player doesn’t shoot down the fleet quickly enough, we’ll have the aliens destroy the ship when they make contact.</data>
+    </node>
+    <node id="17.7">
+      <data key="label">Identifying When Parts of the Game Should Run</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">315</data>
+      <data key="resumen">We need to identify the parts of the game that should always run and the parts that should run only when the game is active: def run_game(self): """Start the main loop for the game.""" while True: self._check_events()…</data>
+    </node>
+    <node id="17.8">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">316</data>
+      <data key="resumen">In this chapter, you learned how to add a large number of identical elements to a game by creating a fleet of aliens.</data>
+    </node>
+    <node id="18">
+      <data key="label">Chapter 14: Scoring</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">317</data>
+      <data key="resumen">that increase in difficulty as a player progresses and show scores. Adding the Play Button In this section, we’ll add a Play button that appears before a game begins and reappears when the game ends so the player can play again.</data>
+    </node>
+    <node id="18.1">
+      <data key="label">Adding the Play Button</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">318</data>
+      <data key="resumen">In this section, we’ll add a Play button that appears before a game begins and reappears when the game ends so the player can play again.</data>
+    </node>
+    <node id="18.2">
+      <data key="label">Leveling Up</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">323</data>
+      <data key="resumen">In our current game, once a player shoots down the entire alien fleet, the player reaches a new level, but the game difficulty doesn’t change.</data>
+    </node>
+    <node id="18.3">
+      <data key="label">Scoring</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">326</data>
+      <data key="resumen">Let’s implement a scoring system to track the game’s score in real time and display the high score, level, and number of ships remaining.</data>
+    </node>
+    <node id="18.4">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">340</data>
+      <data key="resumen">In this chapter, you learned how to implement a Play button to start a new game, detect mouse events, and hide the cursor in active games.</data>
+    </node>
+    <node id="19">
+      <data key="label">Chapter 15: Generating Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">343</data>
+      <data key="resumen">Making beautiful data representations is about more than pretty pic tures. When a representation of a data set is simple and visually appealing, its meaning becomes clear to viewers. People will see patterns and signifi cance in your data sets that they never knew existed.</data>
+    </node>
+    <node id="19.1">
+      <data key="label">Installing Matplotlib</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">344</data>
+      <data key="resumen">To use Matplotlib for your initial set of visualizations, you’ll need to install it using pip, a module that downloads and installs Python packages.</data>
+    </node>
+    <node id="19.2">
+      <data key="label">Plotting a Simple Line Graph</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">344</data>
+      <data key="resumen">Let’s plot a simple line graph using Matplotlib, and then customize it to create a more informative data visualization. We’ll use the square number sequence 1, 4, 9, 16, 25 as the data for the graph.</data>
+    </node>
+    <node id="19.3">
+      <data key="label">Random Walks</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">353</data>
+      <data key="resumen">In this section, we’ll use Python to generate data for a random walk, and then use Matplotlib to create a visually appealing representation of that data.</data>
+    </node>
+    <node id="19.4">
+      <data key="label">Rolling Dice with Plotly</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">361</data>
+      <data key="resumen">In this section, we’ll use the Python package Plotly to produce interactive visualizations.</data>
+    </node>
+    <node id="19.5">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">369</data>
+      <data key="resumen">In this chapter, you learned to generate data sets and create visualizations of that data. You created simple plots with Matplotlib and used a scatter plot to explore random walks.</data>
+    </node>
+    <node id="20">
+      <data key="label">Chapter 16: Downloading Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">371</data>
+      <data key="resumen">The ability to analyze this data allows you to discover patterns and connections that no one else has found. We’ll access and visualize data stored in two common data formats, CSV and JSON.</data>
+    </node>
+    <node id="20.1">
+      <data key="label">The CSV File Format</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">372</data>
+      <data key="resumen">One simple way to store data in a text file is to write the data as a series of values separated by commas, which is called comma-separated values.</data>
+    </node>
+    <node id="20.2">
+      <data key="label">Mapping Global Data Sets: JSON Format</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">385</data>
+      <data key="resumen">In this section, you’ll download a data set representing all the earthquakes that have occurred in the world during the previous month.</data>
+    </node>
+    <node id="20.3">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 16–20: Ship, Alien</data>
+      <data key="pagina">396</data>
+      <data key="resumen">In this chapter, you learned to work with real-world data sets. You processed CSV and JSON files, and extracted the data you want to focus on.</data>
+    </node>
+    <node id="21">
+      <data key="label">Chapter 17: Working with APIs</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">397</data>
+      <data key="resumen">self-contained program that generates a visualization based on data that it retrieves. Your program will use a web application programming interface (API) to automatically request specific information from a website—rather than entire pages—and then use that information to generate a visualization.</data>
+    </node>
+    <node id="21.1">
+      <data key="label">Using a Web API</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">397</data>
+      <data key="resumen">A web API is a part of a website designed to interact with programs. Those programs use very specific URLs to request certain information.</data>
+    </node>
+    <node id="21.2">
+      <data key="label">Visualizing Repositories Using Plotly</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">404</data>
+      <data key="resumen">Let’s make a visualization using the data we have now to show the relative popularity of Python projects on GitHub.</data>
+    </node>
+    <node id="21.3">
+      <data key="label">The Hacker News API</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">410</data>
+      <data key="resumen">To explore how to use API calls on other sites, let’s take a quick look at Hacker News (http://news.ycombinator.com/).</data>
+    </node>
+    <node id="21.4">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">413</data>
+      <data key="resumen">In this chapter, you learned how to use APIs to write self-contained programs that automatically gather the data they need and use that data to create a visualization.</data>
+    </node>
+    <node id="22">
+      <data key="label">Chapter 18: Getting Started with Django</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">417</data>
+      <data key="resumen">rich applications that act like fully developed desktop applications. Python has a great set of tools called Django for building web applications. Django is a web framework—a set of tools designed to help you build interactive websites.</data>
+    </node>
+    <node id="22.1">
+      <data key="label">Setting Up a Project</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">418</data>
+      <data key="resumen">When beginning a project, you first need to describe the project in a specification, or spec. Then you’ll set up a virtual environment in which to build the project.</data>
+    </node>
+    <node id="22.2">
+      <data key="label">Starting an App</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">422</data>
+      <data key="resumen">A Django project is organized as a group of individual apps that work together to make the project work as a whole. For now, we’ll create just one app to do most of our project’s work.</data>
+    </node>
+    <node id="22.3">
+      <data key="label">Making Pages: The Learning Log Home Page</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">432</data>
+      <data key="resumen">You can do these in any order, but in this project we’ll always start by defining the URL pattern. A URL pattern describes the way the URL is laid out.</data>
+    </node>
+    <node id="22.4">
+      <data key="label">Building Additional Pages</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">436</data>
+      <data key="resumen">Now that we’ve established a routine for building a page, we can start to build out the Learning Log project.</data>
+    </node>
+    <node id="22.5">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">445</data>
+      <data key="resumen">In this chapter, you learned how to build simple web applications using the Django framework.</data>
+    </node>
+    <node id="23">
+      <data key="label">Chapter 19: User Accounts</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">447</data>
+      <data key="resumen">don’t have to spend much time thinking about securing your apps. You’ll also implement a user authentication system. You’ll build a registration page for users to create accounts, and then restrict access to certain pages to logged-in users only.</data>
+    </node>
+    <node id="23.1">
+      <data key="label">Allowing Users to Enter Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">448</data>
+      <data key="resumen">Before we build an authentication system for creating accounts, we’ll first add some pages that allow users to enter their own data.</data>
+    </node>
+    <node id="23.2">
+      <data key="label">Setting Up User Accounts</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">459</data>
+      <data key="resumen">In this section, we’ll set up a user registration and authorization system so people can register an account and log in and out. We’ll create a new app to contain all the functionality related to working with users.</data>
+    </node>
+    <node id="23.3">
+      <data key="label">Allowing Users to Own Their Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">466</data>
+      <data key="resumen">Users should be able to enter data exclusive to them, so we’ll create a system to figure out which data belongs to which user. Then we’ll restrict access to certain pages so users can work with only their own data.</data>
+    </node>
+    <node id="23.4">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">474</data>
+      <data key="resumen">In this chapter, you learned to use forms to allow users to add new topics and entries, and edit existing entries.</data>
+    </node>
+    <node id="24">
+      <data key="label">Chapter 20: Styling and Deploying an App</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">475</data>
+      <data key="resumen">For the styling we’ll use the Bootstrap library, a collection of tools for styling web applications so they look professional on all modern devices, from a large flat-screen monitor to a smartphone.</data>
+    </node>
+    <node id="24.1">
+      <data key="label">Styling Learning Log</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">476</data>
+      <data key="resumen">We’ve purposely ignored styling until now to focus on Learning Log’s func tionality first. This is a good way to approach development, because an app is useful only if it works.</data>
+    </node>
+    <node id="24.2">
+      <data key="label">Deploying Learning Log</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">486</data>
+      <data key="resumen">Now that we have a professional-looking project, let’s deploy it to a live server so anyone with an internet connection can use it.</data>
+    </node>
+    <node id="24.3">
+      <data key="label">Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">501</data>
+      <data key="resumen">In this chapter, you learned to give your projects a simple but professional appearance using the Bootstrap library and the django-bootstrap4 app.</data>
+    </node>
+    <node id="25">
+      <data key="label">Afterword</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina">504</data>
+      <data key="resumen">Whenever possible, invite other people to try using your programs. If you make a visualization, show it to others and see if it makes sense to them. If you make a web app, deploy it online and invite others to try it out.</data>
+    </node>
+    <node id="25.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 21–25: Repo dict, Learning logs</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="26">
+      <data key="label">Appendix A: Installation and Troubleshooting</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">505</data>
+      <data key="resumen">a number of ways to set it up on each operating system. Use this appendix to install Python if the approach in Chapter 1 didn’t work or if you want to install a different version of Python than the one that came with your system.</data>
+    </node>
+    <node id="26.1">
+      <data key="label">Python on Windows</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">505</data>
+      <data key="resumen">The instructions in Chapter 1 show you how to install Python using the official installer at https://python.org/.</data>
+    </node>
+    <node id="26.2">
+      <data key="label">Python on macOS</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">507</data>
+      <data key="resumen">The installation instructions in Chapter 1 use the official Python installer at https://python.org/, which I recommend you use unless you have a specific reason not to.</data>
+    </node>
+    <node id="26.3">
+      <data key="label">Python on Linux</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">508</data>
+      <data key="resumen">Python is included by default on almost every Linux system. But if the default version is earlier than Python 3.6, you should install the latest version.</data>
+    </node>
+    <node id="26.4">
+      <data key="label">Python Keywords and Built-in Functions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">509</data>
+      <data key="resumen">Python comes with its own set of keywords and built-in functions.</data>
+    </node>
+    <node id="27">
+      <data key="label">Appendix B: Text Editors and IDEs</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">511</data>
+      <data key="resumen">A good editor will do simple tasks, like highlight your code’s structure so you can catch common bugs as you’re working. But it won’t do so much that it distracts you from your thinking.</data>
+    </node>
+    <node id="27.1">
+      <data key="label">Customizing Sublime Text Settings</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">512</data>
+      <data key="resumen">In Chapter 1, you configured Sublime Text to use the Python version you want it to when running your programs. Now we’ll configure it to do some of the tasks mentioned at the beginning of this appendix.</data>
+    </node>
+    <node id="27.2">
+      <data key="label">Other Text Editors and IDEs</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">513</data>
+      <data key="resumen">You’ll hear about and see people using a number of other text editors. Most of them can be configured to help you in the same way you customized Sublime Text.</data>
+    </node>
+    <node id="28">
+      <data key="label">Appendix C: Getting Help</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">517</data>
+      <data key="resumen">the most important skills to learn as a programmer is how to get unstuck efficiently. This appendix outlines several ways to help you get going again when programming gets confusing. First Steps When you’re stuck, your first step should be to assess your situation.</data>
+    </node>
+    <node id="28.1">
+      <data key="label">First Steps</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">517</data>
+      <data key="resumen">When you’re stuck, your first step should be to assess your situation. Before you ask for help from anyone else, answer the following three questions clearly: What are you trying to do?</data>
+    </node>
+    <node id="28.2">
+      <data key="label">Searching Online</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">519</data>
+      <data key="resumen">Good searching skills and specific inquiries will help you find existing resources to solve the issue you’re facing.</data>
+    </node>
+    <node id="28.3">
+      <data key="label">Internet Relay Chat</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">520</data>
+      <data key="resumen">If you’re stuck on a problem and searching online isn’t providing answers, asking in an IRC channel might be a good option.</data>
+    </node>
+    <node id="28.4">
+      <data key="label">Slack</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">521</data>
+      <data key="resumen">It’s often used for internal company communications, but there are also many public groups you can join. If you want to check out Python Slack groups, start with https:// pyslackers.com/.</data>
+    </node>
+    <node id="28.5">
+      <data key="label">Discord</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">522</data>
+      <data key="resumen">Discord is another online chat environment with a Python community where you can ask for help and follow Python-related discussions. To check it out, head to https://pythondiscord.com/ and click the Chat Now link.</data>
+    </node>
+    <node id="29">
+      <data key="label">Appendix D: Using Git for Version Control</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">523</data>
+      <data key="resumen">to a project—for example, when you implement a new feature—you can revert back to a previous working state if the project’s current state isn’t functioning well. Using version control software gives you the freedom to work on improvements and make mistakes without worrying about ruining your project.</data>
+    </node>
+    <node id="29.1">
+      <data key="label">Installing Git</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">524</data>
+      <data key="resumen">Git runs on all operating systems, but there are different approaches to installing it on each system. The following sections provide specific instructions for each operating system.</data>
+    </node>
+    <node id="29.2">
+      <data key="label">Making a Project</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">524</data>
+      <data key="resumen">Create a folder somewhere on your system called git_practice.</data>
+    </node>
+    <node id="29.3">
+      <data key="label">Ignoring Files</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">525</data>
+      <data key="resumen">Files with the extension .pyc are automatically generated from .py files, so we don’t need Git to keep track of them. These files are stored in a directory called __pycache__.</data>
+    </node>
+    <node id="29.4">
+      <data key="label">Initializing a Repository</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">525</data>
+      <data key="resumen">Now that you have a directory containing a Python file and a .gitignore file, you can initialize a Git repository.</data>
+    </node>
+    <node id="29.5">
+      <data key="label">Checking the Status</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">525</data>
+      <data key="resumen">Before doing anything else, let’s look at the project’s status: git_practice$ git status u On branch master No commits yet v Untracked files: (use "git add &lt;file&gt;..." to include in what will be committed) .gitignore…</data>
+    </node>
+    <node id="29.6">
+      <data key="label">Adding Files to the Repository</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">526</data>
+      <data key="resumen">Let’s add the two files to the repository, and check the status again: u git_practice$ git add . v git_practice$ git status On branch master No commits yet Changes to be committed: (use "git rm --cached &lt;file&gt;..." to…</data>
+    </node>
+    <node id="29.7">
+      <data key="label">Making a Commit</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">526</data>
+      <data key="resumen">Let’s make the first commit: u git_practice$ git commit -m "Started project." v [master (root-commit) ee76419] Started project. w 2 files changed, 4 insertions(+) create mode 100644 .gitignore create mode 100644…</data>
+    </node>
+    <node id="29.8">
+      <data key="label">Checking the Log</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">527</data>
+      <data key="resumen">Git keeps a log of all commits made to the project.</data>
+    </node>
+    <node id="29.9">
+      <data key="label">The Second Commit</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">527</data>
+      <data key="resumen">To see the real power of version control, we need to make a change to the project and commit that change.</data>
+    </node>
+    <node id="29.10">
+      <data key="label">Reverting a Change</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">528</data>
+      <data key="resumen">Now let’s look at how to abandon a change and revert back to the previous working state.</data>
+    </node>
+    <node id="29.11">
+      <data key="label">Checking Out Previous Commits</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">529</data>
+      <data key="resumen">You can check out any commit in your log, not just the most recent, by including the first six characters of the reference ID instead of a dot.</data>
+    </node>
+    <node id="29.12">
+      <data key="label">Deleting the Repository</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 26–29: install Python, Text Editors</data>
+      <data key="pagina">531</data>
+      <data key="resumen">Sometimes you’ll mess up your repository’s history and won’t know how to recover it. If this happens, first consider asking for help using the methods discussed in Appendix C.</data>
+    </node>
+    <node id="exercise">
+      <data key="label">Exercise</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="module_importing">
+      <data key="label">Module importing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="summary_contents">
+      <data key="label">Summary contents</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="guest_list">
+      <data key="label">Guest List</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="alien_colors">
+      <data key="label">Alien Colors</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="user_accounts">
+      <data key="label">User Accounts</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="random_walks">
+      <data key="label">Random Walks</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="crash_course">
+      <data key="label">Crash Course</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Python Crash Course is written for people of any age who have never before programmed in Python or have never programmed at all.</data>
+    </node>
+    <node id="python_crash">
+      <data key="label">Python Crash</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Python Crash Course is written for people of any age who have never before programmed in Python or have never programmed at all.</data>
+    </node>
+    <node id="project_chapters">
+      <data key="label">Project chapters</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Alien Invasion project (Chapters 12−14) is now entirely classbased.</data>
+    </node>
+    <node id="second_edition">
+      <data key="label">Second edition</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The opportunity to write a second edition of Python Crash Course has been thoroughly enjoyable.</data>
+    </node>
+    <node id="readers">
+      <data key="label">Readers</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">I’ve received letters and emails from readers as young as 10, as well as from retirees who want to learn to program in their free time.</data>
+    </node>
+    <node id="programs">
+      <data key="label">Programs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Part I B a sic s Part I of this book teaches you the basic concepts you’ll need to write Python programs.</data>
+    </node>
+    <node id="learn">
+      <data key="label">Learn</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In Chapter 2 you’ll learn to store information in variables and work with text and numerical values.</data>
+    </node>
+    <node id="code">
+      <data key="label">Code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You’ll be able to work with hundreds, thousands, and even millions of values in just a few lines of code.</data>
+    </node>
+    <node id="hello_world">
+      <data key="label">Hello World</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll also use a text editor to create a simple program called Hello World! that has become a staple of learning to program.</data>
+    </node>
+    <node id="sublime_text">
+      <data key="label">Sublime Text</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Running a Hello World Program With a recent version of Python and Sublime Text installed, you’re almost ready to run your first Python program written in a text editor.</data>
+    </node>
+    <node id="hello_python">
+      <data key="label">Hello Python</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Enter the following line in your Python session, and make sure you see the output Hello Python interpreter! &gt;&gt;&gt; print("Hello Python interpreter!") Hello Python interpreter! &gt;&gt;&gt; Any time you want to run a snippet of Python code, open a command window and start a Python terminal session.</data>
+    </node>
+    <node id="python_work">
+      <data key="label">Python work</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If it runs correctly on your system, any Python program you write should work as well.</data>
+    </node>
+    <node id="python_interpreter">
+      <data key="label">Python interpreter</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Enter the following line in your Python session, and make sure you see the output Hello Python interpreter! &gt;&gt;&gt; print("Hello Python interpreter!") Hello Python interpreter! &gt;&gt;&gt; Any time you want to run a snippet of Python code, open a command window and start a Python terminal session.</data>
+    </node>
+    <node id="favorite_language">
+      <data key="label">Favorite language</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When the rstrip() method acts on the variable favorite_language at , this extra space is removed.</data>
+    </node>
+    <node id="variable_names">
+      <data key="label">Variable names</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Be sure to keep the following variable rules in mind: Variable names can contain only letters, numbers, and underscores.</data>
+    </node>
+    <node id="python_favorite">
+      <data key="label">Python favorite</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="data_types">
+      <data key="label">Data Types</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Strings Because most programs define and gather some sort of data, and then do something useful with it, it helps to classify different types of data.</data>
+    </node>
+    <node id="python_world">
+      <data key="label">Python world</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Add a new line at the beginning of the file, and modify the second line: message = "Hello Python world!" print(message) Run this program to see what happens.</data>
+    </node>
+    <node id="yamaha_suzuki">
+      <data key="label">Yamaha suzuki</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">How would we change the value of this first item? motorcycles.py u motorcycles = ['honda', 'yamaha', 'suzuki'] print(motorcycles) v motorcycles[0] = 'ducati' print(motorcycles) The code at u defines the original list, with 'honda' as the first element.</data>
+    </node>
+    <node id="honda_yamaha">
+      <data key="label">Honda yamaha</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">How would we change the value of this first item? motorcycles.py u motorcycles = ['honda', 'yamaha', 'suzuki'] print(motorcycles) v motorcycles[0] = 'ducati' print(motorcycles) The code at u defines the original list, with 'honda' as the first element.</data>
+    </node>
+    <node id="print_motorcycles">
+      <data key="label">Print motorcycles</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">How would we change the value of this first item? motorcycles.py u motorcycles = ['honda', 'yamaha', 'suzuki'] print(motorcycles) v motorcycles[0] = 'ducati' print(motorcycles) The code at u defines the original list, with 'honda' as the first element.</data>
+    </node>
+    <node id="motorcycles_honda">
+      <data key="label">Motorcycles honda</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Introducing Lists 37 For example, let’s say we have a list of motorcycles, and the first item in the list is 'honda'.</data>
+    </node>
+    <node id="original_order">
+      <data key="label">Original order</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Sometimes you’ll want to preserve the original order of your list, and other times you’ll want to change the original order.</data>
+    </node>
+    <node id="foods">
+      <data key="label">Foods</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, imagine we have a list of our favorite foods and want to make a separate list of foods that a friend likes.</data>
+    </node>
+    <node id="next_trick">
+      <data key="label">Next trick</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Because the final value associated with magician is 'carolina', she is the only one who receives the “looking forward to the next trick” message: Alice, that was a great trick!</data>
+    </node>
+    <node id="magician">
+      <data key="label">Magician</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s say we have a list of magicians’ names, and we want to print out each name in the list.</data>
+    </node>
+    <node id="david_carolina">
+      <data key="label">David carolina</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s use a for loop to print out each name in a list of magicians: magicians.py u magicians = ['alice', 'david', 'carolina'] v for magician in magicians: w print(magician) We begin by defining a list at u, just as we did in Chapter 3.</data>
+    </node>
+    <node id="alice_david">
+      <data key="label">Alice david</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s use a for loop to print out each name in a list of magicians: magicians.py u magicians = ['alice', 'david', 'carolina'] v for magician in magicians: w print(magician) We begin by defining a list at u, just as we did in Chapter 3.</data>
+    </node>
+    <node id="requested_toppings">
+      <data key="label">Requested toppings</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The else block at v ensures that all other toppings will be added to the pizza. if Statements 87 The output shows that each requested topping is handled appropriately.</data>
+    </node>
+    <node id="conditional_test">
+      <data key="label">Conditional test</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">if Statements When you understand conditional tests, you can start writing if statements.</data>
+    </node>
+    <node id="extra_cheese">
+      <data key="label">Extra cheese</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The code at x checks whether extra cheese was requested regardless of the results from the first two tests.</data>
+    </node>
+    <node id="print_adding">
+      <data key="label">Print adding</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="price">
+      <data key="label">Price</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In these situations, the else block would be executed and the admission price would be $40.</data>
+    </node>
+    <node id="favorite_languages">
+      <data key="label">Favorite languages</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In the earlier example of favorite programming languages, if we were to store each person’s responses in a list, people could choose more than one favorite language.</data>
+    </node>
+    <node id="color_green">
+      <data key="label">Color green</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This simple dictionary stores information about a particular alien: alien_0 = {'color': 'green', 'points': 5} print(alien_0['color']) print(alien_0['points']) The dictionary alien_0 stores the alien’s color and point value.</data>
+    </node>
+    <node id="alien_color">
+      <data key="label">Alien color</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A Simple Dictionary Consider a game featuring aliens that can have different colors and point values.</data>
+    </node>
+    <node id="green_points">
+      <data key="label">Green points</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This simple dictionary stores information about a particular alien: alien_0 = {'color': 'green', 'points': 5} print(alien_0['color']) print(alien_0['points']) The dictionary alien_0 stores the alien’s color and point value.</data>
+    </node>
+    <node id="dictionary">
+      <data key="label">Dictionary</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Working with Dictionaries A dictionary in Python is a collection of key-value pairs.</data>
+    </node>
+    <node id="current_number">
+      <data key="label">Current number</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, the following while loop counts from 1 to 5: counting.py current_number = 1 while current_number &lt;= 5: print(current_number) current_number += 1 In the first line, we start counting from 1 by assigning current_number the value 1.</data>
+    </node>
+    <node id="enter_quit">
+      <data key="label">Enter quit</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll define a quit value and then keep the program running as long as the user has not entered the quit value: parrot.py u prompt = "\nTell me something, and I will repeat it back to you:" prompt += "\nEnter 'quit' to end the program.</data>
+    </node>
+    <node id="unconfirmed_users">
+      <data key="label">Unconfirmed users</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">One way would be to use a while loop to pull users from the list of unconfirmed users as we verify them and then add them to a separate list of confirmed users.</data>
+    </node>
+    <node id="user_enters">
+      <data key="label">User enters</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Then we set up a variable message v to keep track of whatever value the user enters.</data>
+    </node>
+    <node id="polling_active">
+      <data key="label">Polling active</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll store the data we gather in a dictionary, because we want to connect each response with a particular user: mountain responses = {} _poll.py # Set a flag to indicate that polling is active. polling_active = True while polling_active: # Prompt for the person's name and response. u name = input("\nWhat is your name?</data>
+    </node>
+    <node id="animal_type">
+      <data key="label">Animal type</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When we call describe_pet(), we need to provide an animal type and a name, in that order.</data>
+    </node>
+    <node id="completed_models">
+      <data key="label">Completed models</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It then adds the design to the list of completed models.</data>
+    </node>
+    <node id="function_call">
+      <data key="label">Function call</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Passing Arguments Because a function definition can have multiple parameters, a function call may need multiple arguments.</data>
+    </node>
+    <node id="unprinted_designs">
+      <data key="label">Unprinted designs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">As long as designs remain in unprinted_designs, the while loop simulates printing each design by removing a design from the end of the list, storing it in current_design, and displaying a message that the current design is being printed.</data>
+    </node>
+    <node id="last_name">
+      <data key="label">Last name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You store first and last names separately and then call this function whenever you want to display a full name.</data>
+    </node>
+    <node id="odometer_reading">
+      <data key="label">Odometer reading</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s add an attribute called odometer_reading that always starts with a value of 0.</data>
+    </node>
+    <node id="battery">
+      <data key="label">Battery</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s add an attribute that’s specific to electric cars (a battery, for example) and a method to report on this attribute.</data>
+    </node>
+    <node id="self_odometer">
+      <data key="label">Self odometer</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This method takes in a mileage value and assigns it to self.odometer_reading.</data>
+    </node>
+    <node id="class">
+      <data key="label">Class</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Inheritance You don’t always have to start from scratch when writing a class.</data>
+    </node>
+    <node id="descriptive_name">
+      <data key="label">Descriptive name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">At v we define a method called get_descriptive_name() that puts a car’s year, make, and model into one string neatly describing the car.</data>
+    </node>
+    <node id="file_object">
+      <data key="label">File object</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Here’s a program that opens this file, reads it, and prints the contents of the file to the screen: file_reader.py with open('pi_digits.txt') as file_object: contents = file_object.read() print(contents) The first line of this program has a lot going on.</data>
+    </node>
+    <node id="open_filename">
+      <data key="label">Open filename</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Now the output matches the contents of the original file exactly: 3.1415926535 File Paths When you pass a simple filename like pi_digits.txt to the open() function, Python looks in the directory where the file that’s currently being executed (that is, your .py program file) is stored.</data>
+    </node>
+    <node id="text_files">
+      <data key="label">Text files</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Reading from a File An incredible amount of data is available in text files.</data>
+    </node>
+    <node id="username_json">
+      <data key="label">Username json</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Let’s start by storing the user’s name: remember import json _me.py u username = input("What is your name?</data>
+    </node>
+    <node id="stored_username">
+      <data key="label">Stored username</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This file is a little cleaner, but the function greet_user() is doing more than just greeting the user—it’s also retrieving a stored username if one exists and prompting for a new username if one doesn’t exist.</data>
+    </node>
+    <node id="formatted_name">
+      <data key="label">Formatted name</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">To check that get_formatted_name() works, let’s make a program that uses this function.</data>
+    </node>
+    <node id="test_case">
+      <data key="label">Test case</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Unit Tests and Test Cases The module unittest from the Python standard library provides tools for testing your code.</data>
+    </node>
+    <node id="survey">
+      <data key="label">Survey</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The class has methods to print the survey question v, add a new response to the response list w, and print all the responses stored in the list x.</data>
+    </node>
+    <node id="janis_joplin">
+      <data key="label">Janis Joplin</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Please give me a first name: janis Please give me a last name: joplin Neatly formatted name: Janis Joplin.</data>
+    </node>
+    <node id="single_response">
+      <data key="label">Single response</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, it’s possible that while trying to allow each user to enter multiple responses, we could accidentally change how single responses are handled.</data>
+    </node>
+    <node id="data">
+      <data key="label">Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Data Visualization The Data Visualization project starts in Chapter 15, in which you’ll learn to generate data and create a series of functional and beautiful visualizations of that data using Matplotlib and Plotly.</data>
+    </node>
+    <node id="project">
+      <data key="label">Project</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">You now know enough about Python to start building interactive and meaningful projects.</data>
+    </node>
+    <node id="ship">
+      <data key="label">Ship</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Piloting the Ship Next, we’ll give the player the ability to move the ship right and left.</data>
+    </node>
+    <node id="self">
+      <data key="label">Self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If the right arrow key was pressed, we move the ship to the right by increasing the value of self.ship.rect.x by 1 w.</data>
+    </node>
+    <node id="pygame">
+      <data key="label">Pygame</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Responding to a Keypress Whenever the player presses a key, that keypress is registered in Pygame as an event.</data>
+    </node>
+    <node id="bullets">
+      <data key="label">Bullets</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Shooting Bullets Now let’s add the ability to shoot bullets.</data>
+    </node>
+    <node id="rect">
+      <data key="label">Rect</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If the right arrow key was pressed, we move the ship to the right by increasing the value of self.ship.rect.x by 1 w.</data>
+    </node>
+    <node id="alien">
+      <data key="label">Alien</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Building the Alien Fleet To draw a fleet, we need to figure out how many aliens can fit across the screen and how many rows of aliens can fit down the screen.</data>
+    </node>
+    <node id="fleet">
+      <data key="label">Fleet</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Making the Fleet Move Now let’s make the fleet of aliens move to the right across the screen until it hits the edge, and then make it drop a set amount and move in the other direction.</data>
+    </node>
+    <node id="available_space">
+      <data key="label">Available space</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Because we have two margins, the available space for aliens is the screen width minus two alien widths: available_space_x = settings.screen_width – (2 * alien_width) We also need to set the spacing between aliens; we’ll make it one alien width.</data>
+    </node>
+    <node id="self_ship">
+      <data key="label">Self ship</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Now we’ll add a call to update the position of each alien as well: while True: self._check_events() self.ship.update() self._update_bullets() self._update_aliens() self._update_screen() alien.py We’re about to write some code to manage the movement of the fleet, so we create a new method called _update_aliens().</data>
+    </node>
+    <node id="ships_left">
+      <data key="label">Ships left</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">But we’ll also be able to call reset_stats() any time the player starts a new game. game_stats.py Right now we have only one statistic, ships_left, the value of which will change throughout the game.</data>
+    </node>
+    <node id="high_score">
+      <data key="label">High score</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Scoring Let’s implement a scoring system to track the game’s score in real time and display the high score, level, and number of ships remaining.</data>
+    </node>
+    <node id="play_button">
+      <data key="label">Play button</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Adding the Play Button In this section, we’ll add a Play button that appears before a game begins and reappears when the game ends so the player can play again.</data>
+    </node>
+    <node id="self_stats">
+      <data key="label">Self stats</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The __init__() method takes the parameters self, the ai_game game_stats.py button.py Scoring 281 object, and msg, which contains the button’s text u.</data>
+    </node>
+    <node id="score_self">
+      <data key="label">Score self</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Then we create a show_score() method to display the rendered score image: def show_score(self): """Draw score to the screen.""" self.screen.blit(self.score_image, self.score_rect) This method draws the score image onscreen at the location score_rect specifies.</data>
+    </node>
+    <node id="self_score">
+      <data key="label">Self score</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Then we create a show_score() method to display the rendered score image: def show_score(self): """Draw score to the screen.""" self.screen.blit(self.score_image, self.score_rect) This method draws the score image onscreen at the location score_rect specifies.</data>
+    </node>
+    <node id="walk">
+      <data key="label">Walk</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Random Walks In this section, we’ll use Python to generate data for a random walk, and then use Matplotlib to create a visually appealing representation of that data.</data>
+    </node>
+    <node id="plot">
+      <data key="label">Plot</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Plotting a Simple Line Graph Let’s plot a simple line graph using Matplotlib, and then customize it to create a more informative data visualization.</data>
+    </node>
+    <node id="axis_config">
+      <data key="label">Axis config</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Each axis can be configured in a number of ways, and each configura tion option is stored as an entry in a dictionary.</data>
+    </node>
+    <node id="roll">
+      <data key="label">Roll</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Rolling Dice with Plotly In this section, we’ll use the Python package Plotly to produce interactive visualizations.</data>
+    </node>
+    <node id="generating_data">
+      <data key="label">Generating Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Figure 15-2: The chart is much easier to read now. mpl_squares.py Generating Data 309 Correcting the Plot But now that we can read the chart better, we see that the data is not plot ted correctly.</data>
+    </node>
+    <node id="death_valley">
+      <data key="label">Death Valley</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, let’s see what happens when we attempt to generate a temperature plot for Death Valley, California.</data>
+    </node>
+    <node id="highs">
+      <data key="label">Highs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We then open the file and assign the resulting file sitka_highs.py Downloading Data 335 object to f u.</data>
+    </node>
+    <node id="high_temperatures">
+      <data key="label">High temperatures</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It includes the day’s high and low temperatures, as well as a number of other measurements from that day.</data>
+    </node>
+    <node id="weather_simple">
+      <data key="label">Weather simple</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Copy the file sitka_weather_07-2018 _simple.csv into this new folder. (After you download the book’s resources, you’ll have all the files you need for this project.) The weather data in this project was originally downloaded from https://ncdc .noaa.gov/cdo-web/.</data>
+    </node>
+    <node id="sitka_weather">
+      <data key="label">Sitka weather</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, here’s a chunk of weather data in CSV format: "USW00025333","SITKA AIRPORT, AK US","2018-01-01","0.45",,"48","38" This is an excerpt of some weather data from January 1, 2018 in Sitka, Alaska.</data>
+    </node>
+    <node id="repo_dict">
+      <data key="label">Repo dict</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The value associated with 'items' is a list containing a number of dictionaries, each of which contains data about an individual Python repository.</data>
+    </node>
+    <node id="status_code">
+      <data key="label">Status code</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The response object has an attribute called status_code, which tells us whether the request was successful. (A status code of 200 indicates a successful response.) At y we print the value of status_code so we can make sure the call went through successfully.</data>
+    </node>
+    <node id="response_dict">
+      <data key="label">Response dict</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We store the resulting dictionary in response_dict.</data>
+    </node>
+    <node id="submission">
+      <data key="label">Submission</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Hacker News API provides access to data about all submissions and comments on the site, and you can use the API without having to register for a key.</data>
+    </node>
+    <node id="python_repos">
+      <data key="label">Python repos</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">To see what an API call looks like, enter the following into your browser’s address bar and press enter: https://api.github.com/search/repositories?q=language:python&amp;sort=stars This call returns the number of Python projects currently hosted on GitHub, as well as information about the most popular Python repositories.</data>
+    </node>
+    <node id="learning_logs">
+      <data key="label">Learning logs</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When you look in the project directory now, you’ll see a new folder called learning_logs u.</data>
+    </node>
+    <node id="topic">
+      <data key="label">Topic</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll build two pages that display data: a page that lists all topics and a page that shows all the entries for a particular topic.</data>
+    </node>
+    <node id="template">
+      <data key="label">Template</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For each page, we’ll specify a URL pattern, write a view function, and write a template.</data>
+    </node>
+    <node id="admin_site">
+      <data key="label">Admin site</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Django Admin Site Django makes it easy to work with your models through the admin site.</data>
+    </node>
+    <node id="virtual_environment">
+      <data key="label">Virtual environment</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Then you’ll set up a virtual environment in which to build the project.</data>
+    </node>
+    <node id="entry">
+      <data key="label">Entry</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll give users the ability to add a new topic, add a new entry, and edit their previous entries.</data>
+    </node>
+    <node id="form">
+      <data key="label">Form</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We don’t want users to interact with the admin site, so we’ll use Django’s formbuilding tools to build pages that allow users to enter data.</data>
+    </node>
+    <node id="view_function">
+      <data key="label">View function</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Adding a form-based page works in much the same way as the pages we’ve already built: we define a URL, write a view function, and write a template.</data>
+    </node>
+    <node id="login_required">
+      <data key="label">Login required</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll start by restricting access to certain pages. base.html User Accounts 429 Restricting Access with @login_required Django makes it easy to restrict access to certain pages to logged-in users through the @login_required decorator.</data>
+    </node>
+    <node id="request">
+      <data key="label">Request</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Here’s the URL pattern for the new_topic page, which you add to learning _logs/urls.py: urlpatterns = [ # Page for adding a new topic path('new_topic/', views.new_topic, name='new_topic'), ] This URL pattern sends requests to the view function new_topic(), which we’ll write next.</data>
+    </node>
+    <node id="base_html">
+      <data key="label">Base html</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Styling and Deploying an App 439 Figure 20-1 shows what the home page will look like after we apply Bootstrap’s template to base.html and modify index.html slightly.</data>
+    </node>
+    <node id="header_block">
+      <data key="label">Header block</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The first div element v contains a page_header block.</data>
+    </node>
+    <node id="navigation">
+      <data key="label">Navigation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We’ll use the Navbar static template, which provides a simple top navigation bar and a container for the page’s content.</data>
+    </node>
+    <node id="live_server">
+      <data key="label">Live server</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Deploying Learning Log Now that we have a professional-looking project, let’s deploy it to a live server so anyone with an internet connection can use it.</data>
+    </node>
+    <node id="push">
+      <data key="label">Push</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">We don’t track changes to the local database, because it’s a bad habit: if you’re ever using SQLite on a server, you might accidentally overwrite the live database with your local test database when you push the project to the server.</data>
+    </node>
+    <node id="install_python">
+      <data key="label">install Python</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Python on macOS The installation instructions in Chapter 1 use the official Python installer at https://python.org/, which I recommend you use unless you have a specific reason not to.</data>
+    </node>
+    <node id="path_variable">
+      <data key="label">Path Variable</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Adding Python to Your Path Variable It’s annoying to type the full path each time you want to start a Python terminal session, so let’s add the path to the system so you can just use the python command.</data>
+    </node>
+    <node id="start_python">
+      <data key="label">Start python</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">To find it, open your C drive and find the folder that starts with the name Python (you might need to enter the word python in the Windows Explorer search bar to find the right folder, because it might be nested further down).</data>
+    </node>
+    <node id="text_editors">
+      <data key="label">Text Editors</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Other Text Editors and IDEs You’ll hear about and see people using a number of other text editors.</data>
+    </node>
+    <node id="jupyter_notebooks">
+      <data key="label">Jupyter Notebooks</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Jupyter Notebooks Jupyter Notebook is a different kind of tool than traditional text editors or IDEs in that it’s a web app primarily built of blocks; each block is either a code block or a text block.</data>
+    </node>
+    <node id="code_block">
+      <data key="label">Code block</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Jupyter Notebooks Jupyter Notebook is a different kind of tool than traditional text editors or IDEs in that it’s a web app primarily built of blocks; each block is either a code block or a text block.</data>
+    </node>
+    <node id="channel">
+      <data key="label">Channel</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If you’re stuck on a problem and searching online isn’t providing answers, asking in an IRC channel might be a good option.</data>
+    </node>
+    <node id="three_questions">
+      <data key="label">Three questions</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Before you ask for help from anyone else, answer the following three questions clearly: What are you trying to do?</data>
+    </node>
+    <node id="official_documentation">
+      <data key="label">Official documentation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The Official Python Documentation The official Python documentation (https://docs.python.org/) is a bit more hit or miss for beginners, because its purpose is more to document the language than to provide explanations.</data>
+    </node>
+    <node id="commit">
+      <data key="label">Commit</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Checking Out Previous Commits You can check out any commit in your log, not just the most recent, by including the first six characters of the reference ID instead of a dot.</data>
+    </node>
+    <node id="branch_master">
+      <data key="label">Branch master</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Checking the status now shows us that we’re on the new master branch with nothing to commit {.</data>
+    </node>
+    <node id="started_project">
+      <data key="label">Started project</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Started project. git_practice$ When you check out a previous commit, you leave the master branch and enter what Git refers to as a detached HEAD state u.</data>
+    </node>
+    <node id="master_branch">
+      <data key="label">Master branch</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Started project. git_practice$ When you check out a previous commit, you leave the master branch and enter what Git refers to as a detached HEAD state u.</data>
+    </node>
+    <node id="practice">
+      <data key="label">Practice</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Using version control takes a bit of practice, but once you start using it you’ll never want to work without it again.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="exercise"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="module_importing"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="summary_contents"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1.1" target="guest_list"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.1" target="alien_colors"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="1.1" target="user_accounts"><data key="relacion">presenta</data></edge>
+    <edge id="e7" source="1.1" target="random_walks"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e9" source="2.1" target="crash_course"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="2.1" target="python_crash"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="2.1" target="project_chapters"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="2.1" target="second_edition"><data key="relacion">presenta</data></edge>
+    <edge id="e13" source="2.1" target="readers"><data key="relacion">presenta</data></edge>
+    <edge id="e14" source="2" target="2.2"><data key="relacion">contiene</data></edge>
+    <edge id="e15" source="2" target="2.3"><data key="relacion">contiene</data></edge>
+    <edge id="e16" source="2" target="2.4"><data key="relacion">contiene</data></edge>
+    <edge id="e17" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e18" source="3.1" target="programs"><data key="relacion">presenta</data></edge>
+    <edge id="e19" source="3.1" target="learn"><data key="relacion">presenta</data></edge>
+    <edge id="e20" source="3.1" target="code"><data key="relacion">presenta</data></edge>
+    <edge id="e21" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e22" source="4.1" target="hello_world"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="4.1" target="python_work"><data key="relacion">presenta</data></edge>
+    <edge id="e24" source="4" target="4.2"><data key="relacion">contiene</data></edge>
+    <edge id="e25" source="4.2" target="hello_python"><data key="relacion">presenta</data></edge>
+    <edge id="e26" source="4.2" target="python_interpreter"><data key="relacion">presenta</data></edge>
+    <edge id="e27" source="4" target="4.3"><data key="relacion">contiene</data></edge>
+    <edge id="e28" source="4.3" target="sublime_text"><data key="relacion">presenta</data></edge>
+    <edge id="e29" source="4" target="4.4"><data key="relacion">contiene</data></edge>
+    <edge id="e30" source="4" target="4.5"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="4" target="4.6"><data key="relacion">contiene</data></edge>
+    <edge id="e32" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e33" source="5.1" target="python_favorite"><data key="relacion">presenta</data></edge>
+    <edge id="e34" source="5" target="5.2"><data key="relacion">contiene</data></edge>
+    <edge id="e35" source="5.2" target="variable_names"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="5.2" target="python_world"><data key="relacion">presenta</data></edge>
+    <edge id="e37" source="5" target="5.3"><data key="relacion">contiene</data></edge>
+    <edge id="e38" source="5.3" target="favorite_language"><data key="relacion">presenta</data></edge>
+    <edge id="e39" source="5.3" target="data_types"><data key="relacion">presenta</data></edge>
+    <edge id="e40" source="5" target="5.4"><data key="relacion">contiene</data></edge>
+    <edge id="e41" source="5" target="5.5"><data key="relacion">contiene</data></edge>
+    <edge id="e42" source="5" target="5.6"><data key="relacion">contiene</data></edge>
+    <edge id="e43" source="5" target="5.7"><data key="relacion">contiene</data></edge>
+    <edge id="e44" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e45" source="6.1" target="yamaha_suzuki"><data key="relacion">presenta</data></edge>
+    <edge id="e46" source="6.1" target="honda_yamaha"><data key="relacion">presenta</data></edge>
+    <edge id="e47" source="6.1" target="print_motorcycles"><data key="relacion">presenta</data></edge>
+    <edge id="e48" source="6.1" target="motorcycles_honda"><data key="relacion">presenta</data></edge>
+    <edge id="e49" source="6" target="6.2"><data key="relacion">contiene</data></edge>
+    <edge id="e50" source="6" target="6.3"><data key="relacion">contiene</data></edge>
+    <edge id="e51" source="6.3" target="original_order"><data key="relacion">presenta</data></edge>
+    <edge id="e52" source="6" target="6.4"><data key="relacion">contiene</data></edge>
+    <edge id="e53" source="6" target="6.5"><data key="relacion">contiene</data></edge>
+    <edge id="e54" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e55" source="7.1" target="next_trick"><data key="relacion">presenta</data></edge>
+    <edge id="e56" source="7.1" target="magician"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="7.1" target="david_carolina"><data key="relacion">presenta</data></edge>
+    <edge id="e58" source="7.1" target="alice_david"><data key="relacion">presenta</data></edge>
+    <edge id="e59" source="7" target="7.2"><data key="relacion">contiene</data></edge>
+    <edge id="e60" source="7" target="7.3"><data key="relacion">contiene</data></edge>
+    <edge id="e61" source="7" target="7.4"><data key="relacion">contiene</data></edge>
+    <edge id="e62" source="7.4" target="foods"><data key="relacion">presenta</data></edge>
+    <edge id="e63" source="7" target="7.5"><data key="relacion">contiene</data></edge>
+    <edge id="e64" source="7" target="7.6"><data key="relacion">contiene</data></edge>
+    <edge id="e65" source="7" target="7.7"><data key="relacion">contiene</data></edge>
+    <edge id="e66" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e67" source="8.1" target="print_adding"><data key="relacion">presenta</data></edge>
+    <edge id="e68" source="8" target="8.2"><data key="relacion">contiene</data></edge>
+    <edge id="e69" source="8" target="8.3"><data key="relacion">contiene</data></edge>
+    <edge id="e70" source="8.3" target="conditional_test"><data key="relacion">presenta</data></edge>
+    <edge id="e71" source="8.3" target="extra_cheese"><data key="relacion">presenta</data></edge>
+    <edge id="e72" source="8.3" target="price"><data key="relacion">presenta</data></edge>
+    <edge id="e73" source="8" target="8.4"><data key="relacion">contiene</data></edge>
+    <edge id="e74" source="8.4" target="requested_toppings"><data key="relacion">presenta</data></edge>
+    <edge id="e75" source="8" target="8.5"><data key="relacion">contiene</data></edge>
+    <edge id="e76" source="8" target="8.6"><data key="relacion">contiene</data></edge>
+    <edge id="e77" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e78" source="9.1" target="color_green"><data key="relacion">presenta</data></edge>
+    <edge id="e79" source="9.1" target="alien_color"><data key="relacion">presenta</data></edge>
+    <edge id="e80" source="9.1" target="green_points"><data key="relacion">presenta</data></edge>
+    <edge id="e81" source="9" target="9.2"><data key="relacion">contiene</data></edge>
+    <edge id="e82" source="9.2" target="dictionary"><data key="relacion">presenta</data></edge>
+    <edge id="e83" source="9" target="9.3"><data key="relacion">contiene</data></edge>
+    <edge id="e84" source="9" target="9.4"><data key="relacion">contiene</data></edge>
+    <edge id="e85" source="9.4" target="favorite_languages"><data key="relacion">presenta</data></edge>
+    <edge id="e86" source="9" target="9.5"><data key="relacion">contiene</data></edge>
+    <edge id="e87" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e88" source="10.1" target="enter_quit"><data key="relacion">presenta</data></edge>
+    <edge id="e89" source="10.1" target="polling_active"><data key="relacion">presenta</data></edge>
+    <edge id="e90" source="10" target="10.2"><data key="relacion">contiene</data></edge>
+    <edge id="e91" source="10.2" target="current_number"><data key="relacion">presenta</data></edge>
+    <edge id="e92" source="10.2" target="user_enters"><data key="relacion">presenta</data></edge>
+    <edge id="e93" source="10" target="10.3"><data key="relacion">contiene</data></edge>
+    <edge id="e94" source="10.3" target="unconfirmed_users"><data key="relacion">presenta</data></edge>
+    <edge id="e95" source="10" target="10.4"><data key="relacion">contiene</data></edge>
+    <edge id="e96" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e97" source="11" target="11.2"><data key="relacion">contiene</data></edge>
+    <edge id="e98" source="11.2" target="animal_type"><data key="relacion">presenta</data></edge>
+    <edge id="e99" source="11.2" target="function_call"><data key="relacion">presenta</data></edge>
+    <edge id="e100" source="11" target="11.3"><data key="relacion">contiene</data></edge>
+    <edge id="e101" source="11.3" target="last_name"><data key="relacion">presenta</data></edge>
+    <edge id="e102" source="11" target="11.4"><data key="relacion">contiene</data></edge>
+    <edge id="e103" source="11.4" target="completed_models"><data key="relacion">presenta</data></edge>
+    <edge id="e104" source="11.4" target="unprinted_designs"><data key="relacion">presenta</data></edge>
+    <edge id="e105" source="11" target="11.5"><data key="relacion">contiene</data></edge>
+    <edge id="e106" source="11" target="11.6"><data key="relacion">contiene</data></edge>
+    <edge id="e107" source="11" target="11.7"><data key="relacion">contiene</data></edge>
+    <edge id="e108" source="11" target="11.8"><data key="relacion">contiene</data></edge>
+    <edge id="e109" source="12" target="12.1"><data key="relacion">contiene</data></edge>
+    <edge id="e110" source="12.1" target="self_odometer"><data key="relacion">presenta</data></edge>
+    <edge id="e111" source="12" target="12.2"><data key="relacion">contiene</data></edge>
+    <edge id="e112" source="12.2" target="odometer_reading"><data key="relacion">presenta</data></edge>
+    <edge id="e113" source="12.2" target="descriptive_name"><data key="relacion">presenta</data></edge>
+    <edge id="e114" source="12" target="12.3"><data key="relacion">contiene</data></edge>
+    <edge id="e115" source="12.3" target="battery"><data key="relacion">presenta</data></edge>
+    <edge id="e116" source="12.3" target="class"><data key="relacion">presenta</data></edge>
+    <edge id="e117" source="12" target="12.4"><data key="relacion">contiene</data></edge>
+    <edge id="e118" source="12" target="12.5"><data key="relacion">contiene</data></edge>
+    <edge id="e119" source="12" target="12.6"><data key="relacion">contiene</data></edge>
+    <edge id="e120" source="12" target="12.7"><data key="relacion">contiene</data></edge>
+    <edge id="e121" source="13" target="13.1"><data key="relacion">contiene</data></edge>
+    <edge id="e122" source="13.1" target="file_object"><data key="relacion">presenta</data></edge>
+    <edge id="e123" source="13.1" target="open_filename"><data key="relacion">presenta</data></edge>
+    <edge id="e124" source="13.1" target="text_files"><data key="relacion">presenta</data></edge>
+    <edge id="e125" source="13.1" target="username_json"><data key="relacion">presenta</data></edge>
+    <edge id="e126" source="13" target="13.2"><data key="relacion">contiene</data></edge>
+    <edge id="e127" source="13" target="13.3"><data key="relacion">contiene</data></edge>
+    <edge id="e128" source="13" target="13.4"><data key="relacion">contiene</data></edge>
+    <edge id="e129" source="13.4" target="stored_username"><data key="relacion">presenta</data></edge>
+    <edge id="e130" source="13" target="13.5"><data key="relacion">contiene</data></edge>
+    <edge id="e131" source="14" target="14.1"><data key="relacion">contiene</data></edge>
+    <edge id="e132" source="14.1" target="formatted_name"><data key="relacion">presenta</data></edge>
+    <edge id="e133" source="14.1" target="test_case"><data key="relacion">presenta</data></edge>
+    <edge id="e134" source="14.1" target="janis_joplin"><data key="relacion">presenta</data></edge>
+    <edge id="e135" source="14" target="14.2"><data key="relacion">contiene</data></edge>
+    <edge id="e136" source="14.2" target="survey"><data key="relacion">presenta</data></edge>
+    <edge id="e137" source="14.2" target="single_response"><data key="relacion">presenta</data></edge>
+    <edge id="e138" source="14" target="14.3"><data key="relacion">contiene</data></edge>
+    <edge id="e139" source="15" target="15.1"><data key="relacion">contiene</data></edge>
+    <edge id="e140" source="15.1" target="data"><data key="relacion">presenta</data></edge>
+    <edge id="e141" source="15.1" target="project"><data key="relacion">presenta</data></edge>
+    <edge id="e142" source="16" target="16.1"><data key="relacion">contiene</data></edge>
+    <edge id="e143" source="16" target="16.2"><data key="relacion">contiene</data></edge>
+    <edge id="e144" source="16" target="16.3"><data key="relacion">contiene</data></edge>
+    <edge id="e145" source="16" target="16.4"><data key="relacion">contiene</data></edge>
+    <edge id="e146" source="16" target="16.5"><data key="relacion">contiene</data></edge>
+    <edge id="e147" source="16" target="16.6"><data key="relacion">contiene</data></edge>
+    <edge id="e148" source="16.6" target="ship"><data key="relacion">presenta</data></edge>
+    <edge id="e149" source="16.6" target="self"><data key="relacion">presenta</data></edge>
+    <edge id="e150" source="16.6" target="pygame"><data key="relacion">presenta</data></edge>
+    <edge id="e151" source="16.6" target="rect"><data key="relacion">presenta</data></edge>
+    <edge id="e152" source="16" target="16.7"><data key="relacion">contiene</data></edge>
+    <edge id="e153" source="16" target="16.8"><data key="relacion">contiene</data></edge>
+    <edge id="e154" source="16.8" target="bullets"><data key="relacion">presenta</data></edge>
+    <edge id="e155" source="16" target="16.9"><data key="relacion">contiene</data></edge>
+    <edge id="e156" source="17" target="17.1"><data key="relacion">contiene</data></edge>
+    <edge id="e157" source="17.1" target="self_ship"><data key="relacion">presenta</data></edge>
+    <edge id="e158" source="17" target="17.2"><data key="relacion">contiene</data></edge>
+    <edge id="e159" source="17" target="17.3"><data key="relacion">contiene</data></edge>
+    <edge id="e160" source="17.3" target="alien"><data key="relacion">presenta</data></edge>
+    <edge id="e161" source="17.3" target="available_space"><data key="relacion">presenta</data></edge>
+    <edge id="e162" source="17" target="17.4"><data key="relacion">contiene</data></edge>
+    <edge id="e163" source="17.4" target="fleet"><data key="relacion">presenta</data></edge>
+    <edge id="e164" source="17" target="17.5"><data key="relacion">contiene</data></edge>
+    <edge id="e165" source="17" target="17.6"><data key="relacion">contiene</data></edge>
+    <edge id="e166" source="17.6" target="ships_left"><data key="relacion">presenta</data></edge>
+    <edge id="e167" source="17" target="17.7"><data key="relacion">contiene</data></edge>
+    <edge id="e168" source="17" target="17.8"><data key="relacion">contiene</data></edge>
+    <edge id="e169" source="18" target="18.1"><data key="relacion">contiene</data></edge>
+    <edge id="e170" source="18.1" target="play_button"><data key="relacion">presenta</data></edge>
+    <edge id="e171" source="18.1" target="self_stats"><data key="relacion">presenta</data></edge>
+    <edge id="e172" source="18.1" target="self_score"><data key="relacion">presenta</data></edge>
+    <edge id="e173" source="18" target="18.2"><data key="relacion">contiene</data></edge>
+    <edge id="e174" source="18" target="18.3"><data key="relacion">contiene</data></edge>
+    <edge id="e175" source="18.3" target="high_score"><data key="relacion">presenta</data></edge>
+    <edge id="e176" source="18.3" target="score_self"><data key="relacion">presenta</data></edge>
+    <edge id="e177" source="18" target="18.4"><data key="relacion">contiene</data></edge>
+    <edge id="e178" source="19" target="19.1"><data key="relacion">contiene</data></edge>
+    <edge id="e179" source="19.1" target="axis_config"><data key="relacion">presenta</data></edge>
+    <edge id="e180" source="19" target="19.2"><data key="relacion">contiene</data></edge>
+    <edge id="e181" source="19.2" target="plot"><data key="relacion">presenta</data></edge>
+    <edge id="e182" source="19.2" target="generating_data"><data key="relacion">presenta</data></edge>
+    <edge id="e183" source="19" target="19.3"><data key="relacion">contiene</data></edge>
+    <edge id="e184" source="19.3" target="walk"><data key="relacion">presenta</data></edge>
+    <edge id="e185" source="19" target="19.4"><data key="relacion">contiene</data></edge>
+    <edge id="e186" source="19.4" target="roll"><data key="relacion">presenta</data></edge>
+    <edge id="e187" source="19" target="19.5"><data key="relacion">contiene</data></edge>
+    <edge id="e188" source="20" target="20.1"><data key="relacion">contiene</data></edge>
+    <edge id="e189" source="20.1" target="death_valley"><data key="relacion">presenta</data></edge>
+    <edge id="e190" source="20.1" target="highs"><data key="relacion">presenta</data></edge>
+    <edge id="e191" source="20.1" target="high_temperatures"><data key="relacion">presenta</data></edge>
+    <edge id="e192" source="20.1" target="weather_simple"><data key="relacion">presenta</data></edge>
+    <edge id="e193" source="20.1" target="sitka_weather"><data key="relacion">presenta</data></edge>
+    <edge id="e194" source="20" target="20.2"><data key="relacion">contiene</data></edge>
+    <edge id="e195" source="20" target="20.3"><data key="relacion">contiene</data></edge>
+    <edge id="e196" source="21" target="21.1"><data key="relacion">contiene</data></edge>
+    <edge id="e197" source="21.1" target="repo_dict"><data key="relacion">presenta</data></edge>
+    <edge id="e198" source="21.1" target="status_code"><data key="relacion">presenta</data></edge>
+    <edge id="e199" source="21.1" target="response_dict"><data key="relacion">presenta</data></edge>
+    <edge id="e200" source="21.1" target="python_repos"><data key="relacion">presenta</data></edge>
+    <edge id="e201" source="21" target="21.2"><data key="relacion">contiene</data></edge>
+    <edge id="e202" source="21" target="21.3"><data key="relacion">contiene</data></edge>
+    <edge id="e203" source="21.3" target="submission"><data key="relacion">presenta</data></edge>
+    <edge id="e204" source="21" target="21.4"><data key="relacion">contiene</data></edge>
+    <edge id="e205" source="22" target="22.1"><data key="relacion">contiene</data></edge>
+    <edge id="e206" source="22.1" target="virtual_environment"><data key="relacion">presenta</data></edge>
+    <edge id="e207" source="22" target="22.2"><data key="relacion">contiene</data></edge>
+    <edge id="e208" source="22.2" target="learning_logs"><data key="relacion">presenta</data></edge>
+    <edge id="e209" source="22.2" target="admin_site"><data key="relacion">presenta</data></edge>
+    <edge id="e210" source="22" target="22.3"><data key="relacion">contiene</data></edge>
+    <edge id="e211" source="22" target="22.4"><data key="relacion">contiene</data></edge>
+    <edge id="e212" source="22.4" target="topic"><data key="relacion">presenta</data></edge>
+    <edge id="e213" source="22.4" target="template"><data key="relacion">presenta</data></edge>
+    <edge id="e214" source="22" target="22.5"><data key="relacion">contiene</data></edge>
+    <edge id="e215" source="23" target="23.1"><data key="relacion">contiene</data></edge>
+    <edge id="e216" source="23.1" target="entry"><data key="relacion">presenta</data></edge>
+    <edge id="e217" source="23.1" target="form"><data key="relacion">presenta</data></edge>
+    <edge id="e218" source="23.1" target="view_function"><data key="relacion">presenta</data></edge>
+    <edge id="e219" source="23.1" target="login_required"><data key="relacion">presenta</data></edge>
+    <edge id="e220" source="23.1" target="request"><data key="relacion">presenta</data></edge>
+    <edge id="e221" source="23" target="23.2"><data key="relacion">contiene</data></edge>
+    <edge id="e222" source="23" target="23.3"><data key="relacion">contiene</data></edge>
+    <edge id="e223" source="23" target="23.4"><data key="relacion">contiene</data></edge>
+    <edge id="e224" source="24" target="24.1"><data key="relacion">contiene</data></edge>
+    <edge id="e225" source="24.1" target="base_html"><data key="relacion">presenta</data></edge>
+    <edge id="e226" source="24.1" target="header_block"><data key="relacion">presenta</data></edge>
+    <edge id="e227" source="24.1" target="navigation"><data key="relacion">presenta</data></edge>
+    <edge id="e228" source="24" target="24.2"><data key="relacion">contiene</data></edge>
+    <edge id="e229" source="24.2" target="live_server"><data key="relacion">presenta</data></edge>
+    <edge id="e230" source="24.2" target="push"><data key="relacion">presenta</data></edge>
+    <edge id="e231" source="24" target="24.3"><data key="relacion">contiene</data></edge>
+    <edge id="e232" source="25" target="25.1"><data key="relacion">contiene</data></edge>
+    <edge id="e233" source="26" target="26.1"><data key="relacion">contiene</data></edge>
+    <edge id="e234" source="26.1" target="path_variable"><data key="relacion">presenta</data></edge>
+    <edge id="e235" source="26.1" target="start_python"><data key="relacion">presenta</data></edge>
+    <edge id="e236" source="26" target="26.2"><data key="relacion">contiene</data></edge>
+    <edge id="e237" source="26.2" target="install_python"><data key="relacion">presenta</data></edge>
+    <edge id="e238" source="26" target="26.3"><data key="relacion">contiene</data></edge>
+    <edge id="e239" source="26" target="26.4"><data key="relacion">contiene</data></edge>
+    <edge id="e240" source="27" target="27.1"><data key="relacion">contiene</data></edge>
+    <edge id="e241" source="27" target="27.2"><data key="relacion">contiene</data></edge>
+    <edge id="e242" source="27.2" target="text_editors"><data key="relacion">presenta</data></edge>
+    <edge id="e243" source="27.2" target="jupyter_notebooks"><data key="relacion">presenta</data></edge>
+    <edge id="e244" source="27.2" target="code_block"><data key="relacion">presenta</data></edge>
+    <edge id="e245" source="28" target="28.1"><data key="relacion">contiene</data></edge>
+    <edge id="e246" source="28.1" target="three_questions"><data key="relacion">presenta</data></edge>
+    <edge id="e247" source="28" target="28.2"><data key="relacion">contiene</data></edge>
+    <edge id="e248" source="28.2" target="official_documentation"><data key="relacion">presenta</data></edge>
+    <edge id="e249" source="28" target="28.3"><data key="relacion">contiene</data></edge>
+    <edge id="e250" source="28.3" target="channel"><data key="relacion">presenta</data></edge>
+    <edge id="e251" source="28" target="28.4"><data key="relacion">contiene</data></edge>
+    <edge id="e252" source="28" target="28.5"><data key="relacion">contiene</data></edge>
+    <edge id="e253" source="29" target="29.1"><data key="relacion">contiene</data></edge>
+    <edge id="e254" source="29" target="29.2"><data key="relacion">contiene</data></edge>
+    <edge id="e255" source="29" target="29.3"><data key="relacion">contiene</data></edge>
+    <edge id="e256" source="29" target="29.4"><data key="relacion">contiene</data></edge>
+    <edge id="e257" source="29" target="29.5"><data key="relacion">contiene</data></edge>
+    <edge id="e258" source="29" target="29.6"><data key="relacion">contiene</data></edge>
+    <edge id="e259" source="29" target="29.7"><data key="relacion">contiene</data></edge>
+    <edge id="e260" source="29" target="29.8"><data key="relacion">contiene</data></edge>
+    <edge id="e261" source="29" target="29.9"><data key="relacion">contiene</data></edge>
+    <edge id="e262" source="29" target="29.10"><data key="relacion">contiene</data></edge>
+    <edge id="e263" source="29" target="29.11"><data key="relacion">contiene</data></edge>
+    <edge id="e264" source="29.11" target="commit"><data key="relacion">presenta</data></edge>
+    <edge id="e265" source="29.11" target="started_project"><data key="relacion">presenta</data></edge>
+    <edge id="e266" source="29.11" target="master_branch"><data key="relacion">presenta</data></edge>
+    <edge id="e267" source="29" target="29.12"><data key="relacion">contiene</data></edge>
+    <edge id="e268" source="29.12" target="branch_master"><data key="relacion">presenta</data></edge>
+    <edge id="e269" source="29.12" target="practice"><data key="relacion">presenta</data></edge>
+    <edge id="e270" source="3" target="4"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e271" source="3" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e272" source="4" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e273" source="3" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e274" source="1" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e275" source="3" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e276" source="4" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e277" source="3" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e278" source="1" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e279" source="3" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e280" source="5" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e281" source="3" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e282" source="9" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e283" source="3" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e284" source="9" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e285" source="3" target="12"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e286" source="1" target="12"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e287" source="3" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e288" source="1" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e289" source="3" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e290" source="12" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e291" source="3" target="16"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e292" source="15" target="16"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e293" source="16" target="17"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e294" source="3" target="17"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e295" source="16" target="18"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e296" source="17" target="18"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e297" source="3" target="19"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e298" source="15" target="19"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e299" source="3" target="20"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e300" source="15" target="20"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e301" source="3" target="21"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e302" source="15" target="21"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e303" source="3" target="22"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e304" source="15" target="22"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e305" source="22" target="23"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e306" source="15" target="23"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e307" source="22" target="24"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e308" source="23" target="24"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e309" source="3" target="26"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e310" source="4" target="26"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e311" source="3" target="27"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e312" source="4" target="27"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e313" source="3" target="28"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e314" source="3" target="29"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e315" source="16" target="29"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e316" source="code" target="hello_world"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e317" source="programs" target="hello_world"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e318" source="programs" target="sublime_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e319" source="code" target="sublime_text"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e320" source="code" target="hello_python"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e321" source="learn" target="hello_python"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e322" source="code" target="python_work"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e323" source="programs" target="python_work"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e324" source="code" target="python_interpreter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e325" source="learn" target="python_interpreter"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e326" source="code" target="favorite_language"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e327" source="programs" target="favorite_language"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e328" source="hello_python" target="variable_names"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e329" source="code" target="variable_names"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e330" source="hello_python" target="python_favorite"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e331" source="programs" target="python_favorite"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e332" source="code" target="data_types"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e333" source="programs" target="data_types"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e334" source="hello_python" target="python_world"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e335" source="code" target="python_world"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e336" source="code" target="yamaha_suzuki"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e337" source="code" target="honda_yamaha"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e338" source="code" target="print_motorcycles"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e339" source="code" target="motorcycles_honda"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e340" source="code" target="next_trick"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e341" source="code" target="magician"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e342" source="code" target="david_carolina"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e343" source="code" target="alice_david"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e344" source="code" target="requested_toppings"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e345" source="code" target="conditional_test"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e346" source="alien_colors" target="conditional_test"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e347" source="code" target="extra_cheese"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e348" source="alien_colors" target="extra_cheese"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e349" source="code" target="price"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e350" source="alien_colors" target="price"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e351" source="favorite_language" target="favorite_languages"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e352" source="code" target="favorite_languages"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e353" source="favorite_language" target="dictionary"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e354" source="code" target="dictionary"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e355" source="code" target="current_number"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e356" source="programs" target="current_number"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e357" source="programs" target="enter_quit"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e358" source="dictionary" target="unconfirmed_users"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e359" source="code" target="unconfirmed_users"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e360" source="code" target="user_enters"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e361" source="programs" target="user_enters"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e362" source="programs" target="polling_active"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e363" source="code" target="animal_type"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e364" source="code" target="completed_models"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e365" source="exercise" target="completed_models"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e366" source="code" target="function_call"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e367" source="code" target="unprinted_designs"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e368" source="exercise" target="unprinted_designs"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e369" source="dictionary" target="last_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e370" source="exercise" target="odometer_reading"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e371" source="code" target="battery"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e372" source="exercise" target="battery"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e373" source="code" target="self_odometer"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e374" source="code" target="class"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e375" source="exercise" target="class"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e376" source="exercise" target="descriptive_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e377" source="code" target="file_object"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e378" source="code" target="open_filename"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e379" source="code" target="text_files"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e380" source="code" target="username_json"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e381" source="code" target="stored_username"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e382" source="programs" target="stored_username"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e383" source="last_name" target="formatted_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e384" source="code" target="formatted_name"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e385" source="last_name" target="test_case"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e386" source="code" target="test_case"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e387" source="class" target="survey"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e388" source="learn" target="survey"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e389" source="last_name" target="janis_joplin"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e390" source="code" target="janis_joplin"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e391" source="class" target="single_response"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e392" source="learn" target="single_response"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e393" source="learn" target="data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e394" source="learn" target="project"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e395" source="class" target="ship"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e396" source="code" target="ship"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e397" source="class" target="self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e398" source="code" target="self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e399" source="class" target="pygame"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e400" source="code" target="pygame"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e401" source="class" target="bullets"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e402" source="code" target="bullets"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e403" source="class" target="rect"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e404" source="code" target="rect"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e405" source="self" target="alien"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e406" source="rect" target="alien"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e407" source="self" target="fleet"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e408" source="rect" target="fleet"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e409" source="self" target="available_space"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e410" source="rect" target="available_space"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e411" source="code" target="self_ship"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e412" source="project" target="self_ship"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e413" source="ship" target="ships_left"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e414" source="self" target="ships_left"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e415" source="self" target="high_score"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e416" source="alien" target="high_score"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e417" source="self" target="play_button"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e418" source="pygame" target="play_button"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e419" source="self" target="self_stats"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e420" source="pygame" target="self_stats"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e421" source="self" target="score_self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e422" source="alien" target="score_self"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e423" source="self" target="self_score"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e424" source="pygame" target="self_score"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e425" source="self" target="walk"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e426" source="data" target="walk"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e427" source="data" target="plot"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e428" source="code" target="plot"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e429" source="data" target="roll"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e430" source="class" target="roll"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e431" source="data" target="generating_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e432" source="code" target="generating_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e433" source="data" target="death_valley"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e434" source="plot" target="death_valley"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e435" source="data" target="highs"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e436" source="plot" target="highs"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e437" source="data" target="high_temperatures"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e438" source="plot" target="high_temperatures"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e439" source="data" target="weather_simple"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e440" source="plot" target="weather_simple"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e441" source="data" target="sitka_weather"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e442" source="plot" target="sitka_weather"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e443" source="project" target="repo_dict"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e444" source="dictionary" target="repo_dict"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e445" source="project" target="status_code"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e446" source="dictionary" target="status_code"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e447" source="project" target="response_dict"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e448" source="dictionary" target="response_dict"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e449" source="dictionary" target="submission"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e450" source="data" target="submission"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e451" source="project" target="python_repos"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e452" source="dictionary" target="python_repos"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e453" source="data" target="learning_logs"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e454" source="project" target="learning_logs"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e455" source="project" target="topic"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e456" source="data" target="topic"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e457" source="project" target="template"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e458" source="data" target="template"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e459" source="data" target="admin_site"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e460" source="project" target="admin_site"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e461" source="project" target="virtual_environment"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e462" source="programs" target="virtual_environment"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e463" source="topic" target="entry"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e464" source="data" target="entry"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e465" source="topic" target="form"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e466" source="data" target="form"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e467" source="topic" target="view_function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e468" source="data" target="view_function"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e469" source="topic" target="login_required"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e470" source="data" target="login_required"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e471" source="topic" target="request"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e472" source="data" target="request"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e473" source="class" target="base_html"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e474" source="topic" target="base_html"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e475" source="class" target="header_block"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e476" source="topic" target="header_block"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e477" source="class" target="navigation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e478" source="topic" target="navigation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e479" source="project" target="live_server"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e480" source="topic" target="live_server"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e481" source="project" target="push"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e482" source="topic" target="push"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e483" source="python_interpreter" target="path_variable"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e484" source="programs" target="path_variable"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e485" source="python_interpreter" target="start_python"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e486" source="programs" target="start_python"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e487" source="code" target="text_editors"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e488" source="sublime_text" target="text_editors"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e489" source="code" target="jupyter_notebooks"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e490" source="sublime_text" target="jupyter_notebooks"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e491" source="code" target="code_block"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e492" source="sublime_text" target="code_block"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e493" source="code" target="channel"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e494" source="project" target="commit"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e495" source="data" target="branch_master"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e496" source="project" target="branch_master"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e497" source="project" target="started_project"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e498" source="project" target="master_branch"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e499" source="data" target="practice"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e500" source="project" target="practice"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

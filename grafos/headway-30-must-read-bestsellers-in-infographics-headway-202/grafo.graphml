@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1 (pág. 1): Must-Read</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–2: Love Languages, Persuasion</data>
+      <data key="pagina">1</data>
+      <data key="resumen">Read a visualized bestseller in 5 minutes Gain more knowledge in less time Learn hundreds of the world’s best insights Get actionable tips for everyday life Improve yourself with ideas from the greatest thinkers Must-Read Bestsellers in Infographics What are the infographics all about?</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–2: Love Languages, Persuasion</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Parte 2 (pág. 38): Atomic Habits</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–2: Love Languages, Persuasion</data>
+      <data key="pagina">38</data>
+      <data key="resumen">Use rewards to develop good habits The habits that are appealing to us are determined by the culture in which we live. Because we have a strong desire to fit in and belong, we prefer to embrace habits appreciated and approved by our society.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–2: Love Languages, Persuasion</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="love_languages">
+      <data key="label">Love Languages</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Covey Emotional Intelligence Daniel Goleman The 80/20 Principle Richard Koch How to Talk to Anyone Leil Lowndes Thinking, Fast and Slow Daniel Kahneman 13 Things Mentally Strong People Don't Do Amy Morin How to Stop Worrying and Start Living Dale Carnegie The 5 Love Languages Gary D.</data>
+    </node>
+    <node id="system">
+      <data key="label">System</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Peterson The Happiness Hypothesis Jonathan Haidt Steal Like an Artist Austin Kleon Talking to Strangers Malcolm Gladwell Thinking in Systems Donella H.</data>
+    </node>
+    <node id="sprint">
+      <data key="label">Sprint</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Hour one should provide an answer to the question, “What will we do?” Hour two focuses on, “How will we do it?” Sprint planning meeting “Inspect and adapt,” one of the scrum’s slogans, states big stories must be broken down into smaller, more manageable chunks.</data>
+    </node>
+    <node id="leil_lowndes">
+      <data key="label">Leil Lowndes</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Covey Emotional Intelligence Daniel Goleman The 80/20 Principle Richard Koch How to Talk to Anyone Leil Lowndes Thinking, Fast and Slow Daniel Kahneman 13 Things Mentally Strong People Don't Do Amy Morin How to Stop Worrying and Start Living Dale Carnegie The 5 Love Languages Gary D.</data>
+    </node>
+    <node id="life">
+      <data key="label">Life</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Read a visualized bestseller in 5 minutes Gain more knowledge in less time Learn hundreds of the world’s best insights Get actionable tips for everyday life Improve yourself with ideas from the greatest thinkers Must-Read Bestsellers in Infographics What are the infographics all about?</data>
+    </node>
+    <node id="persuasion">
+      <data key="label">Persuasion</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When it’s gone, it’s gone.’ That’s a persuasion tactic to make you buy it.</data>
+    </node>
+    <node id="massive_action">
+      <data key="label">Massive action</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Set lofty goals and be committed to taking massive action towards those goals.</data>
+    </node>
+    <node id="habits">
+      <data key="label">Habits</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Atomic Habits James Clear When it comes to seeking rewards, your brain has significantly more neuronal circuitry.</data>
+    </node>
+    <node id="count">
+      <data key="label">Count</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Count backward, not forward As soon as you feel anxiety, take control and count 5-4-3-2-1.</data>
+    </node>
+    <node id="small_steps">
+      <data key="label">Small steps</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Improve your health Small steps make big achievements.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="love_languages"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="system"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="sprint"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="1.1" target="leil_lowndes"><data key="relacion">presenta</data></edge>
+    <edge id="e5" source="1.1" target="life"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e7" source="2.1" target="persuasion"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="2.1" target="massive_action"><data key="relacion">presenta</data></edge>
+    <edge id="e9" source="2.1" target="habits"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="2.1" target="count"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="2.1" target="small_steps"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="1" target="2"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e13" source="life" target="persuasion"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e14" source="system" target="persuasion"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e15" source="life" target="massive_action"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e16" source="system" target="massive_action"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e17" source="life" target="habits"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e18" source="system" target="habits"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e19" source="life" target="count"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e20" source="system" target="count"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e21" source="life" target="small_steps"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e22" source="system" target="small_steps"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>

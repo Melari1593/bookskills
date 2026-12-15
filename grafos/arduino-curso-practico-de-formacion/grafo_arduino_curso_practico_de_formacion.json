@@ -1,0 +1,1166 @@
+{
+ "meta": {
+  "title": "Arduino Curso Práctico de formación — grafo",
+  "subtitle": "Óscar Torrente Artero, 12 capítulos, 65 secciones y 65 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–4: Conceptos, Voltaje"
+  },
+  "b2": {
+   "name": "Capítulos 5–8: Unacadena, Milcd"
+  },
+  "b3": {
+   "name": "Capítulos 9–12: Micliente, Contiene resistencias"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Introducción",
+   "page": 14,
+   "summary": "Se presupone que el lector tiene un nivel básico de informática doméstica (por ejemplo, sabe cómo descomprimir un archivo “zip” o cómo crear un acceso directo) pero no más. Por lo tanto, este texto es ideal para todo aquel que no haya programado nunca ni haya realizado ningún circuito eléctrico.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "conceptos",
+      "lector",
+      "texto"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Capítulo 1",
+   "page": 17,
+   "summary": "Un electrón es una partícula subatómica que posee carga eléctrica negativa. Por lo tanto, debido a la ley física de atracción entre sí de cargas eléctricas de signo opuesto (y de repulsión entre sí de cargas eléctricas de mismo signo), cualquier electrón siempre es atraído por una carga positiva equivalente.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "CONCEPTOS TEÓRICOS SOBRE ELECTRICIDAD",
+     "page": 17,
+     "summary": "Un electrón es una partícula subatómica que posee carga eléctrica negativa.",
+     "items": [
+      "pila_bateria"
+     ]
+    },
+    {
+     "num": "2.2",
+     "title": "CIRCUITOS ELÉCTRICOS BÁSICOS",
+     "page": 26,
+     "summary": "Para describir de una forma sencilla y clara la estructura y la composición de un circuito eléctrico se utilizan esquemas gráficos.",
+     "items": [
+      "circuito"
+     ]
+    },
+    {
+     "num": "2.3",
+     "title": "FUENTES DE ALIMENTACIÓN ELÉCTRICA",
+     "page": 34,
+     "summary": "generar la diferencia de potencial necesaria para que fluya la corriente eléctrica por un circuito y así puedan funcionar los dispositivos conectados a este.",
+     "items": [
+      "voltaje",
+      "polo_positivo"
+     ]
+    },
+    {
+     "num": "2.4",
+     "title": "COMPONENTES ELÉCTRICOS",
+     "page": 45,
+     "summary": "De esta manera, y gracias a la Ley de Ohm, podremos distribuir según nos convenga diferentes tensiones y corrientes a lo largo de nuestro circuito.",
+     "items": [
+      "resistencia",
+      "polarizacion_directa",
+      "corriente"
+     ]
+    },
+    {
+     "num": "2.5",
+     "title": "USO DE UNA PLACA DE PROTOTIPADO",
+     "page": 66,
+     "summary": "diferentes maneras de conectar dispositivos mediante una “breadboard”. Ejemplo no 1: en el siguiente diagrama se puede ver cómo se realiza un circuito donde una resistencia y un LED se conectan en serie.",
+     "items": []
+    },
+    {
+     "num": "2.6",
+     "title": "USO DE UN MULTÍMETRO DIGITAL",
+     "page": 73,
+     "summary": "El multímetro digital es un instrumento que sirve para medir alguna de las tres magnitudes relacionadas por la Ley de Ohm: o bien el voltaje existente entre dos puntos de un circuito, o bien la intensidad de corriente…",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Capítulo 2",
+   "page": 77,
+   "summary": "Un sistema electrónico es un conjunto de: sensores, circuitería de procesamiento y control, actuadores y fuente de alimentación. Los sensores obtienen información del mundo físico externo y la transforman en una señal eléctrica que puede ser manipulada por la circuitería interna de control.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "¿QUÉ ES UN SISTEMA ELECTRÓNICO?",
+     "page": 77,
+     "summary": "Un sistema electrónico es un conjunto de: sensores, circuitería de procesamiento y control, actuadores y fuente de alimentación.",
+     "items": [
+      "microcontrolador_atmega"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "¿QUÉ ES UN MICROCONTROLADOR?",
+     "page": 78,
+     "summary": "Un microcontrolador es un circuito integrado o “chip” (es decir, un dispositivo electrónico que integra en un solo encapsulado un gran número de componentes) que tiene la característica de ser programable.",
+     "items": []
+    },
+    {
+     "num": "3.3",
+     "title": "¿QUÉ ES ARDUINO?",
+     "page": 79,
+     "summary": "Arduino (http://www.arduino.cc) es en realidad tres cosas: Una placa hardware libre que incorpora un microcontrolador reprogramable y una serie de pines-hembra (los cuales están unidos internamente a las patillas de…",
+     "items": []
+    },
+    {
+     "num": "3.4",
+     "title": "¿CUÁL ES EL ORIGEN DE ARDUINO?",
+     "page": 82,
+     "summary": "Arduino nació en el año 2005 en el Instituto de Diseño Interactivo de Ivrea (Italia), centro académico donde los estudiantes se dedicaban a experimentar con la interacción entre humanos y diferentes dispositivos…",
+     "items": []
+    },
+    {
+     "num": "3.5",
+     "title": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “SOFTWARE LIBRE”?",
+     "page": 83,
+     "summary": "En párrafos anteriores hemos comentado que Arduino es una placa de “hardware libre” y también “un entorno y lenguaje de programación (es decir, software) libre”.",
+     "items": [
+      "software_libre"
+     ]
+    },
+    {
+     "num": "3.6",
+     "title": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “HARDWARE LIBRE”?",
+     "page": 84,
+     "summary": "El hardware libre (también llamado “open-source” o “de fuente abierta”) comparte muchos de los principios y metodologías del software libre.",
+     "items": [
+      "hardware_libre"
+     ]
+    },
+    {
+     "num": "3.7",
+     "title": "¿POR QUÉ ELEGIR ARDUINO?",
+     "page": 86,
+     "summary": "Existen muchas otras placas de diferentes fabricantes que, aunque incorporan diferentes modelos de microcontroladores, son comparables y ofrecen una funcionalidad más o menos similar a la de las placas Arduino.",
+     "items": []
+    },
+    {
+     "num": "3.8",
+     "title": "CARACTERÍSTICAS DEL MICRO DE LA PLACA ARDUINO UNO",
+     "page": 87,
+     "summary": "Arduino, cada una con características específicas que hay que conocer para poder elegir el modelo que más nos convenga según el caso.",
+     "items": [
+      "memoria_flash"
+     ]
+    },
+    {
+     "num": "3.9",
+     "title": "¿QUÉ OTRAS CARACTERÍSTICAS TIENE LA PLACA ARDUINO UNO?",
+     "page": 101,
+     "summary": "La placa Arduino UNO, aparte del microcontrolador que incorpora, tiene otras características interesantes a repasar: La alimentación El voltaje de funcionamiento de la placa Arduino (incluyendo el microcontrolador y el…",
+     "items": [
+      "placa_arduino"
+     ]
+    },
+    {
+     "num": "3.10",
+     "title": "¿QUÉ OTRAS PLACAS ARDUINO OFICIALES EXISTEN?",
+     "page": 118,
+     "summary": "A continuación, haremos un breve resumen de las posibilidades que ofrecen las otras placas Arduino oficiales diferentes del modelo UNO.",
+     "items": [
+      "arduino_ethernet"
+     ]
+    },
+    {
+     "num": "3.11",
+     "title": "¿QUÉ “SHIELDS” ARDUINO OFICIALES EXISTEN?",
+     "page": 133,
+     "summary": "Además de las placas Arduino propiamente dichas, también existen los llamados “shields”.",
+     "items": [
+      "shield"
+     ]
+    },
+    {
+     "num": "3.12",
+     "title": "¿QUÉ SHIELDS NO OFICIALES EXISTEN?",
+     "page": 143,
+     "summary": "Existe gran cantidad de shields diseñados y construidos por la comunidad que ofrecen soluciones a necesidades específicas que los shields oficiales no presentan.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Capítulo 3",
+   "page": 145,
+   "summary": "Un programa es un conjunto concreto de instrucciones, ordenadas y agrupadas de forma adecuada y sin ambigüedades que pretende obtener un resultado determinado.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "¿QUÉ ES UN IDE?",
+     "page": 145,
+     "summary": "Un programa es un conjunto concreto de instrucciones, ordenadas y agrupadas de forma adecuada y sin ambigüedades que pretende obtener un resultado determinado.",
+     "items": [
+      "ubuntu_fedora"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "INSTALACIÓN DEL IDE ARDUINO",
+     "page": 146,
+     "summary": "La manera más fácil de instalar el IDE de Arduino en Ubuntu es mediante el uso de su “Centro de Software” (o cualquier otro gestor de paquetes equivalente, tal como Synaptic o apt-get/aptitude).",
+     "items": [
+      "nuestro_usuario",
+      "nuestro_sistema",
+      "software_arduino",
+      "sistema_linux"
+     ]
+    },
+    {
+     "num": "4.3",
+     "title": "PRIMER CONTACTO CON EL IDE",
+     "page": 155,
+     "summary": "Una vez instalado el IDE Arduino (en el sistema que sea), nada más arrancarlo veremos una ventana similar a la siguiente (la captura está realizada utilizando la versión 1.0.2 del IDE, que es la actual a fecha de…",
+     "items": []
+    },
+    {
+     "num": "4.4",
+     "title": "CONFIGURACIÓN Y COMPROBACIÓN DEL CORRECTOFUNCIONAMIENTO DEL IDE",
+     "page": 162,
+     "summary": "En cualquiera de los programas anteriores no es necesario realizar ninguna configuración especial para que funcionen correctamente con nuestra placa: tan solo se requiere especificar la velocidad (en bits/s) a la que…",
+     "items": []
+    },
+    {
+     "num": "4.5",
+     "title": "MÁS ALLÁ DEL LENGUAJE ARDUINO: EL LENGUAJE C/C++",
+     "page": 164,
+     "summary": "A lo largo de los párrafos anteriores hemos repetido varias veces la palabra “compilación”, pero no hemos explicado su significado hasta ahora.",
+     "items": []
+    },
+    {
+     "num": "4.6",
+     "title": "IDEs ALTERNATIVOS AL OFICIAL",
+     "page": 165,
+     "summary": "Hay gente por todo el mundo a la que el IDE oficial de Arduino no le acaba de convencer, por varios motivos: la falta de funcionalidades avanzadas (como el autocompletado de sentencias, por ejemplo) o la dependencia…",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Capítulo 4",
+   "page": 169,
+   "summary": "Conecta la placa Arduino a tu computador y ejecuta el IDE oficial. Selecciona (si no lo está ya) el tipo de placa adecuado (en el menú Tools->Board) y el puerto USB utilizado (en el menú Tools->Serial port).",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "MI PRIMER SKETCH ARDUINO",
+     "page": 169,
+     "summary": "Conecta la placa Arduino a tu computador y ejecuta el IDE oficial. Selecciona (si no lo está ya) el tipo de placa adecuado (en el menú Tools->Board) y el puerto USB utilizado (en el menú Tools->Serial port).",
+     "items": [
+      "serial_println"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "ESTRUCTURA GENERAL DE UN SKETCH",
+     "page": 170,
+     "summary": "siempre se compone de tres secciones: La sección de declaraciones de variables globales: ubicada directamente al principio del sketch.",
+     "items": []
+    },
+    {
+     "num": "5.3",
+     "title": "COMENTARIOS",
+     "page": 171,
+     "summary": "(concretamente, son las dos primeras líneas: desde los símbolos /* hasta los símbolos */).",
+     "items": []
+    },
+    {
+     "num": "5.4",
+     "title": "VARIABLES",
+     "page": 172,
+     "summary": "La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555.",
+     "items": [
+      "valor",
+      "variable",
+      "tipo"
+     ]
+    },
+    {
+     "num": "5.5",
+     "title": "CONSTANTES",
+     "page": 187,
+     "summary": "Es posible declarar una variable de tal forma que consigamos que su valor (del tipo que sea) permanezca siempre inalterado. Es decir, que su valor no se pueda modificar nunca porque esté marcado como de “solo lectura”.",
+     "items": []
+    },
+    {
+     "num": "5.6",
+     "title": "PARÁMETROS DE UNA INSTRUCCIÓN",
+     "page": 187,
+     "summary": "Antes de empezar a aprender y a utilizar las diferentes instrucciones que ofrece el lenguaje Arduino, debemos tener claro un concepto fundamental: los parámetros de una instrucción.",
+     "items": []
+    },
+    {
+     "num": "5.7",
+     "title": "VALOR DE RETORNO DE UNA INSTRUCCIÓN",
+     "page": 188,
+     "summary": "Otro concepto fundamental relacionado con las instrucciones del lenguaje Arduino es el de “valor de retorno”.",
+     "items": []
+    },
+    {
+     "num": "5.8",
+     "title": "LA COMUNICACIÓN SERIE CON LA PLACA ARDUINO",
+     "page": 189,
+     "summary": "ATmega328P dispone de un receptor/transmisor serie de tipo TTL-UART que permite comunicar la placa Arduino UNO con otros dispositivos (normalmente, nuestro computador), para así poder transferir datos entre ambos.",
+     "items": [
+      "void_loop"
+     ]
+    },
+    {
+     "num": "5.9",
+     "title": "INSTRUCCIONES DE GESTIÓN DEL TIEMPO",
+     "page": 200,
+     "summary": "Estas instrucciones no pertenecen a ningún objeto, así que se escriben directamente: millis(): devuelve el número de milisegundos (ms) desde que la placa Arduino empezó a ejecutar el sketch actual.",
+     "items": []
+    },
+    {
+     "num": "5.10",
+     "title": "INSTRUCCIONES MATEMÁTICAS, TRIGONOMÉTRICAS Y DEPSEUDOALEATORIEDAD",
+     "page": 202,
+     "summary": "transcurrido=fin-inicio; Serial.print(transcurrido); En el código anterior se puede ver una manera de contar el tiempo transcurrido entre dos momentos determinados.",
+     "items": []
+    },
+    {
+     "num": "5.11",
+     "title": "INSTRUCCIONES DE GESTIÓN DE CADENAS",
+     "page": 207,
+     "summary": "Gracias a ellas se pueden buscar cadenas dentro de otras, sustituir una cadena por otra, unir (“concatenar”) cadenas , conocer su longitud, etc.",
+     "items": [
+      "unacadena"
+     ]
+    },
+    {
+     "num": "5.12",
+     "title": "CREACIÓN DE INSTRUCCIONES (FUNCIONES) PROPIAS",
+     "page": 213,
+     "summary": "escribir repetidas veces en diferentes partes de nuestro sketch. ¿No habría alguna manera para poder invocar a ese conjunto de instrucciones mediante un simple nombre sin tener que volver a escribir todas ellas cada vez?",
+     "items": []
+    },
+    {
+     "num": "5.13",
+     "title": "BLOQUES CONDICIONALES",
+     "page": 216,
+     "summary": "Un bloque “if” sirve para comprobar si una condición determinada es cierta (”true”,1) o falsa (”false”,0).",
+     "items": [
+      "condicion"
+     ]
+    },
+    {
+     "num": "5.14",
+     "title": "BLOQUES REPETITIVOS (BUCLES)",
+     "page": 223,
+     "summary": "El bloque “while” (“mientras”, en inglés) es un bloque que implementa un bucle; es decir, repite la ejecución de las instrucciones que están dentro de sus llaves de apertura y cierre.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 6,
+   "title": "Capítulo 5",
+   "page": 232,
+   "summary": "Ya sabemos que una librería sirve para proporcionar funcionalidad extra en nuestros sketches (ofreciendo la posibilidad de manipular datos en diferentes formatos, de gestionar protocolos de comunicación diversos, de interactuar con hardware variado, etc.).",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "LAS LIBRERÍAS OFICIALES",
+     "page": 232,
+     "summary": "Ya sabemos que una librería sirve para proporcionar funcionalidad extra en nuestros sketches (ofreciendo la posibilidad de manipular datos en diferentes formatos, de gestionar protocolos de comunicación diversos, de…",
+     "items": [
+      "serial_write",
+      "digitalwrite_motorpin",
+      "serial_print"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "USO DE PANTALLAS",
+     "page": 237,
+     "summary": "Las podemos clasificar en LCDs de caracteres y LCDs gráficas (estas últimas también llamadas GLCDs).",
+     "items": [
+      "milcd",
+      "libreria",
+      "pantalla"
+     ]
+    },
+    {
+     "num": "6.3",
+     "title": "USO DE LA MEMORIA EEPROM",
+     "page": 271,
+     "summary": "La librería oficial EEPROM consta tan solo de dos funciones: EEPROM.write(): escribe un byte en una celda especificada de la EEPROM.",
+     "items": []
+    },
+    {
+     "num": "6.4",
+     "title": "USO DE TARJETAS SD",
+     "page": 272,
+     "summary": "Secure Digital (SD) es un formato de tarjeta de memoria no volátil diseñada para ser usada en dispositivos portátiles (teléfonos móviles, cámaras digitales, computadores portátiles, etc.) cuya especificación es…",
+     "items": [
+      "mifichero"
+     ]
+    },
+    {
+     "num": "6.5",
+     "title": "USO DE PUERTOS SERIE SOFTWARE",
+     "page": 285,
+     "summary": "Lo primero que debemos hacer para poder utilizar una pareja de pines extra como RX y TX mediante la librería oficial SoftwareSerial es declarar una variable global de tipo “SoftwareSerial”, que representará dentro de…",
+     "items": []
+    },
+    {
+     "num": "6.6",
+     "title": "USO DE MOTORES",
+     "page": 288,
+     "summary": "La mayoría de los motores funcionan gracias al principio de inducción. Esto quiere decir que cuando un cable conduce corriente, se genera automáticamente un campo magnético alrededor de él.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Capítulo 6",
+   "page": 307,
+   "summary": "Para ello, disponemos de varias funciones que tratan señales de tipo digital (ya sean entradas o salidas) o de tipo analógico (ya sean entradas o salidas).",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "USO DE LAS ENTRADAS Y SALIDAS DIGITALES",
+     "page": 307,
+     "summary": "Las funciones que nos ofrece el lenguaje Arduino para trabajar con entradas y salidas digitales son: pinMode(): configura un pin digital (cuyo número se ha de especificar como primer parámetro) como entrada o como…",
+     "items": [
+      "pinmode",
+      "senal",
+      "digitalwrite"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "USO DE LAS ENTRADAS Y SALIDAS ANALÓGICAS",
+     "page": 334,
+     "summary": "Las funciones que sirven para gestionar entradas y salidas analógicas son las siguientes: analogWrite(): envía un valor de tipo “byte” (especificado como segundo parámetro) que representa una señal PWM, a un pin…",
+     "items": [
+      "analogwrite",
+      "valorpot",
+      "brillo",
+      "entrada_analogica"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "CONTROL DE MOTORES DC",
+     "page": 363,
+     "summary": "hablamos de cómo escribir código para controlar motores DC. Esto es porque no existe una librería Arduino específica para ellos, ya que estos dispositivos se pueden controlar con simples señales analógicas.",
+     "items": []
+    },
+    {
+     "num": "7.4",
+     "title": "EMISIÓN DE SONIDO",
+     "page": 379,
+     "summary": "pulsos eléctricos de una frecuencia suficientemente alta, el zumbador se deformará y volverá a recuperar su forma tan rápido que vibrará, y esa vibración generará una onda de sonido audible.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Capítulo 7",
+   "page": 405,
+   "summary": "Más divertido que hacer parpadear LEDs es utilizar sensores de todo tipo para detectar qué está pasando “ahí fuera” y reaccionar en consecuencia.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "SENSORES DE LUZ VISIBLE",
+     "page": 406,
+     "summary": "Dependent Resistor”), ya que básicamente se componen de una resistencia que cambia su valor dependiendo de la cantidad de luz que esté incidiendo sobre su superficie.",
+     "items": [
+      "mando_distancia",
+      "break_case",
+      "valorcds",
+      "println_break"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "SENSORES DE LUZ INFRARROJA",
+     "page": 420,
+     "summary": "De esta manera, pueden hacerse servir como sensores de luz, aunque, si bien es cierto que existen fotodiodos especialmente sensibles a la luz visible, la gran mayoría lo son sobre todo a la luz infrarroja.",
+     "items": []
+    },
+    {
+     "num": "8.3",
+     "title": "SENSORES DE TEMPERATURA",
+     "page": 437,
+     "summary": "manera que su resistencia cambia drásticamente, de tal manera que pueden cambiar 100 ohmios o más por grado centígrado.",
+     "items": []
+    },
+    {
+     "num": "8.4",
+     "title": "SENSORES DE HUMEDAD",
+     "page": 449,
+     "summary": "temperatura y humedad RHT03 de Maxdetect (http://www.humiditycn.com) , el cual se distribuye (además de muchos otros) en Sparkfun con no de producto 10167 y en Adafruit (aquí con el nombre de DHT22 y con no de producto…",
+     "items": []
+    },
+    {
+     "num": "8.5",
+     "title": "SENSORES DE DISTANCIA",
+     "page": 454,
+     "summary": "elevada para poder ser escuchado por el oído humano) a través de un transductor (uno de los cilindros que se aprecian en la figura lateral) y espera a que este ultrasonido rebote sobre un objeto y vuelva, retorno que…",
+     "items": [
+      "sensor"
+     ]
+    },
+    {
+     "num": "8.6",
+     "title": "SENSOR DE INCLINACIÓN",
+     "page": 466,
+     "summary": "conductivos de manera que cuando el sensor se orienta con este extremo hacia abajo, la masa rueda hacia los polos y los cierra.",
+     "items": []
+    },
+    {
+     "num": "8.7",
+     "title": "SENSORES DE MOVIMIENTO",
+     "page": 468,
+     "summary": "En este apartado hablaremos concretamente de los sensores “PIR” (del inglés “Pyroelectric passive InfraRed sensors”).",
+     "items": [
+      "modo_hardware"
+     ]
+    },
+    {
+     "num": "8.8",
+     "title": "SENSORES DE CONTACTO",
+     "page": 475,
+     "summary": "Son básicamente un resistor que cambia su resistencia dependiendo de la fuerza a la que es sometido (concretamente, su resistencia disminuye a mayor fuerza recibida).",
+     "items": [
+      "resistencia_pull_down"
+     ]
+    },
+    {
+     "num": "8.9",
+     "title": "SENSORES DE SONIDO",
+     "page": 484,
+     "summary": "eléctricas de tipo analógico; es decir, un micrófono.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Capítulo 8",
+   "page": 494,
+   "summary": "Arduino con otras placas (o computadores) conectados a redes de diferentes tipos: concretamente a redes Ethernet cableadas, redes Wi-Fi y redes Bluetooth. El objetivo es controlar y transferir información entre estos dispositivos de forma remota.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "CONCEPTOS BÁSICOS SOBRE REDES",
+     "page": 494,
+     "summary": "Un dato que siempre ha de tener asignado una placa/shield Arduino Ethernet para que esta tenga conectividad a la red es una dirección IP.",
+     "items": [
+      "placa_shield",
+      "ethernet_begin",
+      "nombre_valor"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "USO DE LA PLACA/SHIELD ARDUINO ETHERNET",
+     "page": 501,
+     "summary": "Para que una placa Arduino Ethernet (o el shield Ethernet o alguna otra placa/shield que incorpore el mismo chip Wiznet W5100) pueda empezar a utilizar una red TCP/IP, lo primero que se ha de hacer es asignarle una…",
+     "items": [
+      "micliente",
+      "servidor",
+      "shield_arduino",
+      "println"
+     ]
+    },
+    {
+     "num": "9.3",
+     "title": "COMUNICACIÓN A TRAVÉS DE WI-FI",
+     "page": 547,
+     "summary": "El funcionamiento aparente de una red Wi-Fi es muy similar al de una red Ethernet, solo que sin cables.",
+     "items": []
+    },
+    {
+     "num": "9.4",
+     "title": "COMUNICACIÓN A TRAVÉS DE BLUETOOTH",
+     "page": 558,
+     "summary": "Bluetooth (http://www.bluetooth.org) es el nombre de una especificación industrial (estandarizada oficialmente con el nombre de IEEE 802.15.1) que define las características de un tipo de redes inalámbricas de corto…",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 10,
+   "title": "Apéndice A",
+   "page": 566,
+   "summary": "Existen muchas tiendas online donde podemos adquirir los distintos modelos de placas y shields Arduino. Las variaciones de precio suelen ser de unos pocos euros y el servicio en general es bueno en todas, así que la elección de una u otra se suele basar principalmente en la experiencia personal de cada uno.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "contiene_resistencias",
+      "placas_shields",
+      "http_store"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 11,
+   "title": "Apéndice B",
+   "page": 572,
+   "summary": "A a \" B b C c $ D d % E e & F f ́ G g ( H h ) I i * J j + K k , L l CÓDIGOS IMPRIMIBLES DE LA TABLA ASCII Si se quiere conocer la tabla ASCII al completo (y sus diferentes ampliaciones), se puede consultar http://www.asciitable.com.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "numerico_caracter",
+      "codigo_numerico"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 12,
+   "title": "Apéndice C",
+   "page": 574,
+   "summary": "Una vez finalizada la lectura de este libro, ¡esto no ha hecho más que empezar! Las posibilidades que se abren a partir de ahora son realmente casi infinitas. No obstante, el lector necesitará otros recursos de información para progresar.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "vease",
+      "indice_analitico",
+      "atmega_atmega"
+     ]
+    }
+   ],
+   "block": "b3"
+  }
+ ],
+ "items": {
+  "conceptos": {
+   "title": "Conceptos",
+   "summary": "El texto se ha escrito facilitando al lector autodidacta una asimilación gradual de los conceptos y procedimientos necesarios para ir avanzando poco a poco y con seguridad a lo largo de los diferentes capítulos, desde el primero hasta el último."
+  },
+  "lector": {
+   "title": "Lector",
+   "summary": "Se presupone que el lector tiene un nivel básico de informática doméstica (por ejemplo, sabe cómo descomprimir un archivo “zip” o cómo crear un acceso directo) pero no más."
+  },
+  "texto": {
+   "title": "Texto",
+   "summary": "Por lo tanto, este texto es ideal para todo aquel que no haya programado nunca ni haya realizado ningún circuito eléctrico."
+  },
+  "voltaje": {
+   "title": "Voltaje",
+   "summary": "La industria internacional sigue unas normas comunes de estandarización para la fabricación de pilas de tipo alcalino y baterías de tipo Ni-Cd/NiMH que definen unos determinados tamaños, formas y voltajes preestablecidos, de manera que se puedan utilizar sin problemas en cualquier aparato eléctrico a nivel mundial."
+  },
+  "pila_bateria": {
+   "title": "Pila batería",
+   "summary": "FUENTES DE ALIMENTACIÓN ELÉCTRICA Tipos de pilas/baterías Llamamos fuente de alimentación eléctrica al elemento responsable de generar la diferencia de potencial necesaria para que fluya la corriente eléctrica por un circuito y así puedan funcionar los dispositivos conectados a este."
+  },
+  "resistencia": {
+   "title": "Resistencia",
+   "summary": "COMPONENTES ELÉCTRICOS Resistencias Un resistor o resistencia es un componente electrónico utilizado simplemente para añadir, como su nombre indica, una resistencia eléctrica entre dos puntos de un circuito."
+  },
+  "polo_positivo": {
+   "title": "Polo positivo",
+   "summary": "Conexiones de varias pilas/baterías Ya hemos visto en diagramas anteriores que el símbolo que se suele utilizar en el diseño de circuitos electrónicos para representar una pila o batería es: donde la parte más larga (y a veces pintada más gruesa) del dibujo representa el polo positivo de la fuente."
+  },
+  "polarizacion_directa": {
+   "title": "Polarización directa",
+   "summary": "Este hecho hace que el diodo tenga dos posiciones posibles: a favor de la corriente (llamada “polarización directa”) o en contra (“polarización inversa”)."
+  },
+  "corriente": {
+   "title": "Corriente",
+   "summary": "De esta manera, y gracias a la Ley de Ohm, podremos distribuir según nos convenga diferentes tensiones y corrientes a lo largo de nuestro circuito."
+  },
+  "circuito": {
+   "title": "Circuito",
+   "summary": "CIRCUITOS ELÉCTRICOS BÁSICOS Representación gráfica de circuitos Para describir de una forma sencilla y clara la estructura y la composición de un circuito eléctrico se utilizan esquemas gráficos."
+  },
+  "shield": {
+   "title": "Shield",
+   "summary": "Además de las placas Arduino propiamente dichas, también existen los llamados “shields”."
+  },
+  "placa_arduino": {
+   "title": "placa Arduino",
+   "summary": "¿QUÉ OTRAS CARACTERÍSTICAS TIENE LA PLACA ARDUINO UNO?"
+  },
+  "microcontrolador_atmega": {
+   "title": "Microcontrolador atmega",
+   "summary": "El modelo del microcontrolador El microcontrolador que lleva la placa Arduino UNO es el modelo ATmega328P de la marca Atmel."
+  },
+  "memoria_flash": {
+   "title": "memoria Flash",
+   "summary": "En el caso del ATmega328P tenemos: Memoria Flash: memoria persistente donde se almacena permanentemente el programa que ejecuta el microcontrolador (hasta una nueva reescritura si se da el caso)."
+  },
+  "software_libre": {
+   "title": "Software libre",
+   "summary": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “SOFTWARE LIBRE”?"
+  },
+  "hardware_libre": {
+   "title": "Hardware libre",
+   "summary": "¿QUÉ QUIERE DECIR QUE ARDUINO SEA “HARDWARE LIBRE”?"
+  },
+  "arduino_ethernet": {
+   "title": "Arduino Ethernet",
+   "summary": "Evidentemente, solo con disponer de un zócalo RJ-45 la placa Arduino Ethernet no es capaz “por arte de magia” de comunicarse dentro de una red."
+  },
+  "nuestro_usuario": {
+   "title": "Nuestro usuario",
+   "summary": "CAPÍTULO 3: SOFTWARE ARDUINO Para lograrlo, en Ubuntu simplemente tendremos que tener la precaución de añadir nuestro usuario al grupo de usuarios predefinido “dialout”."
+  },
+  "nuestro_sistema": {
+   "title": "Nuestro sistema",
+   "summary": "Para saber de manera rápida si nuestro sistema Linux es de 32 bits o de 64 bits podemos abrir un terminal y escribir el siguiente comando: getconf LONG_BIT La salida que obtengamos como resultado de ejecutar el comando anterior será “32” si nuestro sistema es de 32 bits y “64” si nuestro sistema es de 64 bits."
+  },
+  "software_arduino": {
+   "title": "SOFTWARE ARDUINO",
+   "summary": "INSTALACIÓN DEL IDE ARDUINO Ubuntu La manera más fácil de instalar el IDE de Arduino en Ubuntu es mediante el uso de su “Centro de Software” (o cualquier otro gestor de paquetes equivalente, tal como Synaptic o apt-get/aptitude)."
+  },
+  "ubuntu_fedora": {
+   "title": "Ubuntu fedora",
+   "summary": "CAPÍTULO 3: SOFTWARE ARDUINO Al igual que ocurría con Ubuntu, Fedora divide el entorno de programación Arduino en dos paquetes: “arduino” y “arduino-core”."
+  },
+  "sistema_linux": {
+   "title": "sistema Linux",
+   "summary": "Cualquier sistema Linux Para instalar el IDE de Arduino en una distribución cualquiera de Linux, debemos ir a http://arduino.cc/en/Main/Software, la página de descargas oficial de Arduino."
+  },
+  "unacadena": {
+   "title": "Unacadena",
+   "summary": "Es decir, escribir una declaración como esta: String unacadena=”hola qué tal”;."
+  },
+  "serial_println": {
+   "title": "Serial println",
+   "summary": "Ejemplo 4.1: Crea un nuevo sketch con el siguiente contenido. /*Declaración e inicialización de una variable global llamada “mivariable” */ int mivariable=555; Serial.println(mivariable); mivariable=mivariable+1; Pulsa en el botón “Verify” y seguidamente en el botón “Upload”."
+  },
+  "valor": {
+   "title": "Valor",
+   "summary": "VARIABLES La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555."
+  },
+  "variable": {
+   "title": "Variable",
+   "summary": "VARIABLES La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555."
+  },
+  "condicion": {
+   "title": "Condición",
+   "summary": "BLOQUES CONDICIONALES Los bloques “if” y “if/else” Un bloque “if” sirve para comprobar si una condición determinada es cierta (”true”,1) o falsa (”false”,0)."
+  },
+  "tipo": {
+   "title": "Tipo",
+   "summary": "VARIABLES La primera línea del sketch del ejemplo 4.1 consiste en declarar una variable global de tipo “int” llamada “mivariable”, e inicializarla con el valor de 555."
+  },
+  "void_loop": {
+   "title": "Void loop",
+   "summary": "Y finalmente, ya en la sección “void loop()”, primero enviábamos el valor actual de la variable a nuestro computador (que se supone que es el dispositivo conectado vía USB al canal serie abierto)."
+  },
+  "milcd": {
+   "title": "Milcd",
+   "summary": "Por ejemplo, una posible declaración para una LCD de 4 bits sin uso del pin “rw” podría ser: LiquidCrystal milcd(12, 11, 5, 4, 3, 2);."
+  },
+  "serial_write": {
+   "title": "Serial write",
+   "summary": "Tan solo es cuestión de enviarles mediante Serial.write() algunos comandos propios específicos para cada acción que deseemos realizar (activar luz de fondo, limpiar pantalla, posicionar el cursor, etc.), y mediante Serial.print() el texto a imprimir."
+  },
+  "libreria": {
+   "title": "Librería",
+   "summary": "Todos ellos son compatibles con la librería “LiquidCrystal” oficial de Arduino."
+  },
+  "digitalwrite_motorpin": {
+   "title": "Digitalwrite motorpin",
+   "summary": ""
+  },
+  "pantalla": {
+   "title": "Pantalla",
+   "summary": "USO DE PANTALLAS Las pantallas de cristal líquido (LCDs) Las pantallas de cristal líquido (en inglés “Liquid Crystal Displays” –LCDs– ) ofrecen una manera muy rápida y vistosa mostrar mensajes."
+  },
+  "serial_print": {
+   "title": "Serial print",
+   "summary": "Tan solo es cuestión de enviarles mediante Serial.write() algunos comandos propios específicos para cada acción que deseemos realizar (activar luz de fondo, limpiar pantalla, posicionar el cursor, etc.), y mediante Serial.print() el texto a imprimir."
+  },
+  "mifichero": {
+   "title": "Mifichero",
+   "summary": "Además, los nombres de ficheros son case-insensitive; es decir: es lo mismo “mifichero.txt” que “mifichero.TXT” que “mifichero.tXt”."
+  },
+  "analogwrite": {
+   "title": "analogWrite",
+   "summary": "Por defecto, esta resolución es de 8 bits (es decir, que con analogWrite() se pueden escribir valores entre 0 y 255), pero la placa Arduino Due dispone de dos conversores digital-analógicos que permiten trabajar con una resolución de hasta 12 bits."
+  },
+  "valorpot": {
+   "title": "valorPot",
+   "summary": "Notar que no se ha utilizado la función pinMode() como hasta ahora porque los pines-hembra analógicos de la placa Arduino solo pueden ser de entrada. int valorPot=0; valorPot=analogRead(2); Serial.println(valorPot); De todas formas, tendría más gracia observar el valor analógico correspondiente a esa lectura."
+  },
+  "pinmode": {
+   "title": "pinMode",
+   "summary": "En las páginas siguientes se irán viendo ejemplos de uno y de lo otro. digitalRead(): devuelve el valor leído del pin digital (configurado como entrada mediante pinMode()) cuyo número se haya especificado como parámetro."
+  },
+  "senal": {
+   "title": "Señal",
+   "summary": "El pin al que se le envía la señal se especifica como primer parámetro (escribiendo su número) y el valor concreto de esta señal se especifica como segundo parámetro (escribiendo la constante predefinida HIGH o bien la constante predefinida LOW, ambas de tipo “int”)."
+  },
+  "digitalwrite": {
+   "title": "digitalWrite",
+   "summary": "Otra forma alternativa de activar la resistencia “pull-up”, diferente de la descrita en el párrafo anterior, es utilizar la constante INPUT y además la función digitalWrite() de una forma muy concreta –ver siguiente párrafo–."
+  },
+  "brillo": {
+   "title": "Brillo",
+   "summary": "La idea es utilizar el “Serial monitor” para enviar a la placa Arduino un comando determinado que especifique qué LED en concreto queremos manipular (indicado por la letra “r”, “g” o “b”) y qué cantidad de brillo le queremos asignar (indicado por un valor entre 0 y 255)."
+  },
+  "entrada_analogica": {
+   "title": "Entrada analógica",
+   "summary": "Las salidas analógicas se han de generar utilizando solamente los pines digitales PWM. analogRead(): devuelve el valor leído del pin de entrada analógico cuyo número (0, 1, 2...) se ha especificado como parámetro."
+  },
+  "sensor": {
+   "title": "Sensor",
+   "summary": "SENSORES DE DISTANCIA El sensor Ping))) El sensor digital de distancia Ping)))TM de Parallax es capaz de medir distancias entre aproximadamente 3 cm y 3 m."
+  },
+  "mando_distancia": {
+   "title": "Mando distancia",
+   "summary": "De hecho, cualquier dispositivo que funcione con un “mando a distancia” funciona de forma parecida porque en su parte frontal he de tener un sensor de infrarrojos (también llamados sensores “IR”, del inglés “infra-red”) que reciba las señales infrarrojas emitidas por el mando."
+  },
+  "break_case": {
+   "title": "Break case",
+   "summary": ""
+  },
+  "modo_hardware": {
+   "title": "Modo hardware",
+   "summary": "Concretamente, se puede establecer comunicación con este componente de dos formas diferentes: en “modo hardware” y en “modo serie”."
+  },
+  "resistencia_pull_down": {
+   "title": "Resistencia pull-down",
+   "summary": "Además, un punto entre la resistencia “pull-down” (fija) y la resistencia FSR (variable) lo debemos conectar a una entrada analógica de la placa Arduino."
+  },
+  "valorcds": {
+   "title": "Valorcds",
+   "summary": "Es decir, “brilloLED” ha de ser mayor cuanto menor sea el valor de “valorcds”."
+  },
+  "println_break": {
+   "title": "Println break",
+   "summary": ""
+  },
+  "micliente": {
+   "title": "Micliente",
+   "summary": "En cualquier caso, este objeto “EthernetClient” ha de ser previamente declarado (en el ámbito donde se desee de nuestro sketch) mediante la sintaxis: EthernetClient micliente; (suponiendo que llamamos “micliente” a dicho objeto)."
+  },
+  "placa_shield": {
+   "title": "Placa shield",
+   "summary": "CONCEPTOS BÁSICOS SOBRE REDES Dirección IP Un dato que siempre ha de tener asignado una placa/shield Arduino Ethernet para que esta tenga conectividad a la red es una dirección IP."
+  },
+  "servidor": {
+   "title": "Servidor",
+   "summary": "Esta forma de escribir la función Ethernet.begin() –es decir, tan solo especificando la dirección MAC y ya está– provoca que la placa/shield solicite vía DHCP una ip a algún servidor existente en la red local."
+  },
+  "ethernet_begin": {
+   "title": "Ethernet begin",
+   "summary": "Para ello escribiremos dentro del “setup()” de nuestro código la función Ethernet.begin()."
+  },
+  "shield_arduino": {
+   "title": "shield Arduino",
+   "summary": "En los modelos más modernos del shield Arduino Ethernet, esta dirección viene impresa en una etiqueta, y por tanto, se ha de poner ese valor, pero en shields más antiguos se puede elegir una cualquiera."
+  },
+  "println": {
+   "title": "Println",
+   "summary": "Esto significa que no habrá que indicar nada especial en el navegador para visualizarla aparte de especificar la ip/nombre de la placa.*/ micliente.println(); /*El código HTML está formado por una serie de \"etiquetas\" que indican el tipo de contenido que se va a mostrar."
+  },
+  "nombre_valor": {
+   "title": "Nombre valor",
+   "summary": "El parámetro “name” del botón sirve para indicar el nombre del dato que se enviará, y el parámetro “value” sirve para indicar su valor."
+  },
+  "contiene_resistencias": {
+   "title": "Contiene resistencias",
+   "summary": ""
+  },
+  "placas_shields": {
+   "title": "Placas shields",
+   "summary": "Existen muchas tiendas online donde podemos adquirir los distintos modelos de placas y shields Arduino."
+  },
+  "http_store": {
+   "title": "Http store",
+   "summary": "El primer sitio donde podemos ir es la tienda oficial de Arduino: http://store.arduino.cc."
+  },
+  "numerico_caracter": {
+   "title": "numérico Carácter",
+   "summary": "Código numérico Carácter Código numérico Carácter Código numérico Carácter !"
+  },
+  "codigo_numerico": {
+   "title": "Código numérico",
+   "summary": "Código numérico Carácter Código numérico Carácter Código numérico Carácter !"
+  },
+  "vease": {
+   "title": "Véase",
+   "summary": "Véase XMEGA AVR, 64 AVR109, 84 avrdude, 134, 140 avr-libc, 133 B backpack, 231 batería, 18 baudio, 145 bias, 473 bit, 76 ÍNDICE ANALÍTICO BJT, 40 boolean, 160 bootloader, 76, 83 botón de reinicio, 100 bounce, 312 breadboard, 46 BSSID, 535 buffer, 179, 180, 271 by-pass."
+  },
+  "indice_analitico": {
+   "title": "ÍNDICE ANALÍTICO",
+   "summary": "Véase XMEGA AVR, 64 AVR109, 84 avrdude, 134, 140 avr-libc, 133 B backpack, 231 batería, 18 baudio, 145 bias, 473 bit, 76 ÍNDICE ANALÍTICO BJT, 40 boolean, 160 bootloader, 76, 83 botón de reinicio, 100 bounce, 312 breadboard, 46 BSSID, 535 buffer, 179, 180, 271 by-pass."
+  },
+  "atmega_atmega": {
+   "title": "Atmega atmega",
+   "summary": ""
+  }
+ },
+ "requires": {
+  "chapters": {
+   "3": [
+    2,
+    1
+   ],
+   "4": [
+    3,
+    1
+   ],
+   "5": [
+    1,
+    3
+   ],
+   "6": [
+    5,
+    2
+   ],
+   "7": [
+    5,
+    2
+   ],
+   "8": [
+    7,
+    5
+   ],
+   "9": [
+    5,
+    3
+   ],
+   "10": [
+    8,
+    3
+   ],
+   "12": [
+    2,
+    7
+   ]
+  },
+  "items": {
+   "shield": [
+    "corriente",
+    "circuito"
+   ],
+   "placa_arduino": [
+    "voltaje",
+    "circuito"
+   ],
+   "memoria_flash": [
+    "circuito",
+    "voltaje"
+   ],
+   "arduino_ethernet": [
+    "voltaje",
+    "circuito"
+   ],
+   "nuestro_usuario": [
+    "placa_arduino"
+   ],
+   "nuestro_sistema": [
+    "placa_arduino"
+   ],
+   "software_arduino": [
+    "placa_arduino"
+   ],
+   "sistema_linux": [
+    "placa_arduino"
+   ],
+   "valor": [
+    "placa_arduino",
+    "texto"
+   ],
+   "variable": [
+    "placa_arduino",
+    "texto"
+   ],
+   "tipo": [
+    "placa_arduino",
+    "texto"
+   ],
+   "void_loop": [
+    "placa_arduino",
+    "texto"
+   ],
+   "milcd": [
+    "shield",
+    "placa_arduino"
+   ],
+   "serial_write": [
+    "placa_arduino",
+    "tipo"
+   ],
+   "libreria": [
+    "shield",
+    "placa_arduino"
+   ],
+   "digitalwrite_motorpin": [
+    "placa_arduino",
+    "tipo"
+   ],
+   "pantalla": [
+    "shield",
+    "placa_arduino"
+   ],
+   "serial_print": [
+    "placa_arduino",
+    "tipo"
+   ],
+   "mifichero": [
+    "valor",
+    "tipo"
+   ],
+   "analogwrite": [
+    "valor",
+    "voltaje"
+   ],
+   "valorpot": [
+    "valor",
+    "voltaje"
+   ],
+   "pinmode": [
+    "resistencia",
+    "valor"
+   ],
+   "senal": [
+    "resistencia",
+    "valor"
+   ],
+   "digitalwrite": [
+    "resistencia",
+    "valor"
+   ],
+   "brillo": [
+    "valor",
+    "voltaje"
+   ],
+   "entrada_analogica": [
+    "valor",
+    "voltaje"
+   ],
+   "sensor": [
+    "senal",
+    "placa_arduino"
+   ],
+   "mando_distancia": [
+    "valor",
+    "resistencia"
+   ],
+   "break_case": [
+    "valor",
+    "resistencia"
+   ],
+   "modo_hardware": [
+    "senal",
+    "placa_arduino"
+   ],
+   "resistencia_pull_down": [
+    "resistencia",
+    "valor"
+   ],
+   "valorcds": [
+    "valor",
+    "resistencia"
+   ],
+   "println_break": [
+    "valor",
+    "resistencia"
+   ],
+   "micliente": [
+    "shield",
+    "placa_arduino"
+   ],
+   "placa_shield": [
+    "valor",
+    "shield"
+   ],
+   "servidor": [
+    "shield",
+    "placa_arduino"
+   ],
+   "ethernet_begin": [
+    "valor",
+    "shield"
+   ],
+   "shield_arduino": [
+    "shield",
+    "placa_arduino"
+   ],
+   "println": [
+    "shield",
+    "placa_arduino"
+   ],
+   "nombre_valor": [
+    "valor",
+    "shield"
+   ],
+   "contiene_resistencias": [
+    "sensor",
+    "placa_arduino"
+   ],
+   "placas_shields": [
+    "sensor",
+    "placa_arduino"
+   ],
+   "http_store": [
+    "sensor",
+    "placa_arduino"
+   ],
+   "vease": [
+    "voltaje",
+    "senal"
+   ],
+   "indice_analitico": [
+    "voltaje",
+    "senal"
+   ],
+   "atmega_atmega": [
+    "voltaje",
+    "senal"
+   ]
+  }
+ }
+}

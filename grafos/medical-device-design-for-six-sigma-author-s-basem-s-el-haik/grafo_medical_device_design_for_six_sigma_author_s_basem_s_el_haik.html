@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Medical Device Design for Six Sigma; Author(s): Basem S. El-Haik, Khalid S. Mekki — grafo", "subtitle": "Dr VetTox www.smso.net (yasser_tf@yahoo.com), 28 capítulos, 28 secciones y 140 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: device DFSS, Tollgate tollgate"}, "b2": {"name": "Capítulos 6–10: Impact Cost, Deployment"}, "b3": {"name": "Capítulos 11–15: Comment idea, Design Path"}, "b4": {"name": "Capítulos 16–20: DFMA targets, Plastic cover"}, "b5": {"name": "Capítulos 21–25: Seal strength, Tolerance design"}, "b6": {"name": "Capítulos 26–28: Pull velocity, Actuator assembly"}}, "chapters": [{"num": 1, "title": "Parte 1 (pág. 1): MEDICAL DEVICE DESIGN", "page": 1, "summary": "A JOHN WILEY & SONS, INC., PUBLICATION Copyright © 2008 by John Wiley & Sons, Inc.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["device_dfss", "wiley_sons", "summary_appendix", "john_wiley", "whole_quality"]}], "block": "b1"}, {"num": 2, "title": "Parte 2 (pág. 26): MEDICAL DEVICE DESIGN QUALITY", "page": 26, "summary": "As mentioned in the Preface, design vulnerabilities are the result of poor quality and design engineering practices.", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["tollgate_tollgate", "core_operation", "design_quality", "tollgate_stage", "whose_purpose"]}], "block": "b1"}, {"num": 3, "title": "Parte 3 (pág. 43): architecture for design excellence and regulatory compliance based on ", "page": 43, "summary": "architecture for design excellence and regulatory compliance based on best practices. We believe that an ideal organization should have the following structure: 1.", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["quality_management", "quality_regulatory", "device_regulation", "quality_system", "classifi_cation"]}], "block": "b1"}, {"num": 4, "title": "Parte 4 (pág. 62): 7.3.2", "page": 62, "summary": "development changes (Design Process) 820.30(c) Design Input 820.30(e) Design Review 820.30(i) Design Changes 820.30(j) Design History File Characterize Stage 3: concept Ensure that the new concept can lead to sound design free of design vulnerabilities Ensure that the new concept is robust for downstream QFD Theory…", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["design_output", "section_design", "changes_design", "design_review", "input_requirements"]}], "block": "b1"}, {"num": 5, "title": "Parte 5 (pág. 84): BASIC STATISTICS", "page": 84, "summary": "distributions but can be misleading in skewed distributions since it can be infl uenced greatly by extreme observations. Therefore, other statistics, such as the median and mode, may be more informative for skewed distributions.", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": ["null_hypothesis", "normal_distribution", "skewed_distributions", "tfih_lead", "cance_level"]}], "block": "b1"}, {"num": 6, "title": "Parte 6 (pág. 102): THE SIX SIGMA PROCESS", "page": 102, "summary": "been completed or when a customer can actually use the item ? We have seen a customer drop a supplier for a 0.5% lower cost component only to discover that the new multiyear contract that they signed did not include transportation and they ended up paying 3.5% more for three years.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["impact_cost", "cost_impact", "process_spread", "cation_spread", "capable_process"]}], "block": "b2"}, {"num": 7, "title": "Parte 7 (pág. 120): MEDICAL DEVICE DESIGN FOR SIX SIGMA", "page": 120, "summary": "database) or from proactive sources such as growth and innovation (new medical device introduction).", "sections": [{"num": "7.1", "title": "Ideas clave", "summary": "", "items": ["deployment", "black_belts", "champions", "project_selection", "senior_leadership"]}], "block": "b2"}, {"num": 8, "title": "Parte 8 (pág. 136): MEDICAL DEVICE DFSS DEPLOYMENT", "page": 136, "summary": "need to get involved with project champions relative to project scoping, and coach the senior teams at each key function. Black Belts Black belts 1 are a critical deployment resource, as they initiate projects, apply medical device DFSS tools and principles, and close them with tremendous benefi ts.", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["black_belt", "develop_pareto", "belts", "pareto_develop", "project_project"]}], "block": "b2"}, {"num": 9, "title": "Parte 9 (pág. 152): MEDICAL DEVICE DFSS DEPLOYMENT", "page": 152, "summary": "material cost, warranty, labor savings (will be achieved and collectable through work rebalances), revenue associated with reductions in customer dissatisfaction, cash fl ow savings (i.e., inventory), and other values of lost customer satisfaction.", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["dfss_deployment", "tollgate", "belt", "deployment_team", "cultural_change"]}], "block": "b2"}, {"num": 10, "title": "Parte 10 (pág. 168): MEDICAL DEVICE DFSS PROJECT ROAD MAP", "page": 168, "summary": "This phase includes two stages: idea creation (stage 1) and voice of the customer and business (stage 2).", "sections": [{"num": "10.1", "title": "Ideas clave", "summary": "", "items": ["development_deliverables", "software_development", "tollgate_approval", "stage_exit", "stage_entrance"]}], "block": "b2"}, {"num": 11, "title": "Parte 11 (pág. 188): QUALITY FUNCTION DEPLOYMENT", "page": 188, "summary": "HOQ 2 the “ hows ” are measurable, solution - free functions that are required to fulfi ll the “ whats ” of CTSs. In HOQ 3 the “ hows ” become design parameters, and in HOQ 4 the “ hows ” become process variables.", "sections": [{"num": "11.1", "title": "Ideas clave", "summary": "", "items": ["comment_idea", "idea_comment", "kano_model", "affi_nity", "delighters"]}], "block": "b3"}, {"num": 12, "title": "Parte 12 (pág. 206): DFSS AXIOMATIC DESIGN METHOD", "page": 206, "summary": "with a number of requirements, m , greater than the number of DPs, p [see Figure 9.2 (c)]. Square design matrices ( m = p ) may be classifi ed as a coupled design when the off - diagonal matrix elements are nonzeros.", "sections": [{"num": "12.1", "title": "Ideas clave", "summary": "", "items": ["design_path", "uncoupled_design", "path_independence", "path_dependence", "cold_water"]}], "block": "b3"}, {"num": 13, "title": "Parte 13 (pág. 224): DFSS INNOVATION FOR MEDICAL DEVICES", "page": 224, "summary": "number of seminars conducted, the various TRIZ schools established, and individual followers who joined the ranks, allowing for the rapid testing of ideas and tools. Petersburg, Kishinev, Minsk, Novosibirsk, and others became very active under Altshuller ’ s leadership.", "sections": [{"num": "13.1", "title": "Ideas clave", "summary": "", "items": ["object", "dfss_innovation", "feature_parameter", "standard_solutions", "principle"]}], "block": "b3"}, {"num": 14, "title": "Parte 14 (pág. 248): DFSS INNOVATION FOR MEDICAL DEVICES", "page": 248, "summary": "Later they became hinged and had two lenses, one for near and one for far distance. Today, a compact digital camera has a liquid crystal display (gas or plasma) and a zoom lens (a combined poly system) as well as a jointed fl ash.", "sections": [{"num": "14.1", "title": "Ideas clave", "summary": "", "items": ["defi_brillator", "emergency_team", "electrical_shock", "heart", "team_member"]}], "block": "b3"}, {"num": 15, "title": "Parte 15 (pág. 265): Figure 11.1 illustrates integration of the risk management process int", "page": 265, "summary": "Figure 11.1 illustrates integration of the risk management process into a medical device quality management system. Also shown in Figure 11.2 is a design process model with medical device design controls, including risk management, reproduced from Figure 1.2 .", "sections": [{"num": "15.1", "title": "Ideas clave", "summary": "", "items": ["risk_management", "failure_mode", "cause_mechanism", "risk_evaluation", "design_fmea"]}], "block": "b3"}, {"num": 16, "title": "Parte 16 (pág. 283): MEDICAL DEVICE DESIGN FOR X", "page": 283, "summary": "Medical Device Design for Six Sigma: A Road Map for Safety and Effectiveness, 12.1 INTRODUCTION This chapter, for the most part, has a product focus. This is attributed to evolution of the design for X (DFX) family of tools in manufacturing industries such as the medical device industry.", "sections": [{"num": "16.1", "title": "Ideas clave", "summary": "", "items": ["dfma_targets", "shelf_life", "device_cost", "assembly_process", "package"]}], "block": "b4"}, {"num": 17, "title": "Parte 17 (pág. 300): MEDICAL DEVICE DESIGN FOR X", "page": 300, "summary": "The DFMA approach usually benefi ts from poka - yoke techniques, which may be used when components are taking form and manufacturing and assembly issues are considered simultaneously.", "sections": [{"num": "17.1", "title": "Ideas clave", "summary": "", "items": ["plastic_cover", "functional_mapping", "disassembly", "ship_parts", "four_digit"]}], "block": "b4"}, {"num": 18, "title": "Parte 18 (pág. 322): DFSS TRANSFER FUNCTION AND SCORECARDS", "page": 322, "summary": "These manufacturers are rich in data but poor in knowledge. Hidden within those megabytes of information is useful knowledge about customers, devices, and processes that if uncovered could result in signifi cant cost savings or revenue enhancement.", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": ["transfer_functions", "monte_carlo", "dfss_transfer", "carlo_simulation", "linear_terms"]}], "block": "b4"}, {"num": 19, "title": "Parte 19 (pág. 340): FUNDAMENTALS OF EXPERIMENTAL DESIGN", "page": 340, "summary": "Appreciate what elements of experimental plan development will require the greatest time commitment. The team will also need to discuss the potential impact associated with compromise of the key DOE principles, if any. 4.", "sections": [{"num": "19.1", "title": "Ideas clave", "summary": "", "items": ["main_effect", "factor", "mean_response", "mean_square", "experimental"]}], "block": "b4"}, {"num": 20, "title": "Parte 20 (pág. 357): Two - level factorial designs are the most popular because it is a ful", "page": 357, "summary": "Two - level factorial designs are the most popular because it is a full factorial design with the least number of runs, an ideal situation for screening experiments. The two - level factorial designs are the basis of the fractional factorial designs that are discussed next.", "sections": [{"num": "20.1", "title": "Ideas clave", "summary": "", "items": ["mold_temperature", "mold_pressure", "injection_velocity", "factorial_design", "temperature_mold"]}], "block": "b4"}, {"num": 21, "title": "Parte 21 (pág. 379): mapping parameters or variables ( x ’ s) (in the context of Figure 9.1", "page": 379, "summary": "mapping parameters or variables ( x ’ s) (in the context of Figure 9.1 ) that affect variability, while the second step is accomplished via the design parameters, which affect the mean but do not infl uence variability adversely.", "sections": [{"num": "21.1", "title": "Ideas clave", "summary": "", "items": ["seal_strength", "quality_loss", "control_factor", "piece_to_piece_variation", "beta_beta"]}], "block": "b5"}, {"num": 22, "title": "Parte 22 (pág. 401): MEDICAL DEVICE TOLERANCE", "page": 401, "summary": "Medical Device Design for Six Sigma: A Road Map for Safety and Effectiveness, 16.1 INTRODUCTION In this chapter we deal with the problem of how, and when, to specify tightened tolerances for a medical device so that quality and performance are enhanced.", "sections": [{"num": "22.1", "title": "Ideas clave", "summary": "", "items": ["tolerance_design", "tolerance_limit", "level_characteristics", "drug_container", "producer_tolerance"]}], "block": "b5"}, {"num": 23, "title": "Parte 23 (pág. 424): MEDICAL DEVICE TOLERANCE DESIGN", "page": 424, "summary": "tolerance. • Case 2: A 1 + A 2 + . . . + A n > > A 0 It means that the total cost of components is much larger than the cost of rectifying the system, and this could certainly happen if the system can easily be adjusted back to specifi cation.", "sections": [{"num": "23.1", "title": "Ideas clave", "summary": "", "items": ["verifi_cation", "design_experiment", "dfss_verification", "lumen_diameter", "customer_tolerance"]}], "block": "b5"}, {"num": 24, "title": "Parte 24 (pág. 441): DESIGN VERIFICATION PROCESS", "page": 441, "summary": "Analytical prototypes are generally more fl exible than physical prototypes because it is usually much easier to adjust the design parameters in a mathematical or computer model and compute new output values.", "sections": [{"num": "24.1", "title": "Ideas clave", "summary": "", "items": ["process_validation", "design_analysis", "production_process", "process_potential", "physical_prototypes"]}], "block": "b5"}, {"num": 25, "title": "Parte 25 (pág. 458): DFSS DESIGN TRANSFER", "page": 458, "summary": "In the cell labeled “ Sample Size ” are entered how many measurements will be required at the specifi ed frequency. This comes back to the underlying statistical signifi cance that is required to capture the variation.", "sections": [{"num": "25.1", "title": "Ideas clave", "summary": "", "items": ["device_master", "master_record", "supplier_supplier", "supplier_dfss", "apqp_status"]}], "block": "b5"}, {"num": 26, "title": "Parte 26 (pág. 477): The list is self - explanatory except for audit certifi cation. When a", "page": 477, "summary": "The list is self - explanatory except for audit certifi cation. When a manufacturer certifi es in writing to the FDA that quality system audits have been performed, the certifi cation letter is signed by those managers who have responsibility for the matters audited.", "sections": [{"num": "26.1", "title": "Ideas clave", "summary": "", "items": ["pull_velocity", "change_control", "control_process", "pause", "conductivity"]}], "block": "b6"}, {"num": 27, "title": "Parte 27 (pág. 504): MEDICAL DEVICE DFSS CASE STUDY", "page": 504, "summary": "They also predicted a mean gain of 24 μ S, but they were only able to confi rm 23.24 μ S.", "sections": [{"num": "27.1", "title": "Ideas clave", "summary": "", "items": ["actuator_assembly", "product_characteristics", "mcgraw_hill", "wesley_reading", "prentice_hall"]}], "block": "b6"}, {"num": 28, "title": "Parte 28 (pág. 548): REFERENCES", "page": 548, "summary": "Morphological Analysis and Construction , Wiley - Interscience , New York . MEDICAL DEVICES REFERENCES IEC 60601 - 1 - 6:2004, Medical Electrical Equipment, Part 6: General Requirements for Safety — Usability.", "sections": [{"num": "28.1", "title": "Ideas clave", "summary": "", "items": ["harmonization_task", "task_force", "global_harmonization", "case_study", "radiological_health"]}], "block": "b6"}], "items": {"device_dfss": {"title": "device DFSS", "summary": "While there are many books that describe the use of specifi c designs for six sigma (DFSS) tools, there are no texts that help the design professional with the combination of all the DFSS tools necessary to produce a safe, effi cacious medical device."}, "wiley_sons": {"title": "Wiley sons", "summary": "MEKKI A JOHN WILEY & SONS, INC., PUBLICATION Copyright © 2008 by John Wiley & Sons, Inc."}, "summary_appendix": {"title": "Summary appendix", "summary": ""}, "john_wiley": {"title": "John Wiley", "summary": "MEKKI A JOHN WILEY & SONS, INC., PUBLICATION Copyright © 2008 by John Wiley & Sons, Inc."}, "whole_quality": {"title": "Whole quality", "summary": "Six sigma focuses on the whole quality of a business, including product or medical device quality to external customers, and also the operational quality of all internal processes, such as accounting and billing."}, "tollgate_tollgate": {"title": "Tollgate tollgate", "summary": "It is a design approach that ensures complete understanding of development steps, capabilities, and performance measurements by using scorecards and tollgate reviews to ensure accountability of design stakeholders, black belts, project champions, deployment champions, and the rest of an organization."}, "core_operation": {"title": "Core operation", "summary": "BUSINESS PROCESSES BUSINESS MANAGEMENT SUPPLIER MANAGEMENT INFORMATION TECHNOLOGY Core Operation Impetus Ideation Concept Design Production Sales Service BUSINESS EXCELLENCE: A VALUE PROPOSITION MEDICAL DEVICE DESIGN QUALITY could look somewhat different."}, "design_quality": {"title": "DESIGN QUALITY", "summary": "MEDICAL DEVICE DESIGN QUALITY As mentioned in the Preface, design vulnerabilities are the result of poor quality and design engineering practices."}, "tollgate_stage": {"title": "Tollgate stage", "summary": ""}, "whose_purpose": {"title": "Whose purpose", "summary": "To achieve this purpose, processes are monitored and performance problems are solved. • Quality improvement: anything that enhances an organization ’ s ability to meet quality requirements. • Quality assurance: a set of activities whose purpose is to demonstrate that an entity meets all quality requirements."}, "quality_management": {"title": "Quality management", "summary": "Corporate management reviews should include assessments of site quality functions."}, "quality_regulatory": {"title": "Quality regulatory", "summary": "If a medical device company has many divisions and a corporate headquarters, the corporate staff should have oversight of the quality and regulatory compliance activities of the divisions."}, "device_regulation": {"title": "DEVICE REGULATION", "summary": "DESIGN FOR SIX SIGMA AND MEDICAL DEVICE REGULATION Medical Device Design for Six Sigma: A Road Map for Safety and Effectiveness, 2.1 INTRODUCTION The regulation of medical devices is an immense and rapidly evolving fi eld that is often complicated by legal technicalities."}, "quality_system": {"title": "Quality system", "summary": "In large companies, the quality system used at any manufacturing site should have a defi nite mechanism for assuring that the site complies with corporate quality policies."}, "classifi_cation": {"title": "Classifi cation", "summary": "This may result in the accessory having a different classifi cation from that of the parent device."}, "design_output": {"title": "Design output", "summary": "Section 820.30(d), Design Output, requires that: • “ Each manufacturer shall establish and maintain procedures for defi ning and documenting design output in terms that allow an adequate evaluation of conformance to design input requirements."}, "section_design": {"title": "Section design", "summary": "Section 820.30(d), Design Output, requires that: • “ Each manufacturer shall establish and maintain procedures for defi ning and documenting design output in terms that allow an adequate evaluation of conformance to design input requirements."}, "changes_design": {"title": "Changes Design", "summary": "Therefore, the design team and other verifi cation personnel carefully annotate any ongoing changes in a protocol."}, "design_review": {"title": "Design review", "summary": "In addition, design output must be reviewed and approved before release and documented in the design history fi le."}, "input_requirements": {"title": "Input requirements", "summary": "Design input includes determining customer needs, expectations, and requirements plus determining regulatory, standards, and other appropriate requirements."}, "null_hypothesis": {"title": "Null hypothesis", "summary": "It is common to put the null hypothesis forward and determine whether the available data are strong enough to reject it."}, "normal_distribution": {"title": "Normal distribution", "summary": "An important attribute of the standard deviation is that if the mean and standard deviation of a normal distribution are known, it is possible to compute the percentile rank associated with any given observation."}, "skewed_distributions": {"title": "Skewed distributions", "summary": "BASIC STATISTICS The average of a sample is expressed mathematically as ∑ where is the sample size The mean is a good measure of central tendency for roughly symmetric distributions but can be misleading in skewed distributions since it can be infl uenced greatly by extreme observations."}, "tfih_lead": {"title": "Tfih lead", "summary": ""}, "cance_level": {"title": "Cance level", "summary": "The following formula is typically used to compute the confi dence interval for a given signifi cance level ( α ): s s ≤ ≤ α α μ / , / , where y is the average of multiple data points, t n − 1 , and α / 2 is a value from the Student ’ s t distribution for an α level of signifi cance."}, "impact_cost": {"title": "Impact Cost", "summary": "This shift is also motivated by the fact that the design decisions made during the early stages of the medical device design life cycle have the largest impact on the total cost and quality of the system."}, "cost_impact": {"title": "Cost impact", "summary": "This shift is also motivated by the fact that the design decisions made during the early stages of the medical device design life cycle have the largest impact on the total cost and quality of the system."}, "process_spread": {"title": "Process spread", "summary": "Since the process limits extend from − 3 σ to +3 σ , the total spread amounts to 6 σ (six sigma) of total variation."}, "cation_spread": {"title": "Cation spread", "summary": "If we compare the process spread with the specifi cation spread, we can usually observe three conditions: • Condition 1: highly capable process (see Figure 4.7 )."}, "capable_process": {"title": "Capable process", "summary": "If we compare the process spread with the specifi cation spread, we can usually observe three conditions: • Condition 1: highly capable process (see Figure 4.7 )."}, "deployment": {"title": "Deployment", "summary": "With the help of quality function deployment methodology, such consideration will lead the defi nition of the medical device design product or functional requirements to be grouped later into modules such as systems, subsystems, and components."}, "black_belts": {"title": "Black belts", "summary": "Black and green belts are the focused force of deployment under the guidance of master black belts and champions."}, "champions": {"title": "Champions", "summary": "A deployment team includes various levels of the deploying company ’ s leadership, including initiative senior leaders, project champions and other deployment sponsors."}, "project_selection": {"title": "Project selection", "summary": "In the short term, deployment success depends on motivation, management commitment, project selection and scoping, an institutionalized reward and recognition system, and optimized resources allocation."}, "senior_leadership": {"title": "Senior leadership", "summary": "A deployment team includes various levels of the deploying company ’ s leadership, including initiative senior leaders, project champions and other deployment sponsors."}, "black_belt": {"title": "Black belt", "summary": "Black Belts Black belts 1 are a critical deployment resource, as they initiate projects, apply medical device DFSS tools and principles, and close them with tremendous benefi ts."}, "develop_pareto": {"title": "Develop Pareto", "summary": "Retroactive sources (warranty, scrap, defects, complaints, etc.) Safety Quality Delivery Cost CAPA/FCA Environment Develop Pareto Develop Pareto Develop Pareto Develop Pareto Develop Pareto Develop Pareto Rolling Top Project Plan What kind of project?"}, "belts": {"title": "Belts", "summary": "Black Belts Black belts 1 are a critical deployment resource, as they initiate projects, apply medical device DFSS tools and principles, and close them with tremendous benefi ts."}, "pareto_develop": {"title": "Pareto Develop", "summary": "Retroactive sources (warranty, scrap, defects, complaints, etc.) Safety Quality Delivery Cost CAPA/FCA Environment Develop Pareto Develop Pareto Develop Pareto Develop Pareto Develop Pareto Develop Pareto Rolling Top Project Plan What kind of project?"}, "project_project": {"title": "Project Project", "summary": "MEDICAL DEVICE DFSS DEPLOYMENT need to get involved with project champions relative to project scoping, and coach the senior teams at each key function."}, "dfss_deployment": {"title": "DFSS deployment", "summary": "MEDICAL DEVICE DFSS DEPLOYMENT material cost, warranty, labor savings (will be achieved and collectable through work rebalances), revenue associated with reductions in customer dissatisfaction, cash fl ow savings (i.e., inventory), and other values of lost customer satisfaction."}, "tollgate": {"title": "Tollgate", "summary": "Stages are separated by milestones called tollgates (see the glossary)."}, "belt": {"title": "Belt", "summary": "The fi nancial analyst should work with the black belt to assess the projected annual fi nancial savings based on the information available at that time (e.g., scope, expected outcome)."}, "deployment_team": {"title": "Deployment team", "summary": "The deployment team should keep an eye on the changes that are needed to accommodate altering belt tasks from individualized projects to broader - scope intrateam assignments."}, "cultural_change": {"title": "Cultural change", "summary": "Useful innovation attempts that are challenged by cultural change are not terminated directly but allowed to fade slowly and silently."}, "development_deliverables": {"title": "Development deliverables", "summary": "Software development deliverables are embedded in device deliverables to strengthen the linkage between the two processes."}, "software_development": {"title": "Software development", "summary": "Software development deliverables are embedded in device deliverables to strengthen the linkage between the two processes."}, "tollgate_approval": {"title": "Tollgate approval", "summary": ""}, "stage_exit": {"title": "Stage exit", "summary": "Stage 1: Idea Creation Stage 1 Entrance Criteria Entrance criteria may be tailored by the deploying company for the particular program/project provided that in the opinion of the company, the modifi ed entrance criteria are adequate to support the exit criteria for this stage."}, "stage_entrance": {"title": "Stage entrance", "summary": "Stage 1: Idea Creation Stage 1 Entrance Criteria Entrance criteria may be tailored by the deploying company for the particular program/project provided that in the opinion of the company, the modifi ed entrance criteria are adequate to support the exit criteria for this stage."}, "comment_idea": {"title": "Comment idea", "summary": ""}, "idea_comment": {"title": "Idea comment", "summary": ""}, "kano_model": {"title": "Kano model", "summary": "We will cover the Kano model (see Figure 8.6 ) before taking the prioritized CTSs into room 1 of HOQ 2 ."}, "affi_nity": {"title": "Affi nity", "summary": "The two most common methods are the affi nity diagram (see Figure 8.5 ) and Kano analysis."}, "delighters": {"title": "Delighters", "summary": "“Wow!” “Wow!” Excitement “Wow!” “Wow!” Excitement Basic Quality Unspoken Wants Unspoken Wants Performance Satisfiers Delighters Dissatisfiers HOQ 1: THE CUSTOMER’S HOUSE diagramming consists simply of placing related items together."}, "design_path": {"title": "Design Path", "summary": "Due to the path independence property of the uncoupled design, the team could start from setting (1) to setting (2) by changing DP2 fi rst (moving toward the top of the page or parallel to DP2) and then changing DP1 second (moving east or parallel to DP1)."}, "uncoupled_design": {"title": "Uncoupled Design", "summary": "Due to the path independence property of the uncoupled design, the team could start from setting (1) to setting (2) by changing DP2 fi rst (moving toward the top of the page or parallel to DP2) and then changing DP1 second (moving east or parallel to DP1)."}, "path_independence": {"title": "Path Independence", "summary": "Due to the path independence property of the uncoupled design, the team could start from setting (1) to setting (2) by changing DP2 fi rst (moving toward the top of the page or parallel to DP2) and then changing DP1 second (moving east or parallel to DP1)."}, "path_dependence": {"title": "Path Dependence", "summary": "Due to the path independence property of the uncoupled design, the team could start from setting (1) to setting (2) by changing DP2 fi rst (moving toward the top of the page or parallel to DP2) and then changing DP1 second (moving east or parallel to DP1)."}, "cold_water": {"title": "Cold water", "summary": "The same happens when the cold - water valve is turned."}, "object": {"title": "Object", "summary": "For example, the “ nested doll principle ” offers the most effi cient use of internal cavities of objects such as holes and dents: to store material."}, "dfss_innovation": {"title": "DFSS INNOVATION", "summary": "DFSS INNOVATION FOR MEDICAL DEVICES number of seminars conducted, the various TRIZ schools established, and individual followers who joined the ranks, allowing for the rapid testing of ideas and tools."}, "feature_parameter": {"title": "Feature parameter", "summary": "Specialized operators are used to improve specifi c parameters or features of a product or process; that is, improve useful actions (examples include those for increasing speed, accuracy, or reliability)."}, "standard_solutions": {"title": "Standard solutions", "summary": "Figure 10.6 Frying pan TRIZ separation example. ( From Shpakovsky and Novitskaya, 2002b . ) TRIZ FUNDAMENTALS DFSS INNOVATION FOR MEDICAL DEVICES 76 Standard Solutions These are generic system modifi cations for the model developed using substance - fi eld analysis."}, "principle": {"title": "Principle", "summary": "The same principles are used in many inventive designs and can therefore be considered solution patterns."}, "defi_brillator": {"title": "Defi brillator", "summary": "A defi brillator shocks the heart electrically. 2."}, "emergency_team": {"title": "Emergency team", "summary": "An emergency team member activates the defi brillator."}, "electrical_shock": {"title": "Electrical shock", "summary": "A defi brillator shocks the heart electrically. 2."}, "heart": {"title": "Heart", "summary": "A defi brillator shocks the heart electrically. 2."}, "team_member": {"title": "Team member", "summary": "An emergency team member activates the defi brillator."}, "risk_management": {"title": "Risk management", "summary": "Figure 11.1 illustrates integration of the risk management process into a medical device quality management system."}, "failure_mode": {"title": "Failure mode", "summary": "The causal relationship among the harm, the hazard, and the cause of the hazard plays a great role in risk management, where causes may occur in the absence of failures or as a result of one or more failure modes."}, "cause_mechanism": {"title": "Cause mechanism", "summary": "Likelihood of occurrence reduction can be achieved by removing or controlling the cause (mechanism) of the hazard."}, "risk_evaluation": {"title": "Risk evaluation", "summary": "Risk evaluation is based on experience, evidence, testing, calculation, or even subjective judgment."}, "design_fmea": {"title": "design FMEA", "summary": "In fact, the technique has adapted itself in many other forms, such as concept FMEA, robust design FMEA [ Mekki (2006 ); see also Yang and El - Haik (2003 ) and El - Haik and Roy (2005 )], process (manufacturing and service) FMEA, software FMEA, and use FMEA."}, "dfma_targets": {"title": "DFMA targets", "summary": "The specialist will help the team compare the metrics generated during DFMA analysis to the targets and provide feedback to the team."}, "shelf_life": {"title": "Shelf life", "summary": "The time to validate a full package system properly depends on a product ’ s shelf life and its expiration date."}, "device_cost": {"title": "Device cost", "summary": "DFX techniques are part of detail design and provide ideal approaches to improving the device life - cycle cost 1 and quality, enhancing design fl exibility, and increasing effi ciency and productivity using concurrent design concepts (Maskell, 1991 )."}, "assembly_process": {"title": "Assembly process", "summary": "In DFA, the focus is placed on such factors as size, symmetry, weight, orientation, form features, and other factors related to the device as well as such factors as handling, gripping, insertion, and other factors related to the assembly process."}, "package": {"title": "Package", "summary": "Software packages such as Relex ( www. relax.com ) automates a life - cycle cost analysis by making all of the values calculated available through its fully integrated interface."}, "plastic_cover": {"title": "Plastic cover", "summary": "Assume that the bushings are integral to the base and that the snap - on plastic cover replaces standoffs, cover, plastic bushing, and six screws, as shown in Figure 12.7 ."}, "functional_mapping": {"title": "Functional mapping", "summary": "Customer mapping (from customer attributes to functional requirements) 2."}, "disassembly": {"title": "Disassembly", "summary": "Check the structure. • Is disassembly intuitive? • Can asymmetrical components fi t one way? • Reachability: Can the part be reached by hand? by tool?"}, "ship_parts": {"title": "Ship parts", "summary": "Produce parts Ship parts to distribution center Process order Inventory checked?"}, "four_digit": {"title": "Four - Digit", "summary": ""}, "transfer_functions": {"title": "Transfer functions", "summary": "A transfer functions is fi rst identifi ed using functional mapping and then detailed by derivation, modeling, or experimentation."}, "monte_carlo": {"title": "Monte Carlo", "summary": "Transfer function variability optimization and statistical inference can be carried out using simulation, generally via the Monte Carlo method or Taylor series expansion."}, "dfss_transfer": {"title": "DFSS TRANSFER", "summary": "DFSS TRANSFER FUNCTION AND SCORECARDS those data to make better decisions."}, "carlo_simulation": {"title": "Carlo simulation", "summary": "Transfer function variability optimization and statistical inference can be carried out using simulation, generally via the Monte Carlo method or Taylor series expansion."}, "linear_terms": {"title": "Linear terms", "summary": "In this case, y can be given as f x x a x a x linear terms \u0003 \u0004 \u0005 \u0006 \u0005 4 Civil engineers calculate the slope of a roadbed by calculating the ratio of the distance it rises or falls to the distance it runs horizontally, calling it the grade of the roadbed."}, "main_effect": {"title": "Main effect", "summary": "The primary focus of the discussion is placed on the derivation of unbiased main effect (and perhaps, two - way) estimates with a minimum number of observations."}, "factor": {"title": "Factor", "summary": "Develop a P - diagram for preliminary experimentation to determine the most important sources of variation, including the noise factors. 7."}, "mean_response": {"title": "Mean response", "summary": "If a factor has a large impact on both the response mean and the variance, it might be signifi cant."}, "mean_square": {"title": "Mean square", "summary": "The vehicle of test is the mean square calculations."}, "experimental": {"title": "Experimental", "summary": "Appreciate what elements of experimental plan development will require the greatest time commitment."}, "mold_temperature": {"title": "Mold Temperature", "summary": "The factors mold temperature, mold pressure, and injection velocity were selected to be included in a preliminary screening experiment from which the factors for a more complete analysis could be determined."}, "mold_pressure": {"title": "Mold Pressure", "summary": "The factors mold temperature, mold pressure, and injection velocity were selected to be included in a preliminary screening experiment from which the factors for a more complete analysis could be determined."}, "injection_velocity": {"title": "Injection Velocity", "summary": "The factors mold temperature, mold pressure, and injection velocity were selected to be included in a preliminary screening experiment from which the factors for a more complete analysis could be determined."}, "factorial_design": {"title": "Factorial design", "summary": "Two - level factorial designs are the most popular because it is a full factorial design with the least number of runs, an ideal situation for screening experiments."}, "temperature_mold": {"title": "Temperature Mold", "summary": "The factors mold temperature, mold pressure, and injection velocity were selected to be included in a preliminary screening experiment from which the factors for a more complete analysis could be determined."}, "seal_strength": {"title": "Seal strength", "summary": "The product development team noticed a variation in seal strength when plastic bags were sealed at different temperature and humidity levels."}, "quality_loss": {"title": "Quality loss", "summary": "Setting 1 (DP * ) will also produce a lower quality loss, similar to the scenario on the right of Figure 15.3 ."}, "control_factor": {"title": "Control factor", "summary": "Introductory overviews of Taguchi ’ s ideas about quality and quality improvement may also be found in Kacker (1985) . 15.3.3 Concept 3: Signal, Noise, and Control Factors A medical device that is designed with six sigma quality should always respond in exactly the same manner to the signals provided by the customer."}, "piece_to_piece_variation": {"title": "Piece-to-piece Variation", "summary": ""}, "beta_beta": {"title": "Beta beta", "summary": "Control Factors Noise Factors combinations Noise Outer Array (L4) n: number of replicates SN1 SN2 SN3 SN4 SN5 SN6 SN7 SN8 SN Beta Beta1 Beta2 Beta3 Beta4 Beta5 Beta6 Beta7 Beta8 4 Robustness two - step optimization can be viewed as a two - response optimization of the functional requirement ( y )."}, "tolerance_design": {"title": "Tolerance design", "summary": "MEDICAL DEVICE TOLERANCE DESIGN Medical Device Design for Six Sigma: A Road Map for Safety and Effectiveness, 16.1 INTRODUCTION In this chapter we deal with the problem of how, and when, to specify tightened tolerances for a medical device so that quality and performance are enhanced."}, "tolerance_limit": {"title": "Tolerance limit", "summary": "From the earlier discussion of customer tolerances, the customer tolerance is defi ned as the tolerance limits for which 50% of customers will be unhappy if they are exceeded."}, "level_characteristics": {"title": "Level characteristics", "summary": "It is vital that these characteristics be traced down to lowest - level mappings and that appropriate targets and ranges be developed."}, "drug_container": {"title": "Drug container", "summary": "This example is concerned with disposable tubing that connects the syringe with a drug container that contains a spike nozzle orifi ce."}, "producer_tolerance": {"title": "Producer tolerance", "summary": "Taguchi ’ s tolerance design methods include the relationship between customer tolerance and producer tolerance, and tolerance design experiments."}, "verifi_cation": {"title": "Verifi cation", "summary": "The FDA design control perspective of design verifi cation and validation is discussed in Section 2.6.5 ."}, "design_experiment": {"title": "Design experiment", "summary": "In this case, Taguchi (1986) proposed using a tolerance design experiment to determine the impact of the variability of low - level characteristics, or factors x 1 , x 2 , . . . , x i , . . . , x n , on the high - level requirement y ."}, "dfss_verification": {"title": "DFSS VERIFICATION", "summary": "Medical device manufacture ’ s [original equipment manufactures (OEMs)] are still fi nding it somewhat diffi cult to meet the requirements of MEDICAL DEVICE DFSS VERIFICATION AND VALIDATION both verifi cation and validation."}, "lumen_diameter": {"title": "Lumen diameter", "summary": "Response (peak gage pressure, psi) 0.031 0.039 20 40 10.3 13.7 4.35 6.35 Lumen diameter Actuator Speed Initial Air Vol."}, "customer_tolerance": {"title": "Customer tolerance", "summary": "From equation (16.68) it is clear that Δ , the actual producer tolerance for the assembly, will be much larger than the customer tolerance Δ 0 . • Case 3: A 1 + A 2 + . . . + A n ≈ A 0 ."}, "process_validation": {"title": "Process validation", "summary": "In Section 17.3 we list a high - level process for device production process validation."}, "design_analysis": {"title": "Design analysis", "summary": "The methods for confi rmation can be classifi ed into two categories: design analysis and testing."}, "production_process": {"title": "PRODUCTION PROCESS", "summary": "In Section 17.3 we list a high - level process for device production process validation."}, "process_potential": {"title": "Process potential", "summary": "Confirm process potential and part sample sign-off. 5."}, "physical_prototypes": {"title": "Physical prototypes", "summary": "Analytical prototypes are generally more fl exible than physical prototypes because it is usually much easier to adjust the design parameters in a mathematical or computer model and compute new output values."}, "device_master": {"title": "Device master", "summary": "A generic PPAP process map is shown in Figure 18.7 . 18.7 DEVICE MASTER RECORD The design master record is the documentation aspect of the device product development and DFSS ICOV process and output."}, "master_record": {"title": "Master record", "summary": "A generic PPAP process map is shown in Figure 18.7 . 18.7 DEVICE MASTER RECORD The design master record is the documentation aspect of the device product development and DFSS ICOV process and output."}, "supplier_supplier": {"title": "Supplier Supplier", "summary": "The typical indicators that a process is unstable or out of control is when there are defi nitive trends upward or downward (usually seven consecutive points), evidence of cyclical behavior, either by shift, supplier, or even season."}, "supplier_dfss": {"title": "Supplier DFSS", "summary": "DFSS DESIGN TRANSFER 18.6.2 Product Part Approval Process PPAP is used to determine if all the customer engineering design record and specifi cation requirements are met by the supplier and if the process can, based on statistical studies, produce product meeting these requirements during an actual production run."}, "apqp_status": {"title": "APQP status", "summary": "The team ’ s fi rst order of business following the organizational activities described above is the development of a quality plan using the APQP status tracking matrix (Figure 18.4 )."}, "pull_velocity": {"title": "Pull velocity", "summary": "DP1 (the actuator assembly) is decomposed as follows: FR11 = travel back and forth to transport diluent to pharmaceutical at specifi ed speed FR12 = pause between travel DP11 is a cycling mechanism (number of actuation cycles × duration of pause between actuation cycles) and DP12 is the actuator push - pull velocity."}, "change_control": {"title": "Change control", "summary": "The change control process must ensure that every change has appropriate quality oversight and confi rms to regulatory requirements such as (but not limited to) 21 CFR 820.30(i) and ANSI/ISO/ASQC Q9001 - 2000 7.3.7."}, "control_process": {"title": "Control process", "summary": "The change control process must ensure that every change has appropriate quality oversight and confi rms to regulatory requirements such as (but not limited to) 21 CFR 820.30(i) and ANSI/ISO/ASQC Q9001 - 2000 7.3.7."}, "pause": {"title": "Pause", "summary": "DP1 (the actuator assembly) is decomposed as follows: FR11 = travel back and forth to transport diluent to pharmaceutical at specifi ed speed FR12 = pause between travel DP11 is a cycling mechanism (number of actuation cycles × duration of pause between actuation cycles) and DP12 is the actuator push - pull velocity."}, "conductivity": {"title": "Conductivity", "summary": "The uniformity of the medication, FR1, which is the response of this experiment, is best measured by conductivity, G , a surrogate metric with the designa- Figure 20.7 Auto 3D robust system FMEA."}, "actuator_assembly": {"title": "Actuator assembly", "summary": "The project champion decided to implement APQP deliverables on critical components such as the actuator assembly."}, "product_characteristics": {"title": "Product characteristics", "summary": ""}, "mcgraw_hill": {"title": "McGraw - Hill", "summary": "Software Engineering: A Practitioner ’ s Approach , 5th ed. , McGraw - Hill , New York ."}, "wesley_reading": {"title": "Wesley reading", "summary": "Quality Function Deployment: How to Make QFD Work for You , Addison - Wesley , Reading, MA ."}, "prentice_hall": {"title": "Prentice - Hall", "summary": "Engineering Statistics , Prentice - Hall , Englewood Cliffs, NJ ."}, "harmonization_task": {"title": "Harmonization Task", "summary": "Design Control Guidance for Medical Device Manufacturers, Global Harmonization Task Force, June 29, 1999, GHTF/FD: 99 - 9."}, "task_force": {"title": "Task Force", "summary": "Design Control Guidance for Medical Device Manufacturers, Global Harmonization Task Force, June 29, 1999, GHTF/FD: 99 - 9."}, "global_harmonization": {"title": "Global Harmonization", "summary": "Design Control Guidance for Medical Device Manufacturers, Global Harmonization Task Force, June 29, 1999, GHTF/FD: 99 - 9."}, "case_study": {"title": "Case study", "summary": ""}, "radiological_health": {"title": "Radiological Health", "summary": "Design Control Guidance for Medical Device Manufacturers, Center for Devices and Radiological Health, Food and Drug Administration, March 1997."}}, "requires": {"chapters": {"2": [1], "3": [1, 2], "4": [3], "6": [5, 1], "7": [1], "8": [7, 1], "9": [7, 8], "10": [9, 7], "11": [7], "14": [13], "15": [3, 9], "16": [9], "17": [1], "18": [17, 8], "19": [5], "20": [19, 9], "21": [19, 3], "22": [19, 21], "23": [22, 19], "24": [23, 1], "25": [4, 15], "26": [4, 25], "27": [23, 15], "28": [3, 15]}, "items": {"tollgate_tollgate": ["whole_quality"], "core_operation": ["whole_quality"], "design_quality": ["whole_quality"], "tollgate_stage": ["whole_quality"], "whose_purpose": ["whole_quality"], "quality_management": ["whole_quality", "design_quality"], "quality_regulatory": ["whole_quality", "design_quality"], "device_regulation": ["whole_quality", "design_quality"], "quality_system": ["whole_quality", "design_quality"], "classifi_cation": ["whole_quality", "design_quality"], "design_output": ["quality_system", "device_regulation"], "section_design": ["quality_system", "device_regulation"], "changes_design": ["quality_system", "device_regulation"], "design_review": ["quality_system", "device_regulation"], "input_requirements": ["quality_system", "device_regulation"], "impact_cost": ["normal_distribution", "device_dfss"], "cost_impact": ["normal_distribution", "device_dfss"], "process_spread": ["normal_distribution", "device_dfss"], "cation_spread": ["normal_distribution", "device_dfss"], "capable_process": ["normal_distribution", "device_dfss"], "deployment": ["device_dfss"], "black_belts": ["device_dfss"], "champions": ["device_dfss"], "project_selection": ["device_dfss"], "senior_leadership": ["device_dfss"], "black_belt": ["deployment", "black_belts"], "develop_pareto": ["deployment", "black_belts"], "belts": ["deployment", "black_belts"], "pareto_develop": ["deployment", "black_belts"], "project_project": ["deployment", "black_belts"], "dfss_deployment": ["deployment", "black_belt"], "tollgate": ["deployment", "black_belt"], "belt": ["deployment", "black_belt"], "deployment_team": ["deployment", "black_belt"], "cultural_change": ["deployment", "black_belt"], "development_deliverables": ["tollgate", "device_dfss"], "software_development": ["tollgate", "device_dfss"], "tollgate_approval": ["tollgate", "device_dfss"], "stage_exit": ["tollgate", "device_dfss"], "stage_entrance": ["tollgate", "device_dfss"], "comment_idea": ["deployment"], "idea_comment": ["deployment"], "kano_model": ["deployment"], "affi_nity": ["deployment"], "delighters": ["deployment"], "design_path": ["deployment"], "uncoupled_design": ["deployment"], "path_independence": ["deployment"], "path_dependence": ["deployment"], "cold_water": ["deployment"], "defi_brillator": ["object", "dfss_innovation"], "emergency_team": ["object", "dfss_innovation"], "electrical_shock": ["object", "dfss_innovation"], "heart": ["object", "dfss_innovation"], "team_member": ["object", "dfss_innovation"], "risk_management": ["tollgate", "classifi_cation"], "failure_mode": ["tollgate", "classifi_cation"], "cause_mechanism": ["tollgate", "classifi_cation"], "risk_evaluation": ["tollgate", "classifi_cation"], "design_fmea": ["tollgate", "classifi_cation"], "dfma_targets": ["tollgate", "failure_mode"], "shelf_life": ["tollgate", "failure_mode"], "device_cost": ["tollgate", "failure_mode"], "assembly_process": ["tollgate", "failure_mode"], "package": ["tollgate", "failure_mode"], "plastic_cover": ["device_dfss", "deployment"], "functional_mapping": ["device_dfss", "deployment"], "disassembly": ["device_dfss", "deployment"], "ship_parts": ["device_dfss", "deployment"], "four_digit": ["device_dfss", "deployment"], "transfer_functions": ["functional_mapping", "black_belt"], "monte_carlo": ["functional_mapping", "black_belt"], "dfss_transfer": ["functional_mapping", "black_belt"], "carlo_simulation": ["functional_mapping", "black_belt"], "linear_terms": ["functional_mapping", "black_belt"], "main_effect": ["null_hypothesis", "classifi_cation"], "factor": ["null_hypothesis", "classifi_cation"], "mean_response": ["null_hypothesis", "classifi_cation"], "mean_square": ["null_hypothesis", "classifi_cation"], "experimental": ["null_hypothesis", "classifi_cation"], "mold_temperature": ["factor", "experimental"], "mold_pressure": ["factor", "experimental"], "injection_velocity": ["factor", "experimental"], "factorial_design": ["factor", "experimental"], "temperature_mold": ["factor", "experimental"], "seal_strength": ["factor", "experimental"], "quality_loss": ["factor", "experimental"], "control_factor": ["factor", "experimental"], "piece_to_piece_variation": ["factor", "experimental"], "beta_beta": ["factor", "experimental"], "tolerance_design": ["quality_loss", "factor"], "tolerance_limit": ["quality_loss", "factor"], "level_characteristics": ["quality_loss", "factor"], "drug_container": ["quality_loss", "factor"], "producer_tolerance": ["quality_loss", "factor"], "verifi_cation": ["tollgate", "tolerance_design"], "design_experiment": ["tollgate", "tolerance_design"], "dfss_verification": ["tollgate", "tolerance_design"], "lumen_diameter": ["tollgate", "tolerance_design"], "customer_tolerance": ["tollgate", "tolerance_design"], "process_validation": ["verifi_cation", "dfss_verification"], "design_analysis": ["verifi_cation", "dfss_verification"], "production_process": ["verifi_cation", "dfss_verification"], "process_potential": ["verifi_cation", "dfss_verification"], "physical_prototypes": ["verifi_cation", "dfss_verification"], "device_master": ["tollgate", "design_output"], "master_record": ["tollgate", "design_output"], "supplier_supplier": ["tollgate", "design_output"], "supplier_dfss": ["tollgate", "design_output"], "apqp_status": ["tollgate", "design_output"], "pull_velocity": ["design_review", "factor"], "change_control": ["design_review", "factor"], "control_process": ["design_review", "factor"], "pause": ["design_review", "factor"], "conductivity": ["design_review", "factor"], "actuator_assembly": ["verifi_cation", "deployment"], "product_characteristics": ["verifi_cation", "deployment"], "mcgraw_hill": ["verifi_cation", "deployment"], "wesley_reading": ["verifi_cation", "deployment"], "prentice_hall": ["verifi_cation", "deployment"], "harmonization_task": ["verifi_cation", "failure_mode"], "task_force": ["verifi_cation", "failure_mode"], "global_harmonization": ["verifi_cation", "failure_mode"], "case_study": ["verifi_cation", "failure_mode"], "radiological_health": ["verifi_cation", "failure_mode"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

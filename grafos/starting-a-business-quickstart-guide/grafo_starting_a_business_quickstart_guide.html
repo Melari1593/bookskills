@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Starting a Business QuickStart Guide — grafo", "subtitle": "Ken Colwell PhD MBA, 20 capítulos, 63 secciones y 92 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"introduccion": {"name": "Introducción"}, "part_i_thinking_like_an": {"name": "PART I – THINKING LIKE AN ENTREPRENEUR"}, "part_ii_getting_started": {"name": "PART II – GETTING STARTED"}, "part_iii_your_value_prop": {"name": "PART III – YOUR VALUE PROPOSITION"}, "part_iv_your_business_mo": {"name": "PART IV – YOUR BUSINESS MODEL"}, "part_v_writing_your_busi": {"name": "PART V – WRITING YOUR BUSINESS PLAN"}, "cierre": {"name": "Cierre"}}, "chapters": [{"num": 1, "title": "INTRODUCTION", "summary": "This is a book for people who are interested in starting a business. Maybe you have an unfulfilled passion that you want to transform into your livelihood. Maybe you hate your job and want to get off the corporate treadmill.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["starting_business", "hard_work", "business_plan"]}], "block": "introduccion"}, {"num": 2, "title": "1 | YOUR BIG IDEA", "summary": "The difference between an idea and an opportunity What makes a great opportunity? The nature of competitive advantage and distinctive competencies You’re a brand-new entrepreneur who has a big idea and a boatload of passion.", "sections": [{"num": "2.1", "title": "How Are Opportunities Cultivated?", "summary": "A common misconception is that opportunities simply “occur” to entrepreneurs in a flash of insight. That may be how ideas come to us, but the process of uncovering opportunities is a little more complex.", "items": ["opportunities"]}, {"num": "2.2", "title": "What’s in a Thumbprint?", "summary": "An entrepreneurial thumbprint—like an actual fingerprint—is unique to each person. Fingerprints all look similar at a glance, but upon closer inspection we see that no two are alike.", "items": ["entrepreneurial_thumbprint"]}, {"num": "2.3", "title": "What Makes a Great Opportunity?", "summary": "We know that opportunities start as ideas and that they can be cultivated though several different processes, but the critical question is “What makes a great opportunity?” After all the thinking, searching, and…", "items": ["exist_independently"]}, {"num": "2.4", "title": "Some Considerations About Opportunities", "summary": "With the number of buzzwords and conflicting information that gets thrown around regarding the sources of opportunities and how to cultivate them, it is worth looking at the answers to common questions concerning the…", "items": []}, {"num": "2.5", "title": "The Nature of Competitive Advantage", "summary": "Competitive advantage is the sum of conditions that put one business in a superior or favorable position over another. Competitive advantage is something of a law of the jungle for the business world.", "items": ["competitive_advantage", "distinctive_competencies"]}], "block": "part_i_thinking_like_an"}, {"num": 3, "title": "2 | WHAT ARE YOU AFRAID OF?", "summary": "Chapter Overview Self-limiting beliefs that hold back would-be entrepreneurs The fear of failure and the role of luck Do you need a business plan? Starting a business is a big step, and would-be entrepreneurs must ask themselves difficult questions.", "sections": [{"num": "3.1", "title": "Self-Limiting Beliefs", "summary": "One of the main barriers that holds us back is strongly held internal beliefs about ourselves and our ability to succeed as entrepreneurs.", "items": ["self_limiting_beliefs", "interpersonal_skills", "mark_zuckerberg", "business_skills"]}, {"num": "3.2", "title": "What If I Fail?", "summary": "A fear of failure is natural for many first-time entrepreneurs, but successful entrepreneurs think about failure in an entirely different way.", "items": ["failure"]}, {"num": "3.3", "title": "The Role of Luck", "summary": "Many entrepreneurs scoff at the notion of luck, preferring rugged slogans like “I make my own luck,” “the harder I work, the luckier I get,” or “luck is where preparation meets opportunity.” Despite this self-made…", "items": []}, {"num": "3.4", "title": "Do I Need a Business Plan?", "summary": "Every business should have a business plan—even if your business isn’t seeking funding.", "items": []}], "block": "part_i_thinking_like_an"}, {"num": 4, "title": "3 | REACHING SUCCESS", "summary": "Chapter Overview Intangible versus tangible aspects of starting a business The intangible aspects that have the greatest impact on success The importance of mindfulness, achieving a state of flow, work-life balance, and living a self-actualized life This is the part of the book where I’m supposed to give you a list…", "sections": [{"num": "4.1", "title": "Mindfulness", "summary": "Mindfulness is a term that seems to be everywhere these days. It is used to the point where it can seem meaningless.", "items": ["mindful_individuals", "mindfulness"]}, {"num": "4.2", "title": "Work-Life Balance and Working for Yourself", "summary": "I like to visualize life as a triangle consisting of work life, home life, and personal life. Your work life is all of the things you do to pursue your vocation and make a living.", "items": ["work_life", "home_life"]}, {"num": "4.3", "title": "Living a Self-Actualized Life", "summary": "Together, mindfulness and self-awareness culminate in what could be called a self-actualized life.", "items": ["self_actualized_life"]}], "block": "part_i_thinking_like_an"}, {"num": 5, "title": "4 | YOUR COMPANY", "summary": "Chapter Overview Where exactly to get started Your first steps and important considerations Your name, legal form, and brand collateral discussed in detail A Note on Strategic Planning Regardless of whether or not you write a formal business plan, the beginning stages of starting a business are a strategic planning…", "sections": [{"num": "5.1", "title": "A Note on Strategic Planning", "summary": "Regardless of whether or not you write a formal business plan, the beginning stages of starting a business are a strategic planning process.", "items": []}, {"num": "5.2", "title": "What Do I Do First?", "summary": "If you are not familiar with what it takes to legally start a company, the process can seem complicated, but it really isn’t. In fact, you may be surprised at how easy it can be.", "items": ["sole_proprietorship", "pass_through_entities"]}, {"num": "5.3", "title": "Other Business Essentials", "summary": "Despite being quite dry, the topics of entity classification, compliance, and licensing are essential aspects of starting your own venture.", "items": ["brand_collateral", "phone_number", "business_cards"]}], "block": "part_ii_getting_started"}, {"num": 6, "title": "5 | WHAT ARE YOU SELLING?", "summary": "Chapter Overview The solution-oriented nature of products and services Pricing methods, including markup pricing, going-rate pricing, break-even pricing, and perceived-value pricing Pricing strategies to accomplish business and market positioning goals The nature of commerce and trade is as old as human civilization…", "sections": [{"num": "6.1", "title": "Thinking of Your Product as a Solution", "summary": "In the same way that opportunities can’t exist independently of the entrepreneur, successful businesses (and the products they sell) can’t exist independently of the problems they solve for their customers—the two are…", "items": []}, {"num": "6.2", "title": "Don’t Become a Solution in Search of a Problem", "summary": "In the case of the chicken and the egg, there is no definitive answer to which came first.", "items": []}, {"num": "6.3", "title": "How Do I Price My Product?", "summary": "Like many of the decisions you will face as an entrepreneur, the process of setting prices for your products/services should be executed in a strategic way.", "items": []}, {"num": "6.4", "title": "Positioning and the Price/Quality Matrix", "summary": "A helpful tool for determining a pricing strategy is the price/quality matrix. It is a basic four-quadrant matrix that compares the price versus quality (or perceived quality) of others in the same space.", "items": ["price", "pricing", "perceived_quality", "quality_matrix", "market_share"]}], "block": "part_ii_getting_started"}, {"num": 7, "title": "6 | MARKETS AND CUSTOMERS", "summary": "How to use a customer avatar to uncover your target customer Researching your target market How to segment your target market to get the most out of your marketing dollars The market for a product is everyone who needs it, is willing and able to pay for it, and is reachable by your marketing efforts.", "sections": [{"num": "7.1", "title": "Who Should You Be Targeting?", "summary": "When your product or service is built around solving a problem that people face, you’re already starting from a good foundation—work backward from there.", "items": []}, {"num": "7.2", "title": "Building Your Customer Avatar", "summary": "Ultimately, your customer avatar should come to life complete with a name, face, and backstory.", "items": ["customer_avatar"]}, {"num": "7.3", "title": "Learning About Your Customers", "summary": "As I’ve said (and will say again and again), exploration of your target market and your customers must reflect feedback and insight, not guesses and conjecture.", "items": []}, {"num": "7.4", "title": "Segmenting Your Market", "summary": "Market segmentation is the process of dividing a large, homogenous market into smaller subdivisions or niches that group customers together based on shared characteristics.", "items": []}, {"num": "7.5", "title": "Deep Dive: Market Segmentation", "summary": "From a product perspective, there are two types of businesses: those who sell directly to the end user (business–to-consumer, or B2C) and those who sell to other businesses (business-to-business, B2B).", "items": ["segmentation", "marketing_efforts", "demographic_data", "firmographic_data"]}], "block": "part_iii_your_value_prop"}, {"num": 8, "title": "7 | INDUSTRIES AND COMPETITORS", "summary": "Understanding your industry helps identify your competitors The difference between direct and indirect competition How the forces of competition shape industries and the firms within them Your market consists of the people who will buy your product or service.", "sections": [{"num": "8.1", "title": "Which Industry Are You In?", "summary": "The nature of new ventures and new products/services means that sometimes entrepreneurs can struggle to label themselves as part of a specific industry.", "items": ["naics_code"]}, {"num": "8.2", "title": "Direct and Indirect Competitors – The Difference", "summary": "As the name implies, direct competitors are those who compete with you in a one-to-one capacity. They offer essentially the same solution to a customer’s problem that you do.", "items": ["indirect_competitors"]}, {"num": "8.3", "title": "Deep Dive: Porter’s Five Forces Model", "summary": "No discussion of competition would be complete without a mention of Porter’s Five Forces model.", "items": ["industry_actors", "five_forces", "competitive_pressure"]}], "block": "part_iii_your_value_prop"}, {"num": 9, "title": "8 | YOUR VALUE PROPOSITION", "summary": "A brief look at strategic positioning Your value proposition: who is your target customer, and how are you different from your competition? Your venture’s value proposition represents an inflection point in the planning process.", "sections": [{"num": "9.1", "title": "Strategic Positioning", "summary": "Astute students of strategic management will have realized by now that the previous two chapters have been addressing the core elements of strategic positioning.", "items": ["cost_leadership", "focused_differentiation", "strategic_positioning"]}, {"num": "9.2", "title": "What Is the Value of Your Value Proposition?", "summary": "The value of your value proposition can’t be overstated.", "items": []}], "block": "part_iii_your_value_prop"}, {"num": 10, "title": "9 | OPERATIONS", "summary": "Exploring your venture’s value chain A strategic look at outsourcing, including what to outsource and how to choose what goes out the door Business operations consist of all of the activities, systems, and processes that a business utilizes to keep it running on a daily basis.", "sections": [{"num": "10.1", "title": "The Value Chain", "summary": "All organizations have a value chain regardless of whether or not they take the time to identify and explore it.", "items": []}, {"num": "10.2", "title": "Evaluating Your Value Chain", "summary": "In any given market there is, of course, more than just one coffee shop, grocery store, or music streaming app.", "items": ["value_chain"]}, {"num": "10.3", "title": "Outsourcing as a Strategy", "summary": "Once you have determined an overview of your firm’s value chain at the high level, you are ready to make decisions about what activities to perform in-house and which to outsource.", "items": ["outsourcing_decision", "decision_matrix", "activity", "effective_outsourcing"]}], "block": "part_iv_your_business_mo"}, {"num": 11, "title": "10 | MARKETING", "summary": "Explore the marketing mix, including the 4 Ps of marketing Distribution channels and strategic distribution The sales cycle When people hear the word “marketing” they often think only about advertising.", "sections": [{"num": "11.1", "title": "The 4 Ps of Marketing", "summary": "The 4 Ps of marketing compose what’s known as the marketing mix.", "items": []}, {"num": "11.2", "title": "Promotion", "summary": "An important aspect of the 4 Ps is that they represent the marketing mix. The focus that different firms place on different aspects will vary based on the nature of their business, their products, and their customers.", "items": ["personal_selling", "sales_promotion"]}, {"num": "11.3", "title": "Place", "summary": "The final P in the traditional marketing mix is place. Place is short for “placement,” as in a placement strategy.", "items": ["direct_sales", "distribution_strategy"]}, {"num": "11.4", "title": "Your Sales Plan and the Sales Cycle", "summary": "A marketing plan is a description of the customers your marketing efforts are trying to reach; your sales plan is the description of the way you will execute sales to those customers.", "items": ["sales_cycle"]}], "block": "part_iv_your_business_mo"}, {"num": 12, "title": "11 | PLANNING FOR GROWTH AND CHANGE", "summary": "The factors that impact growth Planning for (and embracing) change The idealized growth path of a successful startup looks something like this: During the start-up phase, growth is slow. Perhaps you’re beta testing or trying to acquire your first customers.", "sections": [{"num": "12.1", "title": "Growing Your Venture", "summary": "Initially, you grow your business simply by making more sales. However, the time will come when you have to think about growth from a strategic perspective.", "items": ["growth_path", "solving_problem", "impact_growth", "environment"]}, {"num": "12.2", "title": "Planning for Change", "summary": "If you’re not making mistakes, you’re not taking risks, and that means you’re not going anywhere. The key is to make mistakes faster than the competition, so you have more chances to learn and win. – JOHN W.", "items": ["risk_management"]}], "block": "part_iv_your_business_mo"}, {"num": 13, "title": "12 | BUILDING YOUR TEAM", "summary": "Chapter Overview The founding team How should equity be distributed in your venture? Another observation that has been attributed to many is that the main assets of most firms walk out the door at the end of the day.", "sections": [{"num": "13.1", "title": "The Founding Team", "summary": "Starting your own business and carrying one hundred percent of the burden is a lonely and isolating undertaking.", "items": ["team_members"]}, {"num": "13.2", "title": "Formalize These Aspects", "summary": "Because these aspects are so important to ensuring that the formation of your founding team goes smoothly, let’s take a deeper dive into each.", "items": []}, {"num": "13.3", "title": "The Ownership Structure of New Ventures", "summary": "Large, established corporations can attract the best talent with generous and lucrative incentives and cushy perks. Instead they rely primarily on sharing equity in the venture.", "items": ["founding_team", "equity", "founding_member", "split"]}], "block": "part_iv_your_business_mo"}, {"num": 14, "title": "13 | WHERE DOES THE MONEY COME FROM?", "summary": "Chapter Overview Understanding funding requirements Understanding funding sources Here’s an idea for a business: if I was paid a nickel for every reader who fast-forwarded to this chapter right away, I’d be doing very well for myself.", "sections": [{"num": "14.1", "title": "How Much Do I Actually Need?", "summary": "Before tearing your hair out worrying about money, it is essential that you develop a firm understanding of how much you will actually need.", "items": []}, {"num": "14.2", "title": "Where Does the Money Come From?", "summary": "As your mother always told you, money doesn’t grow on trees. For the average person, it is easy to get overwhelmed very quickly with the funding portion of launching their venture.", "items": ["debt_financing"]}, {"num": "14.3", "title": "Equity Funding", "summary": "Equity financing is the practice of raising capital through the sale of ownership shares of a venture.", "items": ["venture_capital", "equity_financing", "crowdfunding", "capital_firms"]}, {"num": "14.4", "title": "Think of Funding in Stages", "summary": "As noted at the beginning of the prior section, the specific funding path that is best for your venture is a product of the specifics of your business, where your startup is in its life cycle, and the options available…", "items": []}], "block": "part_iv_your_business_mo"}, {"num": 15, "title": "14 | DO YOU REALLY NEED A BUSINESS PLAN?", "summary": "Chapter Overview Why you need a business plan Common business plan misconceptions “Why should I bother writing all this down?” It’s one of the first questions on every entrepreneur’s mind when they start their venture.", "sections": [{"num": "15.1", "title": "Misconceptions About Business Plans", "summary": "At the outset of the business planning process, formal business plans can seem daunting to new entrepreneurs.", "items": ["business_plans", "business_planning"]}, {"num": "15.2", "title": "Before Writing Your Plan", "summary": "For many entrepreneurs, the prospect of writing a business plan is not an exciting one, especially if they have never written one before.", "items": ["best_plan"]}], "block": "part_v_writing_your_busi"}, {"num": 16, "title": "15 | INTRODUCING YOUR VENTURE", "summary": "Your business plan The executive summary and pitch deck Your company overview Product/service description The length and specifics of your business plan will vary, based on things like where you are in the planning process, the age and status of your venture, and whether or not you are seeking funding.", "sections": [{"num": "16.1", "title": "The Executive Summary", "summary": "The Executive Summary is the most important part of your business plan. It is the first part of the plan that your audience will read, and in many cases it may be the only part.", "items": ["executive_summary", "elevator_pitch"]}, {"num": "16.2", "title": "Your Elevator Pitch", "summary": "If your executive summary is a summary of your business plan, then your elevator pitch is a summary of that summary. Elevator pitches are short, succinct, and highly persuasive speeches about a business opportunity.", "items": ["pitch_deck"]}, {"num": "16.3", "title": "Company Overview", "summary": "The company overview is the reader’s introduction to your plan.", "items": ["exit_strategy"]}, {"num": "16.4", "title": "Product/Service Description", "summary": "The other sections of your plan that we have covered so far have called for brevity in summarizing what exactly your product or service is.", "items": ["proprietary_rights"]}], "block": "part_v_writing_your_busi"}, {"num": 17, "title": "16 | WRITING YOUR VALUE PROPOSITION", "summary": "The market analysis portion of your business plan Your industry analysis Presenting your value proposition As we discussed in chapter 8, your value proposition is the heart of your venture. It is composed of the answers to two questions: Who is your target customer?", "sections": [{"num": "17.1", "title": "Market Analysis", "summary": "The Market Analysis and the Industry Analysis (following section) go hand in hand, but they are distinct, and it is important for new entrepreneurs to address them separately.", "items": ["market_analysis"]}, {"num": "17.2", "title": "Industry Analysis", "summary": "So far, your business plan has been focused on your business and your customers. The Industry Analysis portion focuses on the competitive environment in which your business will operate.", "items": ["industry_analysis", "direct_competitors", "competitor_analysis"]}, {"num": "17.3", "title": "Constructing Your Value Proposition", "summary": "We discussed the concept of a value proposition briefly at the beginning of this chapter and at length in chapter 8, and you’ve gathered the data necessary for it in the previous three chapters.", "items": ["analysis_portion"]}], "block": "part_v_writing_your_busi"}, {"num": 18, "title": "17 | YOUR BUSINESS MODEL", "summary": "The Operations Overview portion of your business plan The marketing overview Sales strategy Growth plan Management and staff Sources and uses of funds What to include in the appendixes Having read to this point in your plan, the reader is clearly interested in your idea and intrigued by the potential market for your…", "sections": [{"num": "18.1", "title": "Operations Overview", "summary": "Operations are defined as the processes used to deliver your products and services to the marketplace and can include purchasing, manufacturing, marketing and sales, customer service, etc.", "items": []}, {"num": "18.2", "title": "Marketing Overview", "summary": "In marketing class, students are often taught that the marketing mix consists of the “4 Ps”: product, price, promotion, and place.", "items": ["sales_strategy", "advertising_strategy"]}, {"num": "18.3", "title": "Growth Plan", "summary": "There are two related but distinct parts of this section. In the first—the Development Strategy—you will outline the steps you need to take to get your business up and running.", "items": []}, {"num": "18.4", "title": "Management and Staffing Plan", "summary": "The Management and Staffing Plan portion of your business plan is where you discuss the people that will bring your business opportunity to life.", "items": ["management_team"]}, {"num": "18.5", "title": "Financial Summary", "summary": "You’ve outlined a great business concept, demonstrated a real need in the marketplace, shown how you will execute your ideas, and proven that you have the right team to manage the venture.", "items": []}, {"num": "18.6", "title": "The Appendixes", "summary": "The appendixes are the place to put all of the documentation that supports the body of your business plan. As with the plan as a whole, it should be complete, but succinct.", "items": ["financial_statements", "financial_projections"]}], "block": "part_v_writing_your_busi"}, {"num": 19, "title": "CONCLUSION", "summary": "Real questions from my Quora queue: “If most startups fail, why risk starting one?” “What are the best IT startup ideas?” “If I explain a business idea to a possible provider and they steal my idea, can I sue them?” “What’s your go-to industry for startups as an entrepreneur?” “How do you make a million-dollar…", "sections": [{"num": "19.1", "title": "Ideas clave", "summary": "", "items": ["retrieved", "offer_different", "https", "american_angel", "accessed"]}], "block": "cierre"}, {"num": 20, "title": "ABOUT CLYDEBANK MEDIA", "summary": "We create simplified educational tools that allow our customers to successfully learn new skills in order to navigate this constantly changing world. The success of ClydeBank Media’s value-driven approach starts with beginner-friendly high-quality information.", "sections": [{"num": "20.1", "title": "Ideas clave", "summary": "", "items": ["clydebank_media", "publisher", "information"]}], "block": "cierre"}], "items": {"starting_business": {"title": "Starting business", "summary": "Introduction This is a book for people who are interested in starting a business."}, "hard_work": {"title": "Hard work", "summary": "When I began working with entrepreneurs, starting a business was hard and expensive."}, "business_plan": {"title": "Business plan", "summary": "Finally, I include a basic outline of a traditional business plan with specific instructions for how to write it."}, "entrepreneurial_thumbprint": {"title": "Entrepreneurial thumbprint", "summary": "An entrepreneurial thumbprint—like an actual fingerprint—is unique to each person."}, "competitive_advantage": {"title": "Competitive advantage", "summary": "The Nature of Competitive Advantage Competitive advantage is the sum of conditions that put one business in a superior or favorable position over another."}, "distinctive_competencies": {"title": "Distinctive competencies", "summary": "Answer: The biggest source of competitive advantage is generated by what are known as distinctive competencies, which are a combination of best practices and technical skills that come together in a valuable and creative way that is difficult to beat by your competitors."}, "exist_independently": {"title": "Exist independently", "summary": "It Doesn’t Exist Independently of the Entrepreneur In the same way that great opportunities are not obvious to others, great opportunities do not exist independently of the entrepreneur."}, "opportunities": {"title": "Opportunities", "summary": "A common misconception is that opportunities simply “occur” to entrepreneurs in a flash of insight."}, "self_limiting_beliefs": {"title": "Self-limiting beliefs", "summary": "Self-Limiting Beliefs One of the main barriers that holds us back is strongly held internal beliefs about ourselves and our ability to succeed as entrepreneurs."}, "failure": {"title": "Failure", "summary": "A fear of failure is natural for many first-time entrepreneurs, but successful entrepreneurs think about failure in an entirely different way."}, "interpersonal_skills": {"title": "Interpersonal skills", "summary": "Interpersonal Skills Interpersonal skills such as communication, listening, empathy, and conflict resolution often get lumped into the category of “soft skills.” Soft skills are often seen as less valuable than “hard skills,” or the explicit skill sets required to execute a professional role."}, "mark_zuckerberg": {"title": "Mark Zuckerberg", "summary": "Quick Case: To illustrate the range of personalities that are no obstacle to success, consider the stories of three titans with entrepreneurial roots: Warren Buffett, Mark Zuckerberg, and Thomas Edison."}, "business_skills": {"title": "Business skills", "summary": "I Don’t Have Any Business Skills News flash—most entrepreneurs don’t have a business degree, and often their first experience in the business world is when they start their own venture."}, "self_actualized_life": {"title": "Self-actualized life", "summary": "Living a Self-Actualized Life Together, mindfulness and self-awareness culminate in what could be called a self-actualized life."}, "work_life": {"title": "Work life", "summary": "Work-Life Balance and Working for Yourself Life is all about tradeoffs and compromise."}, "mindful_individuals": {"title": "Mindful individuals", "summary": "Truly mindful individuals always know exactly what they are doing and why they are doing it."}, "home_life": {"title": "Home life", "summary": "I like to visualize life as a triangle consisting of work life, home life, and personal life."}, "mindfulness": {"title": "Mindfulness", "summary": "Mindfulness Mindfulness is a term that seems to be everywhere these days."}, "brand_collateral": {"title": "Brand collateral", "summary": "Digital and Physical Brand Collateral In the world of marketing, sales sheets, brochures, articles, and case studies that are used to promote a product are collectively known as marketing collateral."}, "sole_proprietorship": {"title": "Sole proprietorship", "summary": "Sole Proprietorship A sole proprietorship is a business where the owner is the business."}, "phone_number": {"title": "Phone number", "summary": "This concept, expanded to your startup’s logo, website, business phone number, and networking and business cards, can be considered brand collateral."}, "pass_through_entities": {"title": "Pass-through entities", "summary": "Partnerships, like sole proprietorships, are pass-through entities (profits and losses are recorded on the personal taxes of the partners), and partnerships offer no legal shield for each partner’s personal assets."}, "business_cards": {"title": "Business cards", "summary": "This concept, expanded to your startup’s logo, website, business phone number, and networking and business cards, can be considered brand collateral."}, "price": {"title": "Price", "summary": "Positioning and the Price/Quality Matrix A helpful tool for determining a pricing strategy is the price/quality matrix."}, "pricing": {"title": "Pricing", "summary": "Positioning and the Price/Quality Matrix A helpful tool for determining a pricing strategy is the price/quality matrix."}, "perceived_quality": {"title": "Perceived quality", "summary": "It is a basic four-quadrant matrix that compares the price versus quality (or perceived quality) of others in the same space."}, "quality_matrix": {"title": "Quality matrix", "summary": "Positioning and the Price/Quality Matrix A helpful tool for determining a pricing strategy is the price/quality matrix."}, "market_share": {"title": "Market share", "summary": "These markets share high rates of new product introduction and high costs to develop new products, making skimming an attractive approach for them."}, "segmentation": {"title": "Segmentation", "summary": "Deep Dive: Market Segmentation From a product perspective, there are two types of businesses: those who sell directly to the end user (business–to-consumer, or B2C) and those who sell to other businesses (business-to-business, B2B)."}, "customer_avatar": {"title": "Customer avatar", "summary": "Building Your Customer Avatar Ultimately, your customer avatar should come to life complete with a name, face, and backstory."}, "marketing_efforts": {"title": "Marketing efforts", "summary": "Additionally, businesses can tailor their marketing efforts to reach customers at times when they are most likely to purchase."}, "demographic_data": {"title": "Demographic data", "summary": "Behavioral data doesn’t exist independently of other customer data; it is better described as an extension of existing segmentation data and can often correlate to demographic data."}, "firmographic_data": {"title": "Firmographic data", "summary": "Instead of age, gender, or income, firmographic data looks at such qualities as annual revenue, number of employees, or location."}, "industry_actors": {"title": "Industry actors", "summary": "The higher the intensity of the direct competition between industry actors, the more pressure each feels and the less control each can exert as a result."}, "naics_code": {"title": "NAICS code", "summary": "Industry segments are classified by SIC or NAICS codes."}, "indirect_competitors": {"title": "Indirect competitors", "summary": "Direct and Indirect Competitors – The Difference As the name implies, direct competitors are those who compete with you in a one-to-one capacity."}, "five_forces": {"title": "Five Forces", "summary": "Deep Dive: Porter’s Five Forces Model No discussion of competition would be complete without a mention of Porter’s Five Forces model."}, "competitive_pressure": {"title": "Competitive pressure", "summary": "Potential of New Entrants into the Industry If the rivalry between current industry actors applies pressure to firms, then it should be no surprise that the possibility of new entrants is a source of competitive pressure as well."}, "cost_leadership": {"title": "Cost leadership", "summary": "Cost Leadership As the name implies, the objective of a cost leadership strategy is to beat your competition on cost to a broad market."}, "focused_differentiation": {"title": "Focused differentiation", "summary": "Focused Differentiation Rather than approaching a broad market with a differentiated offering, a strategy of focused differentiation focuses on a very narrow portion of the total market, and firms that use this strategy tailor their offerings to match."}, "strategic_positioning": {"title": "Strategic positioning", "summary": "Strategic Positioning Astute students of strategic management will have realized by now that the previous two chapters have been addressing the core elements of strategic positioning."}, "value_chain": {"title": "Value chain", "summary": "Evaluating Your Value Chain In any given market there is, of course, more than just one coffee shop, grocery store, or music streaming app."}, "outsourcing_decision": {"title": "Outsourcing decision", "summary": "Outsourcing as a Strategy Once you have determined an overview of your firm’s value chain at the high level, you are ready to make decisions about what activities to perform in-house and which to outsource."}, "decision_matrix": {"title": "Decision matrix", "summary": "The Outsourcing Decision Matrix The outsourcing decision matrix is a handy tool designed to help decision makers carry out more informed outsourcing decisions, by comparing the impact of an activity on an organization’s operations with its critical role in the organization’s value chain (criticality)."}, "activity": {"title": "Activity", "summary": "After analyzing your firm’s value chain, examine each activity critically, and be prepared to dive into the tasks and process steps that compose them."}, "effective_outsourcing": {"title": "Effective outsourcing", "summary": "Effective outsourcing helps startups focus on core capabilities and cultivate competitive advantage."}, "sales_cycle": {"title": "Sales cycle", "summary": "Your Sales Plan and the Sales Cycle A marketing plan is a description of the customers your marketing efforts are trying to reach; your sales plan is the description of the way you will execute sales to those customers."}, "personal_selling": {"title": "Personal selling", "summary": "The promotional mix consists of advertising, public relations, personal selling, and sales promotion."}, "direct_sales": {"title": "Direct sales", "summary": "Direct Sales Selling directly to your customer is a sales strategy that is appealing for many ventures and may seem straightforward on the surface."}, "sales_promotion": {"title": "Sales promotion", "summary": "Promotion includes all of the advertising, sales promotion, and related public relations efforts associated with a product, and it is represented by the promotional mix."}, "distribution_strategy": {"title": "Distribution strategy", "summary": "Select a distribution strategy that makes sense for connecting your products with your customers."}, "risk_management": {"title": "Risk management", "summary": "Here are some things to consider: Practice Sound Risk Management Have contingency plans with several potential scenarios—planning only for your ideal outcome is shortsighted and risky."}, "growth_path": {"title": "Growth path", "summary": "If this is the case, the path to growth lies in reaching other customers in other segments, either through new product offerings or through retooling of your current offerings."}, "solving_problem": {"title": "Solving problem", "summary": "Are you (still) solving a problem for your customers?"}, "impact_growth": {"title": "Impact growth", "summary": "Factors from each of these categories can help or hinder the growth of your business, and their collective impact means the difference between achieving growth goals and struggling to develop and grow your business."}, "environment": {"title": "Environment", "summary": "There are four overarching categories of factors that must be taken into consideration when thinking about the growth of your venture: the general environment in which businesses operate, the industry in which your business operates, your target market, and, finally, your own organization."}, "founding_team": {"title": "Founding team", "summary": "There is no single answer that satisfies all of those questions, and ultimately the answer comes down to the outcome of the conversations that you and your founding team conduct."}, "equity": {"title": "Equity", "summary": "Instead they rely primarily on sharing equity in the venture."}, "team_members": {"title": "Team members", "summary": "Getting a startup off the ground involves managing a wide range of moving pieces, and this task is made much easier when the burden is shared by members of a team."}, "founding_member": {"title": "Founding member", "summary": "How do you compare the value of a founding member who has contributed more money than other members to the value of a founding member who has contributed very little money but worked very hard?"}, "split": {"title": "Split", "summary": "At face value, it may seem as though an equal split across the board is the fairest distribution of equity—indeed, it works well for some ventures—but it is rarely the most equitable in the eyes of team members."}, "venture_capital": {"title": "Venture capital", "summary": "Equity Funding Equity financing is the practice of raising capital through the sale of ownership shares of a venture."}, "debt_financing": {"title": "Debt financing", "summary": "Debt Financing Debt financing is the catchall term for efforts to raise capital that include taking on debt in some form."}, "equity_financing": {"title": "Equity Financing", "summary": "Equity Funding Equity financing is the practice of raising capital through the sale of ownership shares of a venture."}, "crowdfunding": {"title": "Crowdfunding", "summary": "Isn’t crowdfunding the same as finding numerous unaccredited investors?"}, "capital_firms": {"title": "Capital firms", "summary": "This may mean only providing just what the venture needs instead of forcing faster, unsustainable growth or working with startups that are still in earlier stages of growth—the kinds of ventures that debt financing institutions and venture capital firms would never touch."}, "business_plans": {"title": "Business plans", "summary": "Misconceptions About Business Plans At the outset of the business planning process, formal business plans can seem daunting to new entrepreneurs."}, "best_plan": {"title": "Best plan", "summary": "Don’t obsess over writing the best plan in the world That doesn’t mean write a sloppy, uninformed plan."}, "business_planning": {"title": "Business planning", "summary": "Misconceptions About Business Plans At the outset of the business planning process, formal business plans can seem daunting to new entrepreneurs."}, "executive_summary": {"title": "Executive summary", "summary": "The Executive Summary (length: one page or less) The Executive Summary is the most important part of your business plan."}, "elevator_pitch": {"title": "Elevator pitch", "summary": "We’ll address another important plan summary in this section as well: the elevator pitch."}, "proprietary_rights": {"title": "Proprietary rights", "summary": "Section 1 is a detailed introduction to your product, proprietary rights, and pricing strategy."}, "pitch_deck": {"title": "Pitch deck", "summary": "Your Pitch Deck If you are asked to make a presentation to an investor, you will be expected to have a PowerPoint-type presentation known as a pitch deck."}, "exit_strategy": {"title": "Exit strategy", "summary": "Next is a section that summarizes the goals, objectives, and exit strategy for your company."}, "industry_analysis": {"title": "Industry analysis", "summary": "Industry Analysis (length: approximately two pages) So far, your business plan has been focused on your business and your customers."}, "market_analysis": {"title": "Market analysis", "summary": "Market Analysis (length: approximately two pages) The Market Analysis and the Industry Analysis (following section) go hand in hand, but they are distinct, and it is important for new entrepreneurs to address them separately."}, "direct_competitors": {"title": "Direct competitors", "summary": "Competitor Analysis In this section, identify potential direct and indirect competitors in your industry."}, "competitor_analysis": {"title": "Competitor analysis", "summary": "An industry analysis focuses on competitors, and a market analysis focuses on customers."}, "analysis_portion": {"title": "Analysis portion", "summary": "The specialty selection that Rex offers presents unique supplies and accessories that fill the needs of nontraditional pet owners and are affordable and easy to find.” Chapter Recap The Market Analysis portion of your business plan is the section where details concerning your customers are laid out."}, "financial_statements": {"title": "Financial statements", "summary": "Include those documents that are required (e.g., pro forma financial statements), those that are helpful (e.g., results of customer surveys), and those that assist in selling your idea (e.g., pictures or diagrams of your product)."}, "management_team": {"title": "Management team", "summary": "The purpose of this section is to convince your audience that you have a great management team to complement your outstanding venture concept."}, "sales_strategy": {"title": "Sales strategy", "summary": "This section covers the remaining two: place (your distribution strategy) and promotion (sales, advertising, and public relations)."}, "advertising_strategy": {"title": "Advertising strategy", "summary": "This section covers the remaining two: place (your distribution strategy) and promotion (sales, advertising, and public relations)."}, "financial_projections": {"title": "Financial projections", "summary": "As a rule of thumb, your financial projections should extend into the future to the point where your business is expected to achieve stable operations, or at least until you reach your projected break-even point."}, "retrieved": {"title": "Retrieved", "summary": "“Qualcomm Lays Down Start-Up Gauntlet with Founding Story.” Retrieved from Global Corporate Venturing: https://globalcorporateventuring.com/qualcomm-lays-down-startup-gauntlet-with-founding-story/[^] Lowry, T. (2006, October 30)."}, "offer_different": {"title": "Offer different", "summary": "Different legal forms offer different advantages in the form of personal liability protection, tax liability advantages, and methods of acquiring capital."}, "https": {"title": "Https", "summary": "“Qualcomm Lays Down Start-Up Gauntlet with Founding Story.” Retrieved from Global Corporate Venturing: https://globalcorporateventuring.com/qualcomm-lays-down-startup-gauntlet-with-founding-story/[^] Lowry, T. (2006, October 30)."}, "american_angel": {"title": "American Angel", "summary": "“How Not to Die.” Retrieved from Paul Graham : http://www.paulgraham.com/die.html[^] The American Angel Campaign. (2017, November 30)."}, "accessed": {"title": "Accessed", "summary": "Retrieved June 27, 2018, from The American Angel: http://docs.wixstatic.com/ugd/ecd9be_5855a9b21a8c4fc1abc89a3293abff96.pdf[^] At time of writing, AngelList can be accessed at https://angel.co[^] At time of writing, Gust can be accessed at www.gust.com[^] Deeb, G. (2013). 101 Startup Lessons."}, "clydebank_media": {"title": "ClydeBank Media", "summary": "About ClydeBank Media We create simplified educational tools that allow our customers to successfully learn new skills in order to navigate this constantly changing world."}, "publisher": {"title": "Publisher", "summary": "The publication is sold with the idea that the publisher is not required to render accounting, officially permitted, or otherwise, qualified services."}, "information": {"title": "Information", "summary": "The success of ClydeBank Media’s value-driven approach starts with beginner-friendly high-quality information."}}, "requires": {"chapters": {"3": [1, 2], "4": [1], "6": [2], "8": [6], "9": [6], "10": [2], "11": [6, 10], "12": [1, 2], "14": [13, 1], "15": [13, 1], "16": [2, 6], "17": [7, 8], "18": [11, 13], "19": [2, 13]}, "items": {"self_limiting_beliefs": ["opportunities"], "interpersonal_skills": ["opportunities"], "mark_zuckerberg": ["opportunities"], "business_skills": ["opportunities"], "mindful_individuals": ["hard_work"], "mindfulness": ["hard_work"], "industry_actors": ["market_share"], "five_forces": ["market_share"], "competitive_pressure": ["market_share"], "cost_leadership": ["price"], "focused_differentiation": ["price"], "strategic_positioning": ["price"], "value_chain": ["competitive_advantage"], "outsourcing_decision": ["competitive_advantage"], "decision_matrix": ["competitive_advantage"], "activity": ["competitive_advantage"], "effective_outsourcing": ["competitive_advantage"], "personal_selling": ["pricing"], "direct_sales": ["value_chain", "opportunities"], "sales_promotion": ["pricing"], "distribution_strategy": ["value_chain", "opportunities"], "growth_path": ["business_plan"], "solving_problem": ["business_plan"], "impact_growth": ["business_plan"], "environment": ["business_plan"], "venture_capital": ["equity", "business_plan"], "debt_financing": ["equity"], "equity_financing": ["equity", "business_plan"], "crowdfunding": ["equity", "business_plan"], "capital_firms": ["equity", "business_plan"], "business_plans": ["business_plan", "founding_team"], "best_plan": ["business_plan"], "business_planning": ["business_plan", "founding_team"], "executive_summary": ["business_plan"], "elevator_pitch": ["business_plan"], "proprietary_rights": ["business_plan", "pricing"], "pitch_deck": ["competitive_advantage", "business_plan"], "exit_strategy": ["business_plan"], "industry_analysis": ["business_plan", "price"], "market_analysis": ["segmentation", "price"], "direct_competitors": ["business_plan", "price"], "competitor_analysis": ["business_plan", "price"], "analysis_portion": ["business_plan"], "financial_statements": ["business_plan", "business_plans"], "management_team": ["founding_team", "business_plan"], "sales_strategy": ["distribution_strategy", "sales_cycle"], "advertising_strategy": ["distribution_strategy", "sales_cycle"], "financial_projections": ["business_plan", "business_plans"], "retrieved": ["price", "value_chain"], "offer_different": ["price", "value_chain"], "https": ["price", "value_chain"], "american_angel": ["price", "value_chain"], "accessed": ["price", "value_chain"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

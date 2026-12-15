@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Parte 1: Copyright © 2020 Ronnie Walter</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulo 1: Mango Publishing</data>
+      <data key="pagina"></data>
+      <data key="resumen">Published by Mango Publishing Group, a division of Mango Media Inc. Cover, Layout &amp; Design: © Ronnie Walter Mango is an active supporter of authors’ rights to free speech and artistic expression in their books.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulo 1: Mango Publishing</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="mango_publishing">
+      <data key="label">Mango Publishing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Copyright © 2020 Ronnie Walter Published by Mango Publishing Group, a division of Mango Media Inc.</data>
+    </node>
+    <node id="ronnie_walter">
+      <data key="label">Ronnie Walter</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Copyright © 2020 Ronnie Walter Published by Mango Publishing Group, a division of Mango Media Inc.</data>
+    </node>
+    <node id="books">
+      <data key="label">Books</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Cover, Layout &amp; Design: © Ronnie Walter Mango is an active supporter of authors’ rights to free speech and artistic expression in their books.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="mango_publishing"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="ronnie_walter"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="books"><data key="relacion">presenta</data></edge>
+  </graph>
+</graphml>

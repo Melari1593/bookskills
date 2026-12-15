@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Practical Skills in Biomolecular Sciences by Rob Reed, David Holmes, Jonathan Wyers, Allan Jones — grafo", "subtitle": "14 capítulos, 78 secciones y 81 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Spreadsheet microsoft, Biosciences"}, "b2": {"name": "Capítulos 6–10: Information technology, Communicating information"}, "b3": {"name": "Capítulos 11–14: Mobile phase, Fatty acids"}}, "chapters": [{"num": 1, "title": "List of boxes", "page": 9, "summary": "How to accommodate diff erent lecturers’ teaching styles How to use past exam papers in your revision How to prepare and use a revision timetable How to revise actively Problem-based learning (PBL) Writing under exam conditions Reasons for poor exam answers to essay-style questions Strategies for combating the…", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["spreadsheet_microsoft", "microsoft_excel", "carry"]}], "block": "b1"}, {"num": 2, "title": "Preface", "page": 11, "summary": "nature of the biosciences, through laboratory and fi eldwork; and the need for signifi cant levels of numeracy for a subject that is both complex and analytical. ...there is an explicit understanding that the biosciences are practical subjects, and cannot be eff ectively delivered without signifi cant and extensive…", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["biosciences", "practical"]}], "block": "b1"}, {"num": 3, "title": "List of abbreviations", "page": 12, "summary": "Advisory Committee on Dangerous Pathogens ADP adenosine diphosphate ANOVA analysis of variance ATP adenosine triphosphate BSA bovine serum albumin CCCP carbonylcyanide m -chlorophenylhydrazone CE capillary electrophoresis CFU colony-forming unit CGE capillary gel electrophoresis COSHH Control of Substances Hazardous…", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["john_wiley", "wiley_sons", "nicotinamide_adenine"]}], "block": "b1"}, {"num": 4, "title": "For the student", "page": 15, "summary": "range of your undergraduate course, including laboratory classes, project work, lectures, tutorials, seminars and examinations, as outlined below.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["chapters", "guidance", "students"]}], "block": "b1"}, {"num": 5, "title": "Study and examination skills", "page": 16, "summary": "Preparing your curriculum vitae This page intentionally left blank Study and examination skills 3 This chapter outlines the range of transferable skills and their signifi cance to biomolecular scientists.", "sections": [{"num": "5.1", "title": "1. The importance of transferable skills", "page": 18, "summary": "This chapter outlines the range of transferable skills and their signifi cance to biomolecular scientists. It also indicates where practical skills fi t into this scheme.", "items": ["transferable_skills"]}, {"num": "5.2", "title": "2. Managing your time", "page": 24, "summary": "One of the most important activities that you can do is to organise your personal and working time eff ectively.", "items": []}, {"num": "5.3", "title": "3. Working with others", "page": 28, "summary": "your work your fellow team members will be assessing. When deciding what marks to allocate yourself, try to be as fair as possible with your marking.", "items": ["team"]}, {"num": "5.4", "title": "4. Taking notes from lectures and texts", "page": 32, "summary": "Note-taking is an essential skill that you will require in many diff erent situations, such as: • listening to staff in lectures, seminars and practical classes; • attending meetings and tutorials; • reading texts and…", "items": ["taking_notes"]}, {"num": "5.5", "title": "5. Learning effectively", "page": 38, "summary": "There are many different ways of learning and at university you have the freedom to choose which approach to study suits you best.", "items": []}, {"num": "5.6", "title": "6. Revision strategies", "page": 45, "summary": "Where your studies are assessed through an exam, you will need to prepare for this by revising and, because you may have a number of exams in a short period, you will need to be well organised.", "items": ["past_papers"]}, {"num": "5.7", "title": "7. Assignments and exams", "page": 50, "summary": "Many universities operate a modular system for their biosciences degree courses. This allows greater fl exibility in subject choice and accommodates students studying on diff erent degree paths.", "items": ["examination_skills"]}, {"num": "5.8", "title": "8. Preparing your curriculum vitae", "page": 60, "summary": "Refl ecting this, chapters on preparing a CV are usually placed near the end of texts of this type.", "items": ["personal_qualities", "curriculum_vitae"]}], "block": "b1"}, {"num": 6, "title": "Information technology and learning resources", "page": 66, "summary": "This page intentionally left blank Information technology and learning resources 53 The ability to fi nd scientifi c information is a skill required for many exercises in your degree programme.", "sections": [{"num": "6.1", "title": "9. Finding and citing published information", "page": 68, "summary": "The ability to fi nd scientifi c information is a skill required for many exercises in your degree programme.", "items": []}, {"num": "6.2", "title": "10. Evaluating information", "page": 74, "summary": "Checking the reliability of information, assessing the relative value of diff erent ideas and thinking critically are skills essential to the scientifi c approach (p. 200 ).", "items": ["information_information", "evaluating_information"]}, {"num": "6.3", "title": "11. Using online resources", "page": 82, "summary": "academic world and ‘IT literacy’ is a core skill for all bioscientists.", "items": ["information_technology", "learning_resources", "search", "resources_information"]}, {"num": "6.4", "title": "12. Bioinformatics – Internet resources", "page": 92, "summary": "Bioinformatics is a term used to describe the application of computerbased techniques in the biological sciences and, in particular, to the analysis of nucleic acid sequences (genomics, transcriptomics) and to the…", "items": ["database_http"]}, {"num": "6.5", "title": "13. Using spreadsheets", "page": 98, "summary": "It can be described as the electronic equivalent of a paperbased longhand calculation, where the sums are carried out automatically. Spreadsheets provide a dynamic method of storing, manipulating and analysing data sets.", "items": []}, {"num": "6.6", "title": "14. Using word processors, databases and other packages", "page": 104, "summary": "You will probably be familiar with a range of computer programs used for academic work, and may own a laptop or PC with this software installed.", "items": []}], "block": "b2"}, {"num": 7, "title": "Communicating information", "page": 112, "summary": "This page intentionally left blank Communicating information 99 A scientifi c poster is a visual display of the results of an investigation, usually mounted on a rectangular board.", "sections": [{"num": "7.1", "title": "15. Organising a poster display", "page": 114, "summary": "A scientifi c poster is a visual display of the results of an investigation, usually mounted on a rectangular board.", "items": ["poster"]}, {"num": "7.2", "title": "16. Giving a spoken presentation", "page": 119, "summary": "Most students feel very nervous about giving talks. This is natural, since very few people are suffi ciently confi dent and outgoing that they look forward to speaking in public.", "items": ["audience", "talk"]}, {"num": "7.3", "title": "17. General aspects of scientific writing", "page": 125, "summary": "courses include writing exercises in which you will learn to describe ideas and results accurately, succinctly and in an appropriate style and format.", "items": ["communicating_information", "writing"]}, {"num": "7.4", "title": "18. Writing essays", "page": 132, "summary": "about a topic and how well you can organise and express your knowledge.", "items": ["essay"]}, {"num": "7.5", "title": "19. Reporting practical and project work", "page": 135, "summary": "Practical reports, project reports, theses and scientifi c papers diff er greatly in depth, scope and size, but they all have the same basic structure.", "items": []}, {"num": "7.6", "title": "20. Writing literature surveys and reviews", "page": 140, "summary": "The literature survey or review (sometimes termed a ‘dissertation’) is a specialised form of essay which summarises and reviews the evidence and concepts concerning a particular area of research.", "items": ["review"]}], "block": "b2"}, {"num": 8, "title": "Fundamental laboratory techniques", "page": 144, "summary": "Setting up and using a light microscope This page intentionally left blank Fundamental laboratory techniques 131 All knowledge and theory in science have originated from practical observation and experimentation: this is equally true for disciplines as diverse as microscopy and molecular genetics.", "sections": [{"num": "8.1", "title": "21. Essentials of practical work", "page": 146, "summary": "The abilities developed in practical classes will continue to be useful throughout your course and beyond, some within science and others in any career you choose (see Chapter 1 ).", "items": []}, {"num": "8.2", "title": "22. Bioethics", "page": 149, "summary": "Bioethics is the philosophical study of ethical issues arising from recent advances in biology and medicine, though its scope also extends to cover environmental and global issues.", "items": []}, {"num": "8.3", "title": "23. Health and safety", "page": 157, "summary": "Health and safety law requires academic institutions to provide a working environment that is safe and without risk to health. Where appropriate, training and information on safe working practices must be provided.", "items": []}, {"num": "8.4", "title": "24. Working with liquids", "page": 160, "summary": "volumes being dispensed, the accuracy required and the number of times the job must be done ( Table 24.1 ).", "items": []}, {"num": "8.5", "title": "25. Basic laboratory procedures", "page": 166, "summary": "In practical classes, the person in charge has a responsibility to inform you of any hazards associated with the use of chemicals.", "items": ["dilution_series"]}, {"num": "8.6", "title": "26. Principles of solution chemistry", "page": 176, "summary": "A solution is a homogeneous liquid, formed by the addition of solutes to a solvent (usually water in biological systems).", "items": ["solution", "water_potential"]}, {"num": "8.7", "title": "27. pH and buffer solutions", "page": 184, "summary": "pH is a measure of the amount of hydrogen ions (H + ) in a solution: this aff ects the solubility of many substances and the activity of most biological systems, from individual molecules to whole organisms.", "items": []}, {"num": "8.8", "title": "28. Introduction to microscopy", "page": 191, "summary": "Many features of interest in biological systems are too small to be seen by the naked eye and can only be observed with a microscope.", "items": []}, {"num": "8.9", "title": "29. Setting up and using a light microscope", "page": 195, "summary": "types of optical unit: eyepieces, objective ( Fig. 29.1 ) and a condenser. These are attached to a stand which holds the specimen on a stage ( Fig. 29.2 ).", "items": ["light_microscope", "iris_diaphragm", "eyepiece", "condenser_iris"]}], "block": "b2"}, {"num": 9, "title": "The investigative approach", "page": 204, "summary": "The investigative approach 191 30 Making measurements The term ‘data’ (singular = datum, or data value) refers to items of information, and you will use diff erent types of data from a wide range of sources during your practical work.", "sections": [{"num": "9.1", "title": "30. Making measurements", "page": 206, "summary": "information, and you will use diff erent types of data from a wide range of sources during your practical work. Consequently, it is important to appreciate the underlying features of data collection and measurement.", "items": ["variables"]}, {"num": "9.2", "title": "31. SI units and their use", "page": 210, "summary": "When describing most measurements, you normally state both a number and a unit (e.g. ‘the length is 1.85 metres’).", "items": ["base_units"]}, {"num": "9.3", "title": "32. Scientific method and design of experiments", "page": 215, "summary": "Science is a body of knowledge based on observation and experiment. Biological scientists attempt to explain life in terms of theories and hypotheses.", "items": ["investigative_approach", "treatments", "latin_square"]}, {"num": "9.4", "title": "33. Making notes of practical work", "page": 223, "summary": "When carrying out advanced lab work or research projects, you will need to master the important skill of managing data and observations and learn how to keep a reliable record of your studies.", "items": ["making_notes", "digital_image"]}, {"num": "9.5", "title": "34. Project work", "page": 230, "summary": "Research projects are an important component of the fi nal-year syllabus for most degree programmes in the biosciences, while shorter projects may also be carried out during courses in earlier years.", "items": []}], "block": "b2"}, {"num": 10, "title": "Working with cells and tissues", "page": 236, "summary": "This page intentionally left blank Working with cells and tissues 223 Sterile technique (aseptic technique) is the name given to the procedures used in cell culture.", "sections": [{"num": "10.1", "title": "35. Sterile technique", "page": 238, "summary": "Sterile technique (aseptic technique) is the name given to the procedures used in cell culture.", "items": ["colonies"]}, {"num": "10.2", "title": "36. Culture systems and growth measurement", "page": 245, "summary": "Microbial, animal and plant cell culture methods are based on the same general principles, requiring: • a pure culture (also known as an axenic culture), perhaps isolated as part of an earlier procedure, or from a…", "items": ["cells", "culture_systems", "growth"]}, {"num": "10.3", "title": "37. Collecting and isolating microbes", "page": 256, "summary": "Microbes can be studied by taking samples for analysis, usually in one of the following ways: • by direct examination of individual cells of a particular microbe, e.g. using fl uorescence microscopy (p. 177 ); • by…", "items": ["pure_culture"]}, {"num": "10.4", "title": "38. Identifying microbes", "page": 261, "summary": "identifi cation of bacteria, and bacterial examples are used to illustrate the principles involved.", "items": []}, {"num": "10.5", "title": "39. Naming microbes and other organisms", "page": 267, "summary": "The use of scientifi c names is fundamental to all aspects of biological science since it aims to provide a system of identifi cation that is precise, fi xed and of universal application.", "items": []}, {"num": "10.6", "title": "40. Working with animal and plant tissues and cells", "page": 272, "summary": "individual molecules from a biological system, e.g. the purifi cation of a particular enzyme (p. 403 ), this is not always the most appropriate course of action.", "items": ["cell_lines", "cell_culture"]}, {"num": "10.7", "title": "41. Homogenisation and fractionation of cells and tissues", "page": 281, "summary": "from their source material to be studied in detail.", "items": []}], "block": "b2"}, {"num": 11, "title": "Analytical techniques", "page": 288, "summary": "Electroanalytical techniques This page intentionally left blank Analytical techniques 275 There are many instances where it is necessary to measure the quantity of a test substance using a calibrated procedure.", "sections": [{"num": "11.1", "title": "42. Calibration and its application to quantitative analysis", "page": 290, "summary": "There are many instances where it is necessary to measure the quantity of a test substance using a calibrated procedure.", "items": ["analytical_techniques"]}, {"num": "11.2", "title": "43. Immunological methods", "page": 296, "summary": "protects animals against certain diseases (see Delves et al, 2011). They are produced by B lymphocytes in response to foreign macromolecules (antigens).", "items": ["antigen", "antibody"]}, {"num": "11.3", "title": "44. Using stable isotopes", "page": 306, "summary": "Stable isotopes of an element all have the same number of protons, but diff erent numbers of neutrons. In contrast to radioisotopes ( Chapter 45 ), they do not spontaneously decay to produce radiation.", "items": []}, {"num": "11.4", "title": "45. Using radioisotopes", "page": 312, "summary": "The isotopes of a particular element have the same number of protons in the nucleus but diff erent numbers of neutrons, giving them the same proton number (atomic number) but diff erent nucleon numbers (mass number,…", "items": []}, {"num": "11.5", "title": "46. Measuring light", "page": 321, "summary": "The measurement of light is directly relevant to several aspects of biology, including: photosynthesis, photomorphogenesis and photoperiodism in plants; perception and thermoregulation in animals; and aspects of…", "items": []}, {"num": "11.6", "title": "47. Basic spectroscopy", "page": 325, "summary": "The absorption and emission of electromagnetic radiation of specifi c energy (wavelength) are characteristic features of many molecules, involving the movement of electrons between diff erent energy states in…", "items": []}, {"num": "11.7", "title": "48. Advanced spectroscopy and spectrometry", "page": 334, "summary": "stages of your course, though they may be presented as a demonstration. Alternatively, you may be shown spectra for interpretation and analysis.", "items": []}, {"num": "11.8", "title": "49. Centrifugation", "page": 341, "summary": "Particles suspended in a liquid will move at a rate that depends on: • the applied force – particles in a liquid within a gravitational fi eld, e.g. a stationary test tube, will move in response to the Earth’s gravity;…", "items": []}, {"num": "11.9", "title": "50. Chromatography – separation methods", "page": 347, "summary": "a sample on the basis of diff erences in their physical characteristics, e.g. molecular size, shape, charge, volatility, solubility and/or adsorptivity.", "items": ["mobile_phase", "sample_molecules", "sample_components", "stationary_phase"]}, {"num": "11.10", "title": "51. Chromatography – detection and analysis", "page": 358, "summary": "Once the individual components in a sample mixture have been separated by a given chromatographic technique ( Chapter 50 ), a suitable detection system is required to monitor and record the elution of the components of…", "items": []}, {"num": "11.11", "title": "52. Principles and practice of electrophoresis", "page": 364, "summary": "KEY POINT Electrophoresis is a separation technique based on the movement of charged molecules in an electric fi eld.", "items": []}, {"num": "11.12", "title": "53. Advanced electrophoretic techniques", "page": 375, "summary": "Although the resolution obtained using the basic electrophoretic techniques described in Chapter 52 is adequate for many bimolecular applications, a number of advanced techniques are available that give very high…", "items": []}, {"num": "11.13", "title": "54. Electroanalytical techniques", "page": 381, "summary": "Electrochemical methods are used to quantify a broad range of diff erent biomolecules, including ions, gases, metabolites, drugs and hormones.", "items": []}], "block": "b3"}, {"num": 12, "title": "Assaying biomolecules and studying metabolism", "page": 392, "summary": "Photosynthesis and respiration This page intentionally left blank Assaying biomolecules and studying metabolism 379 Biochemical analysis involves the characterisation of biological components within a sample using appropriate laboratory techniques.", "sections": [{"num": "12.1", "title": "55. Analysis of biomolecules: fundamental principles", "page": 394, "summary": "Biochemical analysis involves the characterisation of biological components within a sample using appropriate laboratory techniques.", "items": []}, {"num": "12.2", "title": "56. Assaying amino acids, peptides and proteins", "page": 397, "summary": "( Fig. 56.1 ) via peptide bonds to create polypeptide chains. The 20 amino acids most commonly incorporated into proteins are listed in Table 56.1 .", "items": []}, {"num": "12.3", "title": "57. Assaying lipids", "page": 402, "summary": "The term ‘lipid’ is used to describe a broad group of compounds with a wide variety of chemical structures, physical properties and biological functions.", "items": ["fatty_acids", "lipids"]}, {"num": "12.4", "title": "58. Assaying carbohydrates", "page": 408, "summary": "These are compounds with a formula based on C x (H 2 O) x . They play a key role in energy metabolism, and are essential constituents of cell walls and membranes.", "items": []}, {"num": "12.5", "title": "59. Assaying nucleic acids and nucleotides", "page": 413, "summary": "Nucleic acids are nitrogen-containing compounds of high M r , often found within nucleic acid–protein (nucleoprotein) complexes in cells.", "items": ["nucleic_acids"]}, {"num": "12.6", "title": "60. Protein purification", "page": 418, "summary": "Much of our current knowledge about metabolic and physiological events has been gained from in vitro studies of purifi ed proteins.", "items": []}, {"num": "12.7", "title": "61. Enzyme studies", "page": 426, "summary": "Enzymes are globular proteins that increase the rate of specifi c biochemical reactions.", "items": ["substrate_concentration", "enzyme_activity", "inhibition"]}, {"num": "12.8", "title": "62. Membrane transport processes", "page": 437, "summary": "the intracellular environment, creating suitable conditions for internal metabolism. In microbes, the plasma membrane plays the principal role in the selective movement of biomolecules into, or out of, the cell.", "items": []}, {"num": "12.9", "title": "63. Photosynthesis and respiration", "page": 444, "summary": "Techniques for investigating photosynthesis and respiration are considered together, since: • Gas exchange processes in these two processes may be studied using similar techniques, and interpreted in similar…", "items": ["electron_transport"]}], "block": "b3"}, {"num": 13, "title": "Genetics", "page": 454, "summary": "Genetics 441 Gregor Mendel, an Austrian monk, made pioneering studies of the genetics of eukaryotic organisms in the middle of the nineteenth century. He made crosses between diff erent forms of fl owering plants.", "sections": [{"num": "13.1", "title": "64. Mendelian genetics", "page": 456, "summary": "He made crosses between diff erent forms of fl owering plants.", "items": []}, {"num": "13.2", "title": "65. Bacterial and phage genetics", "page": 463, "summary": "In eukaryotic organisms, genetic reassortment usually involves the fusion of two haploid gametes to form a zygote and a new generation (p. 441 ).", "items": ["genes", "recipient_cell", "phage", "genetics_genetics", "chromosome"]}, {"num": "13.3", "title": "66. Molecular genetics I – fundamental principles", "page": 472, "summary": "Structure and assay methods are outlined in Chapter 59 . KEY POINT The sequence of the bases A, G, T and C carries the genetic information of the organism.", "items": ["molecular_genetics"]}, {"num": "13.4", "title": "67. Molecular genetics II – PCR and related applications", "page": 482, "summary": "The polymerase chain reaction (PCR) is a rapid, inexpensive and simple means of producing microgram amounts of DNA from minute quantities of template.", "items": ["primers"]}, {"num": "13.5", "title": "68. Molecular genetics III – genetic manipulation techniques", "page": 489, "summary": "Advances in the procedures used to manipulate nucleic acids in vitro have increased our understanding of the structure and function of genes at the molecular level.", "items": []}], "block": "b3"}, {"num": 14, "title": "Analysis and presentation of data", "page": 496, "summary": "This page intentionally left blank Analysis and presentation of data 483 The process of discovering the meaning within your results can be fascinating. Exploratory data manipulation – this is used to investigate the nature of your results and suggest possible patterns and relationships within the data set.", "sections": [{"num": "14.1", "title": "69. Manipulating and transforming raw data", "page": 498, "summary": "Exploratory data manipulation – this is used to investigate the nature of your results and suggest possible patterns and relationships within the data set.", "items": []}, {"num": "14.2", "title": "70. Using graphs", "page": 502, "summary": "displaying the maximum amount of information in the minimum space. Graphs and tables present fi ndings in diff erent ways.", "items": []}, {"num": "14.3", "title": "71. Presenting data in tables", "page": 514, "summary": "A table is often the most appropriate way to present numerical data in a concise, accurate and structured form.", "items": []}, {"num": "14.4", "title": "72. Hints for solving numerical problems", "page": 519, "summary": "Biology often requires a numerical or statistical approach.", "items": []}, {"num": "14.5", "title": "73. Descriptive statistics", "page": 529, "summary": "The purpose of most practical work is to observe and measure a particular characteristic of a biomolecule or biological system.", "items": ["frequency_distribution", "standard_deviation", "descriptive_statistics", "data_values"]}, {"num": "14.6", "title": "74. Choosing and using statistical tests", "page": 540, "summary": "This chapter outlines the philosophy of hypothesis-testing statistics, indicates the steps to be taken when choosing a test, and discusses features and assumptions of some important tests.", "items": ["microbe_isolation", "mendelian_genetics", "identifying_microbes"]}], "block": "b3"}], "items": {"spreadsheet_microsoft": {"title": "Spreadsheet microsoft", "summary": ""}, "microsoft_excel": {"title": "Microsoft Excel", "summary": ""}, "carry": {"title": "Carry", "summary": ""}, "biosciences": {"title": "Biosciences", "summary": "In creating this edition, we have maintained the approach of the earlier versions, aiming to support students (and lecturers) in courses where cellular and molecular biosciences form a major component of the syllabus, e.g. biochemistry, biomedical sciences, biotechnology, genetics, microbiology and molecular biology."}, "practical": {"title": "Practical", "summary": "Boxes giving details of approaches based on Offi ce 2003 and Offi ce 2007 that appeared in previous editions will be made available via the book’s online resource at www.pearsoned.co.uk/practicalskills ."}, "john_wiley": {"title": "John Wiley", "summary": "And Ohnstad, M.A.M. 1978) John Wiley & Sons (UK), reproduced with permission of Blackwell Publishing Ltd."}, "wiley_sons": {"title": "Wiley sons", "summary": "And Ohnstad, M.A.M. 1978) John Wiley & Sons (UK), reproduced with permission of Blackwell Publishing Ltd."}, "nicotinamide_adenine": {"title": "Nicotinamide adenine", "summary": ""}, "chapters": {"title": "Chapters", "summary": "Chapters 1 – 8 cover general skills These chapters include a number of transferable skills that you will develop during your course, for example: self-evaluation; time management; teamwork; preparing for exams; creating a CV."}, "guidance": {"title": "Guidance", "summary": "For the student This book aims to provide guidance and support over the broad range of your undergraduate course, including laboratory classes, project work, lectures, tutorials, seminars and examinations, as outlined below."}, "students": {"title": "Students", "summary": "Chapters 21 – 68 cover a wide range of specifi c practical skills required in biomolecular sciences These chapters are based on the authors’ experience of the questions students often ask in practical classes, and the support that is needed in order to get the most out of particular exercises."}, "examination_skills": {"title": "Examination skills", "summary": "Study and examination skills 35 Many universities operate a modular system for their biosciences degree courses."}, "taking_notes": {"title": "Taking notes", "summary": "Taking notes from lectures Taking legible and meaningful lecture notes is essential if you are to make sense of them later, but many students find it difficult when starting their university studies."}, "personal_qualities": {"title": "Personal qualities", "summary": "Creating a draft CV will prompt you to assess your skills and personal qualities and how these fit into your career aspirations. 3."}, "curriculum_vitae": {"title": "Curriculum vitae", "summary": "Study and examination skills 45 Many students only think about their curriculum vitae immediately before applying for a job."}, "transferable_skills": {"title": "Transferable skills", "summary": "Study and examination skills 3 This chapter outlines the range of transferable skills and their signifi cance to biomolecular scientists."}, "team": {"title": "Team", "summary": "Study and examination skills 13 Peer assessment – this term applies to marking schemes in which all or a proportion of the marks for a teamwork exercise are allocated by the team members themselves."}, "past_papers": {"title": "Past papers", "summary": "Relate them to both the material covered (e.g. in lectures and practicals, or online) and past exam papers."}, "information_technology": {"title": "Information technology", "summary": "Information technology and learning resources 67 Information and communication technology (ICT) is vital in the modern academic world and ‘IT literacy’ is a core skill for all bioscientists."}, "learning_resources": {"title": "Learning resources", "summary": "Information technology and learning resources 67 Information and communication technology (ICT) is vital in the modern academic world and ‘IT literacy’ is a core skill for all bioscientists."}, "search": {"title": "Search", "summary": "Develop your basic IT skills, if required. e-learning requires only basic IT skills, such as: use of keyboard and mouse; word processing; file management; browsing and searching."}, "resources_information": {"title": "resources Information", "summary": "Information technology and learning resources 67 Information and communication technology (ICT) is vital in the modern academic world and ‘IT literacy’ is a core skill for all bioscientists."}, "information_information": {"title": "information Information", "summary": "Information technology and learning resources 59 Checking the reliability of information, assessing the relative value of diff erent ideas and thinking critically are skills essential to the scientifi c approach (p. 200 )."}, "database_http": {"title": "Database http", "summary": "An example of a second-level protein database is that devoted to the analysis of enzymes that degrade, modify or create glycosidic bonds, the carbohydrate-active enzymes (CAZy database, at http://www. cazy.org)."}, "evaluating_information": {"title": "Evaluating information", "summary": "KEY POINT Evaluating information and thinking critically are regarded as higher order academic skills."}, "communicating_information": {"title": "Communicating information", "summary": "110 Communicating information Written communication is an essential component of all sciences."}, "poster": {"title": "Poster", "summary": "Communicating information 99 A scientifi c poster is a visual display of the results of an investigation, usually mounted on a rectangular board."}, "audience": {"title": "Audience", "summary": "Additionally, the technical nature of the subject matter may give you cause for concern, especially if you feel that some members of the audience have a greater knowledge than you have, e.g. your tutors."}, "essay": {"title": "Essay", "summary": "Communicating information 117 18 Writing essays The main functions of an essay are to show how much you understand about a topic and how well you can organise and express your knowledge."}, "talk": {"title": "Talk", "summary": "104 Communicating information Most students feel very nervous about giving talks."}, "writing": {"title": "Writing", "summary": "Most courses include writing exercises in which you will learn to describe ideas and results accurately, succinctly and in an appropriate style and format."}, "review": {"title": "Review", "summary": "Communicating information 125 The literature survey or review (sometimes termed a ‘dissertation’) is a specialised form of essay which summarises and reviews the evidence and concepts concerning a particular area of research."}, "light_microscope": {"title": "Light microscope", "summary": "Setting up a binocular light microscope Before using any microscope, familiarise yourself with its component parts."}, "iris_diaphragm": {"title": "Iris diaphragm", "summary": "A field-iris diaphragm may be fitted close to the lamp to control the area of illumination (3). • The condenser control focuses light from the condenser lens system (4) onto the specimen and projects the specimen's image onto the front lens of the objective."}, "eyepiece": {"title": "Eyepiece", "summary": "180 Fundamental laboratory techniques A standard undergraduate binocular microscope consists of three main types of optical unit: eyepieces, objective ( Fig. 29.1 ) and a condenser."}, "condenser_iris": {"title": "Condenser-iris", "summary": "A field-iris diaphragm may be fitted close to the lamp to control the area of illumination (3). • The condenser control focuses light from the condenser lens system (4) onto the specimen and projects the specimen's image onto the front lens of the objective."}, "solution": {"title": "Solution", "summary": "Fundamental laboratory techniques 161 26 Principles of solution chemistry A solution is a homogeneous liquid, formed by the addition of solutes to a solvent (usually water in biological systems)."}, "dilution_series": {"title": "Dilution series", "summary": "Preparing a dilution series Dilution series are used in a wide range of procedures, including the preparation of standard curves for calibration of analytical instruments (Chapter 42), and in microbiology (Chapter 35) and immunoassay Table 25.2 Use of stock solutions."}, "water_potential": {"title": "Water potential", "summary": "In circumstances where such other forces are important, you will need to measure a variable that takes into account these aspects of water status, namely water potential."}, "investigative_approach": {"title": "Investigative approach", "summary": "200 The investigative approach Science is a body of knowledge based on observation and experiment."}, "treatments": {"title": "Treatments", "summary": "Experiments therefore involve comparisons of the results of treatments – changes in the independent variable as applied to an experimental subject."}, "latin_square": {"title": "Latin square", "summary": "A Latin square is a method of placing treatments so that they appear in a balanced fashion within a square block or field."}, "variables": {"title": "Variables", "summary": "Variables Biological variables ( Fig. 30.1 ) can be classified as follows."}, "making_notes": {"title": "Making notes", "summary": "Chapter 33 • Making notes of practical work The investigative approach 209 5."}, "digital_image": {"title": "Digital image", "summary": "Digital photography and imaging This is the production of an electronically stored image, produced using a digital camera (still or video/movie)."}, "base_units": {"title": "Base units", "summary": "Although the rules of the SI are complex and the scale of the base units is sometimes inconvenient, to gain the full benefi ts of the system you should observe its conventions strictly."}, "cells": {"title": "Cells", "summary": "Heterotrophic animal cells, fungi and many bacteria require appropriate organic compounds as sources of carbon and energy."}, "culture_systems": {"title": "Culture systems", "summary": "KEY POINT An important benefi t of agar-based culture systems is that an individual cell inoculated onto the surface can develop to form a visible colony: this is the basis of most microbial isolation and purifi cation methods, including the streak dilution, spread plate and pour plate procedures (pp. 226 – 7 )."}, "cell_lines": {"title": "Cell lines", "summary": "Note that established cell lines (p. 259 ) are excluded from the regulations."}, "growth": {"title": "Growth", "summary": "This medium must be sterilised before use; • satisfactory growth conditions including temperature, pH, atmospheric requirements, ionic and osmotic conditions; • sterile technique (p. 223 ) to maintain the culture in pure form."}, "pure_culture": {"title": "Pure culture", "summary": "Isolation and purifi cation techniques Several different approaches may be used to obtain microbes in pure culture."}, "cell_culture": {"title": "Cell culture", "summary": "Between these two extremes, a range of tissue and cell culture techniques off ers some of the biological complexity of the intact organism combined with a degree of experimental control that may not be obtainable in vivo."}, "colonies": {"title": "Colonies", "summary": "Streak-dilution plate Streaking a plate for single colonies is one of the most important basic skills in microbiology, since it is used in the initial isolation of a cell culture and in maintaining stock cultures, where a streak-dilution plate with single colonies all of the same type confirms the purity of the strain."}, "mobile_phase": {"title": "Mobile phase", "summary": "Types of chromatographic system Chromatographic systems can be categorised according to the form of the chromatographic bed, the nature of the mobile and stationary phases and the method of separation."}, "antigen": {"title": "Antigen", "summary": "They are produced by B lymphocytes in response to foreign macromolecules (antigens)."}, "antibody": {"title": "Antibody", "summary": "A particular antibody will bind to a site on a specifi c antigen, forming an antigen–antibody complex (immune complex)."}, "sample_molecules": {"title": "Sample molecules", "summary": "Weakly bound sample molecules will elute first, while more strongly bound molecules will elute at a higher concentration."}, "sample_components": {"title": "Sample components", "summary": "For most practical applications, you should select the ion-exchange resin and buffer pH so that the test substances are strongly bound by electrostatic attraction to the ion-exchange resin on passage through the system, while the other components of the sample are rapidly eluted (Fig. 50.8)."}, "stationary_phase": {"title": "Stationary phase", "summary": "Individual substances interact with the stationary phase to diff erent extents as they are carried through the system, enabling separation to be achieved."}, "analytical_techniques": {"title": "Analytical techniques", "summary": "Analytical techniques 275 There are many instances where it is necessary to measure the quantity of a test substance using a calibrated procedure."}, "fatty_acids": {"title": "Fatty acids", "summary": "Biological lipids are often subdivided into two main types, each of which contains fatty acids as a major structural component."}, "electron_transport": {"title": "Electron transport", "summary": "The starting point is to consider what happens when a strong light is shone on a dark-adapted leaf: there is a rapid rise in chlorophyll fluorescence to a maximum value, as photosynthetic electron transport is rapidly saturated and no further electrons can be accepted by PS II."}, "substrate_concentration": {"title": "Substrate concentration", "summary": "Each enzyme operates on a limited number of substrates of similar structure to generate products under well-defi ned conditions of concentration, pH, temperature, etc."}, "enzyme_activity": {"title": "Enzyme activity", "summary": "Measuring enzyme reactions Activity This is measured in terms of the rate of enzyme reaction."}, "nucleic_acids": {"title": "Nucleic acids", "summary": "398 Assaying biomolecules and studying metabolism Nucleic acids are nitrogen-containing compounds of high M r , often found within nucleic acid–protein (nucleoprotein) complexes in cells."}, "inhibition": {"title": "Inhibition", "summary": "In terms of their interaction with enzymes, inhibitors can be involved in either reversible or irreversible reactions, and the inhibition can be competitive, non-competitive or uncompetitive, depending on whether inhibition can be reduced by an increase in the concentration of the natural substrate."}, "lipids": {"title": "Lipids", "summary": "Lipids in biological systems are often combined with either proteins (e.g. in lipoproteins) or polysaccharides (e.g. in lipopolysaccharides)."}, "genes": {"title": "Genes", "summary": "In most bacteria, the chromosome is usually a covalently closed circular DNA molecule, carrying genes for essential metabolic functions and structural components."}, "recipient_cell": {"title": "Recipient cell", "summary": "Typically, the recipient cell will be a mutant and the donor DNA will carry wild-type genes, enabling the transfer of wild-type characteristics to be studied in the laboratory."}, "phage": {"title": "Phage", "summary": "448 Genetics 65 Bacterial and phage genetics In eukaryotic organisms, genetic reassortment usually involves the fusion of two haploid gametes to form a zygote and a new generation (p. 441 )."}, "genetics_genetics": {"title": "genetics Genetics", "summary": "448 Genetics 65 Bacterial and phage genetics In eukaryotic organisms, genetic reassortment usually involves the fusion of two haploid gametes to form a zygote and a new generation (p. 441 )."}, "chromosome": {"title": "Chromosome", "summary": "KEY POINT Bacterial genetics is very diff erent from eukaryotic genetics ( Chapter 64 ), due to the nature of the bacterial genome, which typically consists of a single chromosome plus none, one or several types of plasmid and/or bacteriophage (phage), depending on the particular strain of bacterium."}, "molecular_genetics": {"title": "Molecular genetics", "summary": "Chapter 66 • Molecular genetics I – fundamental principles Genetics 459 Separation of nucleic acids using gel electrophoresis Separation of DNA by agarose and polyacrylamide gel electrophoresis Electrophoresis is the term used to describe the movement of ions in an applied electrical field."}, "primers": {"title": "Primers", "summary": "If the base sequence of the adjacent regions of the DNA to be amplifi ed is known, this enables synthetic oligonucleotide primers to be constructed that are complementary to these so-called ‘fl anking regions’."}, "frequency_distribution": {"title": "Frequency distribution", "summary": "Such variability can be displayed as a frequency distribution (e.g."}, "microbe_isolation": {"title": "Microbe isolation", "summary": ""}, "standard_deviation": {"title": "Standard deviation", "summary": "Note that you should match statistics describing dispersion with those you have used to describe location, i.e. standard deviation with mean, semi-interquartile range with median."}, "mendelian_genetics": {"title": "Mendelian genetics", "summary": "Binomial distributions are particularly useful for predicting gene segregation in Mendelian genetics and can be used for testing whether combinations of events have occurred more frequently than predicted (e.g. more siblings being of the same sex than expected)."}, "descriptive_statistics": {"title": "Descriptive statistics", "summary": "514 Analysis and presentation of data 73 Descriptive statistics The purpose of most practical work is to observe and measure a particular characteristic of a biomolecule or biological system."}, "data_values": {"title": "Data values", "summary": "It is obtained from the sum of all the data values divided by the number of observations (in symbolic terms, © Y/n ) ."}, "identifying_microbes": {"title": "Identifying microbes", "summary": ""}}, "requires": {"chapters": {"4": [2], "5": [4, 2], "6": [4, 1], "7": [4, 2], "8": [4, 2], "9": [7, 4], "10": [8, 2], "11": [10, 1], "12": [11, 10], "13": [10, 12], "14": [12, 10]}, "items": {"chapters": ["practical"], "guidance": ["practical"], "students": ["practical"], "examination_skills": ["students", "practical"], "taking_notes": ["students", "chapters"], "transferable_skills": ["practical", "biosciences"], "team": ["practical", "students"], "past_papers": ["practical", "students"], "information_technology": ["carry"], "learning_resources": ["carry"], "search": ["carry"], "resources_information": ["carry"], "information_information": ["students", "chapters"], "database_http": ["carry"], "evaluating_information": ["students", "chapters"], "communicating_information": ["practical", "chapters"], "poster": ["students"], "audience": ["students", "practical"], "essay": ["carry"], "talk": ["students", "practical"], "writing": ["practical", "chapters"], "review": ["carry"], "solution": ["practical", "biosciences"], "dilution_series": ["practical", "carry"], "water_potential": ["practical", "biosciences"], "variables": ["practical"], "making_notes": ["practical", "writing"], "digital_image": ["practical", "writing"], "cells": ["solution", "practical"], "culture_systems": ["solution", "practical"], "cell_lines": ["solution", "practical"], "growth": ["solution", "practical"], "cell_culture": ["solution", "practical"], "colonies": ["students", "solution"], "mobile_phase": ["practical", "solution"], "antigen": ["solution", "cells"], "antibody": ["solution", "cells"], "sample_molecules": ["practical", "solution"], "sample_components": ["practical", "solution"], "stationary_phase": ["practical", "solution"], "analytical_techniques": ["practical", "solution"], "fatty_acids": ["solution", "stationary_phase"], "electron_transport": ["cells", "solution"], "substrate_concentration": ["carry"], "enzyme_activity": ["carry"], "nucleic_acids": ["solution", "cells"], "inhibition": ["carry"], "lipids": ["solution", "stationary_phase"], "genes": ["cells", "growth"], "recipient_cell": ["cells", "growth"], "phage": ["cells", "growth"], "genetics_genetics": ["cells", "growth"], "chromosome": ["cells", "growth"], "molecular_genetics": ["solution", "nucleic_acids"], "primers": ["solution", "carry"], "frequency_distribution": ["microsoft_excel", "practical"], "microbe_isolation": ["lipids", "variables"], "standard_deviation": ["microsoft_excel", "practical"], "mendelian_genetics": ["lipids", "variables"], "descriptive_statistics": ["microsoft_excel", "practical"], "data_values": ["microsoft_excel", "practical"], "identifying_microbes": ["lipids", "variables"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Eden Morales-Narvaez, Can Dincer - Wearable Physical, Chemical and Biological Sensors_ Fundamentals, Materials and Applications-Elsevier (2022) — grafo", "subtitle": "18 capítulos, 81 secciones y 78 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Information, Barcelona spain"}, "b2": {"name": "Capítulos 6–10: Amplification strategies, Mater https"}, "b3": {"name": "Capítulos 11–15: Healthcare data, Permission copyright"}, "b4": {"name": "Capítulos 16–18: Plant, Wireless Smartphone"}}, "chapters": [{"num": 1, "title": "﻿", "page": 2, "summary": "Eden Moráles-Narvaez Biophotonic Nanosensors Laboratory, Centro de Investigaciones en Óptica (Center for Research in Optics), Leon, Mexico Can Dincer Disposable Microsystems Group, Department of Microsystems Engineering - IMTEK and FIT Freiburg Center for Interactive Materials and Bioinspired Technologies, University…", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 2, "title": "﻿", "page": 5, "summary": "The Boulevard, Langford Lane, Kidlington, Oxford OX5 1GB, United Kingdom 50 Hampshire Street, 5th Floor, Cambridge, MA 02139, United States No part of this publication may be reproduced or transmitted in any form or by any means, electronic or mechanical, including photocopying, recording, or any information storage…", "sections": [{"num": "2.1", "title": "Ideas clave", "summary": "", "items": ["information"]}], "block": "b1"}, {"num": 3, "title": "﻿Contributors", "page": 6, "summary": "Aziz Amine Process Engineering and Environment Lab, Chemical Analysis & Biosensors Group, Faculty of Science and Techniques, Hassan II University of Casablanca, Mohammedia, Morocco Pranjal Chandra Laboratory of Bio-Physio Sensors and Nano bioengineering, School of Biochemical Engineering, Indian Institute of…", "sections": [{"num": "3.1", "title": "Ideas clave", "summary": "", "items": ["barcelona_spain", "nanobioelectronics_biosensors", "bellaterra_barcelona"]}], "block": "b1"}, {"num": 4, "title": "﻿Contents", "page": 10, "summary": "Materials for wearable sensors Buddhadev Purohit, Divya, Nagaraj P.", "sections": [{"num": "4.1", "title": "Ideas clave", "summary": "", "items": ["acknowledgments_abbreviations", "future_perspectives", "physical_sensors"]}], "block": "b1"}, {"num": 5, "title": "﻿Dedication", "page": 14, "summary": "wonderful mentor, Arben Merkoçi. –Eden Morales-Narváez To my adorable and supportive wife Bilge Nur Dincer, my devoted mom Idil Zaimoglu and my lovely father, Nazim Ersin Dincer (RIP), and for my amazing mentees, Wilfried Weber, and Arben Merkoçi. –Can Dincer", "sections": [{"num": "5.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b1"}, {"num": 6, "title": "Chapter 1 - ﻿Introduction", "page": 16, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "6.1", "title": "Ideas clave", "summary": "", "items": ["amplification_strategies", "data_analytics", "biorecognition_elements"]}], "block": "b2"}, {"num": 7, "title": "Chapter 2 - ﻿Materials for wearable sensors", "page": 20, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 2 Buddhadev Purohita, Divyab, Nagaraj P. Shettic, Pranjal Chandrab aDTU Bioengineering, Technical University of Denmark, Kgs.", "sections": [{"num": "7.1", "title": "2.1 ﻿Introduction", "page": 20, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 2 Buddhadev Purohita, Divyab, Nagaraj P. Shettic, Pranjal Chandrab aDTU Bioengineering, Technical University of Denmark, Kgs.", "items": ["mater_https", "bioelectron_https", "srivastava_chandra", "kumar_purohit", "chem_https"]}, {"num": "7.2", "title": "2.2 ﻿Materials for wearable (bio)sensors", "page": 22, "summary": "The mechanical, optical, and electrical properties of these wearable sensors are tailored to fit different body parts, and equally to monitor the reactions in different body fluids.", "items": ["sensor", "glucose"]}, {"num": "7.3", "title": "2.3 ﻿Functionalization of substrate materials", "page": 35, "summary": "Chitosan is a polysaccharide polymer isolated from chitin used in biosensors for its biocompatible, ease of modifying the functional groups, and hydrogel forming capacity.116,117 In many wearable glucose sensors,…", "items": []}, {"num": "7.4", "title": "2.4 ﻿Wearables sensors for noninvasive healthcare monitoring", "page": 37, "summary": "Noninvasive sensing of analytes is one of the most important applications of wearable technologies, where numerous analytes can be detected without using the painful extraction of blood or serum.9,147–149 Sweat,…", "items": []}, {"num": "7.5", "title": "2.5 ﻿Conclusion and future perspectives", "page": 39, "summary": "sensor incorporated a microfluidic channel layer to collect and analyze multiple analytes simultaneously in the sweat sample efficiently, whereas the lucigenin fluorescent probes are used for the signal readout using a…", "items": []}, {"num": "7.6", "title": "﻿List of acronyms", "page": 42, "summary": "biomarkers such as proteins and nucleic acids for real-time monitoring of diseases.", "items": []}, {"num": "7.7", "title": "﻿References", "page": 43, "summary": "PEDOT Poly(3,4-ethylenedioxythiophene) PEN Polyethylene naphthalene PES Polyethersulfone PET Polyethylene terephthalate PETG Polyethylene terephthalate glycol PLEDs Polymer light emitting diodes PI Polyimide PPG…", "items": []}], "block": "b2"}, {"num": 8, "title": "Chapter 3 - ﻿Biorecognition elements", "page": 56, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "8.1", "title": "3.1 ﻿Introduction", "page": 56, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": ["biosens_bioelectron"]}, {"num": "8.2", "title": "3.2 ﻿Biorecognition elements in wearable biosensors", "page": 58, "summary": "Fig. 3.1C indicates the subject areas of the application of wearable biosensors. Multidisciplinary areas are interconnected to provide cutting-edge wearable biosensing technologies.", "items": ["wearable_biosensors"]}, {"num": "8.3", "title": "3.3 ﻿Immobilization strategies for biorecognition ﻿ ﻿elements", "page": 66, "summary": "Due to their specificity to bind to bacterial surface sugar, Con A is also employed as a modification agent for electrodes that can be used as electrochemical sensors for sensitive detection of cancer cells and…", "items": ["biorecognition_element"]}, {"num": "8.4", "title": "3.4 ﻿Applications of wearable biosensors for monitoring body fluids", "page": 68, "summary": "complex formation is fast, and once formed resists high temperatures, pH variations, and dissociation when exposed to detergents or denaturing agents.", "items": []}, {"num": "8.5", "title": "3.5 ﻿Current challenges and prospects", "page": 72, "summary": "small organic molecules, enzymes, proteins that are secreted by lachrymal glands.148,149 Various compounds have been found in tear fluid, including glucose, lactate, urea, ascorbate, and neurotransmitters.150 Recently,…", "items": []}, {"num": "8.6", "title": "﻿References", "page": 74, "summary": "The sample collection strategies in wearable biosensors should be further explored.", "items": ["molecularly_imprinted", "https", "imprinted_polymers", "electrochemical"]}], "block": "b2"}, {"num": 9, "title": "Chapter 4 - ﻿Signal detection techniques", "page": 86, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 4 Signal detection techniques https://doi.org/10.1016/B978-0-12-821661-3.00008-2 The enormous advances that have occurred currently in science and technology have impacted directly self-information related areas.", "sections": [{"num": "9.1", "title": "4.1 ﻿Introduction", "page": 86, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": ["electrical_electrochemical"]}, {"num": "9.2", "title": "4.2 ﻿Signal transduction in wearable sensors", "page": 87, "summary": "that are extracted and further determined by gas chromatography coupled to mass spectrometry10 in well-equipped laboratories.", "items": []}, {"num": "9.3", "title": "4.3 ﻿Optical detection", "page": 90, "summary": "The possibility of visual detection by the naked eye is a simple alternative provided by optical signal transduction.", "items": ["light_source"]}, {"num": "9.4", "title": "4.4 ﻿Electrical and electrochemical detection", "page": 106, "summary": "They bypass the need for batteries and enable data transmission to off-skin (or alternatively clothes etc.) receivers, such as smartwatches and phones.67 Now that consumers are getting used to some wearable sensors,…", "items": ["analytical_signal", "working_electrodes", "reprinted", "detection"]}, {"num": "9.5", "title": "4.5 ﻿Conclusions and outlook", "page": 122, "summary": "device consists of three microneedles: one acting as reference electrode and the other two as working electrodes.", "items": ["reflectance"]}, {"num": "9.6", "title": "﻿List of acronyms", "page": 128, "summary": "measurements ● \u0007Spatial resolution employing a high number of electrodes (e.g., thousand) ● \u0007Incorporation of nanomaterials in devices beyond academic research ● Self-sustaining devices ● Extending the use on new…", "items": []}, {"num": "9.7", "title": "﻿References", "page": 129, "summary": "In2O3 Indium(III) oxide ISF Interstitial fluid NFC Near field communication NIR Near infrared radiation NM Nitromethane LED Light-emitting diode LSV Linear sweep voltammetry OLED Organic LED OP Organophosphorus…", "items": []}], "block": "b2"}, {"num": 10, "title": "Chapter 5 - ﻿Signal enhancement strategies", "page": 138, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 5 Signal enhancement strategies https://doi.org/10.1016/B978-0-12-821661-3.00005-7 Qiuyue Yanga,b, Emily P.", "sections": [{"num": "10.1", "title": "5.1 ﻿Introduction", "page": 138, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 5 Signal enhancement strategies https://doi.org/10.1016/B978-0-12-821661-3.00005-7 Qiuyue Yanga,b, Emily P.", "items": ["dnms"]}, {"num": "10.2", "title": "5.2 ﻿Part A—Sample collection via microfluidics", "page": 139, "summary": "standardized, given the trajectory and progress of research, it is fathomable that the future of wearable technology, and its impact on personalized healthcare, is not that far off. 5.2 Part A—Sample collection via…", "items": ["soft_lithography"]}, {"num": "10.3", "title": "5.3 ﻿Fabrication techniques of microfluidic structures", "page": 140, "summary": "One of the main advantages of using elastomeric materials for microfluidics is the versatility of design due to the nature of the prepolymer material.15 Typically, the prepolymer is a prepared solution, containing the…", "items": ["embossed_pdms"]}, {"num": "10.4", "title": "5.4 ﻿Membranes", "page": 145, "summary": "extrusion-based methods can also be used to fabricate other components that are typically required for integrated systems, such as battery encasings, external antennas, and light-emitting diodes, among others.10 3.", "items": []}, {"num": "10.5", "title": "5.5 ﻿Sampling for wearable sensing", "page": 146, "summary": "as the substrate.43 Integration of membranes using approaches (1) or (2) also allows for modification and functionalization of the membrane with biomolecules, such as bovine serum albumin or extraction fluids, and…", "items": []}, {"num": "10.6", "title": "5.6 ﻿Challenges and future perspectives", "page": 150, "summary": "such as phosphates and lactates, whose concentration levels are an important indicator for clinical diagnostics.74 While saliva is the most accessible bodily fluid, the components and make-up of saliva are highly…", "items": []}, {"num": "10.7", "title": "5.8 ﻿Definition", "page": 152, "summary": "Traditional sensor systems based on rigid and solid materials still present with limitations in terms of flexibility and consistency, and hinder the progress of high performing wearable sensors.", "items": []}, {"num": "10.8", "title": "5.10 ﻿Features for sensing", "page": 153, "summary": "and unique properties when compared to its bulk counterpart.", "items": ["nanomaterials", "surface_area"]}, {"num": "10.9", "title": "5.11 ﻿Classification and examples (0-D/1-D/2-D/3-D nanomaterials)", "page": 157, "summary": "of atoms exposed on the surface, nanomaterials have more active sites and, thus, can be well suited as highly efficient catalysts.", "items": []}, {"num": "10.10", "title": "5.12 ﻿Nanomaterials enhanced strategy", "page": 161, "summary": "In another approach, 3DNMs can be used as the transducer themselves, which provide numerous reactive sites directly without any surface modification, and thus, the sensor signal can be enhanced.", "items": ["gauge_factor", "strain_sensors"]}, {"num": "10.11", "title": "5.13 ﻿Conclusions and future perspectives", "page": 170, "summary": "to the large surface area of graphene, the signal was enhanced and the sensor achieved an excellent detection limit of ∼100 cells.", "items": []}, {"num": "10.12", "title": "﻿Acknowledgments", "page": 171, "summary": "In chemical and biological sensors, the enhancement strategies are mainly to take advantage of large surface area provided by nanomaterials to support more receptors.", "items": []}, {"num": "10.13", "title": "﻿References", "page": 172, "summary": "Two dimensional 2DNMs 2-D nanomaterials 3-D Three dimensional 3DNMs 3-D nanomaterials Ag Silver AgNPs Silver nanoparticles AgNWs Silver nanowires AuNPs Gold nanoparticles CAD Computer-aided design Cl Chloride CNTs…", "items": []}], "block": "b2"}, {"num": 11, "title": "Chapter 6 - ﻿Healthcare data analytics for wearable sensors", "page": 184, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "11.1", "title": "6.2 ﻿Machine learning at the edge", "page": 184, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": ["proc_ieee"]}, {"num": "11.2", "title": "6.3 ﻿Uncertainties in healthcare data", "page": 187, "summary": "When the microcontroller is not performing a wireless transmission, current draw is significantly lower, therefore the trade between additional computation on the device and less use of wireless transmissions is clear.", "items": ["uncertainty"]}, {"num": "11.3", "title": "6.4 ﻿Data analysis in healthcare using Big Data", "page": 189, "summary": "Given these issues we anticipate sensor uncertainty quantification will play major role in healthcare data analytics as the diversity of data and information available continues to increase. 6.4 Data analysis in…", "items": []}, {"num": "11.4", "title": "6.5 ﻿Algorithmic approach for data storage and access", "page": 190, "summary": "dictionary (i.e., a frame created by a set of m functions with m > n, n being the signal dimension).23 The architecture leverages convolutional autoencoders to clean (i.e., interpolate and denoise) unstructured health…", "items": []}, {"num": "11.5", "title": "6.6 ﻿Signal conditioning, wireless communication, and regulatory landscape", "page": 191, "summary": "data such as in healthcare is to distribute and process it in parallel on multiple nodes.", "items": []}, {"num": "11.6", "title": "6.7 ﻿Conclusion and outlook", "page": 193, "summary": "cases, as a relatively low energy-cost.41 In the last few years, the evolution of 3rd Generation Partnership Project (3GPP) standards related to IoT has attracted a lot interest due to the high demand of cellular…", "items": []}, {"num": "11.7", "title": "﻿References", "page": 194, "summary": "Heterogeneous healthcare data analytics are a recent reality in healthcare and still under development with the aim to be integrated in medical health systems.", "items": ["healthcare_data", "edge_computing", "wireless_sensor"]}], "block": "b3"}, {"num": 12, "title": "Chapter 7 - ﻿Wearable physical sensors", "page": 198, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "12.1", "title": "7.1 ﻿Introduction", "page": 198, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": ["permission_copyright", "copyright_john"]}, {"num": "12.2", "title": "7.2 ﻿Self-powered wearable physical sensors", "page": 199, "summary": "Self-powered wearable physical sensors are promising due to their capability to harvest the inexhaustible source of biomechanical energy from human motion, ranging from slight movements, such as pulse and respiration,…", "items": ["john_wiley", "respiratory_monitoring", "peng_sensor"]}, {"num": "12.3", "title": "7.3 ﻿Non-self-powered wearable physical sensors", "page": 216, "summary": "Beyond TENGs and PENGs, several other wearable physical sensors exist, which include capacitive, electret, FET, and resistive, all of which are non-selfpowered.", "items": ["electret"]}, {"num": "12.4", "title": "﻿Acknowledgments", "page": 226, "summary": "sweat by utilizing waterproof and water-resistant concepts and careful packaging techniques. Additionally, commercialization is a critical challenge that needs to be addressed currently.", "items": []}, {"num": "12.5", "title": "﻿References", "page": 227, "summary": "DC Direct current ECD Electrochromic devices EMCP Elastic, microstructured conducting polymer f-PAS Flexible piezoelectric acoustic FEP Fluorinated ethylene propylene FET Field-effect transistor FSKNG Fish skin–based…", "items": ["triboelectric_nanogenerator"]}], "block": "b3"}, {"num": 13, "title": "Chapter 8 - ﻿Wearable chemosensors", "page": 234, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 8 Wearable chemosensors https://doi.org/10.1016/B978-0-12-821661-3.00010-0 Juliane R.", "sections": [{"num": "13.1", "title": "8.1 ﻿Introduction", "page": 234, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 8 Wearable chemosensors https://doi.org/10.1016/B978-0-12-821661-3.00010-0 Juliane R.", "items": []}, {"num": "13.2", "title": "8.2 ﻿Chemical biomarkers", "page": 235, "summary": "Chemosensors can be classified into categories such as electrochemical, piezoelectric, calorimetric, pressure sensitive, or optical sensors.", "items": ["driven_toward"]}, {"num": "13.3", "title": "8.3 ﻿Analytical parameters", "page": 236, "summary": "thus, individual blood calibrations are usually employed to ensure the sensor performance.", "items": []}, {"num": "13.4", "title": "8.4 ﻿Intrinsic challenges of wearable chemosensors", "page": 237, "summary": "all of the above requirements, it will still not be reliable if the linear range and limit of detection do not englobe the analyte concentration.", "items": []}, {"num": "13.5", "title": "8.5 ﻿Wearable platforms", "page": 238, "summary": "devices need to include auxiliary temperature, pH, and electrolyte sensors for real-time correction of the signal obtained.", "items": ["sensor_performance", "saliva_biomarkers", "charged_molecules"]}, {"num": "13.6", "title": "8.6 ﻿System integration", "page": 244, "summary": "apart from decreasing the field of view due to the embedded electrodes, athenea, and battery.", "items": []}, {"num": "13.7", "title": "8.7 ﻿Conclusions", "page": 245, "summary": "color changes of reactions or byproducts.15 One of the main drawbacks of colorimetric techniques is the resolution, small variations in tonality can be hardly discriminated by the naked eye.", "items": []}, {"num": "13.8", "title": "﻿References", "page": 246, "summary": "verge of commercialization, these include sweat epidermal fluidic devices for monitoring sweat loss and semi-quantitative readings of electrolytes.", "items": ["wearable_chemosensors"]}], "block": "b3"}, {"num": 14, "title": "Chapter 9 - ﻿Wearable Biosensors", "page": 250, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "14.1", "title": "9.1 ﻿Introduction", "page": 250, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": ["reference_copyright"]}, {"num": "14.2", "title": "9.2 ﻿Noninvasive biosensing: eccrine sweat", "page": 251, "summary": "Sweat comes in two forms: eccrine and apocrine sweat that are produced by eccrine and apocrine glands, respectively.", "items": ["sweat_biosensing", "secretory_coil"]}, {"num": "14.3", "title": "9.3 ﻿Minimally invasive biosensing: dermal ISF", "page": 256, "summary": "for analytes or using enzymatic sensors for metabolites (such as the ethanol data in Fig. 9.3).", "items": ["plasma"]}, {"num": "14.4", "title": "9.4 ﻿Noninvasive biosensing: other body fluids and sources", "page": 264, "summary": "microdialysis is being used increasingly to monitor free, unbound analyte concentrations as well as ISF concentrations of regulatory cytokines and other molecules that monitor changes reflecting food intake and…", "items": ["exhaled_breath"]}, {"num": "14.5", "title": "9.5 ﻿Current challenges and outlook", "page": 265, "summary": "which can be integrated into a commercial airway filter or a facemask, thereby could enable continuous and real-time sampling and monitoring of biomarkers (such as hydrogen peroxide) from exhaled breath.29 Tears,…", "items": []}, {"num": "14.6", "title": "﻿References", "page": 266, "summary": "detection, and biofluid blood-plasma correlation for noninvasive biofluids such as sweat and ISF.", "items": []}], "block": "b3"}, {"num": 15, "title": "Chapter 10 - ﻿Wearable hybrid sensors", "page": 270, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 10 Wearable hybrid sensors https://doi.org/10.1016/B978-0-12-821661-3.00006-9 Pedro V.V.", "sections": [{"num": "15.1", "title": "10.1 ﻿Introduction", "page": 270, "summary": "Wearable Physical, Chemical and Biological Sensors. DOI: Chapter 10 Wearable hybrid sensors https://doi.org/10.1016/B978-0-12-821661-3.00006-9 Pedro V.V.", "items": ["multimodal_multiplexed"]}, {"num": "15.2", "title": "10.2 ﻿Flexible and stretchable materials", "page": 273, "summary": "First, it is important to bear in mind that a hybrid sensor may be fabricated through different approaches.", "items": []}, {"num": "15.3", "title": "10.3 ﻿Electrically conducting materials", "page": 274, "summary": "However, the chosen material must be accessible to promote the fabrication process in large scale.34 Some common substrates along with their advantages and drawbacks are summarized in Table 10.1.", "items": []}, {"num": "15.4", "title": "10.4 ﻿Strategies to manufacture wearable systems", "page": 275, "summary": "low cost, a wide experimental potential window and are mostly inert under several applications.35 This wide variety of structures allow for a diverse set of properties, such as high electron mobility, ultrahigh…", "items": []}, {"num": "15.5", "title": "10.5 ﻿Applications", "page": 277, "summary": "choice of detector, data acquisition, and signal processing are also relevant to the manufacture a robust wearable hybrid system.", "items": ["wearable_hybrid", "hybrid_sensors", "energy_harvesting", "multiplexed_detection"]}, {"num": "15.6", "title": "﻿References", "page": 285, "summary": "So far, much has been done in terms of advances in wearable hybrid sensors, encompassing a multitude of new possibilities.", "items": []}], "block": "b3"}, {"num": 16, "title": "Chapter 11 - ﻿Smart-agriculture: wearable devices for plant protection", "page": 290, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "16.1", "title": "11.1 ﻿Introduction", "page": 290, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": ["smart_agriculture_wearable"]}, {"num": "16.2", "title": "11.2 ﻿Wearable devices for monitoring plant status under stress", "page": 292, "summary": "Smart-agriculture: wearable devices for plant protection Chapter | 11 277 11.2 Wearable devices for monitoring plant status under stress The growth of crops suffers from various ambient stress including heat, frost,…", "items": ["plant"]}, {"num": "16.3", "title": "11.3 ﻿Wearable devices for detecting pesticides from agricultural products and environment", "page": 295, "summary": "To date, compared to the extensive study of wearables for human healthcare, wearables in plants have just started their journey.", "items": ["pesticides", "pesticide_detection"]}, {"num": "16.4", "title": "﻿Acknowledgments", "page": 303, "summary": "The implementation of proper plant protection practices is aimed to prevent crops against stress from environmental factors and pest species, and to safeguard the quality security of agricultural products in a…", "items": []}, {"num": "16.5", "title": "﻿References", "page": 304, "summary": "Smart-agriculture: wearable devices for plant protection Chapter | 11 289 Abbreviations AChE Acetylcholinesterase Au Gold CD Carbon dots CMC Carboxymethyl cellulose EuMOFs Europium metal-organic frameworks IPM…", "items": ["pesticide_residues"]}], "block": "b4"}, {"num": 17, "title": "Chapter 12 - ﻿Internet of wearable things", "page": 310, "summary": "Wearable Physical, Chemical and Biological Sensors.", "sections": [{"num": "17.1", "title": "12.1 ﻿Wearables and Internet of Things", "page": 310, "summary": "Wearable Physical, Chemical and Biological Sensors.", "items": []}, {"num": "17.2", "title": "12.2 ﻿Toward IoWT", "page": 312, "summary": "services, patient data analysis, sensors devoted to disease diagnosis, waste recycling management, precise surgery, medical imaging, accurate information, medical researches, and digitally service management are some…", "items": ["wireless_smartphone", "on_body_wireless", "bluetooth_smartphone"]}, {"num": "17.3", "title": "12.3 ﻿Concluding remarks and future perspectives", "page": 318, "summary": "In this chapter, we highlighted the features of smart wearable sensors, the importance and necessity of their development, and how to approach them via IoWT.", "items": []}, {"num": "17.4", "title": "﻿References", "page": 319, "summary": "data via Bluetooth communication to a mobile user interface.", "items": ["smart_cities", "industry"]}], "block": "b4"}, {"num": 18, "title": "﻿Index", "page": 326, "summary": "Page numbers followed by “f ” and “t” indicate, figures and tables respectively.", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": ["detection_techniques", "printing", "sensors"]}], "block": "b4"}], "items": {"information": {"title": "Information", "summary": "Details on how to seek permission, further information about the Publisher’s permissions policies and our arrangements with organizations such as the Copyright Clearance Center and the Copyright Licensing Agency, can be found at our website: www.elsevier.com/ permissions."}, "barcelona_spain": {"title": "Barcelona spain", "summary": "Nguyen Nanobioelectronics & Biosensors Group, Catalan Institute of Nanoscience and Nanotechnology (ICN2), CSIC and BIST, Campus UAB, Bellaterra, Barcelona, Spain Buddhadev Purohit DTU Bioengineering, Technical University of Denmark, Kgs."}, "nanobioelectronics_biosensors": {"title": "Nanobioelectronics biosensors", "summary": "Nguyen Nanobioelectronics & Biosensors Group, Catalan Institute of Nanoscience and Nanotechnology (ICN2), CSIC and BIST, Campus UAB, Bellaterra, Barcelona, Spain Buddhadev Purohit DTU Bioengineering, Technical University of Denmark, Kgs."}, "bellaterra_barcelona": {"title": "Bellaterra barcelona", "summary": "Nguyen Nanobioelectronics & Biosensors Group, Catalan Institute of Nanoscience and Nanotechnology (ICN2), CSIC and BIST, Campus UAB, Bellaterra, Barcelona, Spain Buddhadev Purohit DTU Bioengineering, Technical University of Denmark, Kgs."}, "acknowledgments_abbreviations": {"title": "Acknowledgments Abbreviations", "summary": "Wearable physical sensors Trinny Tat, Kyle Chen, Ardo Nashalian, Jun Chen 7.2 Self-powered wearable physical sensors 7.3 Non-self-powered wearable physical sensors 7.4 Conclusions and future perspectives Contents ix Acknowledgments Abbreviations 8."}, "future_perspectives": {"title": "Future perspectives", "summary": "Shetti, Pranjal Chandra 2.2 Materials for wearable (bio)sensors 2.3 Functionalization of substrate materials 2.4 Wearables sensors for noninvasive healthcare monitoring 2.5 Conclusion and future perspectives Declaration of conflict of interest Acknowledgments List of acronyms 3."}, "physical_sensors": {"title": "Physical sensors", "summary": "Wearable physical sensors Trinny Tat, Kyle Chen, Ardo Nashalian, Jun Chen 7.2 Self-powered wearable physical sensors 7.3 Non-self-powered wearable physical sensors 7.4 Conclusions and future perspectives Contents ix Acknowledgments Abbreviations 8."}, "amplification_strategies": {"title": "Amplification strategies", "summary": "This book offers insightful discussions on how to design, fabricate and operate wearable sensors in terms of materials, biorecognition elements, transduction methods, signal amplification strategies, and system design considerations, including the regulatory landscape."}, "data_analytics": {"title": "Data analytics", "summary": "Chapter 6 deals with healthcare data analytics for wearable sensors, emphasizing big data and artificial intelligence."}, "biorecognition_elements": {"title": "Biorecognition elements", "summary": "This book offers insightful discussions on how to design, fabricate and operate wearable sensors in terms of materials, biorecognition elements, transduction methods, signal amplification strategies, and system design considerations, including the regulatory landscape."}, "mater_https": {"title": "Mater https", "summary": "Mater. 2020;5(2):149–165. https://doi.org/10.1038/s41578-019-0167-3. 13."}, "bioelectron_https": {"title": "Bioelectron https", "summary": "Bioelectron. 2021;181:113054. https://doi.org/10.1016/j.bios.2021.113054. 6."}, "sensor": {"title": "Sensor", "summary": "The mechanical, optical, and electrical properties of these wearable sensors are tailored to fit different body parts, and equally to monitor the reactions in different body fluids."}, "glucose": {"title": "Glucose", "summary": "The wearable electrochemical sensor was able to simultaneously detect glucose, lactate, other metabolites, and temperature on the skin surface."}, "srivastava_chandra": {"title": "Srivastava chandra", "summary": "Kumar A, Purohit B, Mahato K, Roy S, Srivastava A, Chandra P."}, "kumar_purohit": {"title": "Kumar purohit", "summary": "Kumar A, Purohit B, Maurya PK, Pandey LM, Chandra P."}, "chem_https": {"title": "Chem https", "summary": "Rev. 2019;119(1):120–194. https://doi. org/10.1021/acs.chemrev.8b00172. 80."}, "wearable_biosensors": {"title": "Wearable biosensors", "summary": "Fig. 3.1C indicates the subject areas of the application of wearable biosensors."}, "molecularly_imprinted": {"title": "Molecularly imprinted", "summary": "Molecularly imprinted polymers in electrochemical and optical sensors."}, "https": {"title": "Https", "summary": "Medical Biosensors for Point of Care (POC) Applications: Elsevier, Amsterdam; 2017:275–292. https://www.sciencedirect.com/science/article/pii/B9780081000724000125. 2."}, "imprinted_polymers": {"title": "Imprinted polymers", "summary": "Molecularly imprinted polymers in electrochemical and optical sensors."}, "biorecognition_element": {"title": "Biorecognition element", "summary": "The biorecognition elements can be directly immobilized onto transducer surface or through a support that can be attached to the transducer."}, "biosens_bioelectron": {"title": "Biosens bioelectron", "summary": "Biosensors and Bioelectronics: Elsevier, Heidelberg; 2015:133–204. https://doi.org/10.1016/B978-0-12-803100-1.00003-7. 37."}, "electrochemical": {"title": "Electrochemical", "summary": "Electrochemical medical biosensors for POC applications."}, "electrical_electrochemical": {"title": "Electrical electrochemical", "summary": "Concerning the principle of signal detection, possibilities are enormous, but in this chapter, an overview of the most commonly (optical and electrical/electrochemical) employed in wearable devices is presented."}, "analytical_signal": {"title": "Analytical signal", "summary": "Thus, they are commented below in a specific section (4.4.2.4). 4.4.2 Electrical/electrochemical detection techniques In electrical/electrochemical techniques, an electrical parameter is monitored to obtain the analytical signal."}, "working_electrodes": {"title": "Working electrodes", "summary": "In this way, the third electrode (also referred to as counter electrode) avoids the flow of current between working and reference electrodes ensuring the stability of the potential and minimizing the ohmic drop."}, "reprinted": {"title": "Reprinted", "summary": "Reprinted from 137 (2019), with permission from Elsevier. (C) Mouthguard sensor for enzymatic uric acid detection."}, "reflectance": {"title": "Reflectance", "summary": "When sensitivity is required, fluorescence is preferred over transmittance/reflectance readout modes."}, "detection": {"title": "Detection", "summary": "Copyright 2017 American Chemical Society. (B) Glove-based device for fentanyl detection."}, "light_source": {"title": "Light source", "summary": "In transmission configurations, the light source is located opposite to the detector (only possible in fingernails and earlobes)."}, "dnms": {"title": "Dnms", "summary": "As such, 3DNMs have huge surface area and improved mechanical deformation behavior, making it promising in wearable sensors."}, "soft_lithography": {"title": "Soft lithography", "summary": "However, the most commonly used, still, are the processes of soft lithography, which were first introduced by Whitesides in the late 1990s.11,12 Soft lithography encompasses a set of techniques for the fabrication of micro/nanoscale structures."}, "nanomaterials": {"title": "Nanomaterials", "summary": "In this section, the most important physical and chemical properties of nanomaterials are highlighted, and introduce common methods and strategies for their integration into wearable sensing platforms. 1."}, "gauge_factor": {"title": "Gauge factor", "summary": "By using AgNWs, the gauge factor and stretchability were found to be enhanced."}, "embossed_pdms": {"title": "embossed PDMS", "summary": "The prepared PDMS polymer can be poured directly onto the master, cured, and then easily peeled off, resulting in an embossed PDMS structure with the microfluidic design."}, "surface_area": {"title": "Surface area", "summary": "Magnetic properties Due to the small dimension, the increased surface area promotes the magnetic coupling with adjacent atoms, which manifests the diverse magnetic properties of several nanomaterials."}, "strain_sensors": {"title": "Strain sensors", "summary": "Strain sensors Strain sensors are mainly based on resistive and capacitive measurements."}, "healthcare_data": {"title": "Healthcare data", "summary": "Healthcare data analytics for wearable sensors Chapter | 6 179 Heterogeneous healthcare data analytics are a recent reality in healthcare and still under development with the aim to be integrated in medical health systems."}, "edge_computing": {"title": "Edge computing", "summary": "TinyDL: edge computing and deep learning based real-time hand gesture recognition using wearable sensor."}, "uncertainty": {"title": "Uncertainty", "summary": "For instance, historical patient data could be used to train such models to detect a disease and apply the optimal treatment.18 While ML holds a lot of promise, the results from such models become unreliable due to the challenges that are introduced by uncertainty."}, "wireless_sensor": {"title": "Wireless sensor", "summary": "Real-time wireless health monitoring: an ultra-low power biosensor ring for heart disease monitoring."}, "proc_ieee": {"title": "Proc ieee", "summary": "IEEE Trans Audio Speech Lang Process. 2010;18(3):528–537. https://doi. org/10.1109/TASL.2009.2034186. 37."}, "permission_copyright": {"title": "Permission copyright", "summary": "Reproduced with permission.14 Copyright 2014, John Wiley and Sons. (B) Deformable respiration device belt made out of warp and weft yarns and the structure of the woven device."}, "triboelectric_nanogenerator": {"title": "Triboelectric nanogenerator", "summary": "Advances in triboelectric nanogenerators for biomedical sensing."}, "john_wiley": {"title": "John Wiley", "summary": "Reproduced with permission.14 Copyright 2014, John Wiley and Sons. (B) Deformable respiration device belt made out of warp and weft yarns and the structure of the woven device."}, "copyright_john": {"title": "Copyright john", "summary": "Reproduced with permission.14 Copyright 2014, John Wiley and Sons. (B) Deformable respiration device belt made out of warp and weft yarns and the structure of the woven device."}, "respiratory_monitoring": {"title": "Respiratory monitoring", "summary": "In particular, one monitoring system is the self-powered TENG, which can adequately address the aforementioned demands. 7.2.2.1 Respiratory monitoring Monitoring human respiratory movement can provide early and valuable insights for diagnosis and treatment of pulmonary diseases."}, "peng_sensor": {"title": "PENG sensor", "summary": "Furthermore, several applications of wearable physical PENG sensors will be explored. 7.2.3.1 Introduction to piezoelectricity The name “piezo” was derived from the Greek word piezein (πιέζειν), which means press or squeeze."}, "electret": {"title": "Electret", "summary": "7.3 Non-self-powered wearable physical sensors Beyond TENGs and PENGs, several other wearable physical sensors exist, which include capacitive, electret, FET, and resistive, all of which are non-selfpowered."}, "wearable_chemosensors": {"title": "Wearable chemosensors", "summary": "Wearable chemosensors Chapter | 8 231 verge of commercialization, these include sweat epidermal fluidic devices for monitoring sweat loss and semi-quantitative readings of electrolytes."}, "sensor_performance": {"title": "Sensor performance", "summary": "External factors play an important role for the sensor performance, if exposed to high temperatures, humidity, or light conditions, the recorded response might be negatively affected."}, "saliva_biomarkers": {"title": "Saliva biomarkers", "summary": "Saliva composition is rich in metabolites and electrolytes molecules with good blood correlation.20 However, monitoring saliva biomarkers is one of the most difficult tasks."}, "driven_toward": {"title": "Driven toward", "summary": "Biofouling is the major challenge regarding ISF-based sensors, the body’s response to foreign objects can hinder the performance of wearable microneedles rapidly, therefore, great efforts are driven toward antifouling strategies for these implantable devices."}, "charged_molecules": {"title": "Charged molecules", "summary": "Positively charged molecules migrate toward the cathode, while negatively charged molecules migrate to the anode."}, "reference_copyright": {"title": "Reference copyright", "summary": "Adapted with permission from reference,3 Copyright 2019, Springer Nature."}, "sweat_biosensing": {"title": "Sweat biosensing", "summary": "9.2 Noninvasive biosensing: eccrine sweat 9.2.1 Sweat as a biofluid source of analytes Sweat comes in two forms: eccrine and apocrine sweat that are produced by eccrine and apocrine glands, respectively."}, "plasma": {"title": "Plasma", "summary": "Its close proximity and similar composition to plasma enables ISF to be a strong candidate for a large variety of analytes."}, "exhaled_breath": {"title": "Exhaled breath", "summary": "Because of these reasons, exhaled breath has yet to become a highly useful diagnostic tool."}, "secretory_coil": {"title": "Secretory coil", "summary": "Eccrine sweat glands have a dermal duct that is continuous with the secretory coil."}, "wearable_hybrid": {"title": "Wearable hybrid", "summary": "choice of detector, data acquisition, and signal processing are also relevant to the manufacture a robust wearable hybrid system."}, "hybrid_sensors": {"title": "Hybrid sensors", "summary": "Wearable hybrid sensors Chapter | 10 265 physicochemical output that can be transduced into either an optical or electrical signal proportional to the concentration of the investigated analyte."}, "multimodal_multiplexed": {"title": "Multimodal multiplexed", "summary": "Such hybrid approach may be achieved through multiplexed devices, where multiple analytes/quantities are determined, or by means of multimodal sensors, which operate with multiple detection techniques."}, "energy_harvesting": {"title": "Energy harvesting", "summary": "At last, one promising integrative strategy to assemble a wearable platform is through the addition of energy-harvesting systems, allowing the wearable device to operate in autonomous fashion."}, "multiplexed_detection": {"title": "Multiplexed detection", "summary": "Thus, a hybrid sensor may be built on the premise of a multiplexed detection, where several analytes and signals are simultaneously evaluated, or it can be achieved through multimodal detection, where more than one type of detection technique is employed."}, "plant": {"title": "Plant", "summary": "Smart-agriculture: wearable devices for plant protection Chapter | 11 277 11.2 Wearable devices for monitoring plant status under stress The growth of crops suffers from various ambient stress including heat, frost, drought, and salinity, which are blamed as the major causes for yield loss."}, "pesticides": {"title": "Pesticides", "summary": "As a group of the most widely used agrochemicals, synthetic pesticides have substantially enhanced agricultural productivity by the effective control of pests."}, "smart_agriculture_wearable": {"title": "Smart-agriculture wearable", "summary": "Smart-agriculture: wearable devices for plant protection Chapter | 11 277 11.2 Wearable devices for monitoring plant status under stress The growth of crops suffers from various ambient stress including heat, frost, drought, and salinity, which are blamed as the major causes for yield loss."}, "pesticide_detection": {"title": "Pesticide detection", "summary": "Pesticide detection has long relied on chromatographic analysis, which performs with excellent accuracy and precision but requires well-equipped labs with expensive instruments and trained professionals."}, "pesticide_residues": {"title": "Pesticide residues", "summary": "Determination of pesticides and veterinary drug residues in food by liquid chromatography-mass spectrometry: a review."}, "wireless_smartphone": {"title": "Wireless Smartphone", "summary": ""}, "on_body_wireless": {"title": "On-body Wireless", "summary": ""}, "smart_cities": {"title": "Smart cities", "summary": "“Rifkin sees IoT as allowing economic exchange through a collaborative commons that will eclipse the capitalist marketplace and save the planet.”80 That is what ideal future smart cities are trying to reach and build."}, "bluetooth_smartphone": {"title": "Bluetooth Smartphone", "summary": ""}, "industry": {"title": "Industry", "summary": "A review of Internet of Things (IoT) embedded sustainable supply chain for industry 4.0 requirements."}, "detection_techniques": {"title": "Detection techniques", "summary": ""}, "printing": {"title": "Printing", "summary": ""}, "sensors": {"title": "Sensors", "summary": ""}}, "requires": {"chapters": {"6": [4], "7": [6], "8": [7, 6], "9": [8, 7], "10": [8, 7], "11": [7, 8], "12": [4, 8], "13": [7, 8], "14": [8, 7], "15": [8, 7], "16": [8, 7], "17": [7, 8], "18": [8, 7]}, "items": {"amplification_strategies": ["physical_sensors"], "data_analytics": ["physical_sensors"], "biorecognition_elements": ["physical_sensors"], "wearable_biosensors": ["glucose", "biorecognition_elements"], "molecularly_imprinted": ["glucose", "sensor"], "https": ["glucose", "sensor"], "imprinted_polymers": ["glucose", "sensor"], "biorecognition_element": ["biorecognition_elements"], "biosens_bioelectron": ["glucose", "biorecognition_elements"], "electrochemical": ["glucose", "sensor"], "electrical_electrochemical": ["information"], "analytical_signal": ["electrochemical", "glucose"], "working_electrodes": ["electrochemical", "glucose"], "reprinted": ["electrochemical", "glucose"], "reflectance": ["electrochemical", "sensor"], "detection": ["electrochemical", "glucose"], "light_source": ["sensor", "glucose"], "dnms": ["detection"], "soft_lithography": ["detection"], "nanomaterials": ["electrochemical", "sensor"], "gauge_factor": ["sensor", "detection"], "surface_area": ["electrochemical", "sensor"], "strain_sensors": ["sensor", "detection"], "healthcare_data": ["https", "sensor"], "edge_computing": ["https", "sensor"], "uncertainty": ["information", "sensor"], "wireless_sensor": ["https", "sensor"], "proc_ieee": ["data_analytics"], "permission_copyright": ["physical_sensors"], "triboelectric_nanogenerator": ["sensor", "https"], "john_wiley": ["sensor", "physical_sensors"], "copyright_john": ["physical_sensors"], "respiratory_monitoring": ["sensor", "physical_sensors"], "peng_sensor": ["sensor", "physical_sensors"], "electret": ["sensor", "physical_sensors"], "wearable_chemosensors": ["glucose", "electrochemical"], "sensor_performance": ["sensor", "glucose"], "saliva_biomarkers": ["sensor", "glucose"], "driven_toward": ["electrochemical"], "charged_molecules": ["sensor", "glucose"], "reference_copyright": ["glucose", "wearable_biosensors"], "sweat_biosensing": ["detection", "wearable_biosensors"], "plasma": ["glucose", "sensor"], "exhaled_breath": ["wearable_biosensors"], "secretory_coil": ["detection", "wearable_biosensors"], "wearable_hybrid": ["detection", "sensor"], "hybrid_sensors": ["detection", "sensor"], "multimodal_multiplexed": ["information", "sensor"], "energy_harvesting": ["detection", "sensor"], "multiplexed_detection": ["detection", "sensor"], "plant": ["detection", "sensor"], "pesticides": ["detection", "electrochemical"], "pesticide_detection": ["detection", "electrochemical"], "pesticide_residues": ["detection", "biosens_bioelectron"], "wireless_smartphone": ["sensor", "glucose"], "on_body_wireless": ["sensor", "glucose"], "smart_cities": ["sensor", "https"], "bluetooth_smartphone": ["sensor", "glucose"], "industry": ["sensor", "https"], "detection_techniques": ["detection", "sensor"], "printing": ["detection", "sensor"], "sensors": ["detection", "sensor"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+id,label,tipo,bloque,pagina,resumen
+1,Concepts and Vocabulary,capitulo,"Capítulos 1–5: Data structures, love Python",2,"You can read these cards as a set before moving on to the syntax cards, or you might visit relevant concepts here as you work on individual topics from the syntax cards."
+1.1,Ideas clave,seccion,"Capítulos 1–5: Data structures, love Python",,
+2,Simple Data Types,capitulo,"Capítulos 1–5: Data structures, love Python",70,Variables Strings String Methods Using Variables in Strings Comments Numerical Data Numerical Operations Working with Numerical Data Using the Math Library Variables • What is a variable? • What are the rules for naming a variable?
+2.1,Ideas clave,seccion,"Capítulos 1–5: Data structures, love Python",,
+3,Lists and Tuples,capitulo,"Capítulos 1–5: Data structures, love Python",90,"list, you can access and work with individual items, a section of the list, or all the information in the list at once. Understanding how lists work gives you a solid foundation for working with more complex data types."
+3.1,Ideas clave,seccion,"Capítulos 1–5: Data structures, love Python",,
+4,Dictionaries,capitulo,"Capítulos 1–5: Data structures, love Python",112,"individual pieces of information, such as a state’s abbreviation and its full name. There is no limit to the amount of information you can store in a dictionary. As with lists, you can work with all the information in a dictionary or with any part of a dictionary."
+4.1,Ideas clave,seccion,"Capítulos 1–5: Data structures, love Python",,
+5,Conditional Statements,capitulo,"Capítulos 1–5: Data structures, love Python",126,respond in a certain way depending on those conditions.
+5.1,Ideas clave,seccion,"Capítulos 1–5: Data structures, love Python",,
+6,Functions,capitulo,"Capítulos 6–9: Keyword arguments, Trail",140,your function can return exactly the values you need it to.
+6.1,Ideas clave,seccion,"Capítulos 6–9: Keyword arguments, Trail",,
+7,Classes,capitulo,"Capítulos 6–9: Keyword arguments, Trail",164,Classes are at the heart of object-oriented programming. They allow you to store both information and actions to perform on that information in one place.
+7.1,Ideas clave,seccion,"Capítulos 6–9: Keyword arguments, Trail",,
+8,Testing,capitulo,"Capítulos 6–9: Keyword arguments, Trail",184,Writing and running tests for your code will tell you whether it’s performing as you intended. These cards cover some common tools for testing code.
+8.1,Ideas clave,seccion,"Capítulos 6–9: Keyword arguments, Trail",,
+9,Packages,capitulo,"Capítulos 6–9: Keyword arguments, Trail",198,These cards show you how. 9 Pack ages Packages Installing Packages Uninstalling Python Packages Installing Packages • What is a package? • What is a library? • What is pip? • How do you install Python packages?
+9.1,Ideas clave,seccion,"Capítulos 6–9: Keyword arguments, Trail",,
+data_structures,Data structures,concepto,,,The library includes core data structures and tools for working with data in your program.
+version_control,Version control,concepto,,,Version Control • What is version control? • What is a commit? • What does it mean to “check out” a commit? • What is a repository? • Why is version control important? • What is distributed version control?
+project,Project,concepto,,,"For projects that span multiple files, the IDE looks through the files and helps maintain consistency across the project."
+text_editors,Text editors,concepto,,,Text Editors • What is a text editor? • What is syntax highlighting? • What are some beginner-friendly text editors? • What are some more advanced text editors?
+language,Language,concepto,,,"Understanding these concepts will help you make sense of the relevant syntax when you get to it, in Python or any other language you choose to study."
+love_python,love Python,concepto,,,"In this example, ""I love Python!"" is a string assigned to the variable message: >>> message = ""I love Python!"" >>> print(message) I love Python!"
+string,String,concepto,,,Variables Strings String Methods Using Variables in Strings Comments Numerical Data Numerical Operations Working with Numerical Data Using the Math Library Variables • What is a variable? • What are the rules for naming a variable?
+fitzgerald_name,Fitzgerald name,concepto,,,
+vowels,Vowels,concepto,,,"To sort a list in reverse natural order, use the reverse argument set to True: >>> vowels = ['a', 'i', 'e', 'u', 'o'] >>> sorted(vowels, reverse=True) ['u', 'o', 'i', 'e', 'a'] The reverse argument works with sort() and sorted()."
+list,List,concepto,,,Lists and Tuples Lists allow you to store multiple pieces of information—as many as you want—in one place.
+elementary_grades,Elementary grades,concepto,,,"Elements in a tuple are accessed using indexes: >>> elementary_grades[0] >>> elementary_grades[-1] >>> elementary_grades[:2] (2, 3) You can loop through a tuple using a for loop: elementary_grades = (2, 3, 4) for grade in elementary_grades: print(f""Welcome to grade {grade}!"") Welcome to grade 2!"
+dictionary,Dictionary,concepto,,,There is no limit to the amount of information you can store in a dictionary.
+nesting_list,Nesting list,concepto,,,"This dictionary stores information about a musician: c_berry = { 'first': 'Chuck', 'last': 'Berry', 'birth': '10/18/1926', 'death': '3/18/2017', 'style': 'rock', } Nesting: A List of Dictionaries • How do you store a set of dictionaries in a list? • How do you work with dictionaries stored in a list?"
+capitals,Capitals,concepto,,,"You define a dictionary using braces: >>> capitals = { ... 'AK': 'Juneau', ... 'AL': 'Montgomery', ... 'AZ': 'Phoenix', ... } Dictionary Methods • What does the dictionary method get() do? • What does the method keys() do? • What does the method values() do? • What does the method items() do?"
+conditional_statements,Conditional Statements,concepto,,,Conditional statements control the flow of your program based on conditions you set.
+plant_height,Plant height,concepto,,,
+height_print,Height print,concepto,,,
+keyword_arguments,Keyword arguments,concepto,,,Key word Arguments • What are keyword arguments? • How do you use keyword arguments in a function call?
+positional_arguments,Positional arguments,concepto,,,Positional Arguments • What are positional arguments? • How do you use positional arguments in a function call? • What happens if you use positional arguments in the wrong order?
+area,Area,concepto,,,"This function accepts a rectangle’s width and height and returns the area: def area_rect(w, h): """"""Calculate the area of a rectangle."""""" area = w * h return area my_area = area_rect(5, 4) print(my_area) When the function is called, the return value is stored in the variable my_area."
+trail,Trail,concepto,,,"This class represents a trail, such as a hiking trail, with two attributes, self.dest and self.len, and one method, __init__(): class Trail(): """"""A class to represent trails."""""" def __init__(self, dest, len=0): self.dest = dest self.len = len Python classes generally use initial capital letters."
+class,Class,concepto,,,Classes are at the heart of object-oriented programming.
+self_dest,Self dest,concepto,,,"This class represents a trail, such as a hiking trail, with two attributes, self.dest and self.len, and one method, __init__(): class Trail(): """"""A class to represent trails."""""" def __init__(self, dest, len=0): self.dest = dest self.len = len Python classes generally use initial capital letters."
+test,Test,concepto,,,"Testing Once your project is doing what you want it to do, you’ll want a way to check whether your code will continue to work, even as you modify what you’ve written and add new features."
+area_rect,Area rect,concepto,,,The method test_area_rect() calls area_rect() with the rectangle dimensions and then tests for the correct area.
+negative_inputs,Negative inputs,concepto,,,The function area_rect() doesn’t pass the test_negative _inputs() test.
+package,Package,concepto,,,These cards show you how. 9 Pack ages Packages Installing Packages Uninstalling Python Packages Installing Packages • What is a package? • What is a library? • What is pip? • How do you install Python packages?
+programming_language,Programming language,concepto,,,"Python is a high-level programming language, which means it takes care of many low-level tasks for you so you can focus on solving problems."
+requests,Requests,concepto,,,"To install a package with pip, run pip as a module with the package name: $ python -m pip install --user requests Collecting requests Installing collected packages: requests Successfully installed requests-2.18.4 The -m flag runs pip as a module."

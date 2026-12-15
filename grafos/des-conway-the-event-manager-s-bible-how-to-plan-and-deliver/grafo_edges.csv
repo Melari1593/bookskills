@@ -1,0 +1,16 @@
+origen,destino,relacion
+1,1.1,contiene
+2,2.1,contiene
+2.1,understood_read,presenta
+3,3.1,contiene
+3.1,project_management,presenta
+3.1,site,presenta
+3.1,staff,presenta
+3.1,schedule,presenta
+3.1,agreed,presenta
+2,3,prerrequisito
+understood_read,project_management,prerrequisito
+understood_read,site,prerrequisito
+understood_read,staff,prerrequisito
+understood_read,schedule,prerrequisito
+understood_read,agreed,prerrequisito

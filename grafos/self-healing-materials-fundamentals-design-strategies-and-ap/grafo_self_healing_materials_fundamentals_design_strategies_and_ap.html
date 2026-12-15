@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Self-healing Materials: Fundamentals, Design Strategies, and Applications — grafo", "subtitle": "Swapan Kumar Ghosh, 11 capítulos, 49 secciones y 62 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Self-healing, Zhongshan University"}, "b2": {"name": "Capítulos 5–8: Ionic content, Corrosion protection"}, "b3": {"name": "Capítulos 9–11: Creep cavity, Aluminum alloys"}}, "chapters": [{"num": 1, "title": "Preface", "page": 13, "summary": "Scientists have altered the properties of materials such as metals, alloys, polymers, and so on, to suit the ever changing needs of our society. As we entered into the twenty-first century, search of advanced materials with crack avoidance and long-term durability is on high priority.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["self_healing", "materials"]}], "block": "b1"}, {"num": 2, "title": "List of Contributors", "page": 15, "summary": "West Virginia University Mechanical and Aerospace Engineering Morgantown, WV 26506-6106 USA Kevin J.", "sections": [{"num": "2.1", "title": "1.2 Definition of Self-healing", "page": 17, "summary": "Self-healing materials are no more an illusion and we are not far away from the days when manmade materials can restore their structural integrity in case of a failure.", "items": ["zhongshan_university", "yokohama_national", "yokohama_japan"]}], "block": "b1"}, {"num": 3, "title": "1 Self-healing Materials: Fundamentals, Design Strategies, and Applications", "page": 18, "summary": "1 Self-healing Materials: Fundamentals, Design Strategies, and Applications • nonautonomic (needs human intervention/external triggering). Here, in this review, different types of healing processes are considered as self-healing in general.", "sections": [{"num": "3.1", "title": "1.3 Design Strategies", "page": 19, "summary": "Microencapsulation is a process of enclosing micron-sized particles of solids, droplets of liquids, or gases in an inert shell, which in turn isolates and protects them from the external environments [8–11].", "items": ["polymeric_systems", "supramolecular_polymers", "schematic_showing", "design_self_healing", "different_types"]}, {"num": "3.2", "title": "1.4 Applications", "page": 39, "summary": "the healing efficiency as different systems or authors use several methodologies to evaluate their systems. A summary of these quantitative routes can be found in the review of Kessler [5].", "items": []}, {"num": "3.3", "title": "1.5 Concluding Remarks", "page": 41, "summary": "In future, one can expect to see new technologies that will enable the possibility of using self-healing materials in our day-to-day life.", "items": []}], "block": "b1"}, {"num": 4, "title": "2 Self-healing Polymers and Polymer Composites", "page": 45, "summary": "Owing to the advantages such as light weight, good processibility, and chemical stability in any atmospheric conditions polymers have been widely used in many modern engineering fields.", "sections": [{"num": "4.1", "title": "2.1 Introduction and the State of the Art", "page": 45, "summary": "Owing to the advantages such as light weight, good processibility, and chemical stability in any atmospheric conditions polymers have been widely used in many modern engineering fields.", "items": ["cubr_meim"]}, {"num": "4.2", "title": "2.2 Preparation and Characterization of the Self-healing Agent Consisting of Microencapsulated Epoxy and Latent Curing Agent", "page": 51, "summary": "Preparation and Characterization of the Self-healing Agent Consisting of Microencapsulated Epoxy and Latent Curing Agent Preparation of Epoxy-loaded Microcapsules and the Latent Curing Agent CuBr2(2-MeIm)4 Epoxy…", "items": []}, {"num": "4.3", "title": "2.3 Mechanical Performance and Fracture Toughness of Self-healing Epoxy", "page": 59, "summary": "2.3 Mechanical Performance and Fracture Toughness of Self-healing Epoxy Mechanical Performance and Fracture Toughness of Self-healing Epoxy Tensile Performance of Self-healing Epoxy Since the microencapsulated epoxy…", "items": ["latent_hardener"]}, {"num": "4.4", "title": "2.4 Evaluation of the Self-healing Woven Glass Fabric/Epoxy Laminates", "page": 65, "summary": "Figure 2.19 shows the influence of content of microcapsules at certain dosage of the latent hardener. With increasing content of the microcapsules, K′IC increases first, and then decreases.", "items": ["laminates", "epoxy", "self_healing_agent", "impact_energy", "microcapsules_content"]}, {"num": "4.5", "title": "2.5 Conclusions", "page": 84, "summary": "Self-healing of cracks in epoxy-based composites in terms of preembedded microencapsulated epoxy and predissolved latent curing agent proves to be a prospective approach.", "items": []}], "block": "b1"}, {"num": 5, "title": "3 Self-Healing Ionomers", "page": 89, "summary": "Of all the self-healing systems, self-healing ionomers are able to autonomously recover from the most devastating damage in a very short period of time, and are by far the least expensive to manufacture. −Bergman and Wudl [1] Imagine yourself standing 1 m from a window holding a loaded firearm.", "sections": [{"num": "5.1", "title": "3.1 Introduction", "page": 89, "summary": "Of all the self-healing systems, self-healing ionomers are able to autonomously recover from the most devastating damage in a very short period of time, and are by far the least expensive to manufacture. −Bergman and…", "items": []}, {"num": "5.2", "title": "3.2 Ionomer Background", "page": 91, "summary": "With a clearer picture of the unique morphological character of these materials and its effect on properties, Eisenberg and Rinaudo [14] ultimately defined ionomers on a functional rather than compositional basis.", "items": ["ionic_content", "ionomer"]}, {"num": "5.3", "title": "3.3 Self-healing of Ionomers", "page": 95, "summary": "H2C O−Na+ NaOH neutralization 85 wt% PE 15 wt% MA Copolymer EMAA-925 (higher MW) EMAA-960 lonomer EMAA-0.3 Na EMAA-0.6 Na CH3 Fig. 3.5 Synthesis and structure of EMAA ionomers and nonionic copolymers assessed for…", "items": ["ballistic", "healing_response", "puncture", "emaa_materials", "interfacial_healing"]}, {"num": "5.4", "title": "3.4 Other Ionomer Studies", "page": 105, "summary": "Fig. 3.13 EMAA-925 film following puncture at −30◦C indicating brittle fracture (adapted from Kalista and Ward [5]). the pursuit and design of self-repairing systems based on this concept would wisely not limit itself…", "items": []}, {"num": "5.5", "title": "3.5 Self-healing Ionomer Composites", "page": 111, "summary": "polyethylene (LLDPE) above Tm, testing proved difficult given its loss in structural rigidity in the melt [41].", "items": []}, {"num": "5.6", "title": "3.6 Conclusions", "page": 113, "summary": "entrance side) [3, 29]. with potential for an expanded healing capability.", "items": []}], "block": "b2"}, {"num": 6, "title": "4 Self-healing Anticorrosion Coatings", "page": 117, "summary": "The huge economic impact of corrosion of metallic structures is a very important issue all over the world. Developed countries lose about 3% of national product every year due to corrosion degradation.", "sections": [{"num": "6.1", "title": "4.1 Introduction", "page": 117, "summary": "The huge economic impact of corrosion of metallic structures is a very important issue all over the world. Developed countries lose about 3% of national product every year due to corrosion degradation.", "items": []}, {"num": "6.2", "title": "4.2 Reflow-based and Self-sealing Coatings", "page": 119, "summary": "pigments, such as BaCrO4 or SrCrO4, are typically introduced to an epoxy polyamide matrix, together with other functional pigments [8, 9].", "items": []}, {"num": "6.3", "title": "4.3 Self-healing Coating-based Active Corrosion Protection", "page": 125, "summary": "S Al Ca Cl CONa Energy (KeV) Intensity (counts min−1) S CONa Energy (KeV) Intensity (counts min−1) Fig. 4.4 SEM images coupled with Energy Dispersive X-ray Analysis (EDX) spectra for cleaved PPS coatings with 5 wt% CA…", "items": ["corrosion_protection", "inhibitor", "conversion_coatings", "active_corrosion", "metal_surface"]}, {"num": "6.4", "title": "4.4 Conclusive Remarks and Outlook", "page": 149, "summary": "Halloysite is defined as a two-layered aluminosilicate, chemically similar to kaolin, which has predominantly hollow tubular structure in the submicron range.", "items": ["organic_coatings", "corrosion_science"]}], "block": "b2"}, {"num": 7, "title": "5 Self-healing Processes in Concrete", "page": 157, "summary": "Concrete is the most widely used man-made building material on the planet, and cement is used to make approximately 2.5 t (over one cubic metre) of concrete per person per year [1]. Concrete structures have been built since the discovery of Portland cement (PC) in the midst of the nineteenth century.", "sections": [{"num": "7.1", "title": "5.1 Introduction", "page": 157, "summary": "Concrete is the most widely used man-made building material on the planet, and cement is used to make approximately 2.5 t (over one cubic metre) of concrete per person per year [1].", "items": []}, {"num": "7.2", "title": "5.2 State of the Art", "page": 161, "summary": "Smart materials are engineered materials that are able to provide a unique beneficial response when a particular change occurs in its surrounding environment [8].", "items": []}, {"num": "7.3", "title": "5.3 Self-healing Research at Delft", "page": 169, "summary": "Fig. 5.7 Experimental setup. localized, this value is a measure (although not exact) of the crack opening.", "items": ["concrete", "cement", "flexural_stress", "crack_opening", "self_healing_research"]}, {"num": "7.4", "title": "5.4 Self-healing Research at Cardiff", "page": 185, "summary": "flows out Healed crack (i) (ii) (iii) Fig. 5.22 Autonomic healing concept. including (i) width, nature, and location of cracks; (ii) viscosity of adhesive; (iii) degree of migration of adhesive; and (iv) strength and…", "items": ["beams", "capillary_tubes"]}, {"num": "7.5", "title": "5.5 A View to the Future", "page": 194, "summary": "The qualitative and quantitative results have indicated that an ethyl cyanoacrylate-based healing agent supplied via an external supply system is capable of achieving a successful self-healing mechanism.", "items": []}, {"num": "7.6", "title": "5.6 Acknowledgments", "page": 195, "summary": "healing abilities are researched, developed, and promoted.", "items": []}], "block": "b2"}, {"num": 8, "title": "6 Self-healing of Surface Cracks in Structural Ceramics", "page": 199, "summary": "Self-healing is the most valuable phenomenon to overcome the integrity decreases that are caused by the damages in service. Thus, self-healing should occur automatically as soon as the damages occur, and the healed zone should have high integrity as it was before damaging.", "sections": [{"num": "8.1", "title": "6.2 Fracture Manner of Ceramics", "page": 199, "summary": "Self-healing is the most valuable phenomenon to overcome the integrity decreases that are caused by the damages in service.", "items": []}, {"num": "8.2", "title": "6.3 History", "page": 201, "summary": "The mechanisms have been analyzed to describe the slow crack growth behavior, including chemical reaction kinetics and interfacial diffusion.", "items": []}, {"num": "8.3", "title": "6.4 Mechanism", "page": 203, "summary": "First generation, that is, crack healing driven by re-sintering is only to recover the cracked strength.", "items": []}, {"num": "8.4", "title": "6.5 Composition and Structure", "page": 207, "summary": "Fig. 6.7 Crack healed and cracked strength of alumina-SiC composites as a function of SiC volume fraction.", "items": []}, {"num": "8.5", "title": "6.6 Valid Conditions", "page": 211, "summary": "(1573 K, 1 h) Specimens fractured from the crack-healed zone Fig. 6.13 Crack-healing behavior of alumina/15 vol% 0.27 μm SiC particles composite under several atmospheres. deoxidized condition, for example, the…", "items": ["particles_composite", "self_crack_healing", "crack_healing"]}, {"num": "8.6", "title": "6.7 Crack-healing Effect", "page": 217, "summary": "fracture probability can be predicted for any applied stress. A common empirical approach to describe the strength distribution of a structural ceramic is the Weibull approach.", "items": ["crack_healed"]}, {"num": "8.7", "title": "6.8 New Structural Integrity Method", "page": 223, "summary": "treatment, if SiC particles were already covered with a thin oxidation layer, by the grinding heat, this would lead to the decrease in the oxidation activity of SiC particles.", "items": ["fracture_stress", "minimum_fracture"]}, {"num": "8.8", "title": "6.9 Advanced Self-crack Healing Ceramics", "page": 229, "summary": "strength of mullite/25 vol% SiC whiskers composite (MS25W) and mullite/15 vol% SiC whiskers/10 vol% SiC particles composite (MS15W10P), in which the center lined symbols indicate specimens fractured from the precrack…", "items": ["ceramic_society"]}, {"num": "8.9", "title": "7.1 Introduction", "page": 235, "summary": "Metallic materials have been thought to be sufficiently reliable and secure, and rarely cause failures in their structures, owing to their high strength/toughness and flawless structures.", "items": []}], "block": "b2"}, {"num": 9, "title": "7 Self-healing of Metallic Materials: Self-healing of Creep Cavity and Fatigue Cavity/crack", "page": 236, "summary": "7 Self-healing of Metallic Materials: Self-healing of Creep Cavity and Fatigue Cavity/crack Solution, dispersion or embedding of healing agent into material Addition of solute element with healing function into metallic materials and heat treatment for solid solution Healing of damage by reaction of healing agent…", "sections": [{"num": "9.1", "title": "7.2 Self-healing of Creep Cavity in Heat Resisting Steels", "page": 237, "summary": "The self-healing method recently proposed by Shinya et al. [1–7] is as follows.", "items": ["creep_cavity", "cavity_crack", "modified_steel", "cavity_surface", "creep_cavities", "grain_boundary"]}, {"num": "9.2", "title": "7.3 Self-healing of Fatigue Damage", "page": 257, "summary": "thought to be derived from the precipitation of BN onto creep cavity surface.", "items": ["fatigue_cavity"]}, {"num": "9.3", "title": "7.4 Summary and Remarks", "page": 263, "summary": "They also proposed a third possibility that fatigue cavity/crack initiation might be delayed by localized matrix hardening due to dynamic precipitation.", "items": []}, {"num": "9.4", "title": "8.1 Introduction", "page": 267, "summary": "Metals have played a critical role in the history of humankind.", "items": []}], "block": "b3"}, {"num": 10, "title": "8 Principles of Self-healing in Metals and Alloys: An Introduction", "page": 268, "summary": "two categories: liquid-assisted and solid-state healing. These categories describe the mechanism by which the self-healing metal transports matter to the damage site.", "sections": [{"num": "10.1", "title": "8.2 Liquid-based Healing Mechanism", "page": 269, "summary": "T = Theal T = Theal T = Af Shape memory Shape memory alloy (SMA) Matrix Crack propagation Crack closure Crack Crack healing s∞ s∞ Increasing temperature Increasing temperature Fig. 8.1 A schematic of a metal–matrix…", "items": ["liquid_based_healing", "self_healing_alloy"]}, {"num": "10.2", "title": "8.3 Healing in the Solid State: Precipitation-assisted Self-healing Metals", "page": 273, "summary": "8.3 Healing in the Solid State: Precipitation-assisted Self-healing Metals Healing in the Solid State: Precipitation-assisted Self-healing Metals Diffusion occurs to minimize the energy of the system, bringing the…", "items": ["aluminum_alloys", "fully_hardened", "self_healing_metals"]}, {"num": "10.3", "title": "8.4 Conclusions", "page": 279, "summary": "Numerical simulations using a mechanics and thermodynamics approach have been used to predict the morphological evolution of micron- and submicron-sized internal defects during healing.", "items": []}], "block": "b3"}, {"num": 11, "title": "9 Modeling Self-healing of Fiber-reinforced Polymer&#8211;matrix Composites with Distributed Damage", "page": 283, "summary": "Composite materials are formed by the combination of two or more distinct materials to form a new material with enhanced properties [1]. Recently, self-healing polymers and composites have been proposed.", "sections": [{"num": "11.1", "title": "9.1 Introduction", "page": 283, "summary": "Composite materials are formed by the combination of two or more distinct materials to form a new material with enhanced properties [1].", "items": ["distributed_damage", "modeling_self_healing"]}, {"num": "11.2", "title": "9.2 Damage Model", "page": 285, "summary": "stress σ acts upon a fictitious material having undamaged (virgin) elastic stiffness C.", "items": []}, {"num": "11.3", "title": "9.3 Healing Model", "page": 289, "summary": "d Fig. 9.1 Definition of measurable, relevant variables.", "items": ["damage_hardening"]}, {"num": "11.4", "title": "9.4 Damage and Plasticity Identification", "page": 291, "summary": "Unrecoverable (plastic) strain can be observed upon unloading, but only after a threshold value of stress (i.e. the yield strength) or strain (i.e. the yield strain) is reached during loading (Figure 9.3).", "items": ["plastic_strain", "applied_strain"]}, {"num": "11.5", "title": "9.5 Healing Identification", "page": 293, "summary": "The standard test method ASTM-D-3039 is used to determine E1, E2, ν12, F1t, F2t. The standard test method SACMA-SRM-1R-94 is used to determine F1c, F2c.", "items": []}, {"num": "11.6", "title": "9.6 Damage and Healing Hardening", "page": 295, "summary": "The healing efficiency from all specimens at each strain level (or damage level) are used to fit Equation 9.24, as shown in Figure 9.6.", "items": []}, {"num": "11.7", "title": "9.7 Verification", "page": 297, "summary": "first loading SCDHM prediction healed loading Fig. 9.7 Comparison between predicted response and experimental data for the first loading (damaging) and second loading (after healing) of a [0/90]S laminate. that the…", "items": []}], "block": "b3"}], "items": {"self_healing": {"title": "Self-healing", "summary": "Thus this book is complied when the field of self-healing materials research is not matured enough as it is in its childhood."}, "materials": {"title": "Materials", "summary": "Preface Scientists have altered the properties of materials such as metals, alloys, polymers, and so on, to suit the ever changing needs of our society."}, "zhongshan_university": {"title": "Zhongshan University", "summary": "Mayugo Escola Polit`ecnica Superior University de Girona Campus Montilvi, 17071 Girona Spain Wataru Nakao Yokohama National University Interdisciplinary Research Center 79-5, Tokiwadai, Hodogaya-ku, Yokohama, 240-8501, Japan Min Zhi Rong Materials Science Institute Zhongshan University 135# Xin-Gang-Xi Rd."}, "yokohama_national": {"title": "Yokohama National", "summary": "List of Contributors Kotoji Ando Yokohama National University Department of Energy & Safety Engineering 79-5, Tokiwadai, Hodogaya-ku Yokohama 240-8501 Japan Ever J."}, "yokohama_japan": {"title": "Yokohama japan", "summary": "List of Contributors Kotoji Ando Yokohama National University Department of Energy & Safety Engineering 79-5, Tokiwadai, Hodogaya-ku Yokohama 240-8501 Japan Ever J."}, "polymeric_systems": {"title": "Polymeric systems", "summary": "This approach relies on a centralized network (that is microvascular network) for distribution of healing agents into polymeric systems in a continuous pathway."}, "supramolecular_polymers": {"title": "Supramolecular polymers", "summary": "Supramolecular Polymers Polymeric properties in traditional polymers are achieved due to the length and entanglement of long chains of monomers, which are held together by covalent bonds."}, "schematic_showing": {"title": "Schematic showing", "summary": "COO− Na + COO− Na + COO− Na + Na + COO− Heat Cool Fig. 1.14 Schematic showing reversible ionic interactions. polysiloxanes, polyethers, polyesters, and so on."}, "design_self_healing": {"title": "Design self-healing", "summary": "Healing agents or catalysts containing microcapsules are used to design self-healing polymer composites."}, "different_types": {"title": "Different types", "summary": "Keller et al. [22] have designed polydimethylsiloxane (PDMS)-based self-healing elastomers using two different types of microcapsules, namely, a resin capsule and an initiator capsule."}, "cubr_meim": {"title": "Cubr meim", "summary": "Besides, the complex of CuBr2 and 2-methylimidazole (CuBr2(2-MeIm)4) was synthesized as the latent hardener of the epoxy healing agent."}, "laminates": {"title": "Laminates", "summary": "2.4 Evaluation of the Self-healing Woven Glass Fabric/Epoxy Laminates Figure 2.19 shows the influence of content of microcapsules at certain dosage of the latent hardener."}, "epoxy": {"title": "Epoxy", "summary": "2.4 Evaluation of the Self-healing Woven Glass Fabric/Epoxy Laminates Figure 2.19 shows the influence of content of microcapsules at certain dosage of the latent hardener."}, "latent_hardener": {"title": "Latent hardener", "summary": "Figure 2.16a indicates that the incorporation of the latent hardener CuBr2(2-MeIm)4 tends to toughen cured epoxy up to 4 wt%."}, "self_healing_agent": {"title": "Self-healing agent", "summary": "It is worth noting that the quantity of the released healing agent might be insufficient to build up a compact coverage 2.4 Evaluation of the Self-healing Woven Glass Fabric/Epoxy Laminates Fig. 2.24 SEM of the fractured surfaces of the self-healing laminates (obtained after the first DCB test)."}, "impact_energy": {"title": "Impact energy", "summary": "Impact energy and laminate layup are the crucial factors determining the damage modes of composites, which include matrix cracking, delamination, and fiber fracture."}, "microcapsules_content": {"title": "Microcapsules content", "summary": "2.4 Evaluation of the Self-healing Woven Glass Fabric/Epoxy Laminates Figure 2.19 shows the influence of content of microcapsules at certain dosage of the latent hardener."}, "ionic_content": {"title": "Ionic content", "summary": "Of course, as this neutralization process yields the ionic content, a change in the fraction of acid groups present in the initial copolymer and/or the number of these groups that are neutralized will cause the amount of ionic content to vary."}, "ballistic": {"title": "Ballistic", "summary": "The early history of the discovery of ballistic healing in ionomers is not well documented in the open literature."}, "ionomer": {"title": "Ionomer", "summary": "With a clearer picture of the unique morphological character of these materials and its effect on properties, Eisenberg and Rinaudo [14] ultimately defined ionomers on a functional rather than compositional basis."}, "healing_response": {"title": "Healing response", "summary": "By examining numerous ionic and nonionic materials from the same family, it was believed that much could be learned about the effect of ionic content and structure on the self-healing response [2, 3, 6]."}, "puncture": {"title": "Puncture", "summary": "The discovery of a repair response beyond that of ballistic puncture healing would yield an increased potential for use in these and other applications."}, "emaa_materials": {"title": "EMAA materials", "summary": "Two ionomer materials formed from neutralization of the precursor EMAA copolymer have also been examined."}, "interfacial_healing": {"title": "Interfacial healing", "summary": "Though there is no damage occurring, this autohesion or interfacial welding phenomenon has commonly been referred to in the literature as healing [34, 35]."}, "corrosion_protection": {"title": "Corrosion protection", "summary": "Self-healing Coating-based Active Corrosion Protection The examples reviewed above demonstrate the coatings that are able to heal or seal the defects blocking them mechanically via polymerization or precipitation mechanisms."}, "inhibitor": {"title": "Inhibitor", "summary": "Kendig et al. developed ‘‘smart’’ corrosion protection CP coatings doped with different corrosion inhibitors [52]."}, "conversion_coatings": {"title": "Conversion coatings", "summary": "Active Anticorrosion Conversion Coatings The coating adjacent to the metal layer of a protective system plays one of the most important roles, namely, it provides the adhesion between the metal surface and the polymer layer."}, "active_corrosion": {"title": "Active corrosion", "summary": "Self-healing Coating-based Active Corrosion Protection The examples reviewed above demonstrate the coatings that are able to heal or seal the defects blocking them mechanically via polymerization or precipitation mechanisms."}, "organic_coatings": {"title": "Organic Coatings", "summary": "Pipeline Protection Conference n◦13 (1999), Edinburgh, Scotland: 29 September - 1 October. 27 Kumar, A., Stephenson, L.D. and Murray, J.N. (2006) Progress in Organic Coatings, 55, 244–53. 28 Sauvant-Moynot, V., Gonzalez, S. and Kittel, J. (2007) Self-healing Coatings: an Alternative Route for Anticorrosion Protection."}, "metal_surface": {"title": "Metal surface", "summary": "This can be achieved for metals which are able to form a passsive oxidelhydroxide film on the surface."}, "corrosion_science": {"title": "Corrosion Science", "summary": ""}, "concrete": {"title": "Concrete", "summary": "In addition to healing of the crack, the concrete will also undergo further hydration, which means that the mechanical properties of the material itself will also improve."}, "beams": {"title": "Beams", "summary": "Experimental Work To date, the self-healing experimental research conducted at Cardiff has focused specifically on the development of adhesive-based healing within small-scale steel reinforced prismatic plain mortar beams."}, "capillary_tubes": {"title": "Capillary tubes", "summary": "Therefore, in order to investigate the feasibility of the system, adhesive-filled hollow capillary tubes were used here in a manner similar to Li et al. [25]."}, "cement": {"title": "Cement", "summary": "First, these specimens are loaded in deformation control up to a displacement of 50 μm."}, "flexural_stress": {"title": "Flexural stress", "summary": "The maximum load reached in the second stage of the test is taken to be the maximum flexural stress for a specimen with an unhealed crack at an age of two weeks."}, "crack_opening": {"title": "Crack opening", "summary": "5.3 Self-healing Research at Delft Fig. 5.7 Experimental setup. localized, this value is a measure (although not exact) of the crack opening."}, "self_healing_research": {"title": "Self-healing Research", "summary": "5.3 Self-healing Research at Delft Fig. 5.7 Experimental setup. localized, this value is a measure (although not exact) of the crack opening."}, "particles_composite": {"title": "Particles composite", "summary": "For example, Figure 6.14 [28] shows the relationship between crack-healing temperature and strength recovery for alumina/15 vol% 0.27 μm SiC particles composite."}, "ceramic_society": {"title": "Ceramic Society", "summary": ""}, "self_crack_healing": {"title": "Self-crack healing", "summary": "The selfhealing relies on the oxidation of SiC, thereby leading to the self-crack healing."}, "crack_healed": {"title": "Crack-healed", "summary": "As an example, the Weibull plot of the crack-healed alumina containing 20 vol% silicon carbide (SiC) particles composite is shown in Figure 6.19 [47]."}, "fracture_stress": {"title": "Fracture stress", "summary": "The proof testing, in which components are over-stressed prior to use, can determine the maximum critical size of the embedded flaws associated with fracture."}, "minimum_fracture": {"title": "Minimum fracture", "summary": "Therefore, the minimum fracture stress caused by the embedded flaws [53, 54] or probabilistic fatigue S–N curves [55–57] has been estimated from the proof testing stress on the basis of linear fracture mechanics."}, "crack_healing": {"title": "Crack-healing", "summary": "For example, Figure 6.14 [28] shows the relationship between crack-healing temperature and strength recovery for alumina/15 vol% 0.27 μm SiC particles composite."}, "creep_cavity": {"title": "Creep cavity", "summary": "7.2 Self-healing of Creep Cavity in Heat Resisting Steels The self-healing method recently proposed by Shinya et al. [1–7] is as follows."}, "cavity_crack": {"title": "Cavity crack", "summary": "The mean size and spacing of the introduced creep cavities were 1.8 and 2 μm, 7 Self-healing of Metallic Materials: Self-healing of Creep Cavity and Fatigue Cavity/crack respectively."}, "modified_steel": {"title": "Modified steel", "summary": "Self-healing of Creep Cavity by B Segregation onto Creep Cavity Surface In order to facilitate B to segregate onto creep cavity surface, a chemical composition of a 347 austenitic stainless steel was modified, which was melted in a vacuum arc furnace."}, "cavity_surface": {"title": "Cavity surface", "summary": "Creep cavity is thought to grow by diffusive transport of matter from creep cavity surface to grain boundary, which means that the physical property of creep cavity surface is closely connected to cavity growth."}, "creep_cavities": {"title": "Creep cavities", "summary": "Figure 7.3 shows creep cavities observed by a scanning electron microscope (SEM) in specimens interrupted during creep tests at 575 ◦C and 177 MPa, which is a condition for intergranular creep fracture."}, "fatigue_cavity": {"title": "Fatigue cavity", "summary": "7.3 Self-healing of Fatigue Damage thought to be derived from the precipitation of BN onto creep cavity surface."}, "grain_boundary": {"title": "Grain boundary", "summary": "Creep cavity is thought to grow by diffusive transport of matter from creep cavity surface to grain boundary, which means that the physical property of creep cavity surface is closely connected to cavity growth."}, "aluminum_alloys": {"title": "Aluminum alloys", "summary": "Self-healing in Aluminum Alloys Recent work by Lumley and Polmear [10] has revealed a self-healing mechanism in underaged aluminum alloys by dynamic solute precipitation during creep and fatigue loading."}, "fully_hardened": {"title": "Fully hardened", "summary": "Creep studies were performed on a series of aluminum alloys to investigate the performance between an alloy in the underaged and fully hardened (T6) condition."}, "self_healing_metals": {"title": "Self-healing metals", "summary": "8.3 Healing in the Solid State: Precipitation-assisted Self-healing Metals Healing in the Solid State: Precipitation-assisted Self-healing Metals Diffusion occurs to minimize the energy of the system, bringing the system to equilibrium."}, "liquid_based_healing": {"title": "Liquid-based Healing", "summary": "Liquid-based Healing Mechanism The most common design strategy used in self-healing polymeric materials is to embed a liquid phase healing agent within a solid matrix [1, 2]."}, "self_healing_alloy": {"title": "Self-healing alloy", "summary": "Figure 8.3 illustrates the systems design approach utilized in the design of self-healing alloy composite."}, "distributed_damage": {"title": "Distributed Damage", "summary": "Modeling Self-healing of Fiber-reinforced Polymer–matrix Composites with Distributed Damage Ever J."}, "plastic_strain": {"title": "Plastic strain", "summary": "9.4 Damage and Plasticity Identification Maximum applied strain (%) Plastic strain (%) Plastic threshold = 0.33 Fig. 9.3 Plastic strain versus applied strain for unidirectional, neat specimen (no self-healing system)."}, "applied_strain": {"title": "Applied strain", "summary": "9.4 Damage and Plasticity Identification Maximum applied strain (%) Plastic strain (%) Plastic threshold = 0.33 Fig. 9.3 Plastic strain versus applied strain for unidirectional, neat specimen (no self-healing system)."}, "damage_hardening": {"title": "Damage hardening", "summary": "This process, which is called damage hardening, is represented in the model by a state variable, the hardening parameter δ, which is a monotonically increasing function that provides a threshold below which no further damage can occur."}, "modeling_self_healing": {"title": "Modeling Self-healing", "summary": "Modeling Self-healing of Fiber-reinforced Polymer–matrix Composites with Distributed Damage Ever J."}}, "requires": {"chapters": {"2": [1], "3": [1], "4": [1], "5": [1], "6": [1, 4], "7": [1, 4], "8": [1], "9": [1], "10": [9, 1], "11": [7, 5]}, "items": {"zhongshan_university": ["materials", "self_healing"], "yokohama_national": ["materials", "self_healing"], "yokohama_japan": ["materials", "self_healing"], "polymeric_systems": ["self_healing", "materials"], "supramolecular_polymers": ["self_healing", "materials"], "schematic_showing": ["self_healing", "materials"], "design_self_healing": ["self_healing", "materials"], "different_types": ["self_healing", "materials"], "cubr_meim": ["self_healing", "materials"], "laminates": ["self_healing", "materials"], "epoxy": ["self_healing", "materials"], "latent_hardener": ["self_healing"], "self_healing_agent": ["self_healing", "materials"], "impact_energy": ["self_healing", "materials"], "microcapsules_content": ["self_healing", "materials"], "ionic_content": ["materials", "self_healing"], "ballistic": ["self_healing", "materials"], "ionomer": ["materials", "self_healing"], "healing_response": ["self_healing", "materials"], "puncture": ["self_healing", "materials"], "emaa_materials": ["self_healing", "materials"], "interfacial_healing": ["self_healing", "materials"], "corrosion_protection": ["self_healing", "epoxy"], "inhibitor": ["self_healing", "epoxy"], "conversion_coatings": ["self_healing", "epoxy"], "active_corrosion": ["self_healing", "epoxy"], "organic_coatings": ["materials", "self_healing"], "metal_surface": ["self_healing", "epoxy"], "corrosion_science": ["materials", "self_healing"], "concrete": ["self_healing", "materials"], "beams": ["self_healing", "materials"], "capillary_tubes": ["self_healing", "materials"], "cement": ["self_healing", "materials"], "flexural_stress": ["self_healing", "materials"], "crack_opening": ["self_healing", "materials"], "self_healing_research": ["self_healing", "materials"], "particles_composite": ["materials"], "ceramic_society": ["materials"], "self_crack_healing": ["materials"], "crack_healing": ["materials"], "creep_cavity": ["self_healing", "materials"], "cavity_crack": ["self_healing", "materials"], "modified_steel": ["self_healing", "materials"], "cavity_surface": ["self_healing", "materials"], "creep_cavities": ["self_healing", "materials"], "fatigue_cavity": ["self_healing", "materials"], "grain_boundary": ["self_healing", "materials"], "aluminum_alloys": ["self_healing", "grain_boundary"], "fully_hardened": ["self_healing", "grain_boundary"], "self_healing_metals": ["self_healing", "grain_boundary"], "liquid_based_healing": ["self_healing"], "self_healing_alloy": ["self_healing"], "distributed_damage": ["self_healing", "materials"], "plastic_strain": ["self_healing"], "applied_strain": ["self_healing"], "damage_hardening": ["self_healing"], "modeling_self_healing": ["self_healing", "materials"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

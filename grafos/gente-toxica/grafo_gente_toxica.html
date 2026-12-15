@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Gente tóxica — grafo", "subtitle": "Bernardo Stamateas, 18 capítulos, 76 secciones y 73 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Gente tóxica, Culpa"}, "b2": {"name": "Capítulos 6–10: Máscaras, Psicópata"}, "b3": {"name": "Capítulos 11–15: Neurosis, Culpa vergüenza"}, "b4": {"name": "Capítulos 16–18: Stamateas bernardo, Editorial"}}, "chapters": [{"num": 1, "title": "Introducción", "summary": "Todos, en algún momento de nuestras vidas, nos hemos encontrado con personas problemáticas (jefes, amigos, familiares, etc.).", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["gente_toxica", "toxicas", "personas"]}], "block": "b1"}, {"num": 2, "title": "Capítulo 1 - Los mete-culpas", "summary": "Con todo lo que yo hice por ti, ahora ¿me pagas así? La culpa es uno de los sentimientos más negativos que puede tener el ser humano y, al mismo tiempo, una de las maneras más utilizadas para manipular a los otros.", "sections": [{"num": "2.1", "title": "1. ¿Culpable o Inocente?", "summary": "La culpa es uno de los sentimientos más negativos que puede tener el ser humano y, al mismo tiempo, una de las maneras más utilizadas para manipular a los otros.", "items": []}, {"num": "2.2", "title": "2. Pecado original", "summary": "Desde el comienzo de la humanidad, a partir de la misma creación del primer hombre, Adán, la culpa y la victimización se metieron en el ser humano.", "items": ["culpa", "damos_cuenta"]}, {"num": "2.3", "title": "3. Autoreproche", "summary": "El autoreproche es un sonido interno y continuo que te hablará y te pedirá recibo por cada palabra que pronuncies.", "items": []}, {"num": "2.4", "title": "4. Pensamientos rígidos", "summary": "Quienes viven con culpa establecen dentro de sí pensamientos rígidos, normas inflexibles y principios imposibles de alcanzar cuyo objetivo final es boicotear el éxito, obligándose así a vivir en medio de un fracaso…", "items": []}, {"num": "2.5", "title": "5. Culpas ajenas, culpas propias, culpas al fin", "summary": "Herencias recibidas, heredadas, culpas acumuladas: todos cargamos con cargas que hemos asumido sin cuestionar por no permitirnos planear nuestra propia ruta.", "items": ["verdaderos", "nuestra_propia", "necesidades"]}, {"num": "2.6", "title": "6. Libre de culpa y cargo", "summary": "Todos los seres humanos tenemos derecho a ser felices y a vivir sin culpas.", "items": []}], "block": "b1"}, {"num": 3, "title": "Capítulo 2 - El envidioso", "summary": "Una serpiente estaba persiguiendo a una luciérnaga. Cuando estaba a punto de comerla, ésta le dijo: «¿Puedo hacerte una pregunta?». La serpiente respondió: «En realidad nunca contesto preguntas de mis víctimas, pero por ser tú te lo voy a permitir».", "sections": [{"num": "3.1", "title": "1. Lo tuyo… ¿mejor que lo mío? ¿quién lo dijo?", "summary": "Envidiar es una emoción que no sólo implica anhelar lo que la otra persona tiene, querer estar pasando por la misma circunstancia que el otro; el acto de envidiar implica mucho más: te coloca en un plano de continua…", "items": ["envidia", "sana_enfermiza", "envidioso", "serpiente"]}, {"num": "3.2", "title": "2. Yo me pregunto: ¿La envidia tiene sexo?", "summary": "Algunos podrán decir que la envidia es un sentimiento propio de las mujeres, el producto de largas horas telefónicas opinando acerca de qué es lo que supuso la otra, con qué hombre salió, qué habrá hecho para…", "items": ["propia_vida"]}, {"num": "3.3", "title": "3. Envidia: ¿sana o enfermiza?", "summary": "La envidia nos transforma en seres intolerantes respecto del éxito de los demás. Se sufre por tener menos dinero, menos felicidad que el otro.", "items": []}, {"num": "3.4", "title": "4. No envidies, admira", "summary": "¿Qué sientes cuando otro te dice: «Me aumentaron al triple el sueldo», «me puse de novia con un modelo que tiene casa, dinero y me trata bien»?", "items": []}], "block": "b1"}, {"num": 4, "title": "Capítulo 3 - El descalificador", "summary": "¡Excelente trabajo!, lástima que lo entregaste tarde. UN JEFE A SU EMPLEADO 1 El equipaje prestado Muchas personas desperdician a diario minutos y horas de su tiempo tratando de descalificar a todo aquellos que se encuentran a su alrededor.", "sections": [{"num": "4.1", "title": "1. El equipaje prestado", "summary": "Muchas personas desperdician a diario minutos y horas de su tiempo tratando de descalificar a todo aquellos que se encuentran a su alrededor.", "items": ["control_poder", "nuestras_emociones"]}, {"num": "4.2", "title": "2. Cómo reconocer a un descalificador y evitar salir lastimado", "summary": "Conocer e identificar el modus operandi del descalificador nos permitirá neutralizar sus ataques, defendernos y resguardarnos inteligentemente, y así coartar y limitar su avance y sus intenciones.", "items": []}, {"num": "4.3", "title": "3. Poder y control", "summary": "La mentalidad de la persona descalificadora es avasallante y precisa. Sabe con exactitud cuál es el dardo que saldrá de su boca, ya que su fin es destruir tu estima.", "items": []}, {"num": "4.4", "title": "4. Descalificación: enfermedad contagiosa", "summary": "Tal vez te preguntes si es posible que puedas contagiarte de ese poder destructivo tan aborrecible.", "items": []}, {"num": "4.5", "title": "5. Ni príncipe ni verdugo: «por el libre albedrío»", "summary": "Como vimos en el punto anterior, muchos de los descalificadores, tal vez, en algún momento de sus vidas, hayan sido descalificados y, por lo tanto, tal vez ocurra que la descalificación sea la única manera que conocen…", "items": []}, {"num": "4.6", "title": "6. Palabras mortíferas", "summary": "A partir del momento en que recibimos la ofensa o el maltrato, lo primero que se activa en nuestra mente es el preguntarnos y cuestionamos si algo de todo lo que se dijo es verdad o no, y cuánto hay de cierto y cuánto…", "items": ["nuestra_mente"]}, {"num": "4.7", "title": "7. Limpieza emocional", "summary": "Si en algún momento de nuestras vidas anhelamos ser personas influyentes, debemos comenzar por reconocer que sólo podremos alcanzar la meta si somos capaces de tener valor, estima, energía, fuerza, aliento, motivación,…", "items": ["descalificador", "nuestras_vidas"]}], "block": "b1"}, {"num": 5, "title": "Capítulo 4 - El agresivo verval", "summary": "UN AUTOMOVILISTA A OTRO 1 Despertando el monstruo que todos tenemos dentro Los agresivos son personas difíciles, complicadas, seres que minuto a minuto obstaculizan nuestra existencia, que pareciera encuentran placer en hacernos difícil la convivencia o nuestro trabajo.", "sections": [{"num": "5.1", "title": "1. Despertando el monstruo que todos tenemos dentro", "summary": "Los agresivos son personas difíciles, complicadas, seres que minuto a minuto obstaculizan nuestra existencia, que pareciera encuentran placer en hacernos difícil la convivencia o nuestro trabajo.", "items": []}, {"num": "5.2", "title": "2. De qué hablamos cuando hablamos de violencia verbal", "summary": "Distingamos, para comenzar, los rasgos específicos de un «violento verbal»: Iracundo. Todo lo que te diga, hasta una adulación, la hará en tono irónico.", "items": ["persona_violenta"]}, {"num": "5.3", "title": "3. Estrategias del violento verbal", "summary": "La persona violenta siempre te hará sentir que eres parte de la guerra que él ha comenzado, y, por sobre todas las cosas, hará lo posible para llevarte a su campo de batalla.", "items": ["violento_verbal", "tono"]}, {"num": "5.4", "title": "4. Estima a prueba de balas", "summary": "Ofensas, insultos y agresiones nos bombardean a diario. Hay diálogos que desde que comienzan nos indican que estaremos a punto de atravesar una nueva situación de stress.", "items": []}, {"num": "5.5", "title": "5. Violencia cotidiana", "summary": "Todos pasamos por esos días malos en los que nos preguntarnos: «¿Para qué me habré levantado?».", "items": ["violencia_verbal"]}, {"num": "5.6", "title": "6. Saliendo del maltrato y la violencia verbal", "summary": "En reiteradas oportunidades las personas violentas despiertan nuestros peores instintos: cuando entran en acción, nuestra paciencia llega a un límite, mientras nuestro pensamiento reiterativo apunta sin éxito a poder…", "items": []}, {"num": "5.7", "title": "7. Ocho principios para salir de la agresión verbal", "summary": "Si sabes cuál es tu posición, nadie podrá lastimarte y las palabras de los demás serán simplemente eso: «palabras». 1.", "items": ["agresion_verbal"]}], "block": "b1"}, {"num": 6, "title": "Capítulo 5 - El falso", "summary": "UN MUJERIEGO A SU GRUPO DE AMIGOS 1 Alquiler de identidades Actualmente escucharnos hablar de inteligencia intrapersonal, o sea, de la inteligencia que nos capacita para poder llevamos bien con nosotros mismos.", "sections": [{"num": "6.1", "title": "1. Alquiler de identidades", "summary": "Actualmente escucharnos hablar de inteligencia intrapersonal, o sea, de la inteligencia que nos capacita para poder llevamos bien con nosotros mismos.", "items": ["problema"]}, {"num": "6.2", "title": "2. Se levanta el telón: ¿ficción o realidad?", "summary": "¿Quién no ha usado en algún momento de su vida una máscara? Todos tenemos actitudes que representamos para que los demás no nos reconozcan.", "items": ["mascaras", "ladrones"]}, {"num": "6.3", "title": "3. Nueva función", "summary": "Tienes que cancelar tu pasado, aprender del dolor vivido, pero no vivir en él. Extendiendo tu pasado no podrás entrar en tu futuro.", "items": []}, {"num": "6.4", "title": "4. Seguridad Interior", "summary": "La palabra «seguridad» procede del vocablo latino «securus» que significa, «sin preocupación».", "items": ["seguridad"]}, {"num": "6.5", "title": "5. Dime cómo hablas y te diré quién eres", "summary": "Nada tiene el mismo poder que la palabra, que aquellos vocablos que en milésimas de segundos pronuncias a diario de manera verborrágica.", "items": ["palabras"]}], "block": "b2"}, {"num": 7, "title": "Capítulo 6 - El psicópata", "summary": "Prendemos el televisor, vemos las noticias y ¿con qué nos encontramos?", "sections": [{"num": "7.1", "title": "1. ¿Psicópata «yo»?", "summary": "Prendemos el televisor, vemos las noticias y ¿con qué nos encontramos?", "items": []}, {"num": "7.2", "title": "2. Características de una mente psicopática", "summary": "Para comenzar, tengamos en claro que los psicópatas representan a las personas que no tienen culpa ni angustia, que mienten, engañan, roban y no sienten absolutamente nada por el daño que causan.", "items": ["psicopata"]}, {"num": "7.3", "title": "3. «Si me engañas una vez, tuya es la culpa; si me engañas dos, es mía». (Anaxágoras, filósofo griego)", "summary": "«Si me engañas una vez, tuya es la culpa; si me engañas dos, es mía». (Anaxágoras, filósofo griego). Tenemos que prepararnos porque este tipo de gente, como ya vimos, puede estar en todos lados.", "items": ["circulo_afectivo", "entrar"]}, {"num": "7.4", "title": "4. ¿Cómo hacer para sacarse un psicópata de encima?", "summary": "Básicamente con indiferencia: no te detengas a interiorizarte de absolutamente nada de lo que hace.", "items": []}], "block": "b2"}, {"num": 8, "title": "Capítulo 7 - El mediocre", "summary": "Vemos sobre la marcha, seguro que es una tontería. No se preocupe, con un poco de pegamento lo arreglamos. RESPUESTA DE UN FONTANERO A UNA MUJER A LA QUE SE LE INUNDÓ TODA LA CASA. 1 Mejor malo conocido que bueno por conocer: falso Cada día te levantas y haces lo urgente, pero no haces lo importante.", "sections": [{"num": "8.1", "title": "1. Mejor malo conocido que bueno por conocer: falso", "summary": "Cada día te levantas y haces lo urgente, pero no haces lo importante. Cada mañana piensas en lo que tienes que hacer durante la jornada, pero tal vez te olvides de ti, que eres lo más importante.", "items": ["temor"]}, {"num": "8.2", "title": "2. No te resignes a ser uno más del montón", "summary": "Tal vez hoy estés en un puesto que no te interesa, pero que ocupaste porque en su momento no tenías alternativa y necesitabas trabajar sí o sí; quizá cuando quisiste tomar un seminario o empezar una carrera no se…", "items": []}, {"num": "8.3", "title": "3. ¿Para qué más? Así estamos bien", "summary": "¿En qué estás ocupando la mayor parte de tu tiempo?, ¿en lo que realmente es trascendente e importante o en aquellos detalles que te detienen y retrasan tus objetivos?", "items": ["mediocridad"]}, {"num": "8.4", "title": "4. Relaciones, conexiones, en fin: resultados", "summary": "¿Con quién estás caminando hoy?, ¿con quién estás compartiendo tus almuerzos, tus salidas, tu tiempo?", "items": ["relaciones_interpersonales", "mediocre", "calidad"]}, {"num": "8.5", "title": "5. ¡Es hora de levantarse!", "summary": "Por años hemos aceptado todo cuanto se nos ha dicho como si se tratase de verdades absolutas, y en obediencia hemos rechazado lo que a «los otros» les funcionaba y los colocaba en lugares de poder y liderazgo.", "items": []}, {"num": "8.6", "title": "6. «Vamos por más.»", "summary": "Aceptarnos a nosotros mismos nos posicionará como personas habilidosas. Y es esta misma aceptación la que nos capacitará para ser personas eficaces, dispuestas a mejorar continuamente.", "items": []}], "block": "b2"}, {"num": 9, "title": "Capítulo 8 - El chismoso", "summary": "UN COMPAÑERO DE OFICINA A OTRO 1 Chisme va, chisme viene —«¿Te enteraste de que la secretaria del tercer piso de la oficina de... se acostó con el muchacho nuevo que entró hace un mes?». —«Yo sé de buena fuente que los de abajo venden droga». —«¿Viste que la de aliado, la de la segunda puerta, tiene novio nuevo?».", "sections": [{"num": "9.1", "title": "1. Chisme va, chisme viene", "summary": "—«¿Te enteraste de que la secretaria del tercer piso de la oficina de... se acostó con el muchacho nuevo que entró hace un mes?». —«Yo sé de buena fuente que los de abajo venden droga». —«¿Viste que la de aliado, la de…", "items": ["chisme"]}, {"num": "9.2", "title": "2. Dimes y diretes, chismes y rumores", "summary": "Todos captamos lo que sucede en el mundo exterior por medio de nuestra percepción. En sí, es imposible decodificar un hecho que vimos o escuchamos en forma total y absolutamente objetiva.", "items": ["rumor", "director_general"]}, {"num": "9.3", "title": "3. Tipos de rumores", "summary": "Hay diferentes tipos de rumores, para todos los gustos y para todos los oficios. Nadie queda libre de estar en la boca del chismoso.", "items": []}, {"num": "9.4", "title": "4. Poniendo freno a lo que nos lastima", "summary": "Todos los rumores, en algún momento, mueren pero, mientras eso sucede, también pueden mortificarse muchas vidas. Aprendamos a ponerles límite y no permitamos que sigan haciendo estragos.", "items": []}], "block": "b2"}, {"num": 10, "title": "Capítulo 9 - El jefe autoritario", "summary": "Esto es así o así, y si no te gusta, ahí está la puerta.", "sections": [{"num": "10.1", "title": "1. Los unos y los otros", "summary": "Es muy común, en épocas como las que corren, que las relaciones de poder jefe-empleado no sean del todo agradables, y que la mayoría de las veces los objetivos propuestos no puedan llevarse a cabo dadas las constantes…", "items": ["plan_plan", "autoridad_autoritarismo"]}, {"num": "10.2", "title": "2. Autoridad o Autoritarismo", "summary": "En este punto estableceremos claramente la diferencia entre autoridad y autoritarismo sólo en el área laboral para poder entender de una manera mejor cuáles son los deberes y derechos de jefes y subordinados.", "items": ["liderazgo", "vision"]}, {"num": "10.3", "title": "3. ¿Y yo por qué no?", "summary": "Hay muchas personas que no llegan a jefes por varios motivos: Creen que ser jefes es mandar: en la primera oportunidad en la que alguien los nombra jefes, utilizan su puesto para lastimar, descalificar y maltratar.", "items": []}, {"num": "10.4", "title": "4. Ten trabajo, no empleo", "summary": "Un empleo te da dinero, un trabajo te desarrolla; muchas personas, en un empleo, hacen lo que no les gusta, pero esto debe ser momentáneo.", "items": ["bolsa"]}], "block": "b2"}, {"num": 11, "title": "Capítulo 10 - El neurótico", "summary": "Si no les gusta como soy, cambien ustedes. 1 Personalidades neuróticas Es muy común, en épocas como las que corren, que las relaciones de poder jefe-empleado no sean del todo agradables, y que la mayoría de las veces los objetivos propuestos no puedan llevarse a cabo dadas las constantes disputas que se establecen…", "sections": [{"num": "11.1", "title": "1. Personalidades neuróticas", "summary": "Es muy común, en épocas como las que corren, que las relaciones de poder jefe-empleado no sean del todo agradables, y que la mayoría de las veces los objetivos propuestos no puedan llevarse a cabo dadas las constantes…", "items": ["persona_neurotica", "angustia"]}, {"num": "11.2", "title": "2. Al don, al don, al don pirulero, cada cual atiende su juego", "summary": "Durante el día, sin darnos cuenta, muchos de nosotros accionamos diferentes manejos que hemos aprendido en nuestras casas y otros que hemos inventado y tienen nuestro nombre.", "items": ["neurosis", "neurotico", "juegos"]}, {"num": "11.3", "title": "3. Y el que no, una prenda tendrá: ¡falso!", "summary": "No vivas dentro del juego de nadie, vive en medio de tu vida y según los límites que tú mismos diseñes. Sé sabio, rompe con juegos y con conductas que sólo te mantienen atado y dependiente del otro.", "items": []}], "block": "b3"}, {"num": 12, "title": "Capítulo 11 - El manipulador", "summary": "Ella, triste: «Me gustaría que me regalaras flores».", "sections": [{"num": "12.1", "title": "1. Estrategias de un manipulador", "summary": "¿Te sentiste alguna vez obligado a dar información sobre asuntos privados a quien no tenías intención de contarle nada?, ¿te pasaron por alto, te atropellaron o te quitaron algo propio de una forma tan sutil que…", "items": ["culpa_verguenza", "manipulador", "victima"]}, {"num": "12.2", "title": "2. Identikit de los manipuladores", "summary": "Se sienten grandes y poderosos: intentan demostrarte que ellos saben cómo hacer dinero, un buen negocio, tener una pareja feliz, cómo criar bien a tus hijos, etc.", "items": []}, {"num": "12.3", "title": "3. Liberándonos de los manipuladores", "summary": "Debemos aprender a alejarnos de la gente que nos quiere manipular.", "items": []}, {"num": "12.4", "title": "4. ¡Hagámonos cargo!", "summary": "Ahora bien: que hayas sido víctima de manipulación, no significa que tienes que vivir con sentimientos de odio y rencor.", "items": []}], "block": "b3"}, {"num": 13, "title": "Capítulo 12 - El orgulloso", "summary": "Me gustaría ser mujer para poder ser besada por unos labios tan bellos como los míos. UN NARCISISTA A SU NOVIA 1 ¿Qué harías sin mí? «Espejito, espejito ¿hay alguien más lindo que yo?».", "sections": [{"num": "13.1", "title": "1. ¿Qué harías sin mí?", "summary": "¿Qué harías sin mí? «Espejito, espejito ¿hay alguien más lindo que yo?».", "items": []}, {"num": "13.2", "title": "2. Primero yo, segundo yo y tercero yo", "summary": "Una persona con exceso de confianza no puede mejorar y entonces, sin darse cuenta, se estanca.", "items": ["exceso", "orgullo", "confianza"]}], "block": "b3"}, {"num": 14, "title": "Capítulo 13 - El quejoso", "summary": "Una mujer dice: «¡Qué sed que tengo!, ¡qué sed que tengo!, ¡qué sed que tengo!».", "sections": [{"num": "14.1", "title": "1. «La mente de langosta» nunca conquista nada", "summary": "Si llueven se molestan, si sale el sol también, si los saludaron de mala gana se enojan, si los saludas amablemente, se fastidian.", "items": ["langosta"]}, {"num": "14.2", "title": "2. Las conductas más comunes de los quejosos", "summary": "Tienen problemas con los demás y viven con broncas: todo problema no solucionado se expresará con las personas que están más cerca.", "items": ["gente_exitosa", "quejoso", "exitosa_invierte"]}, {"num": "14.3", "title": "3. Quejosos y quejas", "summary": "Muchos creen que la queja es una posible solución a sus problemas, sin darse cuenta de que lo único que logran con ella es más queja y así sucesivamente, hasta verse atrapados en un círculo vicioso sin salida.", "items": ["queja"]}, {"num": "14.4", "title": "4. ¿Cómo actuar frente a los quejosos?", "summary": "Podemos actuar de distintas maneras frente a ellos: No necesitamos ponemos de acuerdo ni darle la razón a las personas que manifiesten la queja.", "items": []}], "block": "b3"}, {"num": 15, "title": "Capítulo 14 - El poder de las palabras", "summary": "Hay hombres cuyas palabras son como golpes de espada, mas la lengua de los sabios es medicina. Generalmente tenemos miedo a decir que «no» porque no queremos desentonar: si todo el mundo hace algo, ¿cómo vas a decir que no quieres hacerlo?", "sections": [{"num": "15.1", "title": "1. El poder de las palabras «sí» y «no»", "summary": "Generalmente tenemos miedo a decir que «no» porque no queremos desentonar: si todo el mundo hace algo, ¿cómo vas a decir que no quieres hacerlo?", "items": ["cinco_minutos"]}, {"num": "15.2", "title": "2. Lo que pido, eso recibo", "summary": "Es común ver a ciertas personas que no pueden ser felices porque no expresan directamente lo que quieren, lo que desean o lo que piensan.", "items": ["necesitamos_aprender", "expresar"]}, {"num": "15.3", "title": "3. Los «no» que te sanan", "summary": "«Un “no” pronunciado con la más profunda convicción es mejor y más grande que un “sí” enunciado sólo con el propósito de complacer o, lo que es peor, de evitar un problema» decía Mahatma Gandhi.", "items": ["decir"]}, {"num": "15.4", "title": "4. Los otros y yo", "summary": "¿Acaso alguna fuente vierte por una misma abertura agua dulce y amarga?, ¿puede la higuera producir aceitunas o la vid higos? Así también es como de una misma boca no pueden brotar palabras de amor y odio.", "items": ["nuestras_palabras"]}], "block": "b3"}, {"num": 16, "title": "Capítulo 15 - Libres de la gente", "summary": "1 Elecciones engañosas Ser libre de la gente no quiere decir encerrarnos en una burbuja y no tener contacto con nada que tenga que ver con las personas, sino elegir con quiénes hemos de relacionarnos.", "sections": [{"num": "16.1", "title": "1. Elecciones engañosas", "summary": "Ser libre de la gente no quiere decir encerrarnos en una burbuja y no tener contacto con nada que tenga que ver con las personas, sino elegir con quiénes hemos de relacionarnos.", "items": ["stamateas_bernardo"]}, {"num": "16.2", "title": "2. Voces extrañas", "summary": "La comunicación es parte esencial de nuestra vida, todo el tiempo estamos comunicándonos con los otros, y la mayoría de las veces lo hacemos a través de las palabras.", "items": []}, {"num": "16.3", "title": "3. Lazos del alma vs. Lazos mortales", "summary": "Cientos de mandatos internos y externos irrumpen a diario, a cada momento, desde que nos disponernos a comenzar nuestro día; se trata de presiones externas, internas, reclamos y pedidos, tantos que de un momento para…", "items": []}, {"num": "16.4", "title": "4. Vínculos sanos", "summary": "Gran parte de nuestro diario vivir lo usamos en relacionarnos con los otros. Cuando estudiamos, trabajamos, viajamos, «vivimos», nos comunicamos con otros seres humanos, pero no con todos ellos establecemos vínculos.", "items": ["nuestro_diario"]}, {"num": "16.5", "title": "5. Los heridores profesionales", "summary": "Demasiadas personas a menudo consideran que haber obtenido un máster o un postgrado, o haber alcanzado un cargo de privilegio las habilita para lastimar, subestimar y desestimar otros en público.", "items": ["heridores_profesionales", "personalidades_toxicas"]}, {"num": "16.6", "title": "6. El lado oscuro del control", "summary": "La vida es un cóctel de decisiones, elecciones, y pensamientos que determinarán nuestra libertad. Nuestros estados de ánimo no son solo sensaciones sino decisiones que establecemos a cada momento.", "items": []}, {"num": "16.7", "title": "7. Encuéntrales la vuelta", "summary": "Personas tóxicas eran quienes le prohibían a Martin Luther King disfrutar de los derechos que tenía un hombre blanco.", "items": []}, {"num": "16.8", "title": "8. La ley de la siembra", "summary": "¿Cuántas veces regalaste algo y a pesar de que esperabas que te dieran las gracias ésto no sucedió y te frustraste?", "items": []}, {"num": "16.9", "title": "9. Libre de la gente", "summary": "Hay personalidades tóxicas que anhelan todo lo que tú tienes: hasta tus desgracias o dificultades son añoradas por ellas.", "items": ["ediciones_presencia"]}], "block": "b4"}, {"num": 17, "title": "Autor", "summary": "BERNARDO STAMATEAS (Buenos Aires, Argentina, 1965). Es un psicólogo argentino, nacido en el barrio porteño de Floresta y de ascendencia griega. Luego de cursar la secundaria en los colegios Larroque y Mariano Moreno estudió Licenciatura en Psicología en la Universidad Kennedy.", "sections": [{"num": "17.1", "title": "Ideas clave", "summary": "", "items": ["editorial", "grupo_norma", "ascender_sobresalir"]}], "block": "b4"}, {"num": 18, "title": "Contracubierta", "summary": "«Si lees este libro, deberás atenerte a las consecuencias». Un mete-culpas (cap. 1) «¡Qué buen libro Stamateas! (¡Ojalá nadie te lo compre!)». Un envidioso (cap. 2) «Nada nuevo muy sencillo no va a andar».", "sections": [{"num": "18.1", "title": "Ideas clave", "summary": "", "items": []}], "block": "b4"}], "items": {"gente_toxica": {"title": "Gente tóxica", "summary": "Más allá del dolor que nos generaron estas personas, las preguntas de quienes alguna vez tuvimos que convivir con ellos son: ¿qué hago?, ¿cómo pongo límites sin lastimar ni lastimarme?, ¿cómo puedo lograr que esta «gente tóxica» no entre a mi círculo afectivo íntimo?"}, "toxicas": {"title": "Tóxicas", "summary": "Se trata de personas tóxicas que potencian nuestras debilidades, nos llenan de cargas y de frustraciones."}, "personas": {"title": "Personas", "summary": "Introducción Todos, en algún momento de nuestras vidas, nos hemos encontrado con personas problemáticas (jefes, amigos, familiares, etc.)."}, "culpa": {"title": "Culpa", "summary": "2 Pecado original Desde el comienzo de la humanidad, a partir de la misma creación del primer hombre, Adán, la culpa y la victimización se metieron en el ser humano."}, "verdaderos": {"title": "Verdaderos", "summary": "Si te dio de 1 a 2 «verdaderos», la palabra culpa no se encuentra dentro de tu vocabulario."}, "nuestra_propia": {"title": "Nuestra propia", "summary": "5 Culpas ajenas, culpas propias, culpas al fin Herencias recibidas, heredadas, culpas acumuladas: todos cargamos con cargas que hemos asumido sin cuestionar por no permitirnos planear nuestra propia ruta."}, "necesidades": {"title": "Necesidades", "summary": "La culpa nos lleva a olvidar lo que sentimos y necesitamos, nubla por grandes períodos de tiempo nuestros derechos, convirtiendo nuestras prioridades en necesidades secundarias, mientras le otorga a la opinión y a los pensamientos de los otros un lugar de urgencia y superioridad."}, "damos_cuenta": {"title": "Damos cuenta", "summary": "Consumimos todo nuestro tiempo erróneamente y cuando queremos saber adónde se fueron tantos años de nuestra vida, cuando necesitamos apuntar lo que hicimos en el transcurso de la misma, nos damos cuenta de que malgastamos el tiempo que necesitábamos para ocuparnos de lo prioritario e importante: nosotros mismos."}, "envidia": {"title": "Envidia", "summary": "Envidiar es una emoción que no sólo implica anhelar lo que la otra persona tiene, querer estar pasando por la misma circunstancia que el otro; el acto de envidiar implica mucho más: te coloca en un plano de continua insatisfacción y de queja permanente."}, "sana_enfermiza": {"title": "Sana enfermiza", "summary": "Envidia sana o enfermiza, podrás tratar de buscarle una justificación, pero sea cual fuere el caso, es necesario que mires hacia tu propia vida y observes: ¿qué es lo que hizo el otro para llegar a determinado lugar que yo no hice?"}, "envidioso": {"title": "Envidioso", "summary": "Había un rey que quería saber qué era peor, si ser tacaño o ser envidioso; entonces tomó a dos personas y les dijo: «A uno le daré todo lo que me pida pero al otro le daré el doble»."}, "serpiente": {"title": "Serpiente", "summary": "Capítulo 2 El envidioso Una serpiente estaba persiguiendo a una luciérnaga."}, "propia_vida": {"title": "Propia vida", "summary": "Envidia sana o enfermiza, podrás tratar de buscarle una justificación, pero sea cual fuere el caso, es necesario que mires hacia tu propia vida y observes: ¿qué es lo que hizo el otro para llegar a determinado lugar que yo no hice?"}, "descalificador": {"title": "Descalificador", "summary": "Podemos confrontar al descalificador, pero esto no dará buen resultado: él siempre dará vuelta todo el asunto para salir ileso de la situación y hacer que tú quedes con toda la culpa y la responsabilidad del asunto."}, "control_poder": {"title": "Control poder", "summary": "Él procura tener control y poder sobre tus emociones, tu alma y tu razón para luego destruir tu estima y que entonces que pases a depender absolutamente de él."}, "nuestras_emociones": {"title": "Nuestras emociones", "summary": "Podemos recuperar el control de nuestras emociones, de nuestra estima y ser libre de cada uno de los descalificadores."}, "nuestra_mente": {"title": "Nuestra mente", "summary": "6 Palabras mortíferas A partir del momento en que recibimos la ofensa o el maltrato, lo primero que se activa en nuestra mente es el preguntarnos y cuestionamos si algo de todo lo que se dijo es verdad o no, y cuánto hay de cierto y cuánto de error en las insinuaciones que se nos hacen."}, "nuestras_vidas": {"title": "Nuestras vidas", "summary": "7 Limpieza emocional Si en algún momento de nuestras vidas anhelamos ser personas influyentes, debemos comenzar por reconocer que sólo podremos alcanzar la meta si somos capaces de tener valor, estima, energía, fuerza, aliento, motivación, respeto y amor por los otros."}, "violento_verbal": {"title": "Violento verbal", "summary": "3 Estrategias del violento verbal La persona violenta siempre te hará sentir que eres parte de la guerra que él ha comenzado, y, por sobre todas las cosas, hará lo posible para llevarte a su campo de batalla."}, "violencia_verbal": {"title": "Violencia verbal", "summary": "Sin darnos cuenta, la violencia verbal recibida, paulatinamente nos lastima y nos descalifica, colocándonos en un lugar de letargo y adormecimiento donde nada pasa."}, "persona_violenta": {"title": "Persona violenta", "summary": "Claves para tratar con un violento verbal Ten en cuenta que la persona violenta siempre estará a la defensiva de cualquier gesto o palabra que te atrevas a responderle."}, "agresion_verbal": {"title": "Agresión verbal", "summary": "7 Ocho principios para salir de la agresión verbal Si sabes cuál es tu posición, nadie podrá lastimarte y las palabras de los demás serán simplemente eso: «palabras». 1."}, "tono": {"title": "Tono", "summary": "Otra de las formas que tienen de demarcar su territorialidad es usar un tono de voz que intimide y frene cualquier respuesta contraria a la que está esperando."}, "mascaras": {"title": "Máscaras", "summary": "Hombres y mujeres nos hemos convertido, con el tiempo, en expertos en el uso de las máscaras."}, "ladrones": {"title": "Ladrones", "summary": "Un día entraron ladrones a su casa y robaron todas ellas."}, "seguridad": {"title": "Seguridad", "summary": "4 Seguridad Interior La palabra «seguridad» procede del vocablo latino «securus» que significa, «sin preocupación»."}, "problema": {"title": "Problema", "summary": "El problema es que no estamos acostumbrados a mirar para adentro; en general solemos desviar nuestras miradas hacia el afuera, hacia los otros."}, "palabras": {"title": "Palabras", "summary": "El simple hecho de abrir nuestra boca y comenzar a decir una serie de palabras determinará un accionar de solución y concreción para cada uno de nuestros proyectos, metas y objetivos."}, "psicopata": {"title": "Psicópata", "summary": "2 Características de una mente psicopática Para comenzar, tengamos en claro que los psicópatas representan a las personas que no tienen culpa ni angustia, que mienten, engañan, roban y no sienten absolutamente nada por el daño que causan."}, "circulo_afectivo": {"title": "Círculo afectivo", "summary": "Los primeros pasos del psicópata serán: Entrar a tu círculo afectivo: es donde está la gente que te ama y que amas, donde también están tus mentores, aquellos que te ayudan a avanzar."}, "entrar": {"title": "Entrar", "summary": "Los primeros pasos del psicópata serán: Entrar a tu círculo afectivo: es donde está la gente que te ama y que amas, donde también están tus mentores, aquellos que te ayudan a avanzar."}, "mediocridad": {"title": "Mediocridad", "summary": "¿Podrán ser el desánimo, el desengaño, la ausencia de un mentor en tu vida o en tus relaciones, el perfeccionismo, los falsos patrones culturales o la mediocridad en la que muchos viven inmersos?"}, "relaciones_interpersonales": {"title": "Relaciones interpersonales", "summary": "Tal vez, las relaciones interpersonales que hoy tienes interfieren en el resultado de tus objetivos."}, "mediocre": {"title": "Mediocre", "summary": "De la calidad de las relaciones que establezcamos dependerá directamente el nivel de éxito que experimentemos. «Los seres más mediocres pueden ser grandes sólo por lo que destruyen»."}, "calidad": {"title": "Calidad", "summary": "De la calidad de las relaciones que establezcamos dependerá directamente el nivel de éxito que experimentemos. «Los seres más mediocres pueden ser grandes sólo por lo que destruyen»."}, "temor": {"title": "Temor", "summary": "Desde el génesis, el principio de todo, el hombre sintió temor ante lo desconocido."}, "rumor": {"title": "Rumor", "summary": "2 Dimes y diretes, chismes y rumores Todos captamos lo que sucede en el mundo exterior por medio de nuestra percepción."}, "director_general": {"title": "Director General", "summary": "Del director general al gerente: «El viernes próximo, alrededor de las 5:00PM, aparecerá el Cometa Halley en esta zona."}, "chisme": {"title": "Chisme", "summary": "1 Chisme va, chisme viene —«¿Te enteraste de que la secretaria del tercer piso de la oficina de... se acostó con el muchacho nuevo que entró hace un mes?». —«Yo sé de buena fuente que los de abajo venden droga». —«¿Viste que la de aliado, la de la segunda puerta, tiene novio nuevo?»."}, "plan_plan": {"title": "Plan plan", "summary": "Planifica con tiempo tu perfeccionamiento, diseña las estrategias a seguir para alcanzar tu propósito."}, "autoridad_autoritarismo": {"title": "Autoridad autoritarismo", "summary": "En este capítulo veremos las diferencias que existen entre: Autoridad y autoritarismo."}, "bolsa": {"title": "Bolsa", "summary": "Lee esta historia: Había un hombre que tenía una bolsa delante y otra atrás."}, "liderazgo": {"title": "Liderazgo", "summary": "Lo cierto es que en una relación laboral, el que ocupa una posición de liderazgo tiene la autoridad para hacerte saber en una forma correcta y adecuada lo que espera de ti en tu tarea."}, "vision": {"title": "Visión", "summary": "Un líder es una persona que pene visión y sueños, y su misma visión genera el engranaje que se necesita para estar siempre motivado."}, "neurosis": {"title": "Neurosis", "summary": "Todos accionamos en diferentes momentos de nuestras vidas, distintos juegos neuróticos que varían de acuerdo al grado de neurosis que tengamos."}, "persona_neurotica": {"title": "Persona neurótica", "summary": "1 Personalidades neuróticas Es muy común, en épocas como las que corren, que las relaciones de poder jefe-empleado no sean del todo agradables, y que la mayoría de las veces los objetivos propuestos no puedan llevarse a cabo dadas las constantes disputas que se establecen entre ambos."}, "neurotico": {"title": "Neurótico", "summary": "Todos accionamos en diferentes momentos de nuestras vidas, distintos juegos neuróticos que varían de acuerdo al grado de neurosis que tengamos."}, "juegos": {"title": "Juegos", "summary": "Todos accionamos en diferentes momentos de nuestras vidas, distintos juegos neuróticos que varían de acuerdo al grado de neurosis que tengamos."}, "angustia": {"title": "Angustia", "summary": "Necesidad de perfección: los neuróticos buscan la perfección en todo lo que realizan y cuando no lo logran son presas de sus propias angustias y tensiones."}, "culpa_verguenza": {"title": "Culpa vergüenza", "summary": "El acosado o manipulado, suele sentirse confundido interiormente, con inmensos sentimientos de culpa y vergüenza."}, "manipulador": {"title": "Manipulador", "summary": "Por lo general, los manipuladores estudian a las personas en busca de su vulnerabilidad, de su debilidad."}, "victima": {"title": "Víctima", "summary": "Si respondiste a más de una pregunta con un «sí», déjame decirte que puedes estar siendo víctima de manipulación y probablemente has sido engañado."}, "exceso": {"title": "Exceso", "summary": "2 Primero yo, segundo yo y tercero yo Una persona con exceso de confianza no puede mejorar y entonces, sin darse cuenta, se estanca."}, "orgullo": {"title": "Orgullo", "summary": "El orgulloso termina, en muchas ocasiones, humillado."}, "confianza": {"title": "Confianza", "summary": "2 Primero yo, segundo yo y tercero yo Una persona con exceso de confianza no puede mejorar y entonces, sin darse cuenta, se estanca."}, "queja": {"title": "Queja", "summary": "3 Quejosos y quejas Muchos creen que la queja es una posible solución a sus problemas, sin darse cuenta de que lo único que logran con ella es más queja y así sucesivamente, hasta verse atrapados en un círculo vicioso sin salida."}, "gente_exitosa": {"title": "Gente exitosa", "summary": "La gente exitosa valora su tiempo y sabe que el tiempo de la queja es un tiempo perdido."}, "quejoso": {"title": "Quejoso", "summary": "2 Las conductas más comunes de los quejosos Tienen problemas con los demás y viven con broncas: todo problema no solucionado se expresará con las personas que están más cerca."}, "exitosa_invierte": {"title": "Exitosa invierte", "summary": "La gente exitosa invierte en su crecimiento personal."}, "langosta": {"title": "Langosta", "summary": "1 «La mente de langosta» nunca conquista nada Si llueven se molestan, si sale el sol también, si los saludaron de mala gana se enojan, si los saludas amablemente, se fastidian."}, "nuestras_palabras": {"title": "Nuestras palabras", "summary": "Enormes incendios son capaces de encender nuestras palabras."}, "cinco_minutos": {"title": "Cinco minutos", "summary": "Y si por un momento dudas acerca de la respuesta que debes dar: tómate cinco minutos, y di como en la pausa publicitaria, «me tomo cinco minutos y me tomo un té»; tú tómate cinco minutos o todos los que necesites antes de decir un «sí» o un «no» como respuesta, date tiempo, permítete reflexionar para evaluar y decidir."}, "decir": {"title": "Decir", "summary": "Para tener más salud y más éxito necesitamos decir más «no» a determinados hechos y a ciertos tipos de personas."}, "necesitamos_aprender": {"title": "Necesitamos aprender", "summary": "Necesitamos aprender a hablar y a darle valor a cada palabra que enunciamos."}, "expresar": {"title": "Expresar", "summary": "Muchos tienen inmensos deseos en su corazón, en su mente anhelan alcanzar metas, pero no pueden ni saben expresarlos."}, "stamateas_bernardo": {"title": "Stamateas bernardo", "summary": "Stamateas, Bernardo, «Aconsejarniento Pastoral», Editorial Clíe."}, "heridores_profesionales": {"title": "Heridores profesionales", "summary": "5 Los heridores profesionales Demasiadas personas a menudo consideran que haber obtenido un máster o un postgrado, o haber alcanzado un cargo de privilegio las habilita para lastimar, subestimar y desestimar otros en público."}, "ediciones_presencia": {"title": "Ediciones Presencia", "summary": "Stamateas, Bernardo, «Libres de la gente», Ediciones Presencia de Dios."}, "personalidades_toxicas": {"title": "Personalidades tóxicas", "summary": "Unas pocas líneas más abajo podrás leer los rasgos más sobresalientes de estas personalidades tóxicas y entonces serás capaz de identificarlas y de hacer algo aún mejor: al reconocerlas conseguirás ubicarte lo más lejos que puedas de ellas, ignorarlas y seguir tu camino."}, "nuestro_diario": {"title": "Nuestro diario", "summary": "4 Vínculos sanos Gran parte de nuestro diario vivir lo usamos en relacionarnos con los otros."}, "editorial": {"title": "Editorial", "summary": "En busca del Boom», Editorial Deusto. << [11] Peters, Tom, «210 Ideas para ascender y sobresalir."}, "grupo_norma": {"title": "Grupo Norma", "summary": ""}, "ascender_sobresalir": {"title": "Ascender sobresalir", "summary": "En busca del Boom», Editorial Deusto. << [11] Peters, Tom, «210 Ideas para ascender y sobresalir."}}, "requires": {"chapters": {"2": [1], "3": [1], "4": [1, 2], "5": [1], "6": [1], "7": [1], "8": [1], "9": [6, 1], "10": [1, 8], "11": [1, 8], "12": [2, 1], "13": [1, 6], "14": [6, 1], "15": [6, 1], "16": [1, 6]}, "items": {"verdaderos": ["personas"], "nuestra_propia": ["personas"], "necesidades": ["personas"], "propia_vida": ["personas"], "descalificador": ["personas"], "nuestras_vidas": ["personas"], "violento_verbal": ["personas"], "agresion_verbal": ["personas"], "tono": ["personas"], "mascaras": ["personas"], "ladrones": ["personas"], "palabras": ["nuestras_vidas"], "psicopata": ["personas", "mascaras"], "relaciones_interpersonales": ["personas"], "mediocre": ["personas"], "calidad": ["personas"], "rumor": ["seguridad", "personas"], "director_general": ["seguridad", "personas"], "chisme": ["personas"], "plan_plan": ["temor"], "autoridad_autoritarismo": ["temor"], "liderazgo": ["personas", "temor"], "vision": ["personas", "temor"], "neurosis": ["culpa", "personas"], "persona_neurotica": ["temor", "personas"], "neurotico": ["culpa", "personas"], "juegos": ["culpa", "personas"], "angustia": ["temor", "personas"], "culpa_verguenza": ["personas", "culpa"], "manipulador": ["personas", "culpa"], "victima": ["personas", "culpa"], "exceso": ["personas"], "orgullo": ["personas"], "confianza": ["personas"], "queja": ["personas"], "gente_exitosa": ["problema", "personas"], "quejoso": ["problema", "personas"], "exitosa_invierte": ["problema", "personas"], "langosta": ["personas", "problema"], "nuestras_palabras": ["palabras"], "cinco_minutos": ["palabras", "personas"], "decir": ["palabras", "personas"], "necesitamos_aprender": ["palabras", "personas"], "expresar": ["palabras", "personas"], "stamateas_bernardo": ["personas", "decir"], "heridores_profesionales": ["personas", "toxicas"], "ediciones_presencia": ["personas", "decir"], "personalidades_toxicas": ["personas", "toxicas"], "nuestro_diario": ["personas"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

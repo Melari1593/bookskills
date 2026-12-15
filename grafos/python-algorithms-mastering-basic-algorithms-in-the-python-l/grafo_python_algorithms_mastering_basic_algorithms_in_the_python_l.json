@@ -1,0 +1,1887 @@
+{
+ "meta": {
+  "title": "Python Algorithms: Mastering Basic Algorithms in the Python Language — grafo",
+  "subtitle": "Magnus Lie Hetland, 18 capítulos, 125 secciones y 100 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–5: Curious exercises, Programming addison-wesley"
+  },
+  "b2": {
+   "name": "Capítulos 6–10: Recurrence, Maximum permutation"
+  },
+  "b3": {
+   "name": "Capítulos 11–15: Recursive decomposition, Shortest path"
+  },
+  "b4": {
+   "name": "Capítulos 16–18: Appendix list, GRAPH TERMINOLOGY"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Prelim",
+   "page": 1,
+   "summary": "new problem-solving algorithms using Python Python Algorithms Mastering Basic Algorithms in the Python Language Magnus Lie Hetland Python Algorithms: Mastering Basic Algorithms in the Python Language Copyright © 2010 by Magnus Lie Hetland All rights reserved.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "curious_exercises",
+      "exercises_references",
+      "python_algorithms",
+      "mastering_basic",
+      "algorithms_mastering"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "About the Technical Reviewer",
+   "page": 16,
+   "summary": "■ Alex Martelli was born and grew up in Italy and holds a Laurea in Ingeneria Elettronica from the Universitá di Bologna. He wrote Python in a Nutshell and coedited the Python Cookbook.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Preface",
+   "page": 18,
+   "summary": "This book is a marriage of three of my passions: algorithms, Python programming, and explaining things. To me, all three of these are about aesthetics—finding just the right way of doing something, looking until you uncover a hint of elegance, and then polishing that until it shines.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Introduction",
+   "page": 19,
+   "summary": "“The Feynman Algorithm” as described by Murray Gell-Mann Consider the following problem. You are to visit all the cities, towns, and villages of, say, Sweden and then return to your starting point.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "What’s All This, Then?",
+     "page": 20,
+     "summary": "This is a book about algorithmic problem solving for Python programmers. Just like books on, say, object-oriented patterns, the problems it deals with are of a general nature—as are the solutions.",
+     "items": [
+      "programming_addison_wesley",
+      "volume_fascicle",
+      "count_nums",
+      "addison_wesley_generating"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "Why Are You Here?",
+     "page": 21,
+     "summary": "When working with algorithms, you’re trying to solve problems efficiently. Your programs should be fast; the wait for a solution should be short.",
+     "items": []
+    },
+    {
+     "num": "4.3",
+     "title": "Some Prerequisites",
+     "page": 22,
+     "summary": "This book is intended for two groups of people: Python programmers, who want to beef up their algorithmics, and students taking algorithm courses, who want a supplement to their plain-vanilla algorithms textbook.",
+     "items": []
+    },
+    {
+     "num": "4.4",
+     "title": "What’s in This Book",
+     "page": 23,
+     "summary": "The book is structured as follows: Chapter 1: Introduction. This covers the basic concepts and terminology, as well as some fundamental math.",
+     "items": []
+    },
+    {
+     "num": "4.5",
+     "title": "If You’re Curious …",
+     "page": 24,
+     "summary": "Rather than the design methods of the previous three chapters, we now focus on a specific problem, with a host of applications: finding shortest paths in networks, or graphs.",
+     "items": []
+    },
+    {
+     "num": "4.6",
+     "title": "Summary",
+     "page": 24,
+     "summary": "Programming isn’t just about software architecture and object-oriented design; it’s also about solving algorithmic problems, some of which are really hard.",
+     "items": []
+    },
+    {
+     "num": "4.7",
+     "title": "Exercises",
+     "page": 25,
+     "summary": "As with the previous section, this is one you’ll encounter again and again. Hints for solving the exercises can be found at the back of the book.",
+     "items": [
+      "computer_programming"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "The Basics",
+   "page": 27,
+   "summary": "From “The Message,” episode 14 of Firefly Before moving on to the mathematical techniques, algorithmic design principles, and classical algorithms that make up the bulk of this book, we need to go through some basic principles and techniques.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Some Core Ideas in Computing",
+     "page": 27,
+     "summary": "In the mid-1930s the English mathematician Alan Turing published a paper called “On computable numbers, with an application to the Entscheidungsproblem”1 and, in many ways, laid the groundwork for modern computer…",
+     "items": [
+      "sqrt_sqrt",
+      "sort_check"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "Asymptotic Notation",
+     "page": 28,
+     "summary": "Remember the append versus insert example in Chapter 1?",
+     "items": [
+      "linked_list"
+     ]
+    },
+    {
+     "num": "5.3",
+     "title": "Implementing Graphs and Trees",
+     "page": 41,
+     "summary": "The first example in Chapter 1, where we wanted to navigate Sweden and China, was typical of problems that can expressed in one of the most powerful frameworks in algorithmics—that of graphs.",
+     "items": [
+      "adjacency_lists",
+      "adjacency_matrices",
+      "graph_representations",
+      "neighborhood_membership"
+     ]
+    },
+    {
+     "num": "5.4",
+     "title": "Beware of Black Boxes",
+     "page": 54,
+     "summary": "While algorists generally work at a rather abstract level, actually implementing your algorithms takes some care.",
+     "items": []
+    },
+    {
+     "num": "5.5",
+     "title": "Summary",
+     "page": 58,
+     "summary": "This chapter started with some important foundational concepts, defining (somewhat loosely) the notions of algorithms, (abstract) computers, and problems.",
+     "items": []
+    },
+    {
+     "num": "5.6",
+     "title": "If You’re Curious …",
+     "page": 59,
+     "summary": "Graphs are abstract mathematical objects, used to represent all kinds of network structures. They consist of a set of nodes, connected by edges, and the edges can have properties such as direction and weight.",
+     "items": []
+    },
+    {
+     "num": "5.7",
+     "title": "Exercises",
+     "page": 60,
+     "summary": "When constructing a multidimensional array using Python lists, you need to use for loops (or something equivalent, such as list comprehension).",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 6,
+   "title": "Counting 101",
+   "page": 63,
+   "summary": "The greatest shortcoming of the human race is our inability to understand the exponential function. — Dr.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "The Skinny on Sums",
+     "page": 63,
+     "summary": "In Chapter 2, I explained that when two loops are nested and the complexity of the inner one varies from iteration to iteration of the outer one, you need to start summing.",
+     "items": []
+    },
+    {
+     "num": "6.2",
+     "title": "A Tale of Two Tournaments",
+     "page": 65,
+     "summary": "There are plenty of sums that you might find useful in your work, and a good mathematics reference will probably give you the solution to most of them.",
+     "items": []
+    },
+    {
+     "num": "6.3",
+     "title": "Subsets, Permutations, and Combinations",
+     "page": 71,
+     "summary": "The number of binary strings of length k should be easy to compute, if you’ve read the previous section.",
+     "items": [
+      "possible_subsets"
+     ]
+    },
+    {
+     "num": "6.4",
+     "title": "Recursion and Recurrences",
+     "page": 74,
+     "summary": "I’m going to assume that you have at least some experience with recursion, although I’ll give you a brief intro in this section and even more detail in Chapter 4.",
+     "items": [
+      "recurrence",
+      "nlogb",
+      "recursive_call"
+     ]
+    },
+    {
+     "num": "6.5",
+     "title": "So What Was All That About?",
+     "page": 85,
+     "summary": "OK, there is lots of math here, but not a lot of coding so far.",
+     "items": [
+      "gnome_sort",
+      "merge_sort"
+     ]
+    },
+    {
+     "num": "6.6",
+     "title": "Summary",
+     "page": 86,
+     "summary": "The sum of the n first integers is quadratic, and the sum of the lg n first powers of two is linear.",
+     "items": []
+    },
+    {
+     "num": "6.7",
+     "title": "If You’re Curious …",
+     "page": 87,
+     "summary": "The topics of this chapter (and the previous, for that matter) are commonly classified as part of what’s called discrete mathematics.7 There are plenty of books on this topic, and most of the ones I’ve seen have been…",
+     "items": []
+    },
+    {
+     "num": "6.8",
+     "title": "Exercises",
+     "page": 87,
+     "summary": "Show that the properties described in the section “Working with Sums” are correct. 3-2. Use the rules from Chapter 2 to show that n(n–1)/2 is Θ(n2). 3-3.",
+     "items": [
+      "repeated_substitution"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Induction and Recursion … and Reduction",
+   "page": 89,
+   "summary": "Induction and Recursion ... and Reduction You must never think of the whole street at once, understand? You must only concentrate on the next step, the next breath, the next stroke of the broom, and the next, and the next.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Oh, That’s Easy!",
+     "page": 90,
+     "summary": "Simply put, reducing a problem A to another problem B involves some form of transformation, after which a solution to B gives you (directly or with some massaging) a solution to A.",
+     "items": []
+    },
+    {
+     "num": "7.2",
+     "title": "One, Two, Many",
+     "page": 92,
+     "summary": "I’ve already used induction to solve some problems in Chapter 3, but let’s recap and work through a couple of examples.",
+     "items": [
+      "inductive_step"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "Mirror, Mirror",
+     "page": 94,
+     "summary": "In his excellent web video show, Ze Frank once made the following remark: “‘You know there’s nothing to fear but fear itself.’ Yeah, that’s called recursion, and that would lead to infinite fear, so thank you.”4 Indeed.",
+     "items": [
+      "insertion_sort",
+      "base_case",
+      "selection_sort"
+     ]
+    },
+    {
+     "num": "7.4",
+     "title": "Designing with Induction (and Recursion)",
+     "page": 99,
+     "summary": "In this section, I’ll walk you through the design of algorithmic solutions to three problems.",
+     "items": [
+      "maximum_permutation",
+      "problem"
+     ]
+    },
+    {
+     "num": "7.5",
+     "title": "Stronger Assumptions",
+     "page": 109,
+     "summary": "The default induction hypothesis when designing algorithm is “We can solve smaller instances with this,” but sometimes that isn’t enough to actually perform the induction step or to perform it efficiently.",
+     "items": [
+      "balance_factor"
+     ]
+    },
+    {
+     "num": "7.6",
+     "title": "Invariants and Correctness",
+     "page": 110,
+     "summary": "The main focus of this chapter is on designing algorithms, where correctness follows from the design process. Perhaps a more common perspective on induction in computer science is correctness proofs.",
+     "items": []
+    },
+    {
+     "num": "7.7",
+     "title": "Relaxation and Gradual Improvement",
+     "page": 111,
+     "summary": "The term relaxation is taken from mathematics, where it is used to describe some methods for solving a problem by getting better and better approximations for the optimal solutions.",
+     "items": []
+    },
+    {
+     "num": "7.8",
+     "title": "Reduction + Contraposition = Hardness Proof",
+     "page": 112,
+     "summary": "This section is really just a bit of foreshadowing of what you’ll encounter in Chapter 11.",
+     "items": []
+    },
+    {
+     "num": "7.9",
+     "title": "Problem Solving Advice",
+     "page": 113,
+     "summary": "Here is some advice for solving algorithmic problems and designing algorithms, summing up some of the main ideas of this chapter: Make sure you really understand the problem.",
+     "items": []
+    },
+    {
+     "num": "7.10",
+     "title": "Summary",
+     "page": 114,
+     "summary": "This chapter is about designing algorithms by somehow reducing a problem to something you know how to solve. If you reduce to a different problem entirely, you can perhaps solve it with an existing algorithm.",
+     "items": []
+    },
+    {
+     "num": "7.11",
+     "title": "If You’re Curious …",
+     "page": 115,
+     "summary": "As I said in the introduction, this chapter is to a large extent inspired by Udi Manber’s paper “Using induction to design algorithms.” Information on both that paper and his later book on the same subject can be found…",
+     "items": []
+    },
+    {
+     "num": "7.12",
+     "title": "Exercises",
+     "page": 115,
+     "summary": "A graph that you can draw in the plane without any edges crossing each other is called planar.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Traversal: The Skeleton Key of Algorithmics",
+   "page": 119,
+   "summary": "This continues for several metres and ends in a doorway. Halfway along the passage you can see an archway where some steps lead downwards.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "A Walk in the Park",
+     "page": 125,
+     "summary": "It’s late autumn in 1887, and a French telegraphic engineer is wandering through a well-kept garden maze, watching the leaves beginning to turn.",
+     "items": [
+      "maze"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "Go Deep!",
+     "page": 128,
+     "summary": "Depth-first search (DFS) gets some of its most important properties from its recursive structure. Once we start working with one node, we make sure we traverse all other nodes we can reach from it before moving on.",
+     "items": [
+      "depth_first_search",
+      "traversal_tree"
+     ]
+    },
+    {
+     "num": "8.3",
+     "title": "Infinite Mazes and Shortest (Unweighted) Paths",
+     "page": 132,
+     "summary": "Until now, the overeager behavior of DFS hasn’t been a problem. We let it loose in a maze (graph), and it veers off in some direction, as far as it can, before it starts backtracking.",
+     "items": [
+      "passages"
+     ]
+    },
+    {
+     "num": "8.4",
+     "title": "Strongly Connected Components",
+     "page": 136,
+     "summary": "While traversal algorithms such as DFS, IDDFS, and BFS are useful in their own right, earlier I alluded to the role of traversal as an underlying structure in other algorithms.",
+     "items": [
+      "connected_components",
+      "starting_points",
+      "strongly_connected"
+     ]
+    },
+    {
+     "num": "8.5",
+     "title": "Summary",
+     "page": 139,
+     "summary": "In this chapter, I’ve shown you the basics of moving around in graphs, be they directed or not.",
+     "items": []
+    },
+    {
+     "num": "8.6",
+     "title": "If You’re Curious …",
+     "page": 140,
+     "summary": "If a graph consists of several connected components, you will need to restart your traversal once for each component.",
+     "items": []
+    },
+    {
+     "num": "8.7",
+     "title": "Exercises",
+     "page": 140,
+     "summary": "In the components function in Listing 5-2, the set of seen nodes is updated with an entire component at a time. Another option would be to add the nodes one by one inside walk.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Divide, Combine, and Conquer",
+   "page": 143,
+   "summary": "Unite and lead, a better one. —Johann Wolfgang von Goethe, Gedichte This chapter is the first of three dealing with well-known design strategies. The strategy dealt with in this chapter, divide and conquer (or simply D&C), is based on decomposing your problem in a way that improves performance.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Tree-Shaped Problems: All About the Balance",
+     "page": 143,
+     "summary": "I have mentioned the idea of a subproblem graph before: we view subproblems as nodes and dependencies (or reductions) as edges. The simplest structure such a subproblem graph can have is a tree.",
+     "items": [
+      "insert_node"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "The Canonical D&C Algorithm",
+     "page": 146,
+     "summary": "The recursive skyline algorithm hinted at in the previous section exemplifies the prototypical way a divide-and-conquer algorithm works.",
+     "items": []
+    },
+    {
+     "num": "9.3",
+     "title": "Searching by Halves",
+     "page": 147,
+     "summary": "Before working through some more examples that fit the general pattern, let’s look at a related pattern, which discards one of the recursive calls.",
+     "items": [
+      "binary_search",
+      "left_half"
+     ]
+    },
+    {
+     "num": "9.4",
+     "title": "Sorting by Halves",
+     "page": 153,
+     "summary": "Finally, we’ve arrived at the topic most commonly associated with the divide-and-conquer strategy: sorting.",
+     "items": []
+    },
+    {
+     "num": "9.5",
+     "title": "Three More Examples",
+     "page": 156,
+     "summary": "Before wrapping up this chapter, here are three for the road.",
+     "items": [
+      "convex_hull"
+     ]
+    },
+    {
+     "num": "9.6",
+     "title": "Tree Balance … and Balancing",
+     "page": 161,
+     "summary": "The purpose of the divide-and-conquer design method is to balance the workload so that each recursive call takes as little time as possible.",
+     "items": [
+      "return_node",
+      "search_tree",
+      "heap"
+     ]
+    },
+    {
+     "num": "9.7",
+     "title": "Summary",
+     "page": 166,
+     "summary": "The algorithm design strategy of divide and conquer involves a decomposition of a problem into roughly equal-sized subproblems, solving the subproblems (often by recursion), and combining the results.",
+     "items": []
+    },
+    {
+     "num": "9.8",
+     "title": "If You’re Curious …",
+     "page": 167,
+     "summary": "subproblems can be pruned, resulting in a traversal from root to leaf in the subproblem graph, yielding even more efficient algorithms.",
+     "items": []
+    },
+    {
+     "num": "9.9",
+     "title": "Exercises",
+     "page": 167,
+     "summary": "Write a Python program that implements the solution to the skyline problem. 6-2. Binary search divides the sequence into two approximately equal parts in each recursive step.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 10,
+   "title": "Greed Is Good? Prove It!",
+   "page": 169,
+   "summary": "It’s not a question of enough, pal. —Gordon Gekko, Wall Street So-called greedy algorithms are short-sighted, in that they make each choice in isolation, doing what looks good right here, right now.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Staying Safe, Step by Step",
+     "page": 169,
+     "summary": "The common setting for greedy algorithms is a series of choices (just like, as you’ll see, for dynamic programming).",
+     "items": [
+      "naive_find"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "The Knapsack Problem",
+     "page": 173,
+     "summary": "This problem is, in a way, a generalization of the change-making problem, discussed earlier.",
+     "items": []
+    },
+    {
+     "num": "10.3",
+     "title": "Huffman’s Algorithm",
+     "page": 174,
+     "summary": "Let’s say you’re working with some emergency central where people call for help.",
+     "items": [
+      "greedy_choice"
+     ]
+    },
+    {
+     "num": "10.4",
+     "title": "Minimum spanning trees",
+     "page": 179,
+     "summary": "Now let’s take a look at the perhaps most well-known example of a greedy problem: finding minimum spanning trees. The problem is an old one—it’s been around at least since the early 20th century.",
+     "items": [
+      "spanning_tree",
+      "minimum_spanning",
+      "partial_solution",
+      "shortest_edge"
+     ]
+    },
+    {
+     "num": "10.5",
+     "title": "Greed Works. But When?",
+     "page": 186,
+     "summary": "Although induction is generally used to show that a greedy algorithm is correct, there are some extra “tricks” that can be employed.",
+     "items": [
+      "greedy_algorithm"
+     ]
+    },
+    {
+     "num": "10.6",
+     "title": "If You’re Curious …",
+     "page": 190,
+     "summary": "We also know that we can get from P to S’ (by almost following the steps needed to get to S, just using T instead of T’). The last question then becomes, does S’ have the same profit as S?",
+     "items": []
+    },
+    {
+     "num": "10.7",
+     "title": "Summary",
+     "page": 190,
+     "summary": "Greedy algorithms are characterized by how they make decisions.",
+     "items": []
+    },
+    {
+     "num": "10.8",
+     "title": "Exercises",
+     "page": 191,
+     "summary": "Give an example of a set of denominations that will break the greedy algorithm for giving change. 7-2. Assume that you have coins whose denominations are powers of some integer k > 1.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 11,
+   "title": "Tangled Dependencies and Memoization",
+   "page": 193,
+   "summary": "Once too often. —Ambrose Bierce, The Devil’s Dictionary Many of you may know the year 1957 as the birth year of programming languages.1 For algorists, a possibly even more significant event took place this year: Richard Bellman published his groundbreaking book Dynamic Programming.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Don’t Repeat Yourself",
+     "page": 194,
+     "summary": "You may have heard of the DRY principle: Don’t Repeat Yourself.",
+     "items": [
+      "memo"
+     ]
+    },
+    {
+     "num": "11.2",
+     "title": "Shortest Paths in Directed Acyclic Graphs",
+     "page": 200,
+     "summary": "At the core of dynamic programming lies the idea of sequential decision problems. Each choice you make leads to a new situation, and you need to find the best sequence of choices that gets you to the situation you want.",
+     "items": [
+      "iterative_solution",
+      "sequential_decision",
+      "recursive_solution"
+     ]
+    },
+    {
+     "num": "11.3",
+     "title": "Longest Increasing Subsequence",
+     "page": 202,
+     "summary": "increasing subsequence problem, discussed later in this chapter, looking at all backward “edges” can be a useful perspective.) Outward relaxation, called reaching, is exactly equivalent when you relax all edges.",
+     "items": [
+      "recursive_decomposition",
+      "longest_increasing",
+      "increasing_subsequence"
+     ]
+    },
+    {
+     "num": "11.4",
+     "title": "Sequence Comparison",
+     "page": 205,
+     "summary": "Comparing sequences for similarity is a crucial problem in much of molecular biology and bioinformatics, where the sequences involved are generally DNA, RNA, or protein sequences.",
+     "items": []
+    },
+    {
+     "num": "11.5",
+     "title": "The Knapsack Strikes Back",
+     "page": 208,
+     "summary": "In Chapter 7, I promised to give you a solution to the integer knapsack problem, both in bounded and unbounded versions. Recall that the knapsack problem involves a set of objects, each of which has a weight and a value.",
+     "items": []
+    },
+    {
+     "num": "11.6",
+     "title": "Binary Sequence Partitioning",
+     "page": 211,
+     "summary": "Before concluding this chapter, let’s have a look at another typical kind of DP problem, where some sequence is recursively partitioned in some manner.",
+     "items": []
+    },
+    {
+     "num": "11.7",
+     "title": "If You’re Curious …",
+     "page": 214,
+     "summary": "An Iterative Solution to the Optimal Search Tree Problem from collections import defaultdict def opt_tree(p): n = len(p) s, e = defaultdict(int), defaultdict(int) for l in range(1,n+1): for i in range(n-l+1): j = i + l…",
+     "items": []
+    },
+    {
+     "num": "11.8",
+     "title": "Summary",
+     "page": 214,
+     "summary": "This chapter deals with a technique known as dynamic programming, or DP, which is used when the subproblem dependencies get tangled (that is, we have overlapping subproblems) and a straight divideand-conquer solution…",
+     "items": []
+    },
+    {
+     "num": "11.9",
+     "title": "Exercises",
+     "page": 215,
+     "summary": "Rewrite @memo so that you reduce the number of dict lookups by one. 8-2. How can two_pow be seen as using the “in or out” idea?",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 12,
+   "title": "From A to B with Edsger and Friends",
+   "page": 217,
+   "summary": "The shortest distance between two points is under construction. —Noelie Altito It’s time to return to the second problem from the introduction:1 how do you find the shortest route from Kashgar to Ningbo?",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Propagating Knowledge",
+     "page": 218,
+     "summary": "In Chapter 4, I introduced the idea of relaxation and gradual improvement. In Chapter 8, you saw the idea applied to finding shortest paths in DAGs.",
+     "items": [
+      "relax"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "Relaxing like Crazy",
+     "page": 219,
+     "summary": "You can do it in a random order, if you like—it doesn’t matter. Then you do it again—perhaps in another order—but you get through all the edges, once again.",
+     "items": [
+      "shortest_path",
+      "negative_cycle",
+      "bellman_ford_algorithm"
+     ]
+    },
+    {
+     "num": "12.3",
+     "title": "Finding the Hidden DAG",
+     "page": 222,
+     "summary": "In many ways it’s the simplest to understand of the algorithms in this chapter: just relax all the edges until we know everything must be correct.",
+     "items": []
+    },
+    {
+     "num": "12.4",
+     "title": "All Against All",
+     "page": 224,
+     "summary": "In the next section, you’ll see a really cool algorithm for finding the shortest distances between all pairs of nodes. It’s a special-purpose algorithm that is effective even if the graph has a lot of edges.",
+     "items": []
+    },
+    {
+     "num": "12.5",
+     "title": "Far-Fetched Subproblems",
+     "page": 226,
+     "summary": "While Dijkstra’s algorithm is certainly based on the principles of dynamic programming, the fact is partly obscured by the need to discover the ordering of (or dependencies between) subproblems on the go.",
+     "items": [
+      "floyd_warshall_algorithm"
+     ]
+    },
+    {
+     "num": "12.6",
+     "title": "Meeting in the Middle",
+     "page": 229,
+     "summary": "The subproblems solutions of Dijkstra’s algorithm—and of BFS, its unweighted special case—spread outward on a graph like ripples on a pond.",
+     "items": [
+      "bidirectional_version",
+      "best_path"
+     ]
+    },
+    {
+     "num": "12.7",
+     "title": "Knowing Where You’re Going",
+     "page": 231,
+     "summary": "By now you’ve seen that the basic idea of traversal is pretty versatile, and by simply using different queues, you get several useful algorithms.",
+     "items": []
+    },
+    {
+     "num": "12.8",
+     "title": "Summary",
+     "page": 235,
+     "summary": "A bit more narrowly focused than the previous ones, this chapter dealt with finding optimal routes in network-like structures and spaces—in other words, shortest paths in graphs.",
+     "items": []
+    },
+    {
+     "num": "12.9",
+     "title": "If You’re Curious …",
+     "page": 236,
+     "summary": "some heuristic approaches that can give improvements in practice.",
+     "items": []
+    },
+    {
+     "num": "12.10",
+     "title": "Exercises",
+     "page": 236,
+     "summary": "In some cases, discrepancies in exchange rates between currencies make it possible to exchange from one currency to another, continuing until one gets back to the original, having made a profit.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 13,
+   "title": "Matchings, Cuts, and Flows",
+   "page": 239,
+   "summary": "A joyful life is an individual creation that cannot be copied from a recipe. —Mihaly Csikszentmihalyi, Flow: The Psychology of Optimal Experience While the previous chapter gave you several algorithms for a single problem, this chapter describes a single algorithm with many variations and applications.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "Bipartite Matching",
+     "page": 240,
+     "summary": "I’ve already exposed you to the idea of bipartite matching, both in the form of the grumpy moviegoers in Chapter 4 and the stable marriage problem in Chapter 7.",
+     "items": [
+      "bipartite_matching"
+     ]
+    },
+    {
+     "num": "13.2",
+     "title": "Disjoint Paths",
+     "page": 243,
+     "summary": "The augmenting path method for finding matchings can also be used for more general problems.",
+     "items": [
+      "augmenting_path",
+      "disjoint_paths"
+     ]
+    },
+    {
+     "num": "13.3",
+     "title": "Maximum Flow",
+     "page": 245,
+     "summary": "It forms a generalization of both the bipartite matching and the disjoint paths, and it is the mirror image of the minimum cut problem (next section).",
+     "items": [
+      "flow",
+      "edmonds_karp_algorithm",
+      "capacity"
+     ]
+    },
+    {
+     "num": "13.4",
+     "title": "Minimum Cut",
+     "page": 249,
+     "summary": "Just like the zero-one flow gave rise to Menger’s theorem, the more general flow problem gives us the max-flow min-cut theorem of Ford and Fulkerson, and we can prove it in a very similar fashion.3 If we assume that…",
+     "items": []
+    },
+    {
+     "num": "13.5",
+     "title": "Cheapest Flow and the Assignment Problem",
+     "page": 250,
+     "summary": "Before leaving the topic of flow, let’s take a look at an important and rather obvious extension; let’s find the cheapest maximum flow.",
+     "items": []
+    },
+    {
+     "num": "13.6",
+     "title": "Some Applications",
+     "page": 252,
+     "summary": "As promised initially, I’ll now sketch out a few applications of some of the techniques in this chapter.",
+     "items": [
+      "lower_bounds"
+     ]
+    },
+    {
+     "num": "13.7",
+     "title": "If You’re Curious …",
+     "page": 255,
+     "summary": "Now consider the conservation of flow and circulation. We want to make sure that the circulation f into a node equals the circulation out of that node.",
+     "items": []
+    },
+    {
+     "num": "13.8",
+     "title": "Summary",
+     "page": 255,
+     "summary": "This chapter deals with a single core problem, finding maximum flows in flow networks, as well as specialized versions, such as maximum bipartite matching and finding edge-disjoint paths.",
+     "items": []
+    },
+    {
+     "num": "13.9",
+     "title": "Exercises",
+     "page": 256,
+     "summary": "In some applications, such as when routing communication through switching points, it can be useful to let the nodes have capacities, instead of (or in addition to) the edges.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 14,
+   "title": "Hard Problems and (Limited) Sloppiness",
+   "page": 259,
+   "summary": "The best is the enemy of the good. —Voltaire This book is clearly about algorithmic problem solving. Until now, the focus has been on basic principles for algorithm design, as well as examples of important algorithms in many problem domains.",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "Reduction Redux",
+     "page": 259,
+     "summary": "From Chapter 4, I’ve been discussing reductions every now and then.",
+     "items": []
+    },
+    {
+     "num": "14.2",
+     "title": "Not in Kansas Anymore?",
+     "page": 262,
+     "summary": "As I’m writing this, the excitement has only just started dying down around the Internet after a scientific paper was published online, claiming to prove to have solved the so-called P versus NP problem, concluding…",
+     "items": []
+    },
+    {
+     "num": "14.3",
+     "title": "Meanwhile, Back in Kansas …",
+     "page": 264,
+     "summary": "If P = NP, we could solve any (decision) problem that had a practical (verifiable) solution.",
+     "items": [
+      "decision_problem",
+      "np_complete_problems"
+     ]
+    },
+    {
+     "num": "14.4",
+     "title": "But Where Do You Start? And Where Do You Go from There?",
+     "page": 267,
+     "summary": "I hope the basic ideas are pretty clear now: the class NP consists of all decision problems whose “yes” answers can be verified in polynomial time.",
+     "items": [
+      "cycle_problem"
+     ]
+    },
+    {
+     "num": "14.5",
+     "title": "A",
+     "page": 270,
+     "summary": "One direction (say, left to right) signifies that the variable is set to true, while the other direction means false.",
+     "items": []
+    },
+    {
+     "num": "14.6",
+     "title": "A Ménagerie of Monsters",
+     "page": 272,
+     "summary": "In this section, I’ll give you a brief glimpse of a few of the thousands of known NP-complete problems. Note that the descriptions here serve two purposes at once.",
+     "items": [
+      "hamilton_cycle",
+      "partition_problem",
+      "knapsack_problem"
+     ]
+    },
+    {
+     "num": "14.7",
+     "title": "When the Going Gets Tough, the Smart Get Sloppy",
+     "page": 279,
+     "summary": "As promised, after showing you that a lot of rather innocent-looking problems are actually unimaginably hard, I’m going to show you a way out: sloppiness.",
+     "items": [
+      "approximation_algorithms"
+     ]
+    },
+    {
+     "num": "14.8",
+     "title": "Desperately Seeking Solutions",
+     "page": 281,
+     "summary": "We’ve looked at one way that hardness is unstable—sometimes finding near-optimal solutions can be vastly easier than finding optimal ones.",
+     "items": []
+    },
+    {
+     "num": "14.9",
+     "title": "And the Moral of the Story Is …",
+     "page": 283,
+     "summary": "You can see one possible implementation of the 0-1 knapsack B&B in Listing 11-2. To keep things simple, the code only calculates the value of the optimum solution.",
+     "items": []
+    },
+    {
+     "num": "14.10",
+     "title": "Summary",
+     "page": 285,
+     "summary": "This chapter has been about hard problems and some of the things you can do to deal with them.",
+     "items": []
+    },
+    {
+     "num": "14.11",
+     "title": "Exercises",
+     "page": 285,
+     "summary": "We’ve seen several cases where the running time of an algorithm depends on one of the values in the input, rather than the actual size of the input (for example, the dynamic programming solution to the 0-1 knapsack…",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 15,
+   "title": "Pedal to the Metal: Accelerating Python",
+   "page": 289,
+   "summary": "Pedal to the Metal: Accelerating Python Make it work, make it right, make it fast. —Kent Beck This appendix is a tiny peek at some of the options for tweaking the constant factors of your implementations.",
+   "sections": [
+    {
+     "num": "15.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "python_code",
+      "extension_modules",
+      "unladen_swallow"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 16,
+   "title": "List of Problems and Algorithms",
+   "page": 293,
+   "summary": "I’ve got 99 problems, but a breach ain’t one. —Anonymous1 This appendix does not list every problem and algorithm mentioned in the book, because some algorithms are only discussed to illustrate a principle and some problems serve only as examples for certain algorithms.",
+   "sections": [
+    {
+     "num": "16.1",
+     "title": "Problems",
+     "page": 293,
+     "summary": "I’ve got 99 problems, but a breach ain’t one. —Anonymous1 This appendix does not list every problem and algorithm mentioned in the book, because some algorithms are only discussed to illustrate a principle and some…",
+     "items": [
+      "appendix_list",
+      "sort_simple",
+      "algorithm_listing"
+     ]
+    },
+    {
+     "num": "16.2",
+     "title": "Algorithms and Data Structures",
+     "page": 296,
+     "summary": "Balanced tree structure, allowing insertions, deletions, and search in worst-case Θ(lg n) time.",
+     "items": [
+      "efficient_implementation",
+      "finds_shortest"
+     ]
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 17,
+   "title": "Graph Terminology",
+   "page": 303,
+   "summary": "He offered a bet that we could name any person among earth’s one and a half billion inhabitants and through at most five acquaintances, one of which he knew personally, he could link to the chosen one. —Frigyes Karinthy, Láncszemek1 The following presentation is loosely based on the first chapters of Graph Theory by…",
+   "sections": [
+    {
+     "num": "17.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "graph_terminology",
+      "undirected_graph",
+      "appendix_graph",
+      "rooted_tree",
+      "edge_directions"
+     ]
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 18,
+   "title": "Hints for Exercises",
+   "page": 309,
+   "summary": "To solve any problem, here are three questions to ask yourself: First, what could I do? And third, who could I ask? —Jim Rohn Chapter 1 1-1. As machines get faster and get more memory, they can handle larger inputs.",
+   "sections": [
+    {
+     "num": "18.1",
+     "title": "Chapter 1",
+     "page": 309,
+     "summary": "As machines get faster and get more memory, they can handle larger inputs. For poor algorithms, this will eventually lead to disaster. 1-2.",
+     "items": [
+      "bellman_ford",
+      "tips_tricks"
+     ]
+    },
+    {
+     "num": "18.2",
+     "title": "Chapter 2",
+     "page": 309,
+     "summary": "Definitely a bad idea. (For example, try running a[0][0] = 23; print(a).) 2-2.",
+     "items": []
+    },
+    {
+     "num": "18.3",
+     "title": "Chapter 3",
+     "page": 311,
+     "summary": "You could try doing this with induction, or even recursion! 3-2. Then first drop the constant factor, leaving n2–n. After that, you can drop the n, because it is dominated by n2. 3-3.",
+     "items": []
+    },
+    {
+     "num": "18.4",
+     "title": "Chapter 4",
+     "page": 311,
+     "summary": "This would give us the handshake sum inside f(n), meaning that the recurrence is now T(n) = 2T(n/2) + Θ(n2).",
+     "items": []
+    },
+    {
+     "num": "18.5",
+     "title": "Chapter 5",
+     "page": 314,
+     "summary": "The asymptotic running time would be the same, but you’d probably get more overhead (that is, a higher constant factor) because instead of adding lots of objects with a built-in operation, you’d run slower, custom…",
+     "items": []
+    },
+    {
+     "num": "18.6",
+     "title": "Chapter 6",
+     "page": 315,
+     "summary": "To see this, consider the recurrences B(n) = B(n/2) + 1 and T(n) = T(n/3) + 2 for binary and ternary search, respectively (with base cases B(1) = T(1) = 0 and B(2) = T(2) = 1).",
+     "items": []
+    },
+    {
+     "num": "18.7",
+     "title": "Chapter 7",
+     "page": 317,
+     "summary": "There are many possibilities here (such as dropping a few coins from the US system). One significant example is the old British system (1, 2, 6, 12, 24, 48, 60). 7-2.",
+     "items": [
+      "feasible_wife"
+     ]
+    },
+    {
+     "num": "18.8",
+     "title": "Chapter 8",
+     "page": 318,
+     "summary": "Instead of checking whether the parameter tuple is already in the cache, just retrieve it, and catch the KeyError that might occur if it’s not there.",
+     "items": []
+    },
+    {
+     "num": "18.9",
+     "title": "Chapter 9",
+     "page": 319,
+     "summary": "You have to somehow modify the algorithm or the graph so the detection mechanism for negative additive cycles can be used to find multiplicative cycles where the product of the exchange rates ends up above 1.",
+     "items": [
+      "ford_algorithm"
+     ]
+    },
+    {
+     "num": "18.10",
+     "title": "Chapter 10",
+     "page": 320,
+     "summary": "Simply split each node v into two nodes, v and v’, and add the edge vv’ with the desired capacity. All in-edges would then stay with v, while all out-edges from v would be moved to v’. 10-2.",
+     "items": []
+    },
+    {
+     "num": "18.11",
+     "title": "Chapter 11",
+     "page": 321,
+     "summary": "Because the running time of bisection is logarithmic. Even if the size of the value range in question is exponential as a function of the problem size, the actual running time will only be linear. (Do you see why?) 11-2.",
+     "items": []
+    },
+    {
+     "num": "18.12",
+     "title": "¦ A",
+     "page": 325,
+     "summary": "■ A A* algorithm, 208, 213–217, 278 AA-trees, 144, 279 abstraction, 71 acceleration tools, 271–273 adjacency arrays, 27 adjacency dicts, 28 adjacency lists, 24, 25–29, 35 adjacency matrices, 24, 29–31, 35 adjacency…",
+     "items": []
+    },
+    {
+     "num": "18.13",
+     "title": "¦ C",
+     "page": 326,
+     "summary": "maximum flow and, 228–231 residual networks and, 231 average case, 19 average cost, 12 ■ B B&B (branch-and-bound) technique, 263 back edge, 114 backtracking, 109 depth-first timestamps and, 112 terminology and, 110…",
+     "items": [
+      "maximum_flow"
+     ]
+    },
+    {
+     "num": "18.14",
+     "title": "¦ D",
+     "page": 327,
+     "summary": "sequential decisions and, 182 choosing representatives problem, 235 Christofides’ algorithm, 280 Cinpy package, 273 circles, mazes and, 109 Circuit-SAT, 250, 277 circuits, hard problems and, 258 circular buffers, 118…",
+     "items": []
+    },
+    {
+     "num": "18.15",
+     "title": "¦ G",
+     "page": 328,
+     "summary": "divide-and-conquer algorithms, 125–150, 161 divide-and-conquer recurrences, 59, 63 doctors on vacation problem, 235 dodecahedrons, 106, 107 Don’t Repeat Yourself (DRY) principle, 176–181 double-ended queues, 280 doubly…",
+     "items": [
+      "warshall_algorithm"
+     ]
+    },
+    {
+     "num": "18.16",
+     "title": "¦ H",
+     "page": 329,
+     "summary": "graphs, 22 bipartite, 81 celebrity problem and, 85–87 implementing, 23–32, 35 implicit, 215 libraries for, 36 random, 87 sparse, 206 s-t, 225 terminology for, 24, 285–290 traversals and, 101–123 greatest slice, 142…",
+     "items": []
+    },
+    {
+     "num": "18.17",
+     "title": "¦",
+     "page": 330,
+     "summary": "LIS problem and, 185 iteration method, 58 iterative deepening depth-first search (IDDFS), 115–117 iterative deepening DFS, 281 iterative improvement, 223 ■ J Jarník, Vojt ch, 168 Johnson’s algorithm, 206, 214, 281 ■ K…",
+     "items": []
+    },
+    {
+     "num": "18.18",
+     "title": "¦ O",
+     "page": 331,
+     "summary": "minimum-cost flow problem, 232 MRO (method resolution order), 90 multicommodity flow problem, 225 multidimensional arrays, NumPy library and, 31 multigraphs, 106 multiplicative constants, 46 multiprocessing module, 143…",
+     "items": []
+    },
+    {
+     "num": "18.19",
+     "title": "¦ R",
+     "page": 332,
+     "summary": "pseudopolynomials, 53 Psyco, 272 Pygr graph database, 36 PyInline package, 273 PyPy, 272 Pyrex, 272 PyStream package, 272 Python compression modules and, 161 installing, 5 official web site for, 5 optimization tools…",
+     "items": []
+    },
+    {
+     "num": "18.20",
+     "title": "¦ S",
+     "page": 333,
+     "summary": "proofs, 69 Python, 4 recurrences, 69 recursion, 97 redundancy, 37 sequence comparison, 196 shortest-path problems, 218 strongy connected components, 122 traversals, 122 tree structures, 149 Turing machines, 41…",
+     "items": []
+    },
+    {
+     "num": "18.21",
+     "title": "¦ Z",
+     "page": 334,
+     "summary": "subset sum problem, 255 subsets, 54 sums, 45, 207 supply and demand problem, 236 SWIG tool, 272 ■ T tail recursion optimization, 78 tangents, 140 tangled dependencies, 178, 188 telescoping sums, 207 text,…",
+     "items": [
+      "hard_problems"
+     ]
+    }
+   ],
+   "block": "b4"
+  }
+ ],
+ "items": {
+  "curious_exercises": {
+   "title": "Curious exercises",
+   "summary": ""
+  },
+  "exercises_references": {
+   "title": "Exercises references",
+   "summary": ""
+  },
+  "python_algorithms": {
+   "title": "Python Algorithms",
+   "summary": ""
+  },
+  "mastering_basic": {
+   "title": "Mastering Basic",
+   "summary": ""
+  },
+  "algorithms_mastering": {
+   "title": "Algorithms Mastering",
+   "summary": ""
+  },
+  "programming_addison_wesley": {
+   "title": "Programming addison-wesley",
+   "summary": ""
+  },
+  "computer_programming": {
+   "title": "Computer Programming",
+   "summary": "Fundamental Algorithms, volume 1 of The Art of Computer Programming."
+  },
+  "volume_fascicle": {
+   "title": "Volume fascicle",
+   "summary": "Generating All Combinations and Partitions, volume 4, fascicle 3 of The Art of Computer Programming."
+  },
+  "count_nums": {
+   "title": "Count nums",
+   "summary": "CHAPTER 1 ■ INTRODUCTION >>> count = 10**5 >>> nums = [] >>> for i in range(count): ... nums.append(i) >>> nums.reverse() Not the most useful piece of code, perhaps."
+  },
+  "addison_wesley_generating": {
+   "title": "Addison-wesley generating",
+   "summary": ""
+  },
+  "adjacency_lists": {
+   "title": "Adjacency lists",
+   "summary": "Like so many other books on the subject, I will focus on the two most well-known representations, adjacency lists and adjacency matrices, because they are highly useful and general."
+  },
+  "sqrt_sqrt": {
+   "title": "Sqrt sqrt",
+   "summary": "In certain mathematical or scientific applications, you might find tools such as Sage useful:18 sage: 3/5 * 11/7 + sqrt(5239) 13*sqrt(31) + 33/35 As you can see, Sage does its math symbolically, so you get exact answers (although you can also get decimal approximations, if needed)."
+  },
+  "adjacency_matrices": {
+   "title": "Adjacency matrices",
+   "summary": "Like so many other books on the subject, I will focus on the two most well-known representations, adjacency lists and adjacency matrices, because they are highly useful and general."
+  },
+  "graph_representations": {
+   "title": "Graph representations",
+   "summary": "Trees are just a special kind of graphs, so most algorithms and representations for graphs will work for them as well."
+  },
+  "sort_check": {
+   "title": "Sort check",
+   "summary": "For example, if the input sequence to sort_w_check were sorted, we would get the best-case running time (which would be linear)."
+  },
+  "neighborhood_membership": {
+   "title": "Neighborhood membership",
+   "summary": "Instead, use sum: >>> N[a][b] # Neighborhood membership >>> sum(N[f]) # Degree Adjacency matrices have some useful properties that are worth knowing about."
+  },
+  "linked_list": {
+   "title": "Linked list",
+   "summary": "A classical list—a so-called linked list—is implemented as a series of nodes, each (except for the last) keeping a reference to the next."
+  },
+  "recurrence": {
+   "title": "Recurrence",
+   "summary": "Recursion and Recurrences I’m going to assume that you have at least some experience with recursion, although I’ll give you a brief intro in this section and even more detail in Chapter 4."
+  },
+  "nlogb": {
+   "title": "Nlogb",
+   "summary": "However, because of a rather convenient calculation rule for logarithms, we’re allowed to switch a and n, yielding nlogb a leaves (Exercise 3-10 asks you to show that this is correct)."
+  },
+  "repeated_substitution": {
+   "title": "Repeated substitution",
+   "summary": "Solve recurrence 2 in Table 3-1 using repeated substitution. 3-8."
+  },
+  "gnome_sort": {
+   "title": "Gnome sort",
+   "summary": "Gnome Sort, An Example Sorting Algorithm def gnomesort(seq): i = 0 while i < len(seq): if i == 0 or seq[i-1] <= seq[i]: i += 1 else: seq[i], seq[i-1] = seq[i-1], seq[i] i -= 1 Listing 3-2."
+  },
+  "merge_sort": {
+   "title": "Merge sort",
+   "summary": "The best case occurs when the sequence is 6 Merge sort is a classic, first implemented by computer science legend John von Neumann on the EDVAC in 1945."
+  },
+  "recursive_call": {
+   "title": "Recursive call",
+   "summary": "We have a constant amount of work in each execution of rec_sum, excluding the recursive call, and it’s executed once for each item in the sequence, so it’s pretty obvious that the running time is linear."
+  },
+  "possible_subsets": {
+   "title": "Possible subsets",
+   "summary": "The relation to subsets is quite direct: if each bit represents the presence or absence of an object from a size-k set, each bit string represents one of the 2k possible subsets."
+  },
+  "maximum_permutation": {
+   "title": "Maximum permutation",
+   "summary": "Finding a Maximum Permutation Eight persons with very particular tastes have bought tickets to the movies."
+  },
+  "insertion_sort": {
+   "title": "Insertion sort",
+   "summary": "The former gives us insertion sort, while the latter gives selection sort."
+  },
+  "balance_factor": {
+   "title": "Balance factor",
+   "summary": "For example, the left child of the root in Figure 4-6 has a balance factor of –2 because its left subtree is a leaf (with a height of 0), while its right child has a height of 2. −2 −1 Figure 4-6."
+  },
+  "base_case": {
+   "title": "Base case",
+   "summary": "In induction, we (conceptually) start with a base case and show how the inductive step can take us further, up to the full problem size, n."
+  },
+  "problem": {
+   "title": "Problem",
+   "summary": "Designing with Induction (and Recursion) In this section, I’ll walk you through the design of algorithmic solutions to three problems."
+  },
+  "inductive_step": {
+   "title": "Inductive step",
+   "summary": "The inductive step is established, and we now know that the formula holds for all natural numbers n."
+  },
+  "selection_sort": {
+   "title": "Selection sort",
+   "summary": "The former gives us insertion sort, while the latter gives selection sort."
+  },
+  "connected_components": {
+   "title": "Connected components",
+   "summary": "Strongly Connected Components While traversal algorithms such as DFS, IDDFS, and BFS are useful in their own right, earlier I alluded to the role of traversal as an underlying structure in other algorithms."
+  },
+  "depth_first_search": {
+   "title": "Depth-first search",
+   "summary": "Depth-first search (DFS) gets some of its most important properties from its recursive structure."
+  },
+  "passages": {
+   "title": "Passages",
+   "summary": "If any of the passages you followed were dead ends, you mark them as closed once you return."
+  },
+  "starting_points": {
+   "title": "Starting points",
+   "summary": "Imagine performing a DFS on this graph (possibly traversing from several starting points to ensure you cover the entire graph)."
+  },
+  "strongly_connected": {
+   "title": "Strongly connected",
+   "summary": "Strongly Connected Components While traversal algorithms such as DFS, IDDFS, and BFS are useful in their own right, earlier I alluded to the role of traversal as an underlying structure in other algorithms."
+  },
+  "maze": {
+   "title": "Maze",
+   "summary": "A Walk in the Park It’s late autumn in 1887, and a French telegraphic engineer is wandering through a well-kept garden maze, watching the leaves beginning to turn."
+  },
+  "traversal_tree": {
+   "title": "Traversal tree",
+   "summary": "Depth-First Timestamps and Topological Sorting (Again) As mentioned earlier, remembering and avoiding previously visited nodes is what keeps us from going in circles (or, rather, cycles), and a traversal without cycles naturally forms a tree."
+  },
+  "binary_search": {
+   "title": "Binary search",
+   "summary": "You’ve already seen this in my earlier mentions of binary search (bisection): it divides the problem into two equal halves and then recurses on only one of those halves."
+  },
+  "return_node": {
+   "title": "Return node",
+   "summary": ""
+  },
+  "search_tree": {
+   "title": "Search tree",
+   "summary": "Tree Balance ... and Balancing∗ If we insert random values into a binary search tree, it’s going to end up pretty balanced on average."
+  },
+  "insert_node": {
+   "title": "Insert node",
+   "summary": "Simply inserting random values haphazardly will yield a balanced enough tree on average (yielding logarithmic search times), but it is also possible to balance the tree, using node splitting or rotations, to guarantee logarithmic running times in the worst case."
+  },
+  "heap": {
+   "title": "Heap",
+   "summary": "You might want to read the black box sidebar “Binary Heaps, heapq, and Heapsort,” though, later in the section. 2-node 3-node Figure 6-10."
+  },
+  "left_half": {
+   "title": "Left half",
+   "summary": "From there, we can go left or right, and we’ll need to access the middle element of either the left half or the right half."
+  },
+  "convex_hull": {
+   "title": "Convex hull",
+   "summary": "Imagine pounding n nails into a board and strapping a rubber band around them; the shape of the rubber band is a so-called convex hull for the points represented by the nails."
+  },
+  "greedy_choice": {
+   "title": "Greedy choice",
+   "summary": "The First Greedy Choice I’m sure you can see that the Huffman codes will let you faithfully encode a text and then decode it again—but how can it be that it is optimal (within the class of codes we’re considering)?"
+  },
+  "greedy_algorithm": {
+   "title": "Greedy algorithm",
+   "summary": "Although induction is generally used to show that a greedy algorithm is correct, there are some extra “tricks” that can be employed."
+  },
+  "spanning_tree": {
+   "title": "Spanning tree",
+   "summary": "Minimum spanning trees Now let’s take a look at the perhaps most well-known example of a greedy problem: finding minimum spanning trees."
+  },
+  "minimum_spanning": {
+   "title": "Minimum spanning",
+   "summary": "Minimum spanning trees Now let’s take a look at the perhaps most well-known example of a greedy problem: finding minimum spanning trees."
+  },
+  "partial_solution": {
+   "title": "Partial solution",
+   "summary": "Initially, our partial solution is empty, which is clearly a partial, minimum spanning tree."
+  },
+  "shortest_edge": {
+   "title": "Shortest edge",
+   "summary": "In other words, any tree not including the shortest edge can be made smaller, so the minimum spanning tree must include the shortest edge. (As you’ll see, this is the basic idea behind Kruskal’s algorithm.) What if we consider all the edges incident at a single node—can we draw any conclusions then?"
+  },
+  "naive_find": {
+   "title": "Naive find",
+   "summary": "Use it! naive_union(C, u, v) # Combine components return T The naïve Kruskal works, but it’s not all that great. (What, the name gave it away?) In the worst case, the chain of references we need to follow in naive_find could be linear."
+  },
+  "recursive_decomposition": {
+   "title": "Recursive decomposition",
+   "summary": "Or perhaps it’ll be easier to think of it in terms of recursive decomposition and ignore the whole DAG structure."
+  },
+  "longest_increasing": {
+   "title": "Longest increasing",
+   "summary": "longest increasing subsequence problem, discussed later in this chapter, looking at all backward “edges” can be a useful perspective.) Outward relaxation, called reaching, is exactly equivalent when you relax all edges."
+  },
+  "increasing_subsequence": {
+   "title": "Increasing subsequence",
+   "summary": "longest increasing subsequence problem, discussed later in this chapter, looking at all backward “edges” can be a useful perspective.) Outward relaxation, called reaching, is exactly equivalent when you relax all edges."
+  },
+  "iterative_solution": {
+   "title": "Iterative Solution",
+   "summary": "For our iterative solution, though, we need to perform a separate topological sorting."
+  },
+  "sequential_decision": {
+   "title": "Sequential decision",
+   "summary": "Shortest Paths in Directed Acyclic Graphs At the core of dynamic programming lies the idea of sequential decision problems."
+  },
+  "memo": {
+   "title": "Memo",
+   "summary": "It’s the neat little memo function in Listing 8-2."
+  },
+  "recursive_solution": {
+   "title": "Recursive Solution",
+   "summary": "Some subproblems will be solved an exponential number of times if we implement the recursive solution directly."
+  },
+  "shortest_path": {
+   "title": "Shortest path",
+   "summary": "Until nothing changes. ■ Tip Imagine each node continuously shouting out bids for supplying short paths to its out-neighbors, based on the shortest path it has gotten itself, so far."
+  },
+  "negative_cycle": {
+   "title": "Negative cycle",
+   "summary": "You see, negative cycles are the enemy of shortest path algorithms."
+  },
+  "floyd_warshall_algorithm": {
+   "title": "Floyd-Warshall Algorithm",
+   "summary": "The Floyd-Warshall Algorithm, Distances Only def floyd_warshall(G): D = deepcopy(G) # No intermediates yet for k in G: # Look for shortcuts with k for u in G: for v in G: D[u][v] = min(D[u][v], D[u][k] + D[k][v]) return D You’ll notice that I start out using a copy of the graph itself as a candidate distance map."
+  },
+  "bidirectional_version": {
+   "title": "Bidirectional version",
+   "summary": "To implement this bidirectional version of Dijkstra’s algorithm, let’s first adapt the original slightly, making it a generator, so we can extract only as many subsolutions as we need for the “meetup.” This is similar to some of the traversal functions in Chapter 5, such as iter_dfs (Listing 5-5)."
+  },
+  "bellman_ford_algorithm": {
+   "title": "Bellman-Ford algorithm",
+   "summary": "We have now arrived at the first proper algorithm of the chapter: Bellman-Ford (see Listing 9-2)."
+  },
+  "best_path": {
+   "title": "Best path",
+   "summary": "We need to maintain the best distance found so far, and whenever an edge (u,v) is relaxed and we already have the distance to u from s (by forward traversal) and the distance from v to t (by backward traversal), we need to check whether linking up the paths with (u,v) will improve on our best solution."
+  },
+  "relax": {
+   "title": "Relax",
+   "summary": "Propagating Knowledge In Chapter 4, I introduced the idea of relaxation and gradual improvement."
+  },
+  "augmenting_path": {
+   "title": "Augmenting path",
+   "summary": "Disjoint Paths The augmenting path method for finding matchings can also be used for more general problems."
+  },
+  "flow": {
+   "title": "Flow",
+   "summary": "Maximum Flow This is the central problem of the chapter."
+  },
+  "disjoint_paths": {
+   "title": "Disjoint paths",
+   "summary": "Disjoint Paths The augmenting path method for finding matchings can also be used for more general problems."
+  },
+  "bipartite_matching": {
+   "title": "Bipartite matching",
+   "summary": "Bipartite Matching I’ve already exposed you to the idea of bipartite matching, both in the form of the grumpy moviegoers in Chapter 4 and the stable marriage problem in Chapter 7."
+  },
+  "edmonds_karp_algorithm": {
+   "title": "Edmonds-Karp algorithm",
+   "summary": "If we settle on BFS as the traversal order (thereby always choosing the shortest augmenting path), we end up with what’s called the Edmonds-Karp algorithm, which is exactly the solution we’re looking for."
+  },
+  "lower_bounds": {
+   "title": "Lower bounds",
+   "summary": "Actually, this problem is easier to solve if we first introduce lower bounds on the flow in each edge, in addition to the capacity (which is an upper bound)."
+  },
+  "capacity": {
+   "title": "Capacity",
+   "summary": "The only difference from the disjoint path case is that instead of setting the capacity for each edge to one, we let it be an arbitrary positive number."
+  },
+  "hamilton_cycle": {
+   "title": "Hamilton cycle",
+   "summary": "It is, however, a bit involved (like the Hamilton cycle proof, earlier in this chapter), so I’m just going to give you an idea of how it works."
+  },
+  "cycle_problem": {
+   "title": "Cycle problem",
+   "summary": "Let’s look at one of the rather simple NP-complete problems, that of finding a Hamilton cycle."
+  },
+  "approximation_algorithms": {
+   "title": "Approximation algorithms",
+   "summary": "This is the crucial point of approximation algorithms."
+  },
+  "partition_problem": {
+   "title": "Partition problem",
+   "summary": "Let’s start with something seemingly simple,10 the so-called partition problem."
+  },
+  "decision_problem": {
+   "title": "Decision problem",
+   "summary": "If P = NP, we could solve any (decision) problem that had a practical (verifiable) solution."
+  },
+  "np_complete_problems": {
+   "title": "NP-complete problems",
+   "summary": "This stands for “NP-complete,” and these are the hardest problems in all of NP."
+  },
+  "knapsack_problem": {
+   "title": "Knapsack problem",
+   "summary": "Return of the Knapsack The problems in this section are mostly about selecting subsets."
+  },
+  "python_code": {
+   "title": "Python code",
+   "summary": "Psyco compiles parts of your Python program into machine code while your program is running."
+  },
+  "extension_modules": {
+   "title": "Extension modules",
+   "summary": "If your algorithm scales “well enough” and your code is “fast enough,” introducing the extension modules in another language such as C might very well not be worth it."
+  },
+  "unladen_swallow": {
+   "title": "Unladen Swallow",
+   "summary": "Unladen Swallow is also a JIT compiler for Python, in a way."
+  },
+  "appendix_list": {
+   "title": "Appendix list",
+   "summary": "APPENDIX B ■ LIST OF PROBLEMS AND ALGORITHMS Connected and strongly connected components."
+  },
+  "efficient_implementation": {
+   "title": "Efficient implementation",
+   "summary": "A very efficient implementation can be found in the bisect module. (See Chapter 6.) Branch and bound."
+  },
+  "sort_simple": {
+   "title": "Sort simple",
+   "summary": "A simple sorting algorithm with quadratic running time."
+  },
+  "finds_shortest": {
+   "title": "Finds shortest",
+   "summary": "Finds the shortest path from one node to all others in a DAG."
+  },
+  "algorithm_listing": {
+   "title": "Algorithm listing",
+   "summary": "Huffman trees can be built using Huffman’s algorithm, described in Chapter 7 (Listing 7-1). 1 Facetiously attributed to Lt."
+  },
+  "graph_terminology": {
+   "title": "GRAPH TERMINOLOGY",
+   "summary": "APPENDIX C ■ GRAPH TERMINOLOGY G1 G2 G3 G4 Figure C-1."
+  },
+  "undirected_graph": {
+   "title": "Undirected graph",
+   "summary": "Various types of graphs and digraphs The basic graph definition gives us what is often called an undirected graph, which has a close relative: the directed graph, or digraph."
+  },
+  "appendix_graph": {
+   "title": "Appendix graph",
+   "summary": "APPENDIX C ■ GRAPH TERMINOLOGY G1 G2 G3 G4 Figure C-1."
+  },
+  "rooted_tree": {
+   "title": "Rooted tree",
+   "summary": "The result is called a rooted tree, as opposed to the free trees we’ve been looking at so far. (If it is clear from the context whether a tree has a root or not, I will simply use the unqualified term tree in both the rooted and free case.) Singling 4 As explained later, though, the root is not considered a leaf."
+  },
+  "edge_directions": {
+   "title": "Edge directions",
+   "summary": "The graphs G3 and G4 in Figure C-1 are digraphs where the edge directions are indicated by arrowheads."
+  },
+  "warshall_algorithm": {
+   "title": "Warshall algorithm",
+   "summary": ""
+  },
+  "ford_algorithm": {
+   "title": "Ford algorithm",
+   "summary": "Things can go wrong if there are negative cycles—but the Bellman–Ford algorithm would have raised an exception in that case."
+  },
+  "feasible_wife": {
+   "title": "Feasible wife",
+   "summary": "Let’s say Jack is the first one to get rejected by his best feasible wife, Jill, and that she rejects him for Adam."
+  },
+  "bellman_ford": {
+   "title": "Bellman ford",
+   "summary": "You could then use the standard version of Bellman–Ford, and a negative cycle would give you what you needed. (Do you see how?) Of course, to actually use this for anything, you should work out how to output which nodes are involved in this cycle. 9-2."
+  },
+  "hard_problems": {
+   "title": "Hard problems",
+   "summary": "See augmenting paths disjoint, 225 hard problems and, 258 shortest, finding."
+  },
+  "maximum_flow": {
+   "title": "Maximum flow",
+   "summary": "Then the maximum flow would let you identify the vertex-disjoint paths. 10-3."
+  },
+  "tips_tricks": {
+   "title": "Tips tricks",
+   "summary": ""
+  }
+ },
+ "requires": {
+  "chapters": {
+   "7": [
+    6
+   ],
+   "8": [
+    7,
+    5
+   ],
+   "9": [
+    7,
+    6
+   ],
+   "10": [
+    7,
+    9
+   ],
+   "11": [
+    9,
+    7
+   ],
+   "12": [
+    7,
+    9
+   ],
+   "13": [
+    12,
+    7
+   ],
+   "14": [
+    10,
+    13
+   ],
+   "16": [
+    13,
+    7
+   ],
+   "17": [
+    8
+   ],
+   "18": [
+    13,
+    14
+   ]
+  },
+  "items": {
+   "maximum_permutation": [
+    "recursive_call",
+    "recurrence"
+   ],
+   "insertion_sort": [
+    "recursive_call"
+   ],
+   "base_case": [
+    "recursive_call"
+   ],
+   "problem": [
+    "recursive_call",
+    "recurrence"
+   ],
+   "selection_sort": [
+    "recursive_call"
+   ],
+   "connected_components": [
+    "problem"
+   ],
+   "passages": [
+    "problem",
+    "linked_list"
+   ],
+   "starting_points": [
+    "problem"
+   ],
+   "strongly_connected": [
+    "problem"
+   ],
+   "maze": [
+    "recursive_call",
+    "problem"
+   ],
+   "binary_search": [
+    "problem",
+    "linked_list"
+   ],
+   "return_node": [
+    "problem"
+   ],
+   "search_tree": [
+    "problem"
+   ],
+   "insert_node": [
+    "recurrence",
+    "problem"
+   ],
+   "heap": [
+    "problem"
+   ],
+   "left_half": [
+    "problem",
+    "linked_list"
+   ],
+   "convex_hull": [
+    "problem",
+    "merge_sort"
+   ],
+   "greedy_choice": [
+    "problem",
+    "heap"
+   ],
+   "greedy_algorithm": [
+    "problem"
+   ],
+   "spanning_tree": [
+    "problem",
+    "heap"
+   ],
+   "minimum_spanning": [
+    "problem",
+    "heap"
+   ],
+   "partial_solution": [
+    "problem",
+    "heap"
+   ],
+   "shortest_edge": [
+    "problem",
+    "heap"
+   ],
+   "naive_find": [
+    "problem"
+   ],
+   "recursive_decomposition": [
+    "problem",
+    "inductive_step"
+   ],
+   "longest_increasing": [
+    "problem",
+    "inductive_step"
+   ],
+   "increasing_subsequence": [
+    "problem",
+    "inductive_step"
+   ],
+   "iterative_solution": [
+    "problem"
+   ],
+   "sequential_decision": [
+    "problem"
+   ],
+   "memo": [
+    "problem",
+    "recursive_call"
+   ],
+   "recursive_solution": [
+    "problem"
+   ],
+   "floyd_warshall_algorithm": [
+    "problem",
+    "recursive_decomposition"
+   ],
+   "bidirectional_version": [
+    "heap"
+   ],
+   "best_path": [
+    "heap"
+   ],
+   "augmenting_path": [
+    "problem"
+   ],
+   "flow": [
+    "problem"
+   ],
+   "disjoint_paths": [
+    "problem"
+   ],
+   "bipartite_matching": [
+    "problem"
+   ],
+   "edmonds_karp_algorithm": [
+    "problem"
+   ],
+   "lower_bounds": [
+    "problem"
+   ],
+   "capacity": [
+    "problem"
+   ],
+   "hamilton_cycle": [
+    "problem",
+    "capacity"
+   ],
+   "cycle_problem": [
+    "problem"
+   ],
+   "approximation_algorithms": [
+    "problem",
+    "spanning_tree"
+   ],
+   "partition_problem": [
+    "problem",
+    "capacity"
+   ],
+   "decision_problem": [
+    "problem"
+   ],
+   "np_complete_problems": [
+    "problem"
+   ],
+   "knapsack_problem": [
+    "problem",
+    "capacity"
+   ],
+   "appendix_list": [
+    "problem",
+    "flow"
+   ],
+   "efficient_implementation": [
+    "flow",
+    "shortest_path"
+   ],
+   "sort_simple": [
+    "problem",
+    "flow"
+   ],
+   "finds_shortest": [
+    "flow",
+    "shortest_path"
+   ],
+   "algorithm_listing": [
+    "problem",
+    "flow"
+   ],
+   "graph_terminology": [
+    "connected_components",
+    "traversal_tree"
+   ],
+   "undirected_graph": [
+    "connected_components",
+    "traversal_tree"
+   ],
+   "appendix_graph": [
+    "connected_components",
+    "traversal_tree"
+   ],
+   "rooted_tree": [
+    "connected_components",
+    "traversal_tree"
+   ],
+   "edge_directions": [
+    "connected_components",
+    "traversal_tree"
+   ],
+   "warshall_algorithm": [
+    "problem",
+    "flow"
+   ],
+   "ford_algorithm": [
+    "shortest_path",
+    "problem"
+   ],
+   "feasible_wife": [
+    "minimum_spanning",
+    "spanning_tree"
+   ],
+   "hard_problems": [
+    "problem",
+    "minimum_spanning"
+   ],
+   "maximum_flow": [
+    "problem",
+    "flow"
+   ]
+  }
+ }
+}

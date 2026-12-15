@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Joel Levy - The Doomsday Book_ Scenarios for the End of the World (2006) — grafo", "subtitle": "oliver keen, 7 capítulos, 37 secciones y 39 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Fear factor, Pandemic"}, "b2": {"name": "Capítulos 5–7: Human activities, Solar System"}}, "chapters": [{"num": 1, "title": "Introduction", "page": 9, "summary": "with extinction, planet-killing asteroids and nuclear proliferation, among others.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["fear_factor", "score", "threats"]}], "block": "b1"}, {"num": 2, "title": "1. The Frankenstein Effect", "page": 15, "summary": "The news conference was packed as the scientists proudly displayed the culmination of the biggest research effort since the Manhattan Project.", "sections": [{"num": "2.1", "title": "The threat from nanotechnology", "page": 17, "summary": "individual atoms and molecules and fit them together to produce structures and even machines on an atomic or molecular scale where size is measured in nanometres (a nanometre is one millionth of a millimetre) – hence…", "items": ["nanomachines"]}, {"num": "2.2", "title": "Pandemic", "page": 23, "summary": "the world teeters on the brink of another influenza pandemic, with at least three distinct sources from which a devastating tsunami of disease could be unleashed on a poorly defended population.", "items": ["pandemic", "close_contact", "virus", "normal_human"]}, {"num": "2.3", "title": "Superbugs", "page": 31, "summary": "and which will wreak a terrible havoc on future generations. For many years antibiotics have been prescribed routinely to people who are ill, whether or not their disease will respond.", "items": []}, {"num": "2.4", "title": "Rogue AI", "page": 35, "summary": "But how could we guarantee that this new intelligence would be benign – that it wouldn’t use its power to harm or destroy us?", "items": []}, {"num": "2.5", "title": "Physics experiment gone wrong", "page": 39, "summary": "Clinton genuinely did ask for a briefing on goings on at the Brookhaven National Laboratory. The lab is home to the Relativistic Heavy Ion Collider (RHIC), a particle accelerator or ‘atom smasher’.", "items": []}, {"num": "2.6", "title": "Conclusion: Frankenstein’s monster unmasked", "page": 43, "summary": "But, as this chapter has shown, none of the threats currently posed by science and technology are likely to bring civilisation crashing down, although a global pandemic could cause great suffering.", "items": []}], "block": "b1"}, {"num": 3, "title": "2. Third World War", "page": 45, "summary": "environmental suit whilst staring out over a blasted wasteland. Out there only lichen can grow, along with the occasional patch of horribly mutated fungus where bones poke out of the rubble.", "sections": [{"num": "3.1", "title": "Apocalypse now?", "page": 47, "summary": "Ask people today what springs into their mind when they hear the phrase ‘doomsday scenario’ and they will probably answer ‘global warming’ or ‘asteroid strike’.", "items": ["nuclear_winter", "nuclear_conflict", "nuclear_capability"]}, {"num": "3.2", "title": "Terror unlimited", "page": 54, "summary": "brand of extreme puritanical Islam does final battle with the forces of evil for control of the Universe. If this means toppling civilisation through indiscriminate terror, so be it.", "items": ["terrorists"]}, {"num": "3.3", "title": "Extremism and fundamentalism", "page": 59, "summary": "It might sound like a farfetched scenario, but there are several reasons to think it could happen.", "items": []}, {"num": "3.4", "title": "Mass migrations", "page": 63, "summary": "combined with plummeting standards of living and widespread lack of food security, verging on massive famine, could drive tens or even hundreds of millions of desperate people with nothing to lose to seek succour in…", "items": ["population_movements"]}, {"num": "3.5", "title": "Conclusion: Peace for our time", "page": 67, "summary": "weapons helped to avert a third world war in the 20th century. The threat of a world war has probably now receded, but with it has gone any chance of a globally active deterrent.", "items": []}], "block": "b1"}, {"num": 4, "title": "3. Ecocide", "page": 69, "summary": "blankets a sterile ocean where the only moving things are matted, rotting rafts of garbage hundreds of miles across. Between the rafts the ocean is discoloured by blooms of lurid algae, which form a toxic tide that laps against the tattered shores of a smogchoked city.", "sections": [{"num": "4.1", "title": "Poisoning the planet", "page": 72, "summary": "because most of the worst polluting takes place in the developing world. The range of sources and types of pollution is staggering. If current levels of pollution continue the global ecosystem will gradually degrade.", "items": ["developing_world", "pollution", "food_chain"]}, {"num": "4.2", "title": "The hydroxyl holocaust", "page": 87, "summary": "getting its other hydrogen molecule back and becoming water again. Usually there is a small, constantly recycling population of hydroxyl radicals in the atmosphere, at the level of about one part per trillion.", "items": []}, {"num": "4.3", "title": "Toxic time bomb", "page": 90, "summary": "As a result, humans and animals alike are exposed to a soup of ‘unnatural’ chemicals: there are around 70,000 chemicals on the market, with new ones appearing at a rate of 1,500 a year.", "items": ["human_health", "lead_poisoning"]}, {"num": "4.4", "title": "The parched Earth", "page": 98, "summary": "the near future, could translate into a full-blown catastrophe.", "items": []}, {"num": "4.5", "title": "The barren land", "page": 106, "summary": "This scenario is fast becoming a reality for large parts of the Earth’s arable land, from far-flung desert countries to the breadbaskets of Europe and America.", "items": ["arable_land"]}, {"num": "4.6", "title": "The coming famine", "page": 113, "summary": "During the 1960s, the doomsday prophecies du jour were warnings of famine along classic Malthusian lines: that population growth would outstrip food production; that there would be mass famines when there were too many…", "items": []}, {"num": "4.7", "title": "The starving ocean", "page": 122, "summary": "they were astonished at the bounty that surrounded them. One only had to dip a basket over the side to bring in a handsome catch of huge, meaty fish.", "items": []}, {"num": "4.8", "title": "Acid seas", "page": 128, "summary": "Acid seas The ocean was the cradle for early life, and still houses the majority of the world’s organisms. But what if the ocean were to be transformed into an inhospitable acid bath?", "items": ["coral_reefs"]}, {"num": "4.9", "title": "Death of the wild", "page": 132, "summary": "verge of a sixth, for which mankind is directly responsible.", "items": []}, {"num": "4.10", "title": "The aspiration bomb", "page": 142, "summary": "Ehrlich and his 1968 book The Population Bomb, they predicted that the massive increase in global population over the coming decades would not be matched by food production.", "items": []}, {"num": "4.11", "title": "Conclusion: Overshoot and ecocide", "page": 145, "summary": "If expenditure outstrips income, bankruptcy must be the inevitable result.", "items": []}], "block": "b1"}, {"num": 5, "title": "4. Climate Change", "page": 149, "summary": "lashing huge storm surges far up the drowned valleys, has finally given way to the relentless, blazing heat of summer. As the mercury climbs above 40oC for the ninth day in succession, the boatload of emaciated migrants noses between the sunken buildings, trying to find the main course of the river.", "sections": [{"num": "5.1", "title": "Global warming", "page": 151, "summary": "There are constant references to it in the media, and the evidence of unseasonal weather, early spring flowering and summer heatwaves seems to be all around us.", "items": ["human_activities", "carbon_dioxide", "climate_scientists", "emissions", "negative_feedback"]}, {"num": "5.2", "title": "Waking the giants", "page": 179, "summary": "It could already be too late to stop global warming; the planet may be irrevocably doomed to suffer runaway warming on a scale not seen for tens of millions of years.", "items": ["sleeping_giants"]}, {"num": "5.3", "title": "A new Ice Age", "page": 185, "summary": "the Northern Hemisphere covered in ice or frozen tundra.", "items": ["gulf_stream"]}, {"num": "5.4", "title": "Conclusion: Prepare for the worst", "page": 190, "summary": "levels, wild weather and frequent natural disasters, and threaten food security, infrastructure and the global economy.", "items": []}], "block": "b2"}, {"num": 6, "title": "5. Cataclysm", "page": 191, "summary": "light filtered through the overcast to reveal the blackened, burntover remains of their cities and countryside. A few patches of vegetation seemed almost untouched, but in built-up areas the rain of molten debris had quickly set off firestorms that had raised whole cities.", "sections": [{"num": "6.1", "title": "Comet and asteroid impacts", "page": 193, "summary": "eruptions and mega-tsunamis, to gamma-ray bursts, wandering black holes and pole reversals. Comet and asteroid impacts The Solar System began life as a disc of gas, dust and chunks of rock and ice.", "items": ["solar_system", "comet"]}, {"num": "6.2", "title": "Super-volcano", "page": 205, "summary": "out by an enormous volcanic eruption that changed the global climate. A similar eruption could occur almost any day, with equally cataclysmic results.", "items": ["eruption"]}, {"num": "6.3", "title": "Mega-tsunami", "page": 211, "summary": "The Boxing Day tsunami in 2004 showed the terrible destructive power of giant waves crashing onto an unprepared shoreline.", "items": ["metres_high"]}, {"num": "6.4", "title": "Reversal of the Poles", "page": 217, "summary": "Life on Earth is possible because our planet has a strong magnetic field, which is generated by currents in the molten core.", "items": ["geomagnetic_field"]}, {"num": "6.5", "title": "Cosmological catastrophes", "page": 221, "summary": "the fragile chemicals that make up organisms and the environment in which they can flourish. Even our own Sun pumps out streams of dangerous UV radiation and energetic particles.", "items": ["gamma_ray_bursts", "cosmic_rays"]}, {"num": "6.6", "title": "Runaway stars and wandering black holes", "page": 226, "summary": "Celestial objects don’t have to explode to threaten the Earth.", "items": []}, {"num": "6.7", "title": "Conclusion: The end of the world is nigh?", "page": 227, "summary": "Only one of the doomsday scenarios in this chapter definitely threatens civilisation: a super-volcanic eruption.", "items": []}], "block": "b2"}, {"num": 7, "title": "Conclusion", "page": 229, "summary": "looming ecological disaster that our unsustainable consumption looks set to unleash. Whether through triggering global warming or simply stripping the planet’s assets, the prevailing consumerist-capitalist model of our civilisation seems to be setting us on course for disaster.", "sections": [{"num": "7.1", "title": "Internet articles", "page": 239, "summary": "Two of the best sites for accessible, upto-date information about the whole range of doomsday scenarios are the New Scientist website (www.newscientist.com), and the BBC’s Planet in Peril sites…", "items": ["http_news", "online_http", "news_online", "tech"]}, {"num": "7.2", "title": "Print articles", "page": 243, "summary": "Here is a selection of print articles referenced in the text: ‘“Too little” oil for global warming’; Andy Coghlan; New Scientist; 5/10/03 ‘Climate change: Menace or myth?’; Fred Pearce; New Scientist; 12/2/05 ‘Could an…", "items": []}, {"num": "7.3", "title": "Books", "page": 244, "summary": "Diamond, Jared Collapse: How societies choose to fail or survive; Penguin Allen Lane: London; 2005 Diamond, Jared Guns, Germs and Steel; Vintage: London; Fagan, Brian The Little Ice Age; Basic Books: NY; 2000 Fagan,…", "items": ["easter_island"]}], "block": "b2"}], "items": {"fear_factor": {"title": "Fear factor", "summary": "A score of 5 is about the maximum damage that civilisation could sustain and remain recognizably a modern, global, hi-tech civilisation. • Fear factor: This rating describes how worried you should be about this scenario, given the Likelihood and Damage ratings."}, "score": {"title": "Score", "summary": "A score of 8 means that while the survival of the species is not in serious doubt, it would be plunged back to a pre-industrial level."}, "threats": {"title": "Threats", "summary": "That cataclysm nearly wiped out mankind, and concerned scientists are keen for policy-makers to realise that similar threats – both natural and man-made – are not confined to the prehistoric past or the distant future, but pose a clear and present danger."}, "pandemic": {"title": "Pandemic", "summary": "Pandemic Few people alive today can remember the great influenza pandemic of 1918, which killed more than twice as many people as the Great War in a fraction of the time."}, "close_contact": {"title": "Close contact", "summary": "The virus is transmitted from the guts of affected birds, via their faeces, which dry out, crumble into powder, and are subsequently inhaled by humans living in close contact with the birds."}, "nanomachines": {"title": "Nanomachines", "summary": "But with great power comes great risk, and a vocal band of nanotechnophobes warn that nanotechnology could easily get out of control, with self-replicating, self-supporting machines reducing all organic matter to a homogenous soup of nanomachines nicknamed ‘grey goo’."}, "virus": {"title": "Virus", "summary": "The most likely source of a global flu pandemic is avian flu, aka bird flu, an influenza virus that is currently spreading through the bird populations of South East Asia and has already crossed the species barrier to infect and kill humans."}, "normal_human": {"title": "Normal human", "summary": "The pandemic risk will arise if avian flu develops the transmissibility of a normal human flu virus, which could happen if a human host is infected with both avian flu and a normal human flu at the same time."}, "nuclear_winter": {"title": "Nuclear winter", "summary": "Nuclear winter Though devastating for the target region, the immediate consequences of nuclear blasts might not affect civilisation as a whole."}, "population_movements": {"title": "Population movements", "summary": "Within Europe, for instance, environmental changes, mainly driven by climatic variation, led to population movements such as the invasion of Bronze Age Greece by the Dorians, the assault on ancient Egypt by the Sea Peoples and the European spread of the Celts."}, "terrorists": {"title": "Terrorists", "summary": "For many people, warnings about terrorists seeking to lay their hands on WMD have been devalued by their use for political ends by politicians such as George Bush and Tony Blair."}, "nuclear_conflict": {"title": "Nuclear conflict", "summary": "Even a limited nuclear conflict could produce this doomsday outcome."}, "nuclear_capability": {"title": "Nuclear capability", "summary": "It is widely suspected that North Korea has already acquired nuclear capability, and that Iran is actively trying to do so and may not be far off."}, "developing_world": {"title": "Developing world", "summary": "In the developed world we are insulated from the true scale of the problem, partly because a lot of pollution is invisible, and partly because most of the worst polluting takes place in the developing world."}, "human_health": {"title": "Human health", "summary": "The anxiety is that with all these unknowns we may be storing up a time bomb for human health, and that at some point the body burden or toxic load may cross a threshold, with catastrophic consequences for health."}, "arable_land": {"title": "Arable land", "summary": "This scenario is fast becoming a reality for large parts of the Earth’s arable land, from far-flung desert countries to the breadbaskets of Europe and America."}, "coral_reefs": {"title": "Coral reefs", "summary": "Coral reefs Among the most endangered ocean habitats are coral reefs."}, "pollution": {"title": "Pollution", "summary": "Poisoning the planet Mankind produces a huge and ever-growing tide of pollution that threatens to poison the air we breathe, the water we drink and the soil in which we grow our crops."}, "food_chain": {"title": "Food chain", "summary": "This means that whatever contaminates groundwater may enter our bodies directly or through the food chain."}, "lead_poisoning": {"title": "Lead poisoning", "summary": "But there is supposedly one notable historical parallel: the role of lead poisoning in the decline and fall of the Roman Empire."}, "human_activities": {"title": "Human activities", "summary": "Secondly, we know just enough about global cycles, feedback loops and tipping points to worry that human activities could cause dramatic or even runaway changes to climate, but not enough to understand precisely how serious the risks or exactly what the consequences might be."}, "carbon_dioxide": {"title": "Carbon dioxide", "summary": "The greenhouse effect Gases in the atmosphere, particularly water vapour, carbon dioxide, methane and nitrous oxide, which are transparent to the short wavelengths of solar radiation, are not transparent to the longer wavelengths of heat radiation."}, "sleeping_giants": {"title": "Sleeping giants", "summary": "Instead, it will result from the rousing of the ‘sleeping giants’ of the climate system."}, "gulf_stream": {"title": "Gulf Stream", "summary": "Gulf Stream shutdown Northwest Europe is at roughly the same latitude as Newfoundland and Siberia, but enjoys much higher average temperatures and a temperate climate."}, "climate_scientists": {"title": "Climate scientists", "summary": "IPCC predictions represent a fairly conservative consensus by the main body of climate scientists who do not wish to be alarmist."}, "emissions": {"title": "Emissions", "summary": "The concern today is that the planet is undergoing anthropogenic (humancaused) warming, mainly as the result of massive emissions of greenhouse gases."}, "negative_feedback": {"title": "Negative feedback", "summary": "Sceptics argue that there may be negative feedback loops built into the global system, which act as buffers, damping out fluctuations to maintain a relatively stable climate."}, "solar_system": {"title": "Solar System", "summary": "Comet and asteroid impacts The Solar System began life as a disc of gas, dust and chunks of rock and ice."}, "metres_high": {"title": "Metres high", "summary": "Professor Bill McGuire warns that a slight ground tremor on a small island off the coast of Africa could unleash monster waves 50 metres high that would wipe out most of the major cities of the North Atlantic rim, from New York and Miami to Lisbon."}, "gamma_ray_bursts": {"title": "Gamma-ray bursts", "summary": "The main cosmological threats are gamma-ray bursts and blasts of cosmic rays."}, "geomagnetic_field": {"title": "Geomagnetic field", "summary": "There is strong evidence that the Earth’s magnetic field (aka the geomagnetic field) is weakening, prior to a flip, and nobody knows for certain how dangerous this could prove."}, "eruption": {"title": "Eruption", "summary": "Super-volcano Seventy-four thousand years ago mankind was almost wiped out by an enormous volcanic eruption that changed the global climate."}, "cosmic_rays": {"title": "Cosmic rays", "summary": "The main cosmological threats are gamma-ray bursts and blasts of cosmic rays."}, "comet": {"title": "Comet", "summary": "comet and asteroid impacts, massive volcanic eruptions and mega-tsunamis, to gamma-ray bursts, wandering black holes and pole reversals."}, "http_news": {"title": "Http news", "summary": "Two of the best sites for accessible, upto-date information about the whole range of doomsday scenarios are the New Scientist website (www.newscientist.com), and the BBC’s Planet in Peril sites (http://news.bbc.co.uk/1/ hi/in_depth/sci_tech/2004/planet/default.stm)."}, "online_http": {"title": "Online http", "summary": ""}, "news_online": {"title": "News Online", "summary": ""}, "tech": {"title": "Tech", "summary": "Two of the best sites for accessible, upto-date information about the whole range of doomsday scenarios are the New Scientist website (www.newscientist.com), and the BBC’s Planet in Peril sites (http://news.bbc.co.uk/1/ hi/in_depth/sci_tech/2004/planet/default.stm)."}, "easter_island": {"title": "Easter Island", "summary": "Easter Island originally possessed an abundance of trees that formed the basis of a rich ecosystem, capable of sustaining a substantial human population in a complex society of competing tribes ruled by kings."}}, "requires": {"chapters": {"2": [1], "3": [2], "4": [1], "5": [4], "6": [1], "7": [6, 5]}, "items": {"nanomachines": ["threats"], "terrorists": ["virus"], "developing_world": ["threats"], "pollution": ["threats"], "food_chain": ["threats"], "human_activities": ["pollution"], "carbon_dioxide": ["pollution"], "climate_scientists": ["pollution"], "emissions": ["pollution"], "negative_feedback": ["pollution"], "solar_system": ["score"], "comet": ["score"], "http_news": ["pollution"], "online_http": ["pollution"], "news_online": ["pollution"], "tech": ["pollution"], "easter_island": ["pollution", "emissions"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

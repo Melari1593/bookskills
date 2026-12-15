@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "title": "Beginning perl for bioinformatics (James Tisdall) — grafo",
+  "subtitle": "Administrator, 9 capítulos, 9 secciones y 7 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–5"
+  },
+  "b2": {
+   "name": "Capítulos 6–9: File"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Chapter 3: Chapter 3 provides an overview as to how programmers accomplish their jobs.",
+   "page": 10,
+   "summary": "Chapter 3 provides an overview as to how programmers accomplish their jobs. Some of the most important practical strategies good programmers use are explained, and where to find answers to questions that arise while you are programming is carefully laid out.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Chapter 4: In Chapter 4 you start writing Perl programs with DNA and proteins. The",
+   "page": 10,
+   "summary": "In Chapter 4 you start writing Perl programs with DNA and proteins. The programs transcribe DNA to RNA, concatenate sequences, make the reverse complement of DNA, read sequences data from files, and more.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Chapter 5: This chapter continues demonstrating the basics of the Perl language with",
+   "page": 11,
+   "summary": "This chapter continues demonstrating the basics of the Perl language with programs that search for motifs in DNA or protein, interact with users at the keyboard, write data to files, use loops and conditional tests, use regular expressions, and operate on strings and arrays.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Chapter 6: This chapter extends the basic knowledge of Perl in two main directions:",
+   "page": 11,
+   "summary": "This chapter extends the basic knowledge of Perl in two main directions: subroutines, which are an important way to structure programs, and the use of the Perl debugger, which can examine in detail a running Perl program.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Chapter 7: Genetic mutations, fundamental to biology, are modelled as random events",
+   "page": 11,
+   "summary": "Genetic mutations, fundamental to biology, are modelled as random events using the random number generator in Perl. This chapter uses random numbers to generate DNA sequence data sets, and to repeatedly mutate DNA sequence.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 6,
+   "title": "Chapter 8: This chapter shows how to translate DNA to proteins, using the genetic code.",
+   "page": 11,
+   "summary": "This chapter shows how to translate DNA to proteins, using the genetic code. It also covers a good bit more of the Perl programming language, such as the hash data type, sorted and unsorted arrays, binary search, relational databases, and DBM, and how to handle FASTA formatted sequence data.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Chapter 10: The Genetic Sequence Data Bank (GenBank) is central to modern biology and",
+   "page": 11,
+   "summary": "The Genetic Sequence Data Bank (GenBank) is central to modern biology and bioinformatics. In this chapter, you learn how to write programs to extract information from GenBank files and libraries.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Chapter 11: This chapter develops a program that can parse Protein Data Bank (PDB) files.",
+   "page": 11,
+   "summary": "This chapter develops a program that can parse Protein Data Bank (PDB) files. Some interesting Perl techniques are encountered while doing so, such as finding and iterating over lots of files and controlling other bioinformatics programs from a Perl program.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Chapter 13: Chapter 13 looks ahead to topics beyond the scope of this book.",
+   "page": 11,
+   "summary": "Chapter 13 looks ahead to topics beyond the scope of this book. Appendix A Collected here are resources for Perl and for bioinformatics programming, such as books and Internet sites. Appendix B This is a summary of the parts of Perl covered in this book, plus a little more.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "file",
+      "print",
+      "example",
+      "subroutine",
+      "program",
+      "array",
+      "line"
+     ]
+    }
+   ],
+   "block": "b2"
+  }
+ ],
+ "items": {
+  "file": {
+   "title": "File",
+   "summary": "A program can be as simple as the following Perl language program to print some DNA sequence data onto the computer screen: print 'ACCTGGTAACCCGGAGATTCCAGCT'; The Perl language programs are written and saved in files, which are ways of saving any kind of data (not only programs) on a computer."
+  },
+  "print": {
+   "title": "Print",
+   "summary": "A program can be as simple as the following Perl language program to print some DNA sequence data onto the computer screen: print 'ACCTGGTAACCCGGAGATTCCAGCT'; The Perl language programs are written and saved in files, which are ways of saving any kind of data (not only programs) on a computer."
+  },
+  "example": {
+   "title": "Example",
+   "summary": "Similarly, gene-finding programs can take sequenced DNA and identify putative exons and introns. (Not perfectly, as of this writing, and results differ for different organisms.) Models of cellular processes exist in which it is possible to study for example, the effect of a change in the regulation of a gene."
+  },
+  "subroutine": {
+   "title": "Subroutine",
+   "summary": "For instance, in this book I'm teaching a style of programming called imperative programming , relying on dividing a problem into interacting procedures or subroutines (see Chapter 6), known as structured design."
+  },
+  "program": {
+   "title": "Program",
+   "summary": "Appendix A Collected here are resources for Perl and for bioinformatics programming, such as books and Internet sites."
+  },
+  "array": {
+   "title": "Array",
+   "summary": "Today, microarray technology (incorporating glass slides spotted with thousands of samples that can be probed, usually with the aid of robotics) can assess the levels of expression of thousands of genes with one laboratory run."
+  },
+  "line": {
+   "title": "Line",
+   "summary": "The large amount of biological data available online has brought biological research to a situation somewhat similar to physics and astronomy."
+  }
+ },
+ "requires": {
+  "chapters": {},
+  "items": {}
+ }
+}

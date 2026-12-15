@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "[Manga guide] Mana Takahashi, Shoko Azuma, Trend-pro Co. - The Manga guide to databases (2009, No Starch Press) — grafo", "subtitle": "9 capítulos, 55 secciones y 33 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–5: Learn, Dept business"}, "b2": {"name": "Capítulos 6–9: Lock, Server"}}, "chapters": [{"num": 1, "title": "Preface", "page": 11, "summary": "Databases are a crucial part of nearly all computer-based business systems. Some readers of this book may be considering introducing databases into their routine work. Others may have to actually develop real database-based business systems.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["learn", "databases"]}], "block": "b1"}, {"num": 2, "title": "Chapter 1: What Is a Database?", "page": 13, "summary": "Why Do We Need Databases? buzz buzz hustle bustle clatter clatter new strawberry K in gd om o f K o d But, I just have so much to do! of kod— \"the country of fruit\" This year's harvest should be bountiful!", "sections": [{"num": "2.1", "title": "Why Do We Need Databases?", "page": 14, "summary": "Why Do We Need Databases? buzz buzz hustle bustle clatter clatter new strawberry K in gd om o f K o d But, I just have so much to do! of kod— \"the country of fruit\" This year's harvest should be bountiful!", "items": ["dept_business"]}, {"num": "2.2", "title": "What’s Up in the Kingdom?", "page": 28, "summary": "The Kingdom of Kod currently uses a file-based system to manage its data. But it seems that the current system has a few problems.", "items": ["department", "current_system"]}, {"num": "2.3", "title": "A Database—That’s Our Solution!", "page": 31, "summary": "The problems all stem from separate and independent data management. They must unify the management of data for the entire Kingdom. I will show you how to do this in the next chapter.", "items": []}, {"num": "2.4", "title": "Summary", "page": 33, "summary": "File-based management can create conflicting data and data duplication. A database allows you to share data easily and prevents conflicting and duplicated data.", "items": []}], "block": "b1"}, {"num": 3, "title": "Chapter 2: What Is a Relational Database?", "page": 35, "summary": "Both my father and mother are away from the castle, so I'm very busy! You can't mean your aide is more dependable than a prince! But Raminess is the prince of the neighboring country. You can't design a database without any knowledge.", "sections": [{"num": "3.1", "title": "Database Terms", "page": 36, "summary": "Both my father and mother are away from the castle, so I'm very busy! You can't mean your aide is more dependable than a prince! But Raminess is the prince of the neighboring country.", "items": ["dest_code"]}, {"num": "3.2", "title": "Relational Databases", "page": 46, "summary": "Record Row Column Field Heading Heading Heading Heading Heading Heading Heading Heading Boink! In addition, a field is sometimes given an important role in the This special field is called a key.", "items": []}, {"num": "3.3", "title": "Types of Data Models", "page": 51, "summary": "When you use the term database, what kind of database do you mean? There are many types available for data management. The data association and operation methods that a database uses is called its data model.", "items": ["data_model"]}, {"num": "3.4", "title": "Data Extraction Operations", "page": 51, "summary": "You can process and extract data in a relational database by performing stringently defined mathematical operations.", "items": []}, {"num": "3.5", "title": "Questions", "page": 57, "summary": "What do you call the key referring to a column in a different table in a relational database? The following table displays information about books.", "items": ["export_dest"]}, {"num": "3.6", "title": "The Relational Database Prevails!", "page": 59, "summary": "In a relational database, you can use eight different operations to extract data. If you combine the operations explained in this section, you can extract data for any purpose.", "items": []}, {"num": "3.7", "title": "Summary", "page": 60, "summary": "One row of data is called a record, and each column is called a field. A column that can be used to identify data is called a primary key.", "items": []}], "block": "b1"}, {"num": 4, "title": "Chapter 3: Let’s Design a Database!", "page": 61, "summary": "You look weird if you talk to her in front of other people. I hardly know where to begin when creating a database. First of all, we considered that we could easily create a database... Tico says it's appropriate to create a model and analyze the current export management based on it.", "sections": [{"num": "4.1", "title": "The E-R Model", "page": 62, "summary": "You look weird if you talk to her in front of other people. I hardly know where to begin when creating a database. First of all, we considered that we could easily create a database...", "items": []}, {"num": "4.2", "title": "Normalizing a Table", "page": 68, "summary": "Now that you know about the actual condition of the Kingdom of Kod...", "items": ["normal_form", "export_destination", "second_normal", "third_normal"]}, {"num": "4.3", "title": "What Is the E-R Model?", "page": 86, "summary": "Princess Ruruna and Cain have figured out the actual condition of the Kingdom of Kod using an E-R (entity-relationship) model.", "items": []}, {"num": "4.4", "title": "How to Analyze the E-R Model", "page": 86, "summary": "How would you perform analyses in the cases below? Case 1: One-to-One Relationship One export destination manages one piece of export history information.", "items": []}, {"num": "4.5", "title": "Normalizing a Table", "page": 90, "summary": "Princess Ruruna and Cain learned about normalization, the process of tabulating data from the real world for a relational database. It is necessary to normalize data in order to properly manage a relational database.", "items": ["staff_member"]}, {"num": "4.6", "title": "Steps for Designing a Database", "page": 93, "summary": "You need to design a detailed file structure inside the database and devise methods for importing and exporting data.", "items": []}], "block": "b1"}, {"num": 5, "title": "Chapter 4: Let's Learn About SQL!", "page": 97, "summary": "Walking through town makes me remember my childhood. You often skipped class and snuck out of the castle. You can’t just leave the castle whenever you want! Clatter Huff Huff Huff Pant Pant Pant You know what, Cain?", "sections": [{"num": "5.1", "title": "Using SQL", "page": 98, "summary": "Clatter Huff Huff Huff Pant Pant Pant You know what, Cain? You should just stay in the castle if all you’re going to do is yell at me!", "items": []}, {"num": "5.2", "title": "Searching for Data Using a SELECT Statement", "page": 105, "summary": "Please, SELECT product_name FROM product; These groups of words are called phrases. This allows you to retrieve all product names from the Product Table.", "items": []}, {"num": "5.3", "title": "Using Aggregate Functions", "page": 110, "summary": "To sort products in order of ascending price, add a statement like ORDER BY unit price. You can find out information about products by doing this.", "items": []}, {"num": "5.4", "title": "Joining Tables", "page": 113, "summary": "Statement Destination Destination Statement SELECT sales.report_code, date, sales.export_destination_code, export_destination_name, sales_statement.product_code, product_name, unit_price, quantity FROM sales,…", "items": []}, {"num": "5.5", "title": "Creating a Table", "page": 115, "summary": "CREATE TABLE product ( product_code int NOT NULL, product_name varchar(255), unit_price int, PRIMARY KEY(product_code) ); Like this... * See page 115 for a complete explanation of create table statements.", "items": []}, {"num": "5.6", "title": "SQL Overview", "page": 118, "summary": "In this chapter, Princess Ruruna and Cain learned about SQL, or Structured Query Language, a language used to operate a relational database.", "items": []}, {"num": "5.7", "title": "Searching for Data Using a SELECT Statement", "page": 118, "summary": "Princess Ruruna and Cain started learning SQL by using a basic data search function. SQL searches for data when one statement (a combination of phrases) is input.", "items": []}, {"num": "5.8", "title": "Creating Conditions", "page": 119, "summary": "Cain said earlier, “Now we need to learn how to make conditions.” Let’s look at some ways to create conditions using SQL. Comparison Operators One way to express conditions is by using comparison operators like >= and =.", "items": ["unit_price", "product_code"]}, {"num": "5.9", "title": "Aggregate Functions", "page": 122, "summary": "Princess Ruruna and Cain have learned about various aggregate functions. Aggregate functions are also known as set functions.", "items": []}, {"num": "5.10", "title": "Searching for Data", "page": 124, "summary": "There are more complicated query methods available in SQL, in addition to the ones we’ve already discussed. Using a Subquery For example, you can embed one query in another query.", "items": ["sales_statement"]}, {"num": "5.11", "title": "Joining Tables", "page": 126, "summary": "After conducting an SQL-based search, Princess Ruruna and Cain created a sales report by combining tables. Joining tables by combining columns with the same names is called an equi join.", "items": []}, {"num": "5.12", "title": "Creating a Table", "page": 127, "summary": "Finally, Princess Ruruna and Cain learned about the statement syntax that creates a table, CREATE TABLE. The statement syntax inside a CREATE TABLE statement often depends on the particular kind of database you use.", "items": ["destination"]}, {"num": "5.13", "title": "Summary", "page": 131, "summary": "You can use SQL functions to define, operate, and control data. To insert, update, and delete data, use INSERT, UPDATE, and DELETE statements.", "items": ["population"]}], "block": "b1"}, {"num": 6, "title": "Chapter 5: Let's Operate a Database!", "page": 137, "summary": "We’re finally learning to use a database, aren't we? Beep Beep Click, click, clack, click... *Hop! * Gee! Actually, I should thank you... but we still have so much to learn. For example, I wonder why a database can still operate when so many users are accessing it at the same time.", "sections": [{"num": "6.1", "title": "What Is a Transaction?", "page": 138, "summary": "Actually, I should thank you... but we still have so much to learn. For example, I wonder why a database can still operate when so many users are accessing it at the same time.", "items": []}, {"num": "6.2", "title": "What Is a Lock?", "page": 143, "summary": "Flip Flip Andy locks the data before performing a series of operations. When Becky tries to perform her operations, she must wait until Andy is finished.", "items": ["apples_apples"]}, {"num": "6.3", "title": "Database Security", "page": 150, "summary": "The figures in the Unit price column are all messed up! How come?! 10,000G 12,500G 8,000G 6,000G 9,000G 12,400G 5,000G 6,000G Peach Kiwi That’s one expensive melon!!", "items": []}, {"num": "6.4", "title": "Speeding Things Up with Indexing", "page": 155, "summary": "Suppose we are going to find the meaning of the term transaction by consulting this book on databases. A blind search for the term would be painstaking, so we would check the index, instead.", "items": []}, {"num": "6.5", "title": "Disaster Recovery", "page": 160, "summary": "When a problem has occurred in the system, first you restart the system. Then you utilize logs to recover the The recovery method varies depending on whether or not the transaction has been committed.", "items": []}, {"num": "6.6", "title": "Properties of Transactions", "page": 165, "summary": "Cain’s research showed that users of a database can search for, insert, update, and delete data. A set of successful operations performed by a single user is called a transaction.", "items": ["lock", "transaction", "read"]}, {"num": "6.7", "title": "When Disaster Strikes", "page": 173, "summary": "A database needs to have a mechanism that can protect data in the system in the event of a failure. To ensure durability of transactions, it is mandatory that no failure can create incorrect or faulty data.", "items": []}, {"num": "6.8", "title": "Indexes", "page": 174, "summary": "A database manages massive amounts of data, so searching for specific data can be very time consuming. An index is a tool that allows you to speedily access the location of the target data.", "items": ["index"]}, {"num": "6.9", "title": "Optimizing a Query", "page": 176, "summary": "When you query a database, the database analyzes the SQL query and considers whether to use an index so it can process the query more quickly.", "items": []}, {"num": "6.10", "title": "Summary", "page": 179, "summary": "Locking ensures consistency when a database has multiple users.", "items": []}], "block": "b2"}, {"num": 7, "title": "Chapter 6: Databases Are Everywhere!", "page": 181, "summary": "Father, munching on fruit is all you have done since you have returned. But I admit, Ruruna kept a tight rein while I was away. Really, a database is a convenient thing! * * Om nom nom! But you must have come for some other business, right?", "sections": [{"num": "7.1", "title": "Databases in Use", "page": 187, "summary": "That's the function needed to enable a lot of people to make reservations from different stations at the same time without double booking.", "items": []}, {"num": "7.2", "title": "Databases and the Web", "page": 189, "summary": "On an errand for the King Let me see, what's next? When you look for a certain book you have in mind, Enter a keyword in a web browser.", "items": ["server"]}, {"num": "7.3", "title": "Distributed Databases", "page": 195, "summary": "That means the entire database system won’t go down, even if failure occurs on some servers in the system. But keep this in mind: It takes some care to handle your database in this way.", "items": []}, {"num": "7.4", "title": "Stored Procedures and Triggers", "page": 197, "summary": "We can store operations that are likely to be used frequently as procedures in the database beforehand!", "items": []}, {"num": "7.5", "title": "Databases on the Web", "page": 206, "summary": "Databases are used for many different purposes, such as train seat reservation systems and bank deposit systems. They are indispensable in daily life and in business operations.", "items": ["presentation_layer", "router_router", "data_layer"]}, {"num": "7.6", "title": "What Is a Distributed Database?", "page": 209, "summary": "In a Web-based system, processing is distributed among a database server, a web server, and a web browser, with different tasks assigned to each.", "items": ["distributed_database"]}, {"num": "7.7", "title": "Partitioning Data", "page": 210, "summary": "In a distributed database, data is spread across servers for storage. You should carefully consider how to divide up the data. Horizontal Partitioning A horizontal partition divides data into units of rows.", "items": []}, {"num": "7.8", "title": "Preventing Inconsistencies with a Two-Phase Commit", "page": 211, "summary": "Databases on different servers in a distributed database system can be configured to act as a single database in the eyes of users.", "items": []}, {"num": "7.9", "title": "Database Replication", "page": 213, "summary": "Some distributed databases have a duplicated, or replica, database that reduces the load on the network. The primary database is referred to as the master database, and the copy is called the replica.", "items": []}, {"num": "7.10", "title": "Further Application of Databases", "page": 214, "summary": "This final section introduces applied technologies related to databases. XML Extensible Markup Language (XML) is becoming increasingly popular as a data storage method.", "items": []}, {"num": "7.11", "title": "Summary", "page": 217, "summary": "The three-tier client/server system is a method of Web-based system configuration. A distributed database system handles databases that are dispersed.", "items": []}, {"num": "7.12", "title": "Closing Remarks", "page": 217, "summary": "You will need to learn even more before you can manage all the aspects of operating a database, but the fundamentals of databases always stay the same.", "items": []}], "block": "b2"}, {"num": 8, "title": "Frequently Used SQLStatements", "page": 219, "summary": "FROM table_name; Conditional Query SELECT column_name, ... FROM table_name WHERE condition; Pattern Matching SELECT column_name, ... FROM table_name WHERE column_name LIKE 'pattern'; Sorted Search SELECT column_name, ...", "sections": [{"num": "8.1", "title": "Ideas clave", "summary": "", "items": ["table_name", "column_name", "select_column"]}], "block": "b2"}, {"num": 9, "title": "More Manga Guides", "page": 226, "summary": "Find more Manga Guides at your favorite bookstore, and learn more about the series at http://www.edumanga.me/. 5 1 9 9 5 9 7 81 5 93 2 71 90 9 ISBN: 978-1-59327-190-9 6 89 1 45 7 19 05 5 Princess Ruruna and Cain have a problem: Their fruit-selling empire is a tangle of conflicting and duplicated data, and sorting the…", "sections": [{"num": "9.1", "title": "Ideas clave", "summary": "", "items": ["manga_guides", "database"]}], "block": "b2"}], "items": {"learn": {"title": "Learn", "summary": "This book is designed so that readers will be able to learn the basics about databases through a manga story."}, "databases": {"title": "Databases", "summary": "Preface Databases are a crucial part of nearly all computer-based business systems."}, "dept_business": {"title": "Dept business", "summary": ""}, "department": {"title": "Department", "summary": "The Kingdom currently has three departments: the Merchandise Department, the Overseas Business Department, and the Export Department."}, "current_system": {"title": "Current system", "summary": "The Kingdom of Kod currently uses a file-based system to manage its data."}, "export_dest": {"title": "Export dest", "summary": "Export dest. code Export dest. name Export dest. code Export dest. name The Kingdom of Sazanna What do you call the operation used here to extract data?"}, "data_model": {"title": "Data model", "summary": "Types of Data Models When you use the term database, what kind of database do you mean?"}, "dest_code": {"title": "Dest code", "summary": "Export Destination Table Export dest. code Export dest. name rows Cartesian Product Export dest. code Export dest. name 3 x 3 = 9 rows Relational Operations A relational database is designed so that data can be extracted by set operations and relational operations."}, "normal_form": {"title": "Normal form", "summary": "Sales Table (First Normal Form (1)) Sales Table (First Normal Form (2)) dest. name The table that results from a division like this is called the first normal form."}, "export_destination": {"title": "Export destination", "summary": "So, I'll divide it into... one table with Date, Export destination code, and Export destination name... and another table with Product code, Product name, Unit price, and Quantity."}, "second_normal": {"title": "Second Normal", "summary": "Divide First normal form These are the \"first normal forms.\" Does that mean there are the \"second\" and \"third\" normal forms, too?"}, "third_normal": {"title": "Third normal", "summary": "Divide First normal form These are the \"first normal forms.\" Does that mean there are the \"second\" and \"third\" normal forms, too?"}, "staff_member": {"title": "Staff member", "summary": "Lending code Student code Student code Student name Student address Department Entrance year ISBN Book name Author name Publication date Total page count Lending code ISBN The following table shows monthly sales for each staff member."}, "population": {"title": "Population", "summary": "Let’s use the Export Destination Table below (assuming the unit for population is 10,000)."}, "destination": {"title": "Destination", "summary": "The following Export Destination Table was created using a CREATE TABLE statement."}, "sales_statement": {"title": "Sales Statement", "summary": "Sales Statement Table Report You can use these two tables to search for the names of products for which the sales volume is greater than or equal to 1,000."}, "unit_price": {"title": "Unit price", "summary": "Comparison Operators Comparison operator Description Example Description of example A = B A is equal to B. unit_price=200 Unit price is 200G."}, "product_code": {"title": "Product code", "summary": "Logical Operators Logical operator Description Example Description of example AND A and B Product code >= 200 AND unit price = 100 The product code is greater than or equal to 200 and the unit price is 100G."}, "lock": {"title": "Lock", "summary": "The most commonly used method for this purpose is the lock-based control."}, "transaction": {"title": "Transaction", "summary": "Properties of Transactions Cain’s research showed that users of a database can search for, insert, update, and delete data."}, "read": {"title": "Read", "summary": "Read Write Transaction In some cases, a commit or rollback is performed automatically."}, "apples_apples": {"title": "Apples apples", "summary": "Cain, I'm impressed. add 10. apples 40 apples apples Waiting for Andy to finish processing. apples add 10. 50 apples 50 apples I’m waiting in a queue!"}, "index": {"title": "Index", "summary": "Indexes A database manages massive amounts of data, so searching for specific data can be very time consuming."}, "server": {"title": "Server", "summary": "A computer that receives a request and processes it is a server."}, "distributed_database": {"title": "Distributed database", "summary": "In a Web-based system, processing is distributed among a database server, a web server, and a web browser, with different tasks assigned to each."}, "presentation_layer": {"title": "Presentation layer", "summary": "A three-tier client/server system consists of a presentation layer, a logic layer, and a data layer."}, "router_router": {"title": "Router Router", "summary": "Web client HtTP request HtTP response Web server Web page Logic Layer Data Layer Server Router Router Internet Presentation Layer Client The presentation layer receives user input, such as search conditions, that needs to be passed on to the database."}, "data_layer": {"title": "Data layer", "summary": "A three-tier client/server system consists of a presentation layer, a logic layer, and a data layer."}, "table_name": {"title": "Table name", "summary": "FROM table_name; Conditional Query SELECT column_name, ..."}, "column_name": {"title": "Column name", "summary": "Frequently Used SQL Statements Basic Query SELECT column_name, ..."}, "select_column": {"title": "Select column", "summary": "Frequently Used SQL Statements Basic Query SELECT column_name, ..."}, "manga_guides": {"title": "Manga Guides", "summary": "Find more Manga Guides at www.edumanga.me $19.95 ($19.95 CDN) shelve in: Computers/Databases THE FINEST IN GEEK ENTERTAINMENTTM www.nostarch.com"}, "database": {"title": "Database", "summary": "Why, build a relational database of course, with the help of Tico, the magical database fairy."}}, "requires": {"chapters": {"2": [1], "3": [1], "4": [2], "5": [1, 4], "6": [5, 2], "7": [5, 1], "8": [6, 1], "9": [1]}, "items": {"dept_business": ["databases"], "staff_member": ["department"], "population": ["export_destination"], "destination": ["export_destination"], "unit_price": ["export_destination"], "product_code": ["export_destination"], "lock": ["department"], "transaction": ["department"], "read": ["department"], "distributed_database": ["department"], "presentation_layer": ["databases"], "router_router": ["databases"], "data_layer": ["databases"], "table_name": ["read", "databases"], "column_name": ["read", "databases"], "select_column": ["read", "databases"], "manga_guides": ["learn", "databases"], "database": ["learn", "databases"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

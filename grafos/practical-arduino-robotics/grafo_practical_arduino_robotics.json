@@ -1,0 +1,1485 @@
+{
+ "meta": {
+  "title": "Practical Arduino Robotics — grafo",
+  "subtitle": "Lukas Kaul, 21 capítulos, 116 secciones y 78 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–5: Robot Technical, Last blink"
+  },
+  "b2": {
+   "name": "Capítulos 6–10: Measurement range, Stepper motor"
+  },
+  "b3": {
+   "name": "Capítulos 11–15: Blink interval, Serial print"
+  },
+  "b4": {
+   "name": "Capítulos 16–20: Duty cycle, XBee modules"
+  },
+  "b5": {
+   "name": "Capítulo 21: Reference link"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Contributors",
+   "summary": "Lukas Kaul is a robotics research scientist, currently working at the Toyota Research Institute in Silicon Valley, where he develops mobile manipulation technologies to support people in their homes and in their workplaces.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "About the reviewers",
+   "summary": "Anmol Sarin is a product designer by profession and is involved with research in robotics and industrial engineering. He has a background in mechanical engineering with a focus on design and manufacturing innovation.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "robot_technical",
+      "technical_requirements",
+      "next_steps"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Preface",
+   "summary": "Robots capture our imagination in stories and in the real world. Many of us are fascinated by these machines that can act autonomously with superhuman strength, speed, or other impressive qualities.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "Who this book is for",
+     "summary": "Whether you want to build your own robots to solve a specific problem; use robotics projects as a way to learn more about electrical, mechanical, or computer engineering to advance your career; or teach robotics with…",
+     "items": [
+      "robotics_projects"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "What this book covers",
+     "summary": "Chapter 1, Introducing Robotics and the Arduino Ecosystem, gets us on the same page about what we mean by robotics, explains in detail what an Arduino board is, and walks you through setting up the Arduino IDE.",
+     "items": [
+      "best_practices"
+     ]
+    },
+    {
+     "num": "3.3",
+     "title": "To get the most out of this book",
+     "summary": "You will need basic familiarity with electrical circuits and Ohm’s law, and you should have some experience with basic concepts of computer programming (variables, functions, and loops).",
+     "items": []
+    },
+    {
+     "num": "3.4",
+     "title": "Download the example code files",
+     "summary": "You can download the example code files for this book from GitHub at https://github.com/PacktPublishing/Practical-Arduino-Robotics. If there’s an update to the code, it will be updated in the GitHub repository.",
+     "items": []
+    },
+    {
+     "num": "3.5",
+     "title": "Download the color images",
+     "summary": "We also provide a PDF file that has color images of the screenshots and diagrams used in this book. You can download it here: https://packt.link/THXao.",
+     "items": []
+    },
+    {
+     "num": "3.6",
+     "title": "Conventions used",
+     "summary": "There are a number of text conventions used throughout this book.",
+     "items": [
+      "last_blink"
+     ]
+    },
+    {
+     "num": "3.7",
+     "title": "Get in touch",
+     "summary": "General feedback: If you have questions about any aspect of this book, email us at customercare@packtpub.com and mention the book title in the subject of your message.",
+     "items": []
+    },
+    {
+     "num": "3.8",
+     "title": "Share Your Thoughts",
+     "summary": "Once you’ve read Unlocking the Power of Arduino for DIY Robots, we’d love to hear your thoughts! Please click here to go straight to the Amazon review page for this book and share your feedback.",
+     "items": []
+    },
+    {
+     "num": "3.9",
+     "title": "Download a free PDF copy of this book",
+     "summary": "Do you like to read on the go but are unable to carry your print books everywhere? Is your eBook purchase not compatible with the device of your choice?",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Part 1: Selecting the Right Components for Your Robots",
+   "summary": "This part gives an introduction to robotics and provides a detailed overview of the Arduino Uno board and the Arduino IDE, its setup, and key features. In addition, you will learn about the various types of sensors that you can use to let your Arduino robots perceive the world, their interfaces, and how to use them.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Chapter 1: Introducing Robotics and the Arduino Ecosystem",
+   "summary": "Creating robots means building machines that autonomously interact with the physical world. Robotics lies right at the intersection of three exciting engineering fields: computer science, electrical engineering, and mechanical engineering.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Technical requirements",
+     "summary": "You will need an Arduino (or compatible) microcontroller board and the matching USB cable to connect it to your computer.",
+     "items": []
+    },
+    {
+     "num": "5.2",
+     "title": "The main components of a robot",
+     "summary": "For the purpose of this book, we will define a robot as a machine that can autonomously and intentionally interact with its environment.",
+     "items": []
+    },
+    {
+     "num": "5.3",
+     "title": "What is an Arduino microcontroller board?",
+     "summary": "The Arduino ecosystem is a set of microcontroller hardware, software tools, and libraries that make programming microcontrollers much more accessible than it has been traditionally.",
+     "items": []
+    },
+    {
+     "num": "5.4",
+     "title": "The Arduino ecosystem",
+     "summary": "Let’s now take a look at the major components of both the Arduino IDE and the Arduino Uno board. After that, we will be ready to set everything up and write, transmit, and run our first Arduino program.",
+     "items": [
+      "main_microcontroller",
+      "microcontroller_board",
+      "top_left_corner"
+     ]
+    },
+    {
+     "num": "5.5",
+     "title": "How to program your Arduino board",
+     "summary": "The main goal of the Arduino project is to make programming microcontrollers easy, and this section will walk you through the necessary steps.",
+     "items": [
+      "machine_code",
+      "arduino_board"
+     ]
+    },
+    {
+     "num": "5.6",
+     "title": "Examples of Arduino robot technology",
+     "summary": "Hopefully, you are excited about the fact that you are now able to program your Arduino microcontroller board.",
+     "items": []
+    },
+    {
+     "num": "5.7",
+     "title": "Summary",
+     "summary": "In this chapter, we have introduced the Arduino ecosystem with its two main components, the Arduino IDE and Arduino boards.",
+     "items": []
+    },
+    {
+     "num": "5.8",
+     "title": "Further reading",
+     "summary": "The Arduino IDE and the Arduino Uno board are very well documented.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 6,
+   "title": "Chapter 2: Making Robots Perceive the World with Sensors",
+   "summary": "Every robot needs sensors to perceive its environment, and sometimes to monitor itself. This chapter introduces some essential background of sensor technology in general and presents specific sensors that are the most useful, most accessible, and easiest to integrate into an Arduino-based robot.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "Technical requirements",
+     "summary": "We will use a variety of sensors in this chapter to exemplify the various interfaces. You do not need to buy each of these sensors to get the most out of this chapter.",
+     "items": []
+    },
+    {
+     "num": "6.2",
+     "title": "Understanding common sensor characteristics",
+     "summary": "The task of a sensor is to turn a feature of the physical world that our robot cares about, for example, the ambient temperature, into an electrical signal that the Arduino can read via any of the interfaces that we…",
+     "items": [
+      "measurement_range",
+      "absolute_resolution",
+      "signal_noise"
+     ]
+    },
+    {
+     "num": "6.3",
+     "title": "Commonly used sensor types for Arduino robots",
+     "summary": "There are so many distinct types of robots that it is impossible to make a general recommendation for the right sensors to choose for your project.",
+     "items": [
+      "distance_sensors",
+      "light_sensors"
+     ]
+    },
+    {
+     "num": "6.4",
+     "title": "Common sensor interfaces and code examples",
+     "summary": "Now that we have gotten to know a few types of very useful sensors for Arduino robots, we need to understand how to talk to them.",
+     "items": [
+      "clock_signal",
+      "serial_interface"
+     ]
+    },
+    {
+     "num": "6.5",
+     "title": "Summary",
+     "summary": "In this chapter, we got to know several useful types of sensors and the interfaces that an Arduino board can use to communicate with them.",
+     "items": []
+    },
+    {
+     "num": "6.6",
+     "title": "Further reading",
+     "summary": "You can find more information about the Arduino libraries and the components we used in this chapter in the following resources: The documentation of the Arduino Wire library (I2C):…",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Chapter 3: Making Your Robot Move and Interact with the World with Actuators",
+   "summary": "Every robot needs motors, or more generally, actuators, to move and interact with the world. This chapter will present a selection of robot actuators that are accessible, effective, and easy to integrate into Arduino-based robots.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Technical requirements",
+     "summary": "We will explore several different motor types and drivers along with the code to make them move with your Arduino Uno.",
+     "items": []
+    },
+    {
+     "num": "7.2",
+     "title": "Understanding electric motors and motor drivers",
+     "summary": "Even though there is a large variety of actuators you could choose from to power your robot (who would not want to build a rocket-powered robot at some point..?), by far the most common and versatile actuator type for…",
+     "items": []
+    },
+    {
+     "num": "7.3",
+     "title": "Different motor types and how to use them",
+     "summary": "Now that we have a good understanding of the basics of how electric motors for DIY robots work, let us look in more detail at the most used motor types.",
+     "items": [
+      "stepper_motor",
+      "bldc_motors",
+      "motor_shield",
+      "brake",
+      "bipolar_stepper"
+     ]
+    },
+    {
+     "num": "7.4",
+     "title": "Dedicated robot actuators and servo controllers",
+     "summary": "The RC servo we got to know earlier in this chapter is a self-contained actuator but it has significant limitations.",
+     "items": []
+    },
+    {
+     "num": "7.5",
+     "title": "Summary",
+     "summary": "In this chapter, you learned how to use RC servos, DC motors, BLDC motors, and stepper motors with your Arduino and the Arduino motor shield.",
+     "items": []
+    },
+    {
+     "num": "7.6",
+     "title": "Further reading",
+     "summary": "The following resources can help you dive even deeper into the topics we discussed in this chapter: Arduino Servo library reference: https://www.arduino.cc/reference/en/libraries/servo/ Arduino Stepper library…",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Chapter 4: Selecting the Right Arduino Board for Your Project",
+   "summary": "At the core of every Arduino-based robot is an Arduino board that can be programmed with the Arduino IDE and that runs your Arduino code. In the first three chapters, we exclusively used the Arduino Uno, which is a great board to get started.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "Technical requirements",
+     "summary": "In contrast to the previous three chapters, this chapter will be mostly informative, without code examples to run.",
+     "items": []
+    },
+    {
+     "num": "8.2",
+     "title": "Important characteristics of Arduino boards",
+     "summary": "Arduino boards are simple-to-use yet complex devices with many technical characteristics.",
+     "items": [
+      "arduino_boards",
+      "operating_voltage",
+      "flash_memory"
+     ]
+    },
+    {
+     "num": "8.3",
+     "title": "An introduction to selected official Arduino boards",
+     "summary": "The list of official Arduino boards is long and growing. At this point, you know what the significant differences between the boards are and what to look for when you select an Arduino board for your next robot project.",
+     "items": [
+      "arduino_nano",
+      "arduino_mega"
+     ]
+    },
+    {
+     "num": "8.4",
+     "title": "A brief overview of third-party Arduino-compatible boards",
+     "summary": "Because the Arduino ecosystem is so popular, there are many manufacturers of alternative boards that fill special niches that none of the official Arduino boards fills.",
+     "items": []
+    },
+    {
+     "num": "8.5",
+     "title": "Summary",
+     "summary": "Once you start planning your Arduino robot, there are a lot of boards to choose from—both original Arduino boards and many more third-party, Arduino-compatible boards.",
+     "items": []
+    },
+    {
+     "num": "8.6",
+     "title": "Further reading",
+     "summary": "The following resources contain many valuable pointers that let you explore this chapter’s topic further: A guide to selecting microcontrollers.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Part 2: Writing Effective and Reliable Robot Programs for Arduino",
+   "summary": "This part teaches you about the essential concepts and techniques needed to write effective and reliable programs for Arduino robots efficiently, taking into account the computational limitations of microcontrollers.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 10,
+   "title": "Chapter 5: Getting Started with Robot Programming",
+   "summary": "We have already used a few small code snippets here and there to demonstrate certain functionalities of the Arduino Uno to read sensors and control motors.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Technical requirements",
+     "summary": "There are several code examples in this chapter to illustrate the concepts that we cover. You can run all of these code examples on your Arduino Uno.",
+     "items": []
+    },
+    {
+     "num": "10.2",
+     "title": "The general structure of an Arduino robot program",
+     "summary": "We have already gotten to know the general structure of an Arduino program, consisting of three main parts: #include statements and declarations of global variables at the top.",
+     "items": []
+    },
+    {
+     "num": "10.3",
+     "title": "Cooperative multitasking",
+     "summary": "Multitasking describes a mechanism that lets a single CPU core serve multiple tasks concurrently. There are multiple ways to implement multitasking.",
+     "items": [
+      "print_task"
+     ]
+    },
+    {
+     "num": "10.4",
+     "title": "State machines",
+     "summary": "In our introductory example of cooperative multitasking, we chose two tasks that are extremely small and that do the exact same thing each time they are executed.",
+     "items": [
+      "blink_task"
+     ]
+    },
+    {
+     "num": "10.5",
+     "title": "Blocking and non-blocking function calls",
+     "summary": "To successfully implement cooperative multitasking, each line of code needs to execute extremely fast and not tie up the CPU for any significant amount of time.",
+     "items": []
+    },
+    {
+     "num": "10.6",
+     "title": "Feedback control",
+     "summary": "Feedback control is another aspect of robotics that is uncommon in other domains, but it is often at the core of a robot program.",
+     "items": [
+      "target_position",
+      "feedback_control",
+      "controller_output"
+     ]
+    },
+    {
+     "num": "10.7",
+     "title": "Summary",
+     "summary": "In this chapter, we learned many important aspects of robot programming with Arduino.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 11,
+   "title": "Chapter 6: Understanding Object-Oriented Programming and Creating Arduino Libraries",
+   "summary": "Understanding Object-Oriented Programming and Creating Arduino Libraries Object-Oriented Programming (OOP) is one of the excellent features of the C++ language. It is widely used throughout the Arduino ecosystem, particularly when it comes to reusable Arduino libraries.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Technical requirements",
+     "summary": "This is a software-heavy chapter, and all you need to follow along and try the examples yourself is your PC, your Arduino Uno, and a USB cable to connect the two.",
+     "items": [
+      "interval_blink"
+     ]
+    },
+    {
+     "num": "11.2",
+     "title": "The OOP paradigm",
+     "summary": "OOP is a powerful concept that solves several problems that you might come across when you develop Arduino programs.",
+     "items": []
+    },
+    {
+     "num": "11.3",
+     "title": "Writing and using the Blinker class",
+     "summary": "In the previous chapter, we learned how to write code that can independently blink an LED and print a message using the cooperative multitasking framework.",
+     "items": [
+      "blink_interval",
+      "class_definition",
+      "blinker_class"
+     ]
+    },
+    {
+     "num": "11.4",
+     "title": "Turning your class into an Arduino library",
+     "summary": "A class is a bundle of variables and functions that encapsulates all the code needed for an object of this class to perform certain tasks.",
+     "items": [
+      "header_file"
+     ]
+    },
+    {
+     "num": "11.5",
+     "title": "Working with third-party Arduino libraries",
+     "summary": "By now you have a good understanding of the purpose and structure of Arduino libraries.",
+     "items": []
+    },
+    {
+     "num": "11.6",
+     "title": "Summary",
+     "summary": "If this was the first time that you learned about object-oriented programming (OOP), then you have just learned a major new skill in your journey toward becoming a proficient robot programmer.",
+     "items": []
+    },
+    {
+     "num": "11.7",
+     "title": "Further reading",
+     "summary": "Following are some resources that can help you dive deeper into several of them: A good, more detailed tutorial on OOP in C++: https://www.w3schools.com/cpp/cpp_oop.asp Tips for designing your library from the official…",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 12,
+   "title": "Chapter 7: Testing and Debugging with the Arduino IDE",
+   "summary": "Testing and debugging are essential parts of every development process. Testing becomes more important and more difficult the more complex a robot is.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "Technical requirements",
+     "summary": "All you need to recreate the examples in this chapter is your Arduino Uno. If you have a logic analyzer on hand, you can use it for this chapter, but it is not required.",
+     "items": [
+      "serial_print",
+      "parse_interval",
+      "processing_data"
+     ]
+    },
+    {
+     "num": "12.2",
+     "title": "Building modular robot hardware",
+     "summary": "Modularity is the key to enabling efficient testing of subcomponents to avoid the potentially frustrating experience of Big Bang Integration.",
+     "items": []
+    },
+    {
+     "num": "12.3",
+     "title": "Writing testable robot programs",
+     "summary": "Gaining insight into the inner workings of the program that is running on your Arduino with your own senses is even more difficult than debugging the electronic systems of your robot.",
+     "items": []
+    },
+    {
+     "num": "12.4",
+     "title": "Using the Arduino IDE for testing and debugging",
+     "summary": "There are several methods of testing the modules of your robot program.",
+     "items": [
+      "parser_state",
+      "setting_blink"
+     ]
+    },
+    {
+     "num": "12.5",
+     "title": "Summary",
+     "summary": "In this chapter, we discussed the importance of component testing and how to design the hardware and software components of your robots with testability in mind.",
+     "items": []
+    },
+    {
+     "num": "12.6",
+     "title": "Further reading",
+     "summary": "Here are a few additional resources that can help you learn even more about debugging your robot: An in-depth guide on using digital multimeters for debugging electronics:…",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 13,
+   "title": "Part 3: Building the Hardware, Electronics, and UI of Your Robot",
+   "summary": "This part focuses on showing you how to build mobile robots completely from scratch using basic materials and tools, modern CAD, and 3D printing. It also covers the fundamentals of laying out the electrical power system of your robots, which distribute the power from the batteries to all their components safely.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 14,
+   "title": "Chapter 8: Exploring Mechanical Design and the 3D Printing Toolchain",
+   "summary": "This chapter is a structured overview of mechanical design principles and important considerations when designing an Arduino robot. It covers design choices, material choices, and the trade-offs between using off-the-shelf components versus robot design from scratch with computer-aided design (CAD) and 3D printing.",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "Technical requirements",
+     "summary": "This chapter is purely informational; there is nothing that you need to follow along. We will cover principles, materials, methods, and 3D printing.",
+     "items": []
+    },
+    {
+     "num": "14.2",
+     "title": "Principles of mechanical design for DIY robots",
+     "summary": "In previous chapters, we have taken in-depth looks at the core components of any Arduino robot: the sensors, the actuators, and the Arduino board itself.",
+     "items": []
+    },
+    {
+     "num": "14.3",
+     "title": "Exploring materials and manufacturing techniques",
+     "summary": "For a successful start in the world of DIY robotics, it is a good idea to base your first own Arduino robot on a robot kit that comes with most or even all mechanical components you need, such as motors, wheels, and a…",
+     "items": [
+      "material",
+      "glue"
+     ]
+    },
+    {
+     "num": "14.4",
+     "title": "CAD",
+     "summary": "As we discussed earlier, planning your robot’s mechanical structure is an essential part of a successful robot project. Your plan can either consist of a few sketches on paper or a digital 3D design.",
+     "items": []
+    },
+    {
+     "num": "14.5",
+     "title": "3D printing",
+     "summary": "3D printing is a popular method from the wider field of additive manufacturing to make a very wide variety of mechanical parts cheaply at home.",
+     "items": [
+      "layer",
+      "build_plate",
+      "printer"
+     ]
+    },
+    {
+     "num": "14.6",
+     "title": "Summary",
+     "summary": "In this chapter, we covered the basic principles of the mechanical design approach for DIY Arduino robots that maximize your chance of a successful project.",
+     "items": []
+    },
+    {
+     "num": "14.7",
+     "title": "Further reading",
+     "summary": "Following are some pointers to resources that can help you learn more about Arduino robot kits and 3D printing: A list with several examples of Arduino robot kits: https://www.electronicshub.org/arduino-robot-kits/ The…",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 15,
+   "title": "Chapter 9: Designing the Power System of Your Robot",
+   "summary": "Every electrically powered robot needs a battery and a power system for autonomous operation. This chapter will teach you how to select the right battery, how to safely integrate it into your robot, and how to generate different voltages for all the components of a robot.",
+   "sections": [
+    {
+     "num": "15.1",
+     "title": "Technical requirements",
+     "summary": "This chapter is full of information and will enable you to select the right components for the power system of your robot.",
+     "items": []
+    },
+    {
+     "num": "15.2",
+     "title": "Fundamentals of electrical power systems",
+     "summary": "Most DIY robots that you will build use electricity to power all their components.",
+     "items": [
+      "electrical_power"
+     ]
+    },
+    {
+     "num": "15.3",
+     "title": "Understanding the power demands of your robot",
+     "summary": "Most commonly, an Arduino robot requires electric power on at least two voltage levels: Low voltage (LV) or logic voltage of 5V or 3.3V (or both) for the electronic components High voltage (HV) or motor voltage for the…",
+     "items": []
+    },
+    {
+     "num": "15.4",
+     "title": "Safety considerations and hazards when working with high-power batteries",
+     "summary": "Safety considerations and hazards when working with high-power batteries Since modern batteries can unleash a lot of power, the power distribution system is one of the components of a robot that can be dangerous for…",
+     "items": []
+    },
+    {
+     "num": "15.5",
+     "title": "Components and design of a robot power system",
+     "summary": "Now that we have a good understanding of the various considerations that go into designing a power system, let us look more closely at the individual components that may go into it.",
+     "items": [
+      "power_system",
+      "voltage",
+      "current",
+      "batteries"
+     ]
+    },
+    {
+     "num": "15.6",
+     "title": "Summary",
+     "summary": "In this chapter, we discussed the importance of careful power system design for your Arduino robots, especially when using powerful rechargeable lithium batteries that have the potential to cause substantial damage by…",
+     "items": []
+    },
+    {
+     "num": "15.7",
+     "title": "Further readings",
+     "summary": "There is much more that we could discuss about a robot’s power system and electrical power in general.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 16,
+   "title": "Chapter 10: Working with Displays, LEDs, and Sound",
+   "summary": "To make robots more interactive and also help with system debugging, it is often helpful to let them display their status with light-emitting diodes (LEDs), displays, or audio output.",
+   "sections": [
+    {
+     "num": "16.1",
+     "title": "Technical requirements",
+     "summary": "There are several examples in this chapter that show how to use different hardware.",
+     "items": []
+    },
+    {
+     "num": "16.2",
+     "title": "Advanced use of LEDs",
+     "summary": "LEDs are a wonderful way of adding expressiveness to your robot. They are a cheap, easy to control, and very power-efficient way to create light in a large variety of colors.",
+     "items": [
+      "duty_cycle",
+      "strip",
+      "operating_current",
+      "low_side_switch"
+     ]
+    },
+    {
+     "num": "16.3",
+     "title": "Using different types of displays",
+     "summary": "To transmit a lot more information between the robot and you (or other people) compared to using LEDs, you can add a display to show text or even graphics.",
+     "items": [
+      "const_short"
+     ]
+    },
+    {
+     "num": "16.4",
+     "title": "Adding sound output to your robot",
+     "summary": "As with lights and displays, sound can be a great way to let your robot communicate with you or anyone else who might interact with it.",
+     "items": []
+    },
+    {
+     "num": "16.5",
+     "title": "Summary",
+     "summary": "In this chapter, we learned how to drive external LEDs with power transistors and how to control their brightness via software PWM.",
+     "items": []
+    },
+    {
+     "num": "16.6",
+     "title": "Further reading",
+     "summary": "Besides experimenting more with the examples that we built in this chapter, you can learn more about LCDs, LEDs and how to control them with power transistors from the following resources: An in-depth introduction to…",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 17,
+   "title": "Chapter 11: Adding Wireless Interfaces to Your Robot",
+   "summary": "If you need to communicate with your robot without a USB cable from a distance, for controlling or viewing live telemetry, your robot needs a wireless interface. There are many wireless interfaces and standards in use.",
+   "sections": [
+    {
+     "num": "17.1",
+     "title": "Technical requirements",
+     "summary": "Besides your Arduino Uno, a breadboard, jumper wires, and your PC, this is what you need for the examples in this chapter: A hobby remote control system consisting of a transmitter and receiver, such as the Radiolink…",
+     "items": [
+      "databuf_serial"
+     ]
+    },
+    {
+     "num": "17.2",
+     "title": "What is a wireless interface",
+     "summary": "We already got to know a lot of different communication interfaces that are commonly used to connect parts of your robot to the Arduino that controls it.",
+     "items": [
+      "wireless_interfaces"
+     ]
+    },
+    {
+     "num": "17.3",
+     "title": "Controlling your robot with a hobby remote control",
+     "summary": "Even though the underlying radio technology has changed a lot and modern hobby radio controls offer many advanced features compared to the early days of RC technology, the output signal produced by the receiver has…",
+     "items": [
+      "rising_edge"
+     ]
+    },
+    {
+     "num": "17.4",
+     "title": "Replacing the USB cable with a Zigbee module",
+     "summary": "We have already used the serial interface of our Arduino extensively to communicate with the Arduino IDE’s built-in Serial Monitor and Plotter.",
+     "items": [
+      "xbee_modules",
+      "xbee_shield"
+     ]
+    },
+    {
+     "num": "17.5",
+     "title": "Controlling a robot from your phone via Bluetooth",
+     "summary": "Another incredibly useful wireless interface that we can use to interact with Arduino robots is Bluetooth.",
+     "items": []
+    },
+    {
+     "num": "17.6",
+     "title": "Connecting to your robot over Wi-Fi",
+     "summary": "Lastly, we will briefly look at the possibility of connecting to your robot over Wi-Fi. Wi-Fi is an immensely powerful and versatile wireless interface with many potential applications.",
+     "items": []
+    },
+    {
+     "num": "17.7",
+     "title": "Summary",
+     "summary": "In this chapter, we took an in-depth look at several wireless interfaces that you can add to your robotics projects. We learned about their features and what you can use them for.",
+     "items": []
+    },
+    {
+     "num": "17.8",
+     "title": "Further reading",
+     "summary": "Following are a few helpful resources where you can learn more about XBee modules and the XCTU configuration software, as well as an interesting dashboard project and the Arduino Wi-Fi library: A useful XBee buying…",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 18,
+   "title": "Part 4: Advanced Example Projects to Put Your Robotic Skills into Action",
+   "summary": "Part 4: Advanced Example Projects to Put Your Robotic Skills into Action This part helps you put your new Arduino and robotics skill into action by guiding you in detail through two exciting robotics projects: a line-following robot that uses a camera to identify a line on the ground, and a self-balancing robot that…",
+   "sections": [
+    {
+     "num": "18.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 19,
+   "title": "Chapter 12: Building an Advanced Line-Following Robot Using a Camera",
+   "summary": "This chapter highlights best practices for building a basic mobile robot base with an Arduino Mega board and geared DC motors. It exemplifies real-time feedback control for autonomous line following with an advanced camera sensor.",
+   "sections": [
+    {
+     "num": "19.1",
+     "title": "Technical requirements",
+     "summary": "This chapter is a speed walk through the entire process of building a small mobile robot from scratch.",
+     "items": []
+    },
+    {
+     "num": "19.2",
+     "title": "Line following – the “Hello, World!” of robotics",
+     "summary": "Building a mobile robot that can follow a dark line on a bright background is a great project to put much of our learning to use, without being overly complicated.",
+     "items": []
+    },
+    {
+     "num": "19.3",
+     "title": "Building a reliable mobile base",
+     "summary": "A simple and reliable mobile base for a robot is an incredibly useful thing to have as you start building your own, increasingly complex robots.",
+     "items": [
+      "battery_voltage"
+     ]
+    },
+    {
+     "num": "19.4",
+     "title": "Wiring up the robot",
+     "summary": "With the robot built and the electronic components attached, it is time to wire it up!",
+     "items": [
+      "motor_controller"
+     ]
+    },
+    {
+     "num": "19.5",
+     "title": "Integrating the camera",
+     "summary": "Now, let us turn your mobile base into a robot with a camera that can follow a line. To that end, we need to integrate one more component – the camera.",
+     "items": []
+    },
+    {
+     "num": "19.6",
+     "title": "Software",
+     "summary": "Now that our robot is built and ready for action, it is time to write the Arduino program to bring it to life. With everything that we have covered in the past chapters under our belt, this will be the easy part.",
+     "items": [
+      "left_motor",
+      "line_following",
+      "right_motor"
+     ]
+    },
+    {
+     "num": "19.7",
+     "title": "Tuning and testing",
+     "summary": "There are a few parameters that we need to tune in order for the robot to function as expected. We can start with the directions in which the wheels turn.",
+     "items": []
+    },
+    {
+     "num": "19.8",
+     "title": "Summary",
+     "summary": "In this chapter, we put together a lot of what we learned in this book so far to create a Bluetooth-controlled, camera-equipped, line-following robot from scratch.",
+     "items": []
+    },
+    {
+     "num": "19.9",
+     "title": "Further reading",
+     "summary": "Since line following robots are popular projects among DIY roboticists, you can find a lot of related projects online.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 20,
+   "title": "Chapter 13: Building a Self-Balancing, Radio-Controlled Telepresence Robot",
+   "summary": "We will build a self-balancing robot that you can combine with your smartphone or tablet to create a telepresence robot. There is no need for a telepresence robot to be self-balancing, but it is a really fun way to explore some interesting new concepts.",
+   "sections": [
+    {
+     "num": "20.1",
+     "title": "Technical requirements",
+     "summary": "This chapter builds on the previous chapter by extending the line-following robot.",
+     "items": [
+      "angle_filtered"
+     ]
+    },
+    {
+     "num": "20.2",
+     "title": "Building the robot",
+     "summary": "Since our self-balancing robot is based on the line follower, there is not too much to do in terms of building it. However, there are a few modifications we need to make.",
+     "items": []
+    },
+    {
+     "num": "20.3",
+     "title": "Writing the control software",
+     "summary": "The Arduino program for this robot is more extensive (in terms of lines of code) than all the other ones we developed so far.",
+     "items": [
+      "gyro",
+      "pitch_angle",
+      "pitch_axis"
+     ]
+    },
+    {
+     "num": "20.4",
+     "title": "Controlling the robot",
+     "summary": "With all that we have discussed so far, we have the inputs and outputs of the control system in place.",
+     "items": [
+      "control_system"
+     ]
+    },
+    {
+     "num": "20.5",
+     "title": "Telepresence",
+     "summary": "Once you have gained confidence in the robot and your ability to steer it around crash-free, it is time to try out the telepresence functionality.",
+     "items": []
+    },
+    {
+     "num": "20.6",
+     "title": "Summary",
+     "summary": "In this chapter, we have built an advanced self-balancing robot, based on the line follower of the previous chapter.",
+     "items": []
+    },
+    {
+     "num": "20.7",
+     "title": "Further reading",
+     "summary": "Self-balancing robots are a popular advanced robotics project, so you can find a lot of interesting information about related projects on the internet.",
+     "items": []
+    }
+   ],
+   "block": "b4"
+  },
+  {
+   "num": 21,
+   "title": "Chapter 14: Wrapping Up, Next Steps, and a Look Ahead",
+   "summary": "In this chapter, we will take a step back and look at what we have learned throughout this book, and how it fits into the bigger picture of robotics. We will explore what you can study to develop your robotic skills even further, depending on what excites you the most.",
+   "sections": [
+    {
+     "num": "21.1",
+     "title": "Technical requirements",
+     "summary": "There are no technical requirements for this chapter.",
+     "items": []
+    },
+    {
+     "num": "21.2",
+     "title": "A quick recap",
+     "summary": "Having learned as much as you did throughout this book, it is helpful to take a moment to recap what you have learned and how it all fits together.",
+     "items": []
+    },
+    {
+     "num": "21.3",
+     "title": "The bigger picture",
+     "summary": "The field of robotics is vast, so let us look from a birds-eye perspective to see where our learning from this book fits in the bigger picture.",
+     "items": []
+    },
+    {
+     "num": "21.4",
+     "title": "Your next steps",
+     "summary": "Of the many paths you could take from here, this section will list a few suggestions: Master DIY robotics with Arduino and beyond Focus on the mechanical engineering of robots Focus on the electrical engineering of…",
+     "items": [
+      "engineering",
+      "online_courses",
+      "data_driven_methods",
+      "computer_science"
+     ]
+    },
+    {
+     "num": "21.5",
+     "title": "Trends in robotics",
+     "summary": "There are more than enough highly active areas in robotics today to keep all of us busy for a while.",
+     "items": []
+    },
+    {
+     "num": "21.6",
+     "title": "How to start your career in robotics",
+     "summary": "If you are considering robotics not just as a hobby but as a career path, you might be wondering how to get started.",
+     "items": []
+    },
+    {
+     "num": "21.7",
+     "title": "Summary",
+     "summary": "In this chapter, we looked back at all the previous chapters and recapitulated what we have learned, and how it fits into the bigger picture of robotics.",
+     "items": [
+      "reference_link"
+     ]
+    },
+    {
+     "num": "21.8",
+     "title": "Why subscribe?",
+     "summary": "Spend less time learning and more time coding with practical eBooks and Videos from over 4,000 industry professionals Improve your learning with Skill Plans built especially for you Get a free eBook or video every…",
+     "items": []
+    },
+    {
+     "num": "21.9",
+     "title": "Packt is searching for authors like you",
+     "summary": "If you’re interested in becoming an author for Packt, please visit authors.packtpub.com and apply today.",
+     "items": []
+    },
+    {
+     "num": "21.10",
+     "title": "Share Your Thoughts",
+     "summary": "Now you’ve finished Unlocking the Power of Arduino for DIY Robots, we’d love to hear your thoughts!",
+     "items": []
+    },
+    {
+     "num": "21.11",
+     "title": "Download a free PDF copy of this book",
+     "summary": "Do you like to read on the go but are unable to carry your print books everywhere? Is your eBook purchase not compatible with the device of your choice?",
+     "items": []
+    }
+   ],
+   "block": "b5"
+  }
+ ],
+ "items": {
+  "robot_technical": {
+   "title": "Robot Technical",
+   "summary": "Table of Contents Preface Part 1: Selecting the Right Components for Your Robots 1 Introducing Robotics and the Arduino Ecosystem Technical requirements The main components of a robot What different types of robots are there?"
+  },
+  "technical_requirements": {
+   "title": "Technical requirements",
+   "summary": "Table of Contents Preface Part 1: Selecting the Right Components for Your Robots 1 Introducing Robotics and the Arduino Ecosystem Technical requirements The main components of a robot What different types of robots are there?"
+  },
+  "next_steps": {
+   "title": "Next steps",
+   "summary": ""
+  },
+  "last_blink": {
+   "title": "Last blink",
+   "summary": ""
+  },
+  "best_practices": {
+   "title": "Best practices",
+   "summary": "Chapter 5, Getting Started with Robot Programming, introduces important concepts and best practices specific to robot programming that make your code performant, useful, and reusable."
+  },
+  "robotics_projects": {
+   "title": "Robotics projects",
+   "summary": "Who this book is for Whether you want to build your own robots to solve a specific problem; use robotics projects as a way to learn more about electrical, mechanical, or computer engineering to advance your career; or teach robotics with hands-on examples, you will find this book highly useful."
+  },
+  "main_microcontroller": {
+   "title": "Main microcontroller",
+   "summary": "Main electronic components The biggest chip on the board is the ATmega328P microcontroller (1)."
+  },
+  "microcontroller_board": {
+   "title": "Microcontroller board",
+   "summary": "This is what allows you to program even complex Arduino boards without having to look at the datasheet of the microcontroller, and to use the exact same code that you developed for one board across many different Arduino boards."
+  },
+  "machine_code": {
+   "title": "Machine code",
+   "summary": "Compiling the code for your Arduino board Now that you have written the code for your program, we need to translate it into machine code for the microcontroller on the Arduino Uno."
+  },
+  "top_left_corner": {
+   "title": "Top-left corner",
+   "summary": "Arduino makes using the compiler very easy; all it requires is one click on the checkmark button in the top-left corner."
+  },
+  "arduino_board": {
+   "title": "Arduino board",
+   "summary": "How to program your Arduino board The main goal of the Arduino project is to make programming microcontrollers easy, and this section will walk you through the necessary steps."
+  },
+  "measurement_range": {
+   "title": "Measurement range",
+   "summary": "That being said, the two characteristics that you should always consider when selecting a sensor for your robots are the sensor’s measurement range and resolution."
+  },
+  "absolute_resolution": {
+   "title": "Absolute resolution",
+   "summary": "There are two main ways of expressing a sensor’s resolution: absolute and relative."
+  },
+  "signal_noise": {
+   "title": "Signal noise",
+   "summary": "Almost all sensors suffer from signal noise, which means that the sensed signal jitters up and down randomly to some extent even if the input to the sensor does not change."
+  },
+  "distance_sensors": {
+   "title": "Distance sensors",
+   "summary": "Distance sensors Especially for mobile robots, distance sensors are often used to detect walls, drops, or other obstacles."
+  },
+  "clock_signal": {
+   "title": "Clock signal",
+   "summary": "This interface is primarily optimized for hardware simplicity and only needs two wires to work, one for a shared clock signal and one for data."
+  },
+  "light_sensors": {
+   "title": "Light sensors",
+   "summary": "One key advantage of these sensors compared to light-based sensors is that they work in foggy or dusty environments."
+  },
+  "serial_interface": {
+   "title": "Serial interface",
+   "summary": "This is useful to avoid the Serial Plotter of the Arduino IDE from autoscaling the plot: // Use pin A0 for analog input. const int analog_pin = A0; void setup() { // Start the Serial interface."
+  },
+  "stepper_motor": {
+   "title": "Stepper motor",
+   "summary": "If your application requires higher power density or more precise open-loop control, you will need to consider using brushless or stepper motors."
+  },
+  "bldc_motors": {
+   "title": "BLDC motors",
+   "summary": "Using BLDC motors Thanks to the lack of brushes, brushless motors have several advantages over DC motors."
+  },
+  "motor_shield": {
+   "title": "Motor shield",
+   "summary": "In this example, we will use the Arduino Motor Shield Rev3 together with our Arduino Uno to drive a 6V DC motor."
+  },
+  "brake": {
+   "title": "Brake",
+   "summary": "However, this is rarely useful in practice, and we therefore simply disengage the brake in the setup() function of our program by pulling the brake pin low."
+  },
+  "bipolar_stepper": {
+   "title": "Bipolar stepper",
+   "summary": "The most common wiring type for steppers creates a bipolar stepper motor that has four wires coming out of it (instead of three like in BLDC motors)."
+  },
+  "arduino_boards": {
+   "title": "Arduino boards",
+   "summary": "Important characteristics of Arduino boards Arduino boards are simple-to-use yet complex devices with many technical characteristics."
+  },
+  "operating_voltage": {
+   "title": "Operating voltage",
+   "summary": "Input voltage and operating voltage There are two voltages you need to pay attention to: the board’s input voltage and its operating voltage."
+  },
+  "flash_memory": {
+   "title": "Flash memory",
+   "summary": "Memory Most Arduino boards have three types of memory: Flash, Static Random Access Memory (SRAM), and Electronically Erasable Programmable Read-Only Memory (EEPROM)."
+  },
+  "arduino_nano": {
+   "title": "Arduino Nano",
+   "summary": "Let us also look at two direct alternatives to the Arduino Uno that you are likely to want to consider at some point: the Arduino Nano and the Arduino Mega 2560."
+  },
+  "arduino_mega": {
+   "title": "Arduino Mega",
+   "summary": "Let us also look at two direct alternatives to the Arduino Uno that you are likely to want to consider at some point: the Arduino Nano and the Arduino Mega 2560."
+  },
+  "print_task": {
+   "title": "Print task",
+   "summary": "We want to blink an LED, and we want to periodically print some serial output, and we want these two tasks (the blink task and the print task) to be independent of each other."
+  },
+  "target_position": {
+   "title": "Target position",
+   "summary": "Let us make one more addition that lets us change the target position with a potentiometer."
+  },
+  "feedback_control": {
+   "title": "Feedback control",
+   "summary": "Feedback control Feedback control is another aspect of robotics that is uncommon in other domains, but it is often at the core of a robot program."
+  },
+  "blink_task": {
+   "title": "Blink task",
+   "summary": "The LED blink task from the last example can easily be implemented as a state machine."
+  },
+  "controller_output": {
+   "title": "Controller output",
+   "summary": "The controller uses the difference between the target and the actual value to compute the required input to the plant, which brings its output closer to the target."
+  },
+  "blink_interval": {
+   "title": "Blink interval",
+   "summary": "In our example, the constructor of the Blinker class takes in the pin that the LED is attached to and the interval in milliseconds between switching the LED on or off."
+  },
+  "class_definition": {
+   "title": "Class definition",
+   "summary": "After the class definition comes the rest of the program, which is very short now: // Instantiate a Blinker object called myBlinker."
+  },
+  "blinker_class": {
+   "title": "Blinker class",
+   "summary": "Writing and using the Blinker class In the previous chapter, we learned how to write code that can independently blink an LED and print a message using the cooperative multitasking framework."
+  },
+  "interval_blink": {
+   "title": "Interval blink",
+   "summary": "In our example, the constructor of the Blinker class takes in the pin that the LED is attached to and the interval in milliseconds between switching the LED on or off."
+  },
+  "header_file": {
+   "title": "Header file",
+   "summary": "To create an Arduino library from the Blinker class, we need to move the code from the Arduino program into two new files: the source file and the header file."
+  },
+  "serial_print": {
+   "title": "Serial print",
+   "summary": "The program then confirms the received value back to the Serial Monitor with two calls to Serial.println() and sets the blinking interval to the received value."
+  },
+  "parse_interval": {
+   "title": "Parse interval",
+   "summary": "Serial.read(); } } } In this program, we define a new helper function, parse_interval()."
+  },
+  "processing_data": {
+   "title": "Processing data",
+   "summary": "To avoid this problem, we can implement parse_interval() as a state machine with the two states of WAITING_FOR_DATA and PROCESSING_DATA."
+  },
+  "parser_state": {
+   "title": "Parser state",
+   "summary": ""
+  },
+  "setting_blink": {
+   "title": "Setting blink",
+   "summary": ""
+  },
+  "material": {
+   "title": "Material",
+   "summary": "Exploring materials and manufacturing techniques For a successful start in the world of DIY robotics, it is a good idea to base your first own Arduino robot on a robot kit that comes with most or even all mechanical components you need, such as motors, wheels, and a chassis."
+  },
+  "layer": {
+   "title": "Layer",
+   "summary": "An FFF 3D printer takes in material in the form of a thermoplastic filament from a spool, extrudes it through a hot nozzle where it melts, and deposits the molten material, layer for layer, onto a build plate."
+  },
+  "glue": {
+   "title": "Glue",
+   "summary": "That is because there are a lot of materials and glues, environmental conditions, processes, contaminations, and use cases that all affect the choice of glue and the quality of the glue joint."
+  },
+  "build_plate": {
+   "title": "Build plate",
+   "summary": "An FFF 3D printer takes in material in the form of a thermoplastic filament from a spool, extrudes it through a hot nozzle where it melts, and deposits the molten material, layer for layer, onto a build plate."
+  },
+  "printer": {
+   "title": "Printer",
+   "summary": "A 3D printer is a machine that can create arbitrarily shaped 3D parts from an input material."
+  },
+  "power_system": {
+   "title": "Power system",
+   "summary": "Components and design of a robot power system Now that we have a good understanding of the various considerations that go into designing a power system, let us look more closely at the individual components that may go into it."
+  },
+  "voltage": {
+   "title": "Voltage",
+   "summary": "The two most important parameters of a battery are its nominal voltage and its capacity."
+  },
+  "current": {
+   "title": "Current",
+   "summary": "It also changes depending on the current that is drawn from the battery."
+  },
+  "electrical_power": {
+   "title": "Electrical power",
+   "summary": "Fundamentals of electrical power systems Most DIY robots that you will build use electricity to power all their components."
+  },
+  "batteries": {
+   "title": "Batteries",
+   "summary": "Power distribution Distributing the power from the batteries to the components that need it is the fundamental function of the power systems."
+  },
+  "duty_cycle": {
+   "title": "Duty cycle",
+   "summary": "The relative brightness is controlled by the ratio of the ON and the OFF duration within one blinking cycle, often called the duty cycle."
+  },
+  "const_short": {
+   "title": "Const short",
+   "summary": ""
+  },
+  "strip": {
+   "title": "Strip",
+   "summary": "Modules such as these are commonly strung together in LED strips, an extremely popular use of multicolor LEDs and a wonderful way to add colored lighting for status indication, expressiveness, or simply aesthetics to your robot."
+  },
+  "operating_current": {
+   "title": "Operating current",
+   "summary": "Figure 10.1 shows how to connect an external LED to your Arduino Uno: Figure 10.1 – Connecting a standard LED to an Arduino output pin via a current limiting resistor To determine the correct value for this resistor, you need to know the forward voltage of the diode as well as the operating current."
+  },
+  "low_side_switch": {
+   "title": "Low-side switch",
+   "summary": "The simplest way to drive a high-power LED is by using a transistor—namely, an N-channel MOSFET or an NPN bipolar transistor—as a low-side switch to switch the LED on or off."
+  },
+  "xbee_modules": {
+   "title": "XBee modules",
+   "summary": "In this section, we will learn how to use Digi’s XBee modules for this purpose (https://www.digi.com/xbee)."
+  },
+  "databuf_serial": {
+   "title": "Databuf serial",
+   "summary": ""
+  },
+  "wireless_interfaces": {
+   "title": "Wireless interfaces",
+   "summary": "What is a wireless interface We already got to know a lot of different communication interfaces that are commonly used to connect parts of your robot to the Arduino that controls it."
+  },
+  "xbee_shield": {
+   "title": "XBee shield",
+   "summary": "It contains an Arduino shield that fits an XBee module, supplies it with power, and performs the 3.3V to 5V level shifting between the XBee and an Arduino Uno."
+  },
+  "rising_edge": {
+   "title": "Rising edge",
+   "summary": "Figure 11.2 – One PWM pulse with the rising and falling signal edges that trigger the interrupts that we use to decode it At the beginning of the program, we declare global variables to store the last signal rise time and the PWM pulse width in microseconds."
+  },
+  "left_motor": {
+   "title": "Left motor",
+   "summary": "If the robot is in manual mode and the button was one of the four arrows (byte values '5' through '8'), we adjust the speeds of the two motors to go forward, backward, turn right, or left, accordingly."
+  },
+  "battery_voltage": {
+   "title": "Battery voltage",
+   "summary": "It is important to keep in mind, though, that this switch only disables the 5V rail of the robot; it does not disconnect the motor driver from the battery voltage."
+  },
+  "line_following": {
+   "title": "Line-following",
+   "summary": "If we tap the 2 button, the robot switches to Line following mode and autonomously follows a black line on the ground (if there is one)."
+  },
+  "right_motor": {
+   "title": "Right motor",
+   "summary": "If it works as expected, you can instantiate a second Motor object for the right motor and test that it works, too."
+  },
+  "motor_controller": {
+   "title": "Motor controller",
+   "summary": "You will need to buy or make a mating pigtail connector cable that you can use to connect the battery to the motor controller board."
+  },
+  "angle_filtered": {
+   "title": "Angle filtered",
+   "summary": "The CompFilter library provides the filtered angle estimation via its API function, getAngleFiltered(), and this is what we use in the robot control system."
+  },
+  "control_system": {
+   "title": "Control system",
+   "summary": "Controlling the robot With all that we have discussed so far, we have the inputs and outputs of the control system in place."
+  },
+  "gyro": {
+   "title": "Gyro",
+   "summary": "Using this method alone is only feasible with very high-grade gyroscopes, the kind you would find in submarines or weapons systems."
+  },
+  "pitch_angle": {
+   "title": "Pitch angle",
+   "summary": "Pitch estimation with the IMU As we mentioned, when selecting the IMU, the balance control system of the robot needs the pitch angle as an input, but there is no way of measuring it directly with an IMU."
+  },
+  "pitch_axis": {
+   "title": "Pitch axis",
+   "summary": "The idea of this approach is that while we cannot measure the pitch angle directly, we can measure its derivative with respect to time, the angular rate around the pitch axis."
+  },
+  "reference_link": {
+   "title": "Reference link",
+   "summary": "Index As this ebook edition doesn't have fixed pagination, the page numbers below are hyperlinked for reference only, based on the printed edition of this book."
+  },
+  "engineering": {
+   "title": "Engineering",
+   "summary": "Focusing on mechanical engineering If what you want to specialize in is the mechanical design of robots, this section is for you."
+  },
+  "online_courses": {
+   "title": "Online courses",
+   "summary": "Besides classical textbooks, online courses and community sites such as Electronics StackExchange can be tremendous resources (https://electronics.stackexchange.com/)."
+  },
+  "data_driven_methods": {
+   "title": "Data-driven methods",
+   "summary": "Focusing on data-driven methods ML Among the many aspects of computer science and engineering in robotics, few have received as much attention and have risen in relevance as quickly as data-driven methods, summarized as Machine Learning (ML), sometimes synonymously called Artificial Intelligence (AI)."
+  },
+  "computer_science": {
+   "title": "Computer science",
+   "summary": "Focusing on computer engineering and computer science You may have realized that the hardware of your robot, mechanical or electrical, is not what excites you the most."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "5": [
+    3
+   ],
+   "6": [
+    5
+   ],
+   "8": [
+    6,
+    5
+   ],
+   "10": [
+    7,
+    3
+   ],
+   "12": [
+    11
+   ],
+   "16": [
+    15,
+    11
+   ],
+   "17": [
+    6,
+    15
+   ],
+   "19": [
+    15,
+    14
+   ],
+   "20": [
+    19,
+    15
+   ],
+   "21": [
+    15,
+    8
+   ]
+  },
+  "items": {
+   "clock_signal": [
+    "arduino_board"
+   ],
+   "serial_interface": [
+    "arduino_board"
+   ],
+   "arduino_boards": [
+    "arduino_board",
+    "serial_interface"
+   ],
+   "operating_voltage": [
+    "arduino_board",
+    "serial_interface"
+   ],
+   "flash_memory": [
+    "arduino_board",
+    "serial_interface"
+   ],
+   "target_position": [
+    "motor_shield"
+   ],
+   "feedback_control": [
+    "motor_shield"
+   ],
+   "controller_output": [
+    "motor_shield"
+   ],
+   "parser_state": [
+    "blink_interval"
+   ],
+   "setting_blink": [
+    "blink_interval"
+   ],
+   "duty_cycle": [
+    "current",
+    "voltage"
+   ],
+   "const_short": [
+    "current"
+   ],
+   "strip": [
+    "current",
+    "voltage"
+   ],
+   "operating_current": [
+    "current",
+    "voltage"
+   ],
+   "low_side_switch": [
+    "current",
+    "voltage"
+   ],
+   "xbee_modules": [
+    "serial_interface"
+   ],
+   "xbee_shield": [
+    "serial_interface"
+   ],
+   "rising_edge": [
+    "current"
+   ],
+   "left_motor": [
+    "voltage",
+    "arduino_mega"
+   ],
+   "battery_voltage": [
+    "voltage",
+    "glue"
+   ],
+   "line_following": [
+    "voltage",
+    "arduino_mega"
+   ],
+   "right_motor": [
+    "voltage",
+    "arduino_mega"
+   ],
+   "motor_controller": [
+    "voltage",
+    "current"
+   ],
+   "control_system": [
+    "controller_output",
+    "right_motor"
+   ],
+   "gyro": [
+    "current",
+    "arduino_mega"
+   ],
+   "pitch_angle": [
+    "current",
+    "arduino_mega"
+   ],
+   "pitch_axis": [
+    "current",
+    "arduino_mega"
+   ],
+   "reference_link": [
+    "voltage",
+    "distance_sensors"
+   ],
+   "engineering": [
+    "printer",
+    "material"
+   ],
+   "online_courses": [
+    "printer",
+    "material"
+   ],
+   "data_driven_methods": [
+    "printer",
+    "material"
+   ],
+   "computer_science": [
+    "printer",
+    "material"
+   ]
+  }
+ }
+}

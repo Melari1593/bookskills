@@ -1,0 +1,76 @@
+id,label,tipo,bloque,pagina,resumen
+1,Parte 1 (pág. 1): Competitive Programming in Python,capitulo,"Capítulos 1–4: Http, Self heap",1,"Want to kill it at your job interview in the tech industry? Learn all the algorithmic techniques and programming skills you need from two experienced coaches, problem-setters, and judges for coding competitions."
+1.1,Ideas clave,seccion,"Capítulos 1–4: Http, Self heap",,
+2,Parte 2 (pág. 26): from random import randint,capitulo,"Capítulos 1–4: Http, Self heap",26,"def readint(): return int(stdin.readline()) def readarray(typ): return list(map(typ, stdin.readline().split())) def readmatrix(n): M = [] for _ in range(n): row = readarray(int) assert len(row) == n M.append(row) return M def mult(M, v): n = len(M) return [sum(M[i][j] * v[j] for j in range(n)) for i in range(n)] def…"
+2.1,Ideas clave,seccion,"Capítulos 1–4: Http, Self heap",,
+3,Parte 3 (pág. 49): 1.8 A Problem: ‘Frosting on the Cake’,capitulo,"Capítulos 1–4: Http, Self heap",49,"Take, for example, a program solving a graph problem whose input consists of the number of instances, followed by each instance, beginning with two integers: the number of vertices n and the number of edges m."
+3.1,Ideas clave,seccion,"Capítulos 1–4: Http, Self heap",,
+4,Parte 4 (pág. 76): Sequences,capitulo,"Capítulos 1–4: Http, Self heap",76,"Another way to see the problem involves matchings, see Section 9.1 on page 139. We seek a maximum matching between equal letters of x and y such that the links between the matches do not cross each other, see Figure 3.3."
+4.1,Ideas clave,seccion,"Capítulos 1–4: Http, Self heap",,
+5,Parte 5 (pág. 103): 6.4 Breadth-First Search—BFS,capitulo,"Capítulos 5–8: Seen node, Dist neighbor",103,"Rather than exploring as far as possible starting from the current node (depth-first search), we can enumerate the nodes of a graph by their increasing distance from an initial node (breadth-first search, abbreviated BFS)."
+5.1,Ideas clave,seccion,"Capítulos 5–8: Seen node, Dist neighbor",,
+6,Parte 6 (pág. 128): Cycles in Graphs,capitulo,"Capítulos 5–8: Seen node, Dist neighbor",128,"To see this, it suffices to make a few observations, beginning with the case λ = 0. We must show that the right-hand side of (7.1) is zero, or equivalently, min v max k=0,...,n−1 d[n][v] −d[k][v] = 0."
+6.1,Ideas clave,seccion,"Capítulos 5–8: Seen node, Dist neighbor",,
+7,Parte 7 (pág. 153): Other Algorithms,capitulo,"Capítulos 5–8: Seen node, Dist neighbor",153,"An algorithm from Hopcroft and Karp (1972) allows the resolution of the maximum matching problem in a bipartite graph in time O(√|V | · |E|). Its principle is to discover several augmenting paths with the same traversal, and to privilege the short augmenting paths."
+7.1,Ideas clave,seccion,"Capítulos 5–8: Seen node, Dist neighbor",,
+8,Parte 8 (pág. 175): corresponding faces are adjacent. The edge between the dual vertices h,capitulo,"Capítulos 5–8: Seen node, Dist neighbor",175,"The edge between the dual vertices has the same weight as the primal edge at the contact line between the faces. Every s′ −t′ path in the dual graph of length w corresponds to an s −t cut in the primal graph with the same value w, and vice-versa. s’ t’ Figure 9.9 On the left, the primal graph."
+8.1,Ideas clave,seccion,"Capítulos 5–8: Seen node, Dist neighbor",,
+9,Parte 9 (pág. 202): 12.1 Convex Hull,capitulo,"Capítulos 9–11: Union intervals, Self self",202,"The lower part bot of the convex hull is obtained in the same manner. The result is the concatenation of the two lists, reversing the list top in order to obtain the points of the convex hull in the ‘normal’ order."
+9.1,Ideas clave,seccion,"Capítulos 9–11: Union intervals, Self self",,
+10,Parte 10 (pág. 231): 14.6 Evaluate an Arithmetical Expression,capitulo,"Capítulos 9–11: Union intervals, Self self",231,"Then, as a function of the lexical tokens identified, we construct the syntax tree according to a grammar, using a tool known as a parser. However, if the syntax is similar to that of arithmetical expressions, an evaluation method using two stacks can be used, which is much simpler to implement."
+10.1,Ideas clave,seccion,"Capítulos 9–11: Union intervals, Self self",,
+11,Parte 11 (pág. 260): References,capitulo,"Capítulos 9–11: Union intervals, Self self",260,"Ahuja, Ravindra K., Magnanti, Thomas L., and Orlin, James B. 1993. Network Flows: Theory, Algorithms, and Applications. Alt, Helmut, Blum, Norbert, Mehlhorn, Kurt, and Paul, Markus. 1991. Computing a Maximum Cardinality Matching in a Bipartite Graph in Time O(n1.5√m/ log n)."
+11.1,Ideas clave,seccion,"Capítulos 9–11: Union intervals, Self self",,
+http,Http,concepto,,,"The website https://prologin.org includes complete archives of past problems, with the ability to submit algorithms online to test the solutions."
+university_press,University Press,concepto,,,"Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without the written permission of Cambridge University Press."
+following_code,Following code,concepto,,,The principal response codes are the following: 1.2 Python in a Few Words Accepted Your program provides the correct output in the allotted time.
+cambridge_university,Cambridge University,concepto,,,"Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without the written permission of Cambridge University Press."
+online,Online,concepto,,,"The website tryalgo.org, maintained by the authors, contains links to the code of this book, as well as to selected problems at various online contests."
+self_heap,Self heap,concepto,,,"The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap."
+self_rank,Self rank,concepto,,,"The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap."
+repr_self,Repr self,concepto,,,
+heap_order,Heap order,concepto,,,"Priority Queues and Heaps A heap, also known as a tournament tree, is a tree verifying the heap property: each node has a key smaller than each of its children, for a certain order relation."
+heap_self,Heap self,concepto,,,"The structure contains an array heap, storing the heap itself, as well as a dictionary rank, allowing the determination of the index of an element stored in the heap."
+maximal_boundary,Maximal boundary,concepto,,,"The maximal boundary of w is its longest boundary, and is denoted β(w)."
+morris_pratt,Morris pratt,concepto,,,"This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section."
+knuth_morris,Knuth morris,concepto,,,"This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section."
+word,Word,concepto,,,Anagrams A word w is an anagram of a word v if a permutation of the letters transforming w into v exists.
+maximal_boundaries,Maximal Boundaries,concepto,,,"This observation is extended to a study of the boundaries of the 2.5 Maximal Boundaries—Knuth–Morris–Pratt strings, leading to the optimal Knuth–Morris–Pratt algorithm, described in the next section."
+self_name,Self name,concepto,,,
+intervals,Intervals,concepto,,,"This section deals with classic problems on arrays, and presents data structures to perform operations on intervals of indices known as ranges, for example, the computation of a minimal value within a range."
+node_name,Node name,concepto,,,"Such a class would contain a dictionary name2node relating the name of a vertex to its index, and an array node2name providing the inverse function."
+name_node,Name node,concepto,,,"Such a class would contain a dictionary name2node relating the name of a vertex to its index, and an array node2name providing the inverse function."
+increasing_subsequence,Increasing Subsequence,concepto,,,"Longest Common Substring [spoj:LCS] Longest Common Subsequence [spoj:LCS0] Sequences Longest Increasing Subsequence Given a sequence of n integers x, find a strictly increasing subsequence of s of maximal length."
+seen_node,Seen node,concepto,,,
+connected_component,Connected component,concepto,,,"Connected Components A subset A ⊂V of a graph is called a connected component if for every pair of vertices u,v in A, there exists a path from u to v."
+strongly_connected,Strongly connected,concepto,,,The packages q which become accessible (whose 6.8 Strongly Connected Components counters become 0) are added to the set of their colour.
+cycle,Cycle,concepto,,,"Formally, we are given a directed graph without cycles whose vertices are coloured white or black (white corresponds to packages on one of the DVDs, and black to those on the other)."
+seen_child,Seen child,concepto,,,
+dist_neighbor,Dist neighbor,concepto,,,
+shortest_paths,Shortest paths,concepto,,,There is also a variable prec which stores the predecessors on the shortest paths.
+source,Source,concepto,,,"For each vertex v, a shortest path exists from the source s to v which is acyclic, and hence d[v] = min k=0,...,n−1 d[k][v]."
+grey_vertices,Grey vertices,concepto,,,"The black vertices are those with an already-identified shortest path from the source, the grey vertices are the direct neighbours of the black vertices and the white vertices are those currently without a known shortest path."
+dist_node,Dist node,concepto,,,
+graph_capacity,Graph capacity,concepto,,,"Without loss of generality, we can suppose that for each arc (u,v) the arc (v,u) is also present in the graph, since we can always add arcs of capacity zero without modifying the optimal solution."
+alternating_tree,Alternating tree,concepto,,,"In this case, the construction of the alternating tree can be interrupted."
+level_graph,Level graph,concepto,,,"This is due to the following observations: • Let Lf be the level graph of G, where s is at level 0, all the vertices reachable from s by a non-saturated arc4 form the level 1, and so on."
+flow,Flow,concepto,,,"In fact, numerous problems can be modelled as a maximum flow in a graph."
+augmenting_path,Augmenting path,concepto,,,"Its principle is to discover several augmenting paths with the same traversal, and to privilege the short augmenting paths."
+self_level,Self level,concepto,,,
+succ_node,Succ node,concepto,,,
+common_ancestor,Common ancestor,concepto,,,"At the end, u′ = v′, and this is the common ancestor we seek."
+lowest_common,Lowest common,concepto,,,"We also suppose that a parent has a smaller index than its children, and that the root is the vertex 0. 10.2 Lowest Common Ancestor D E D E D E D E D E Letter Frequency Code D D Figure 10.1 Construction of a Huffman code."
+maximal_distance,Maximal distance,concepto,,,Some Observations Let r be an arbitrary vertex of the tree and u a vertex at the maximal distance from r.
+union_intervals,Union intervals,concepto,,,"In this case, the one-dimensional analogue consists of computing the total length spanned by the union of a set of intervals."
+rectangles,Rectangles,concepto,,,"Often, the rectangles are rectilinear, i.e. with their sides parallel to the axes, thus easing their handling."
+events,Events,concepto,,,"The event list can be sorted in time O(n log n), before the events are processed."
+current_intervals,Current intervals,concepto,,,The algorithm maintains the set of these intervals in a variable current_intervals.
+area,Area,concepto,,,"On that same plane, the air blown by Jacques-Édouard follows a trajectory that can be described by a straight strip of width W, which comprises the area between two parallel lines at distance W, the lines themselves being included in that area."
+self_self,Self self,concepto,,,"Then opt(i,i) = 0 and for i < j opt(i,j) = min i≤k<j(opt(i,k) + opt(k + 1,j) + rickcj. (14.1) If we wish to compute both the cost of the optimal order and the order itself, we must store side by side with the matrix opt a matrix arg, containing the index k which realises the minimisation (14.1)."
+expr,Expr,concepto,,,"14.6 Evaluate an Arithmetical Expression Then, as a function of the lexical tokens identified, we construct the syntax tree according to a grammar, using a tool known as a parser."
+verti_self,Verti self,concepto,,,
+next_permutation,Next permutation,concepto,,,"Given an array t of n elements, we want to determine the next permutation of t, in lexicographical order, or to signal that t is already maximal."
+last_last,Last last,concepto,,,"If the diagonalisation terminates prematurely after k iterations, and the rows of S from k to m −1 are all zero, then the last column of these rows must be verified."
+processing_letters,Processing Letters,concepto,,,"Information Processing Letters, 110(8-9), 279–281."
+information_processing,Information Processing,concepto,,,"Information Processing Letters, 110(8-9), 279–281."
+tarjan_robert,Tarjan robert,concepto,,,"Aspvall, Bengt, Plass, Michael F., and Tarjan, Robert Endre. 1979."

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo del libro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "David Freemantle - The BIZ_ 50 Little Things That Make a Big Difference to Team Motivation & Leadership (2004) — grafo", "subtitle": "8 capítulos, 51 secciones y 38 conceptos clave (generado sin IA a partir del texto)", "chapterLabel": "Capítulo", "sectionLabel": "Sección", "pageLabel": "pág.", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos", "searchHint": "Buscar capítulo, sección o concepto…"}, "blocks": {"b1": {"name": "Capítulos 1–4: Daily basis, Candidate"}, "b2": {"name": "Capítulos 5–8: Consultation, Deep-end experiences"}}, "chapters": [{"num": 1, "title": "Introduction", "page": 10, "summary": "“As a racing driver, I trained myself to deal with each corner at a time. Everything is achieved by inches.” Damon Hill, Formula One World Champion, 1996 The best team leaders do the biz.", "sections": [{"num": "1.1", "title": "Ideas clave", "summary": "", "items": ["daily_basis", "choose", "results"]}], "block": "b1"}, {"num": 2, "title": "The Premier Division", "page": 14, "summary": "A great boss will tell you, “It’s all about people.” A bad boss will say, “It’s all about money.” As Confucius said, “The gold in your heart is more precious than the gold in your purse.” The best team leaders devote their working lives to helping people discover the gold in their hearts and allowing it to shine on…", "sections": [{"num": "2.1", "title": "1 - Make People Your Top Priority", "page": 15, "summary": "The most important little thing you can do is give time to your people and thus demonstrate that they have top priority.", "items": []}, {"num": "2.2", "title": "2 - Be an Exemplar", "page": 17, "summary": "Every little thing you do has a positive, negative, or neutral impact on your team’s motivation. As a boss you are under observation all the time—even when people can’t see you.", "items": []}, {"num": "2.3", "title": "3 - Give Cause (Aspire)", "page": 19, "summary": "One little thing effective team leaders need to do is to clarify where they are taking the business in the medium to long term. The fashionable word for this is “vision” (termed “biz vis” in this book).", "items": ["aspiration"]}, {"num": "2.4", "title": "4 - Hire the Best", "page": 21, "summary": "The biz starts at the beginning: unless you hire the best people you will be in trouble for many months if not years to come.", "items": ["candidate"]}, {"num": "2.5", "title": "5 - Fight to Pay the Best", "page": 23, "summary": "The underpinning philosophy of all the practices specified in this book is that for your team members to do the best, the team leader has to do the best for them.", "items": []}, {"num": "2.6", "title": "6 - Personalize Relationships", "page": 25, "summary": "You can call it whatever you like, employee relations or labor relations, but in the end it is all about relationships.", "items": ["outside_work"]}, {"num": "2.7", "title": "7 - Liberate People with Trust", "page": 27, "summary": "People work best when they are liberated and enjoy a high degree of trust.", "items": []}, {"num": "2.8", "title": "8 - Communicate Immediately", "page": 29, "summary": "Immediacy is critical in communicating with team members when news breaks. People are motivated when they are the first to learn and demotivated when they are the last to find out.", "items": []}, {"num": "2.9", "title": "9 - Initiate Learning", "page": 31, "summary": "It is said that you train a dog to bark and train a child to use the potty. Railway trains go along lines and if you want your people to go along the same lines you had better train them.", "items": ["learning_opportunities"]}, {"num": "2.10", "title": "10 - Know What You Want to Be", "page": 33, "summary": "Every little thing you do at work should reflect the true you and what you want to be. If you try to be what someone else wants you to be, you will appear false and artificial.", "items": []}, {"num": "2.11", "title": "11 - Agree the Contribution to Be Made", "page": 35, "summary": "One of the simplest things a team leader can do is agree the contribution to be made by each team member and then allow them to get on and make it.", "items": []}, {"num": "2.12", "title": "12 - Measure What is Important", "page": 37, "summary": "Spend a minute today asking each person in your team to state the five key performance lines by which their contribution is measured.", "items": ["measures"]}], "block": "b1"}, {"num": 3, "title": "The Magic Seven", "page": 40, "summary": "It can take your breath away, it can be unbelievable—but it does actually happen. In the way these teams do things they are different from the mainstream of conventional business. There is a lack of convention and conformity and a high degree of originality and imagination.", "sections": [{"num": "3.1", "title": "13 - Disappear", "page": 41, "summary": "We have already noted that the best team leaders give top priority to their people and finding time for them. But this does not mean that they have to be physically present all the time.", "items": []}, {"num": "3.2", "title": "14 - Tell Stories", "page": 43, "summary": "It lifts people’s spirits and provides the essential lessons of life. Before words were written down the human race made immense progress by virtue of the stories told by village elders, shamans, and tribal chiefs.", "items": []}, {"num": "3.3", "title": "15 - Celebrate Any Success", "page": 45, "summary": "When he was executive director of Starbucks Singapore, Michael Lee would say that his informal job title was director of celebrations.", "items": ["celebrate"]}, {"num": "3.4", "title": "16 - Touch Your Team", "page": 47, "summary": "When it comes to touching team members, there are safe zones and danger zones. One danger zone is the heart, but it needs to be touched.", "items": []}, {"num": "3.5", "title": "17 - Clean Toilets, Push Troleys, and Serve Customers", "page": 49, "summary": "There is a consistent pattern among companies that deliver incredible results. From time to time the most senior executives like to be “hands on,” to get out and about and do the biz themselves.", "items": ["serve_customers", "hands_dirty", "clean_toilets"]}, {"num": "3.6", "title": "18 - Inspire Team Members", "page": 51, "summary": "You don’t have to be Winston Churchill or Martin Luther King Jr. to inspire your people. This means igniting the essential spirit that illuminates your unique soul and allowing it to energize those around you.", "items": ["inspiration"]}, {"num": "3.7", "title": "19 - Write, Ring, and Remember", "page": 53, "summary": "The main theme of this book is that it is the little things that make a big difference to team leadership and motivation.", "items": []}], "block": "b1"}, {"num": 4, "title": "Seven Biz Performers", "page": 56, "summary": "expect, what shareholders want, and what the team needs. There are a number of performance-enhancing behaviors that a team leader can adopt to motivate the team further. These are little things that will have a big impact on the way team members go about their work.", "sections": [{"num": "4.1", "title": "20 - Take the Lead in Becomig the Best", "page": 57, "summary": "Being a leader is about taking the lead and about all the little things you do to achieve this.", "items": ["performance_behavior"]}, {"num": "4.2", "title": "21 - Create Performance Lines in Your Mind", "page": 59, "summary": "There is no such thing as a straight line in the natural world. Any study of growing things will reveal lots of curves and jagged edges, but no straight lines.", "items": []}, {"num": "4.3", "title": "22 - Put Yourself on the Line", "page": 61, "summary": "percent clear about your own line of accountability. On rare occasions there is one particular thing you need to do that will have a big impact on the biz and your future: to put your job on the line.", "items": []}, {"num": "4.4", "title": "23 - Work Hard", "page": 63, "summary": "Unless you feel tired at the end of the working day you have not been working effectively. When you feel tired is the time to stop—but that does not mean that feeling tired is bad or wrong.", "items": ["work_hard"]}, {"num": "4.5", "title": "24 - Praise Regularly and Reprimand Rarely", "page": 65, "summary": "Shoshila tells a story about her manager, Ravi, when a customer complained about a lack of response from the hotel in Mauritius where they worked.", "items": ["praise"]}, {"num": "4.6", "title": "25 - Be Straight", "page": 67, "summary": "Everything little thing you do as a boss will be observed by your team and used as evidence in forming their opinion of you. When you are not straight with people, second-guessing becomes the order of the day.", "items": ["straight"]}, {"num": "4.7", "title": "26 - Fire Poor Performers", "page": 69, "summary": "Nobody likes to fire people, but it has to be done. There will come a time in every manager’s career when someone who has not performed needs to be let go.", "items": ["poor_performance"]}], "block": "b1"}, {"num": 5, "title": "Biz Teams", "page": 72, "summary": "Invisible, intangible, indeterminate, indefinable—but essential. With no team spirit there is no biz, just cold lifeless factories and endless corridors of vending machines. It can’t be purchased from a shelf nor injected into an individual.", "sections": [{"num": "5.1", "title": "27 - Dignify Team Members", "page": 73, "summary": "person you encounter today with the utmost dignity. It is the malicious remark, the scowl, the throwaway gesture, the angry comment.", "items": ["dignity"]}, {"num": "5.2", "title": "28 - Cooperate and Create a \"Yes\" Spirit", "page": 75, "summary": "Cooperation is another word for “yes.” An alternative take on it is “rely on me for help.” One of the little things a team leader can do is to say “yes” to as many requests as possible.", "items": ["work_together"]}, {"num": "5.3", "title": "29 - Identify Motivations", "page": 77, "summary": "It is their choice whether they want to shape up in the way you want. Cloning sheep is controversial enough and so cloning people should definitely be out.", "items": []}, {"num": "5.4", "title": "30 - Let People Express Themselves", "page": 79, "summary": "Freedom has two related dimensions: the freedom to make decisions and the freedom to express yourself.", "items": ["express"]}, {"num": "5.5", "title": "31 - Show Team Members You Care", "page": 81, "summary": "A lot of time is wasted talking about core values.", "items": ["care"]}, {"num": "5.6", "title": "32 - Minimize Meetings", "page": 83, "summary": "Furthermore, they are so busy (attending meetings) that it can take three months to get an appointment to see them. Some employees struggle to get to see their bosses because they are always in meetings.", "items": []}, {"num": "5.7", "title": "33 - Minimize Consultation", "page": 85, "summary": "Some 90 percent of consultation is totally unnecessary. You can’t have it both ways: You can either have consultation or you can have decisions, but you can’t have both at the same time.", "items": ["consultation"]}, {"num": "5.8", "title": "34 - Stamp Out Bad Behavior", "page": 87, "summary": "Nobody should be allowed to cross the line between good and bad behavior. Bad behavior is like a virus, infecting teams, draining them of energy, and causing immense damage.", "items": []}], "block": "b2"}, {"num": 6, "title": "Improving the Biz", "page": 90, "summary": "Those who fail to improve fall behind and eventually fall off. It is tough to be improving all the time, but it has to be all the time. Nobody can rely on an employer to provide all the set-piece improvement training necessary to get on.", "sections": [{"num": "6.1", "title": "35 - Teach Yourself", "page": 91, "summary": "Andrew Messenger, chief executive of the West Bromwich Building Society in the UK, makes it his top priority to attend every induction training program for new employees.", "items": ["teaching", "training_program", "subject"]}, {"num": "6.2", "title": "36 - Study Team Members Like a Book", "page": 93, "summary": "more you will understand and be able to deal with them. We all have hidden complexities and even facets of our psychological makeup that we don’t understand ourselves.", "items": []}, {"num": "6.3", "title": "37 - Drop People Off the Deep End", "page": 95, "summary": "Furthermore, it is impossible to learn to swim by reading a textbook or attending classroom lectures. Learning to swim is all about pushing back the boundaries of your experience, being submerged, getting your head wet.", "items": ["deep_end_experiences"]}, {"num": "6.4", "title": "38 - Nurture", "page": 97, "summary": "It is the little tender touches that motivate people and help them grow.", "items": ["nurturing"]}, {"num": "6.5", "title": "39 - Send Team Members Away", "page": 99, "summary": "that they are periodically absent from the workplace. The same old thing day in and day out breeds monotony, demotivation, and erosion in performance.", "items": []}], "block": "b2"}, {"num": 7, "title": "The Six Biz Mindsets", "page": 102, "summary": "mindsets that are required to support this approach and do the biz. Perhaps 75 percent of a team leader’s time, energy, and thinking should be devoted to people issues. The remaining 25 percent should be assigned to all the little things needed to apply the remaining five mindsets, all of which overlap to some degree.", "sections": [{"num": "7.1", "title": "40 - First Mindset: People", "page": 103, "summary": "On the very first day and during the very first hour after John Hayes took up his appointment as managing director of the John Lewis department store in Newcastle, UK, he was there at the partners’ (employees’)…", "items": ["better_different", "find_better"]}, {"num": "7.2", "title": "41- Second Mindset: Customers", "page": 105, "summary": "SECOND MINDSET: CUSTOMERS Motivate your people to build relationships with and understand customers, rather than sell to them.", "items": []}, {"num": "7.3", "title": "42- Third Mindset: Money", "page": 107, "summary": "One chief executive (who had better be nameless) told me, “Money is boring. I spend all my time with my employees and my customers.", "items": ["mindset", "costs", "customer_satisfaction"]}, {"num": "7.4", "title": "43 - Fourth Mindset: Positivity", "page": 109, "summary": "FOURTH MINDSET: POSITIVITY Create a “can do” attitude by converting negatives into positives and always saying “yes” to team members.", "items": []}, {"num": "7.5", "title": "44 - Fifth Mindset: 110% Attitude", "page": 111, "summary": "FIFTH MINDSET: 110% ATTITUDE Go beyond the norm, give extra. You cannot always be on the take, expecting more for less. In fact, to deliver the greatest results you have to give more than you take.", "items": []}, {"num": "7.6", "title": "45 - Sixth Mindset: Go M.A.D", "page": 113, "summary": "Don’t be the same as every other manager, become a pioneer for the biz. The status quo and emulation of practices by past masters will not take you to a bright future.", "items": []}], "block": "b2"}, {"num": 8, "title": "The Final Five", "page": 116, "summary": "All the best bosses I have ever had have been a little eccentric or, as mentioned in the previous section, a little M.A.D. They exhibited some endearing features that were mighty unusual but that people liked and got them talking.", "sections": [{"num": "8.1", "title": "46 - Be Indiscreet", "page": 117, "summary": "The world turns on gossip, scandal, hearsay, rumor, and titbits of fascinating information. In a free society the media is full of speculations, unsubstantiated facts, and assertions that stimulate social intercourse.", "items": ["retreat_relax", "indiscretion"]}, {"num": "8.2", "title": "47 - Look Happy", "page": 119, "summary": "A good reflection of motivation is a happy look on someone’s face, especially a team leader. It is one little thing they can do every day: look happy.", "items": []}, {"num": "8.3", "title": "48 - Be Unhappy from Time to Time", "page": 121, "summary": "Be happy that your team has improved its performance. Be unhappy that it is still not consistently the best. Too much happiness can lead to complacency, arrogance, hubris, and cerebral blindness.", "items": ["unhappiness", "unhappy"]}, {"num": "8.4", "title": "49 - Experiment with New Motivational Stimuli", "page": 123, "summary": "The enemies of the biz are repetition, prescription, routine, pursuit of the obvious, and the unquestioned application of previously defined best practice (now designated as policy and procedure).", "items": ["experiment"]}, {"num": "8.5", "title": "50 - Retreat, Relax, Reflect, Review, and Recharge", "page": 125, "summary": "Then there is a need to retreat, relax, reflect on events, review possibilities, and recharge your batteries. Good team leaders don’t burn themselves out by sustaining a frenetic pace and being busy for extended periods.", "items": []}], "block": "b2"}], "items": {"daily_basis": {"title": "Daily basis", "summary": "They motivate their people to perform exceptionally well and achieve the required results on a daily basis as well as in the longer term."}, "choose": {"title": "Choose", "summary": "That’s because they choose to step through that door at 8.00 a.m. as opposed to 9.00 or 10.00."}, "results": {"title": "Results", "summary": "They motivate their people to perform exceptionally well and achieve the required results on a daily basis as well as in the longer term."}, "candidate": {"title": "Candidate", "summary": "This will be reflected in: The best track record The candidate is motivated to achieve great results."}, "learning_opportunities": {"title": "Learning opportunities", "summary": "When people are motivated to learn they take advantage of training as well as of many other learning opportunities."}, "measures": {"title": "Measures", "summary": "MEASURE WHAT IS IMPORTANT Clarify and simplify the performance lines (measures) for each team member."}, "outside_work": {"title": "Outside work", "summary": "It means knowing something about their family as well as about their interests outside work."}, "aspiration": {"title": "Aspiration", "summary": "Two other ways of expressing the “biz vis” are “cause” and “aspiration.” An effective business has a leadership cause together with an aspiration to achieve it."}, "inspiration": {"title": "Inspiration", "summary": "Most people like to be inspired, but not all bosses are inspirational."}, "serve_customers": {"title": "Serve customers", "summary": "CLEAN TOILETS, PUSH TROLLEYS, AND SERVE CUSTOMERS From time to time, do the biz the way your team does it."}, "hands_dirty": {"title": "Hands dirty", "summary": "To do the biz senior managers have to know what they are talking about and that means getting their hands dirty from time to time."}, "clean_toilets": {"title": "Clean toilets", "summary": "CLEAN TOILETS, PUSH TROLLEYS, AND SERVE CUSTOMERS From time to time, do the biz the way your team does it."}, "celebrate": {"title": "Celebrate", "summary": "CELEBRATE ANY SUCCESS To do the biz you need a culture of success and celebration."}, "straight": {"title": "Straight", "summary": "BE STRAIGHT Let team members know where they stand with you."}, "work_hard": {"title": "Work hard", "summary": "The harder you work, the greater your contribution will be."}, "praise": {"title": "Praise", "summary": "PRAISE REGULARLY AND REPRIMAND RARELY Focus on praising people and helping them find better ways when things go wrong."}, "poor_performance": {"title": "Poor performance", "summary": "FIRE POOR PERFORMERS Never tolerate persistent substandard performance."}, "performance_behavior": {"title": "Performance behavior", "summary": "There are a number of performance-enhancing behaviors that a team leader can adopt to motivate the team further."}, "consultation": {"title": "Consultation", "summary": "MINIMIZE CONSULTATION Only consult people as a last resort."}, "care": {"title": "Care", "summary": "SHOW TEAM MEMBERS YOU CARE Demonstrate care every day."}, "dignity": {"title": "Dignity", "summary": "DIGNIFY TEAM MEMBERS Everyone wants to be treated with dignity."}, "express": {"title": "Express", "summary": "LET PEOPLE EXPRESS THEMSELVES Create the time and the climate for people to express themselves freely and openly."}, "work_together": {"title": "Work together", "summary": "COOPERATE AND CREATE A “YES” SPIRIT Work together with everyone to avoid them working against you."}, "deep_end_experiences": {"title": "Deep-end experiences", "summary": "Here are some examples of deep-end experiences into which team leaders can drop their people."}, "teaching": {"title": "Teaching", "summary": "“I loved teaching,” he said and he would regularly contribute personally to programs at Crotonville."}, "training_program": {"title": "Training program", "summary": "Andrew Messenger, chief executive of the West Bromwich Building Society in the UK, makes it his top priority to attend every induction training program for new employees."}, "subject": {"title": "Subject", "summary": "TEACH YOURSELF The best way to become an expert in doing the biz is to teach the subject."}, "nurturing": {"title": "Nurturing", "summary": "In other words, we all need nurturing if we are to make progress along the rocky road of doing our best for the business."}, "better_different": {"title": "Better different", "summary": "Again, customers notice and when given a choice will transfer their allegiance to different airlines that provide a better service for the same price."}, "mindset": {"title": "Mindset", "summary": "THIRD MINDSET: MONEY Spend five minutes a week worrying about money, no more."}, "costs": {"title": "Costs", "summary": "In developing this mindset it is important to differentiate between “bad” costs and “good” costs."}, "find_better": {"title": "Find better", "summary": "In fact, the only time you see some managers is when things go wrong—and then they are there to find fault, to criticize, to punish, and to instruct on a better way."}, "customer_satisfaction": {"title": "Customer satisfaction", "summary": "Good costs, in contrast, bring value to the business in terms of efficiency, customer satisfaction, quality, and morale."}, "retreat_relax": {"title": "Retreat relax", "summary": "Be indiscreet Look happy Be unhappy from time to time Experiment with new motivational stimuli Retreat, relax, reflect, review, and recharge BE INDISCREET While discretion might be the better part of valor, indiscretion is one of the better parts of motivation."}, "experiment": {"title": "Experiment", "summary": "EXPERIMENT WITH NEW MOTIVATIONAL STIMULI Stimulate your team’s motivation with one small experiment."}, "unhappiness": {"title": "Unhappiness", "summary": "BE UNHAPPY FROM TIME TO TIME Do a reality check and dose yourself up with unhappiness once in a while."}, "indiscretion": {"title": "Indiscretion", "summary": "BE INDISCREET While discretion might be the better part of valor, indiscretion is one of the better parts of motivation."}, "unhappy": {"title": "Unhappy", "summary": "BE UNHAPPY FROM TIME TO TIME Do a reality check and dose yourself up with unhappiness once in a while."}}, "requires": {"chapters": {"2": [1], "4": [1], "7": [1], "8": [1]}, "items": {"work_hard": ["results"], "nurturing": ["care"], "unhappiness": ["express", "choose"], "unhappy": ["express", "choose"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>

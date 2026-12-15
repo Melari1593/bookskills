@@ -1,0 +1,793 @@
+{
+ "meta": {
+  "title": "Python and HDF5 — grafo",
+  "subtitle": "11 capítulos, 49 secciones y 51 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–4: Safari Books, Station"
+  },
+  "b2": {
+   "name": "Capítulos 5–8: Compression, Create group"
+  },
+  "b3": {
+   "name": "Capítulos 9–11: Dset dims, Rank rank"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Preface",
+   "page": 13,
+   "summary": "Over the past several years, Python has emerged as a credible alternative to scientific analysis environments like IDL or MATLAB. Stable core packages now exist for han‐ dling numerical arrays (NumPy), analysis (SciPy), and plotting (matplotlib).",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Conventions Used in This Book",
+     "page": 13,
+     "summary": "The following typographical conventions are used in this book: Italic Indicates new terms, URLs, email addresses, filenames, and file extensions. xi Constant width Used for program listings, as well as within…",
+     "items": []
+    },
+    {
+     "num": "1.2",
+     "title": "Using Code Examples",
+     "page": 14,
+     "summary": "In general, if example code is offered with this book, you may use it in your programs and documentation. You do not need to contact us for permission unless you’re reproducing a significant portion of the code.",
+     "items": [
+      "require_permission"
+     ]
+    },
+    {
+     "num": "1.3",
+     "title": "Safari® Books Online",
+     "page": 14,
+     "summary": "ing authors in technology and business. xii Preface Technology professionals, software developers, web designers, and business and crea‐ tive professionals use Safari Books Online as their primary resource for…",
+     "items": [
+      "safari_books",
+      "books_online"
+     ]
+    },
+    {
+     "num": "1.4",
+     "title": "How to Contact Us",
+     "page": 15,
+     "summary": "Please address comments and questions concerning this book to the publisher: O’Reilly Media, Inc. 1005 Gravenstein Highway North Sebastopol, CA 95472 800-998-9938 (in the United States or Canada) 707-829-0515…",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Chapter 1. Introduction",
+   "page": 17,
+   "summary": "When I was a graduate student, I had a serious problem: a brand-new dataset, made up of millions of data points collected painstakingly over a full week on a nationally rec‐ ognized plasma research device, that contained values that were much too small.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "What Exactly Is HDF5?",
+     "page": 20,
+     "summary": "HDF5 is a great mechanism for storing large numerical arrays of homogenous type, for data models that can be organized hierarchically and benefit from tagging of datasets with arbitrary metadata.",
+     "items": [
+      "station",
+      "wind",
+      "temperature"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "Chapter 2. Getting Started",
+   "page": 23,
+   "summary": "Before we jump into Python code examples, it’s useful to take a few minutes to address how HDF5 itself is organized. Figure 2-1 shows a cartoon of the various logical layers involved when using HDF5.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "HDF5 Basics",
+     "page": 23,
+     "summary": "Before we jump into Python code examples, it’s useful to take a few minutes to address how HDF5 itself is organized. Figure 2-1 shows a cartoon of the various logical layers involved when using HDF5.",
+     "items": [
+      "file_name",
+      "file_close",
+      "userblock_size",
+      "dataset_scalar"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "Setting Up",
+     "page": 24,
+     "summary": "Over the years, Python has accu‐ mulated a number of features and misfeatures that have been deemed undesirable.",
+     "items": []
+    },
+    {
+     "num": "3.3",
+     "title": "The HDF5 Tools",
+     "page": 30,
+     "summary": "We’ll be creating a number of files in later chapters, and it’s nice to have an independent way of seeing what they contain.",
+     "items": []
+    },
+    {
+     "num": "3.4",
+     "title": "Your First HDF5 File",
+     "page": 33,
+     "summary": "Before we get to groups and datasets, let’s start by exploring some of the capabilities of the File object, which will be your entry point into the world of HDF5.",
+     "items": [
+      "user_block"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "Chapter 3. Working with Datasets",
+   "page": 37,
+   "summary": "You can think of them as NumPy arrays that live on disk. Every dataset in HDF5 has a name, a type, and a shape, and supports random access.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "Dataset Basics",
+     "page": 37,
+     "summary": "First, let’s create a file so we have somewhere to store our datasets: >>> f = h5py.File(\"testfile.hdf5\") Every dataset in an HDF5 file has a name.",
+     "items": [
+      "dset_resize",
+      "read_direct"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "Reading and Writing Data",
+     "page": 43,
+     "summary": "Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays.",
+     "items": [
+      "writing_data",
+      "numpy_array"
+     ]
+    },
+    {
+     "num": "4.3",
+     "title": "Resizing Datasets",
+     "page": 52,
+     "summary": "So far, we’ve established that datasets have a shape and type, which are set when they’re created. However, the shape can be changed, within certain limits.",
+     "items": [
+      "maxshape"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "Chapter 4. How Chunking and Compression Can Help You",
+   "page": 57,
+   "summary": "So far we have avoided talking about exactly how the data you write is stored on disk. Some of the most interesting features in HDF5, including per-dataset compression, are tied up in the details of how data is arranged on disk.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "Contiguous Storage",
+     "page": 57,
+     "summary": "Let’s suppose we have a four-element NumPy array of strings: >>> a = np.array([ [\"A\",\"B\"], [\"C\",\"D\"] ]) >>> print a [['A' 'B'] ['C' 'D']] Mathematically, this is a two-dimensional object.",
+     "items": [
+      "dset_chunks"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "Chunked Storage",
+     "page": 59,
+     "summary": "What if there were some way to express this in advance? Isn’t there a way to preserve the shape of the dataset, which is semantically important, but tell HDF5 to optimize the dataset for access in 64×64 pixel blocks?",
+     "items": []
+    },
+    {
+     "num": "5.3",
+     "title": "Setting the Chunk Shape",
+     "page": 61,
+     "summary": "You are certainly free to pick your own chunk shape, although be sure to read about the performance implications later in this chapter.",
+     "items": [
+      "chunk_shape"
+     ]
+    },
+    {
+     "num": "5.4",
+     "title": "Performance Example: Resizable Datasets",
+     "page": 62,
+     "summary": "In the last example of Chapter 3, we discussed some of the performance aspects of resizable datasets. It turns out that with one or two exceptions, HDF5 requires that resizable datasets use chunked storage.",
+     "items": []
+    },
+    {
+     "num": "5.5",
+     "title": "Filters and Compression",
+     "page": 64,
+     "summary": "If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment.",
+     "items": [
+      "compression",
+      "filters"
+     ]
+    },
+    {
+     "num": "5.6",
+     "title": "Other Filters",
+     "page": 68,
+     "summary": "Party Filters” on page 54) are even faster than LZF. It’s also rare for an application to spend most of its time compressing or decompressing data, so try not to get carried away with speed testing.",
+     "items": [
+      "shuffle_filter"
+     ]
+    },
+    {
+     "num": "5.7",
+     "title": "Third-Party Filters",
+     "page": 70,
+     "summary": "For example, the BLOSC compressor used by the PyTables project is highly tuned for speed. Other filters also exist that are based on the LZO compression system, BZIP2, and more.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 6,
+   "title": "Chapter 5. Groups, Links, and Iteration: The “H” in HDF5",
+   "page": 71,
+   "summary": "Groups, Links, and Iteration: The “H” in HDF5 So far we’ve seen how to create Dataset objects by giving them a name in the file like myfile[\"dataset1\"] or myfile[\"dataset2\"]. Unless you’re one of those people who stores all their documents on the desktop, you can probably see the flaw in this approach.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "The Root Group and Subgroups",
+     "page": 71,
+     "summary": "You may have guessed by now that the File object is itself a group. In this case, it also serves as the root group, named /, our entry point into the file.",
+     "items": [
+      "subgroup"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "Group Basics",
+     "page": 72,
+     "summary": "If you remember nothing else from this chapter, remember this: groups work mostly like dictionaries. There are a couple of holes in this abstraction, but on the whole it works surprisingly well.",
+     "items": []
+    },
+    {
+     "num": "6.3",
+     "title": "Working with Links",
+     "page": 73,
+     "summary": "What does it mean to give an object a name in the file? From the preceding examples, you might think that the name is part of the object, in the same way that the dtype or shape are part of a dataset.",
+     "items": [
+      "create_group",
+      "link",
+      "path"
+     ]
+    },
+    {
+     "num": "6.4",
+     "title": "Iteration and Containership",
+     "page": 81,
+     "summary": "Iteration is a core Python concept, key to writing “Pythonic” code that runs quickly and that your colleagues can understand. It’s also a natural way to explore the contents of groups.",
+     "items": []
+    },
+    {
+     "num": "6.5",
+     "title": "Multilevel Iteration with the Visitor Pattern",
+     "page": 84,
+     "summary": "Basic iteration works fine for the contents of a single group. But what if you want to iterate over every single object in the file? In the HDF5 world, this is accomplished by visitor iteration.",
+     "items": []
+    },
+    {
+     "num": "6.6",
+     "title": "Copying Objects",
+     "page": 87,
+     "summary": "HDF5 includes built-in facilities for copying objects from one place to another, freeing you from the tedious job of recursively walking the HDF5 tree, checking for duplicate links, copying over attributes, etc.",
+     "items": [
+      "mygroup"
+     ]
+    },
+    {
+     "num": "6.7",
+     "title": "Object Comparison and Hashing",
+     "page": 88,
+     "summary": "Let’s take a break from links and iteration to discuss a more subtle aspect of how HDF5 behaves.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "Chapter 6. Storing Metadata with Attributes",
+   "page": 91,
+   "summary": "Groups and datasets are great for keeping data organized in a file. But the feature that really turns HDF5 into a scientific database, instead of just a file format, is attributes. Attributes are pieces of metadata you can stick on objects in the file.",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "Attribute Basics",
+     "page": 91,
+     "summary": "You can attach attributes to any kind of object that is linked into the HDF5 tree structure: groups, datasets, and even named datatypes.",
+     "items": [
+      "dset_attrs",
+      "scalar_type",
+      "type_native",
+      "dataset_attribute"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "Real-World Example: Accelerator Particle Database",
+     "page": 98,
+     "summary": "Here’s an example of how the groups, datasets, and attributes in HDF5 can be combined to solve a real-world data management problem.",
+     "items": [
+      "native_float"
+     ]
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "Chapter 7. More About Types",
+   "page": 103,
+   "summary": "One of the best features of HDF5 is the huge variety of datatypes it supports. In some cases, the HDF5 feature set goes beyond NumPy. To maintain performance and create interoperable files, it’s important to understand exactly what’s going on when you use each type.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "The HDF5 Type System",
+     "page": 103,
+     "summary": "As with NumPy, all data in HDF5 has an associated type. The HDF5 type system is quite flexible and includes the usual suspects like integers and floats of various precisions, as well as strings and vector types.",
+     "items": [
+      "dtype_vlen",
+      "dset_dtype"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "Integers and Floats",
+     "page": 104,
+     "summary": "HDF5 supports all the NumPy integer sizes (1 byte to 8 bytes), signed and unsigned, little-endian and big-endian.",
+     "items": []
+    },
+    {
+     "num": "8.3",
+     "title": "Fixed-Length Strings",
+     "page": 105,
+     "summary": "Strings in HDF5 are a bit of a pain; you got a taste of that in Chapter 6. As we’ll see in the next section, most real-world strings don’t fit neatly into a constant amount of storage.",
+     "items": []
+    },
+    {
+     "num": "8.4",
+     "title": "Variable-Length Strings",
+     "page": 105,
+     "summary": "Variable-Length Strings If you’ve used NumPy for a while, you’re used to one subtle but important aspect of its design: all elements in an array have the same size.",
+     "items": [
+      "special_dtype",
+      "binary_data"
+     ]
+    },
+    {
+     "num": "8.5",
+     "title": "Compound Types",
+     "page": 109,
+     "summary": "For some kinds of data, it makes sense to bundle closely related values together into a single element.",
+     "items": []
+    },
+    {
+     "num": "8.6",
+     "title": "Complex Numbers",
+     "page": 111,
+     "summary": "Both NumPy and Python itself support complex numbers. These objects consist of two floating-point numbers pasted together, one representing the real part, and one the imaginary part of the number.",
+     "items": [
+      "complex_numbers"
+     ]
+    },
+    {
+     "num": "8.7",
+     "title": "Enumerated Types",
+     "page": 111,
+     "summary": "Those of you who have used C will recognize this next datatype. In the HDF5 world, enumerated types or enums are integer datatypes for which certain values are associated with text tags.",
+     "items": []
+    },
+    {
+     "num": "8.8",
+     "title": "Booleans",
+     "page": 112,
+     "summary": "When storing Boolean (True/False) flags, people often resort to simply using integers. In Chapter 3, we saw that NumPy natively supports arrays of Booleans.",
+     "items": []
+    },
+    {
+     "num": "8.9",
+     "title": "The array Type",
+     "page": 113,
+     "summary": "Not often encountered in NumPy code, the array type is a good choice when you want to store multiple values of the same type in a single element.",
+     "items": []
+    },
+    {
+     "num": "8.10",
+     "title": "Opaque Types",
+     "page": 114,
+     "summary": "It’s rare, but some data simply can’t be represented in any of the NumPy forms (for example, disk images or other binary data that isn’t numeric).",
+     "items": []
+    },
+    {
+     "num": "8.11",
+     "title": "Dates and Times",
+     "page": 115,
+     "summary": "One frequently asked question is how to express time information in HDF5. At one point there was a datetime type in HDF5, although to my knowledge nobody in the Python world ever used it.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "Chapter 8. Organizing Data with References, Types, and Dimension Scales",
+   "page": 117,
+   "summary": "Your files aren’t just a collection of groups, datasets, and attributes. Some of the best features in HDF5 are those that help you to express relationships between pieces of your data.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "Object References",
+     "page": 117,
+     "summary": "Object References We’ve already seen how links in a group serve to locate objects. But there’s another mechanism that can do this, and crucially, this kind can be stored as data in things like attributes and datasets.",
+     "items": [
+      "dset_dims",
+      "attrs_dataset",
+      "references"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "Region References",
+     "page": 120,
+     "summary": "Region references are one of the coolest features of HDF5. These let you store a reference to part of a dataset.",
+     "items": []
+    },
+    {
+     "num": "9.3",
+     "title": "Named Types",
+     "page": 122,
+     "summary": "There’s one more “linking” concept in HDF5, and it’s much more subtle than either object or region references.",
+     "items": [
+      "named_type"
+     ]
+    },
+    {
+     "num": "9.4",
+     "title": "Dimension Scales",
+     "page": 124,
+     "summary": "Suppose we have a 3D dataset that is the output from an atmospheric simulation, representing temperatures at various points within a volume: >>> dset = f.create_dataset('temperatures', (100,100,100), dtype='f') It’s…",
+     "items": [
+      "dimension_scales"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 10,
+   "title": "Chapter 9. Concurrency: Parallel HDF5, Threading, and Multiprocessing",
+   "page": 129,
+   "summary": "Over the past 10 years or so, parallel code has become crucial to scientific programming. Nearly every modern computer has at least two cores; dedicated workstations are readily available with 12 or more.",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "Python Parallel Basics",
+     "page": 129,
+     "summary": "Broadly speaking, there are three ways to do concurrent programming in Python: threads, the multiprocessing module, and finally by using bindings for the Message Passing Interface (MPI).",
+     "items": [
+      "rank_rank"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "Threading",
+     "page": 130,
+     "summary": "HDF5 has no native support for thread-level parallelism. While you can safely use HDF5 (and h5py) from threaded programs, there will be no performance advantage.",
+     "items": []
+    },
+    {
+     "num": "10.3",
+     "title": "Multiprocessing",
+     "page": 132,
+     "summary": "Because of the GIL, a threading-based Python program can never use more than the equivalent of one processor’s time. This is an annoyance when it comes to writing native- Python programs for parallel processing.",
+     "items": [
+      "coords"
+     ]
+    },
+    {
+     "num": "10.4",
+     "title": "MPI and Parallel HDF5",
+     "page": 135,
+     "summary": "Figure 9-3 shows how an application works using Parallel HDF5, in contrast to the threading and multiprocessing approaches earlier.",
+     "items": [
+      "comm",
+      "parallel",
+      "processes"
+     ]
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 11,
+   "title": "Chapter 10. Next Steps",
+   "page": 143,
+   "summary": "Now that you have a firm introduction to HDF5, it’s up to you to put that knowledge to use! Asking for Help The Python community is very open, and this extends to users of h5py, NumPy, and SciPy.",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "Asking for Help",
+     "page": 143,
+     "summary": "The Python community is very open, and this extends to users of h5py, NumPy, and SciPy.",
+     "items": []
+    },
+    {
+     "num": "11.2",
+     "title": "Contributing",
+     "page": 143,
+     "summary": "As you continue to use HDF5, you may occasionally have a bug to report or a feature request. Both the h5py and PyTables projects are on GitHub and welcome user bug reports and features.",
+     "items": [
+      "particle_database",
+      "accelerator_particle",
+      "parrot_crossbills",
+      "database_example",
+      "text_strings"
+     ]
+    }
+   ],
+   "block": "b3"
+  }
+ ],
+ "items": {
+  "safari_books": {
+   "title": "Safari Books",
+   "summary": "Safari Books Online offers a range of product mixes and pricing programs for organi‐ zations, government agencies, and individuals."
+  },
+  "books_online": {
+   "title": "Books Online",
+   "summary": "Safari Books Online offers a range of product mixes and pricing programs for organi‐ zations, government agencies, and individuals."
+  },
+  "require_permission": {
+   "title": "Require permission",
+   "summary": "For example, writing a program that uses several chunks of code from this book does not require permission."
+  },
+  "station": {
+   "title": "Station",
+   "summary": "For example, our “weather station” code used one group for each station, and separate datasets for each measured parameter, with attributes to hold additional information about what the datasets mean."
+  },
+  "wind": {
+   "title": "Wind",
+   "summary": "You can simply open the file and explore its contents: >>> f.keys() [u'15', u'big', u'comp'] >>> f[\"/15\"].keys() [u'temperature', u'wind'] What Exactly Is HDF5?"
+  },
+  "temperature": {
+   "title": "Temperature",
+   "summary": "You can simply open the file and explore its contents: >>> f.keys() [u'15', u'big', u'comp'] >>> f[\"/15\"].keys() [u'temperature', u'wind'] What Exactly Is HDF5?"
+  },
+  "file_name": {
+   "title": "File name",
+   "summary": "Type: instancemethod Base Class: <type 'instancemethod'> String Form:<unbound method File.close> Namespace: Interactive File: /usr/local/lib/python2.7/dist-packages/h5py/_hl/files.py Definition: h5py.File.close(self) Docstring: Close the file."
+  },
+  "file_close": {
+   "title": "File close",
+   "summary": "Type: instancemethod Base Class: <type 'instancemethod'> String Form:<unbound method File.close> Namespace: Interactive File: /usr/local/lib/python2.7/dist-packages/h5py/_hl/files.py Definition: h5py.File.close(self) Docstring: Close the file."
+  },
+  "user_block": {
+   "title": "User block",
+   "summary": "The User Block One interesting feature of HDF5 is that files may be preceeded by arbitrary user data."
+  },
+  "userblock_size": {
+   "title": "Userblock size",
+   "summary": ""
+  },
+  "dataset_scalar": {
+   "title": "Dataset scalar",
+   "summary": ""
+  },
+  "dset_resize": {
+   "title": "Dset resize",
+   "summary": "Let’s create a new four-element dataset to investigate: >>> dset = f.create_dataset('fixed', (2,2)) Looking at the attributes of dset, we see in addition to the .shape attribute, there’s an odd one called maxshape: >>> dset.maxshape There’s also a resize method on the Dataset object."
+  },
+  "read_direct": {
+   "title": "Read direct",
+   "summary": "For big arrays, the best approach is to read directly into a preallocated NumPy array of the desired type."
+  },
+  "writing_data": {
+   "title": "Writing Data",
+   "summary": "Reading and Writing Data Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays."
+  },
+  "maxshape": {
+   "title": "Maxshape",
+   "summary": "Let’s create a new four-element dataset to investigate: >>> dset = f.create_dataset('fixed', (2,2)) Looking at the attributes of dset, we see in addition to the .shape attribute, there’s an odd one called maxshape: >>> dset.maxshape There’s also a resize method on the Dataset object."
+  },
+  "numpy_array": {
+   "title": "NumPy array",
+   "summary": "Reading and Writing Data Your main day-to-day interaction with Dataset objects will look a lot like your inter‐ actions with NumPy arrays."
+  },
+  "compression": {
+   "title": "Compression",
+   "summary": "Filters and Compression If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment."
+  },
+  "chunk_shape": {
+   "title": "Chunk shape",
+   "summary": "Setting the Chunk Shape You are certainly free to pick your own chunk shape, although be sure to read about the performance implications later in this chapter."
+  },
+  "filters": {
+   "title": "Filters",
+   "summary": "Filters and Compression If you wanted to compress a contiguous dataset, you would quickly realize that the entire thing would have to be decompressed and recompressed every time you wrote an ele‐ ment."
+  },
+  "shuffle_filter": {
+   "title": "SHUFFLE filter",
+   "summary": "Other Filters HDF5 includes some extra goodies like consistency check filters and a rearrangement (SHUFFLE) filter to boost compression performance."
+  },
+  "dset_chunks": {
+   "title": "Dset chunks",
+   "summary": "We do this by providing a new keyword, chunks, to the create_dataset method: >>> dset = f.create_dataset('chunked', (100,480,640), dtype='i1', chunks= (1,64,64)) Like a dataset’s type, this quantity, the chunk shape, is fixed when the dataset is created and can never be changed."
+  },
+  "create_group": {
+   "title": "Create group",
+   "summary": "We’ll create a simple file containing a group, and create a hard link to it at /x: >>> f = h5py.File('linksdemo.hdf5','w') >>> grpx = f.create_group('x') >>> grpx.name u'/x' Now we’ll create a second link pointing to the group."
+  },
+  "subgroup": {
+   "title": "Subgroup",
+   "summary": "The Root Group and Subgroups You may have guessed by now that the File object is itself a group."
+  },
+  "mygroup": {
+   "title": "Mygroup",
+   "summary": ""
+  },
+  "link": {
+   "title": "Link",
+   "summary": "Working with Links What does it mean to give an object a name in the file?"
+  },
+  "path": {
+   "title": "Path",
+   "summary": "Unlike “hard” links, which associate a link name with a particular object in the file, soft links instead store the path to an object."
+  },
+  "dset_attrs": {
+   "title": "Dset attrs",
+   "summary": "There is also a get method that (unlike the Group version) is a dictionary-style get: >>> dset.attrs.get('run_id') >>> print dset.attrs.get('missing') None Chapter 6: Storing Metadata with Attributes Type Guessing When you create a dataset, you generally specify the data type you want by providing a NumPy dtype object."
+  },
+  "scalar_type": {
+   "title": "scalar Type",
+   "summary": "So in Python 3, scalar strings are always converted to text strings (type str) when they are read."
+  },
+  "type_native": {
+   "title": "Type native",
+   "summary": "For integers on 32-bit systems you would get a 32-bit (“na‐ tive”) integer: >>> np.array(144).dtype dtype('int32') This explains the “native int” type for run_id."
+  },
+  "native_float": {
+   "title": "Native float",
+   "summary": ""
+  },
+  "dataset_attribute": {
+   "title": "Dataset attribute",
+   "summary": "Attribute Basics You can attach attributes to any kind of object that is linked into the HDF5 tree structure: groups, datasets, and even named datatypes."
+  },
+  "special_dtype": {
+   "title": "Special dtype",
+   "summary": "The vlen String Data Type First, since NumPy doesn’t support variable-length strings at all, we need to use a special dtype provided by h5py: >>> dt = h5py.special_dtype(vlen=str) >>> dt dtype(('|O4', [(({'type': <type 'str'>}, 'vlen'), '|O4')])) That looks like a mess."
+  },
+  "dtype_vlen": {
+   "title": "Dtype vlen",
+   "summary": "The vlen String Data Type First, since NumPy doesn’t support variable-length strings at all, we need to use a special dtype provided by h5py: >>> dt = h5py.special_dtype(vlen=str) >>> dt dtype(('|O4', [(({'type': <type 'str'>}, 'vlen'), '|O4')])) That looks like a mess."
+  },
+  "dset_dtype": {
+   "title": "Dset dtype",
+   "summary": "Let’s use the same dtype to create a dataset in our file: >>> dset = f.create_dataset(\"compound\", (100,), dtype=dt) You’re not limited to a single field when slicing into the dataset."
+  },
+  "complex_numbers": {
+   "title": "Complex numbers",
+   "summary": "Complex Numbers Both NumPy and Python itself support complex numbers."
+  },
+  "binary_data": {
+   "title": "Binary data",
+   "summary": "Finally, note that HDF5 will allow you to store raw binary data using the “ASCII” dataset dtype created with special_dtype(vlen=bytes)."
+  },
+  "dset_dims": {
+   "title": "Dset dims",
+   "summary": "This is the correct place to record which axis is x, y, z, etc.: >>> dset.dims[0].label = \"x\" >>> dset.dims[1].label = \"y\" >>> dset.dims[2].label = \"z\" Now that we’ve covered all the basic constructs, it’s time to talk about one of the thorniest issues when programming with HDF5: concurrency."
+  },
+  "dimension_scales": {
+   "title": "Dimension Scales",
+   "summary": "Dimension Scales Real-world data comes with units attached."
+  },
+  "attrs_dataset": {
+   "title": "Attrs dataset",
+   "summary": "Let’s inspect the attributes of the scale_x dataset and see what’s there: >>> for key, val in f['scale_x'].attrs.iteritems(): ... print key, ':', val CLASS : DIMENSION_SCALE NAME : Simulation X (North) axis That’s really it."
+  },
+  "references": {
+   "title": "References",
+   "summary": "Object References We’ve already seen how links in a group serve to locate objects."
+  },
+  "named_type": {
+   "title": "Named type",
+   "summary": "Named Types There’s one more “linking” concept in HDF5, and it’s much more subtle than either object or region references."
+  },
+  "rank_rank": {
+   "title": "Rank rank",
+   "summary": "The COMM_WORLD attribute rank is an integer that identifies the running process."
+  },
+  "comm": {
+   "title": "Comm",
+   "summary": "Communication between processes all happens though the MPI library, via these objects."
+  },
+  "parallel": {
+   "title": "Parallel",
+   "summary": "MPI and Parallel HDF5 Figure 9-3 shows how an application works using Parallel HDF5, in contrast to the threading and multiprocessing approaches earlier."
+  },
+  "coords": {
+   "title": "Coords",
+   "summary": "Since we'll # have 4 processes, this will be in the range 0-3. f = h5py.File('coords.hdf5', driver='mpio', comm=comm) coords_dset = f['coords'] distances_dset = f.create_dataset('distances', (1000,), dtype='f4') idx = rank*250 # This will be our starting index."
+  },
+  "processes": {
+   "title": "Processes",
+   "summary": "The key difference compared to multi processing is that the processes are peers, unlike the child processes used for the Pool objects we saw earlier."
+  },
+  "particle_database": {
+   "title": "Particle Database",
+   "summary": ""
+  },
+  "accelerator_particle": {
+   "title": "Accelerator Particle",
+   "summary": ""
+  },
+  "parrot_crossbills": {
+   "title": "Parrot crossbills",
+   "summary": "Colophon The animals on the cover of Python and HDF5 are parrot crossbills (Loxia pytyopsitta‐ cus)."
+  },
+  "database_example": {
+   "title": "Database example",
+   "summary": ""
+  },
+  "text_strings": {
+   "title": "Text strings",
+   "summary": ""
+  }
+ },
+ "requires": {
+  "chapters": {
+   "5": [
+    4
+   ],
+   "8": [
+    2
+   ],
+   "11": [
+    5,
+    9
+   ]
+  },
+  "items": {
+   "complex_numbers": [
+    "native_float"
+   ],
+   "dimension_scales": [
+    "temperature"
+   ],
+   "particle_database": [
+    "references",
+    "compression"
+   ],
+   "accelerator_particle": [
+    "references",
+    "compression"
+   ],
+   "parrot_crossbills": [
+    "references",
+    "compression"
+   ],
+   "database_example": [
+    "references",
+    "compression"
+   ],
+   "text_strings": [
+    "references",
+    "compression"
+   ]
+  }
+ }
+}
