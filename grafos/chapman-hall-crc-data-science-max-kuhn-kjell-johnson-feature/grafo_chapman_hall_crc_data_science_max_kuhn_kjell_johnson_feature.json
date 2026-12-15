@@ -1,0 +1,1314 @@
+{
+ "meta": {
+  "title": "(Chapman & Hall_CRC Data Science) Max Kuhn, Kjell Johnson - Feature Engineering and Selection_ A Practical Approach for Predictive Models-CRC Press (2021) — grafo",
+  "subtitle": "14 capítulos, 78 secciones y 74 conceptos clave (generado sin IA a partir del texto)",
+  "chapterLabel": "Capítulo",
+  "sectionLabel": "Sección",
+  "pageLabel": "pág.",
+  "itemLabel": "Concepto clave",
+  "itemLabelPlural": "Conceptos",
+  "searchHint": "Buscar capítulo, sección o concepto…"
+ },
+ "blocks": {
+  "b1": {
+   "name": "Capítulos 1–5: Predictor representations, Predictive modeling"
+  },
+  "b2": {
+   "name": "Capítulos 6–10: Clark lake, Dummy variables"
+  },
+  "b3": {
+   "name": "Capítulos 11–14: Bioreactor, Feature selection"
+  }
+ },
+ "chapters": [
+  {
+   "num": 1,
+   "title": "Preface",
+   "page": 12,
+   "summary": "The goal of our previous work, Applied Predictive Modeling, was to elucidate a framework for constructing models that generate accurate predictions for future, yet-to-be-seen data.",
+   "sections": [
+    {
+     "num": "1.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "predictor_representations",
+      "https",
+      "tools"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 2,
+   "title": "Author Bios",
+   "page": 16,
+   "summary": "Max Kuhn, Ph.D., is a software engineer at RStudio. He worked in 18 years in drug discovery and medical diagnostics applying predictive models to real data. He has authored numerous R packages for predictive modeling and machine learning.",
+   "sections": [
+    {
+     "num": "2.1",
+     "title": "Ideas clave",
+     "summary": "",
+     "items": [
+      "predictive_modeling"
+     ]
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 3,
+   "title": "1: Introduction",
+   "page": 18,
+   "summary": "Statistical models have gained importance as they have become ubiquitous in modern society. They enable us by generating various types of predictions in our daily lives.",
+   "sections": [
+    {
+     "num": "3.1",
+     "title": "1.1 A Simple Example",
+     "page": 21,
+     "summary": "Feature engineering and variable selection can help mitigate many of these issues. The goal of this book is to help practitioners build better models by focusing on the predictors.",
+     "items": [
+      "model_model"
+     ]
+    },
+    {
+     "num": "3.2",
+     "title": "1.2 Important Concepts",
+     "page": 24,
+     "summary": "Before proceeding to specific strategies and methods, there are some key concepts that should be discussed. These concepts involve theoretical aspects of modeling as well as the practice of creating a model.",
+     "items": [
+      "important_concepts",
+      "models_tend",
+      "current_data"
+     ]
+    },
+    {
+     "num": "3.3",
+     "title": "1.3 A More Complex Example",
+     "page": 32,
+     "summary": "{1,2,5} {1} {1,2} {1,2,3} {1,2,4} {1,2,5} {1} {1,2} {1,2,3} {1,2,4} {1,2,5} Feature Set RMSE (in Thousands of Rides) Figure 1.7: A series of model and feature set combinations for modeling train ridership in Chicago.",
+     "items": []
+    },
+    {
+     "num": "3.4",
+     "title": "1.4 Feature Selection",
+     "page": 34,
+     "summary": "Techniques for discovering, representing, adding, and subtracting are discussed in subsequent chapters. 1.4 | Feature Selection In the previous example, new sets of features were derived sequentially to improve…",
+     "items": []
+    },
+    {
+     "num": "3.5",
+     "title": "1.5 An Outline of the Book",
+     "page": 35,
+     "summary": "as numbers, it is common to encode such data as dummy or indicator variables.",
+     "items": [
+      "missing_data"
+     ]
+    },
+    {
+     "num": "3.6",
+     "title": "1.6 Computing",
+     "page": 37,
+     "summary": "The feature engineering process as described in Chapters 5-9 can lead to many more predictors than what was contained in the original data.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 4,
+   "title": "2: Illustrative Example: Predicting Risk of Ischemic Stroke",
+   "page": 38,
+   "summary": "Illustrative Example: Predicting Risk of Ischemic Stroke As a primer to feature engineering, an abbreviated example is presented with a modeling process similar to the one shown in Figure 1.4.",
+   "sections": [
+    {
+     "num": "4.1",
+     "title": "2.2 Preprocessing",
+     "page": 40,
+     "summary": "Table 2.1: Association between blockage categorization and stroke outcome.",
+     "items": [
+      "p_value_p_value",
+      "necrotic_core",
+      "lipid_rich_necrotic"
+     ]
+    },
+    {
+     "num": "4.2",
+     "title": "2.3 Exploration",
+     "page": 43,
+     "summary": "Here, there are three pairs of predictors that show unacceptably high correlations: • vessel wall volume in mm3 (WallVol) and matrix volume (MATXVol), • maximum cross-sectional wall area in mm2 (MaxWallArea) and…",
+     "items": [
+      "stroke_outcome"
+     ]
+    },
+    {
+     "num": "4.3",
+     "title": "2.4 Predictive Modeling across Sets",
+     "page": 47,
+     "summary": "Figure 2.5: ROC curve for the maximum cross-sectional wall remodeling ratio (MaxRemodelingRatio) as a standalone predictor of stroke outcome based on the training data.",
+     "items": [
+      "imaging_predictors"
+     ]
+    },
+    {
+     "num": "4.4",
+     "title": "2.6 Computing",
+     "page": 51,
+     "summary": "How well did this predictor set do on the test set? The test set area under the ROC curve was estimated to be 0.69.",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 5,
+   "title": "3: A Review of the Predictive Modeling Process",
+   "page": 52,
+   "summary": "Before diving into specific methodologies and techniques for modeling, there are necessary topics that should first be discussed and defined.",
+   "sections": [
+    {
+     "num": "5.1",
+     "title": "3.1 Illustrative Example: OkCupid Profile Data",
+     "page": 52,
+     "summary": "Before diving into specific methodologies and techniques for modeling, there are necessary topics that should first be discussed and defined.",
+     "items": [
+      "resample_resample",
+      "slice_slice",
+      "fold_fold"
+     ]
+    },
+    {
+     "num": "5.2",
+     "title": "3.2 Measuring Performance",
+     "page": 53,
+     "summary": "Of the 212 predictors that were used, there were clusters of variables for geographic location (i.e., town, p = 3), religious affiliation (p = 13), astrological sign (p = 15), children (p = 15), pets (p = 15), income…",
+     "items": [
+      "predicted_values",
+      "measuring_performance"
+     ]
+    },
+    {
+     "num": "5.3",
+     "title": "3.3 Data Splitting",
+     "page": 63,
+     "summary": "Figure 3.4: Examples of an ROC curve (a) and a precision-recall curve (b). to the probability of a customer clicking on an ad.",
+     "items": []
+    },
+    {
+     "num": "5.4",
+     "title": "3.4 Resampling",
+     "page": 64,
+     "summary": "models, and all of the other activities required to reach a final model. The test set is used only at the conclusion of these activities for estimating a final, unbiased assessment of the model’s performance.",
+     "items": [
+      "assessment_sets"
+     ]
+    },
+    {
+     "num": "5.5",
+     "title": "3.5 Tuning Parameters and Overfitting",
+     "page": 73,
+     "summary": "Another, more overt path to information leakage, can sometimes be seen in machine learning competitions where the training and test set data are given at the same time.",
+     "items": []
+    },
+    {
+     "num": "5.6",
+     "title": "3.6 Model Optimization and Tuning",
+     "page": 74,
+     "summary": "Figure 3.10: A house in Ames in the test set (blue) along with its five closest neighbors from the training set (red). for the nearest neighbor model, a different distance metric could be used as well as difference…",
+     "items": [
+      "relu_relu"
+     ]
+    },
+    {
+     "num": "5.7",
+     "title": "3.7 Comparing Models Using the Training Set",
+     "page": 78,
+     "summary": "parameters specified in advance and the search does not adapt to look for novel values. There are other approaches that can be taken which do.",
+     "items": []
+    },
+    {
+     "num": "5.8",
+     "title": "3.8 Feature Engineering without Overfitting",
+     "page": 79,
+     "summary": "Table 3.4: Matched resampling results for two models for predicting the OkCupid data. Because each model uses the same resampling sets, we can formally compare the performance between the models.",
+     "items": []
+    },
+    {
+     "num": "5.9",
+     "title": "3.10 Computing",
+     "page": 81,
+     "summary": "Dec 16 Dec 18 Dec 20 Dec 22 Dec 24 Dec 26 Dec 28 Dec 30 Date Ridership Type Weekday Weekend DoW Sun Mon Tue Wed Thu Fri Sat Figure 3.12: The effect of adding holiday predictors to an SVM model created for the Chicago…",
+     "items": []
+    }
+   ],
+   "block": "b1"
+  },
+  {
+   "num": 6,
+   "title": "4: Exploratory Visualizations",
+   "page": 82,
+   "summary": "The driving goal in everything that we do in the modeling process is to find reproducible ways to explain the variation in the response.",
+   "sections": [
+    {
+     "num": "6.1",
+     "title": "4.1 Introduction to the Chicago Train Ridership Data",
+     "page": 83,
+     "summary": "These visualizations provide insights that should be used to inform the initial models.",
+     "items": [
+      "clark_lake",
+      "data_exploring"
+     ]
+    },
+    {
+     "num": "6.2",
+     "title": "4.2 Visualizations for Numeric Data: Exploring Train Ridership Data",
+     "page": 86,
+     "summary": "Univariate visualizations are used to understand the distribution of a single variable. A few common univariate visualizations are box-and-whisker plots (i.e., box plot), violin plots, or histograms.",
+     "items": [
+      "lake_station",
+      "ridership",
+      "exploring_train"
+     ]
+    },
+    {
+     "num": "6.3",
+     "title": "4.3 Visualizations for Categorical Data: Exploring the OkCupid Data",
+     "page": 100,
+     "summary": "To illustrate different visualization techniques for qualitative data, the OkCupid data are used.",
+     "items": []
+    },
+    {
+     "num": "6.4",
+     "title": "4.4 Postmodeling Exploratory Visualizations",
+     "page": 105,
+     "summary": "From the mosaic plot, it is clear that there are categories for each variable that have the largest cell frequencies (e.g., “never” drugs and “social” alcohol consumption).",
+     "items": []
+    },
+    {
+     "num": "6.5",
+     "title": "4.6 Computing",
+     "page": 109,
+     "summary": "Because the model already accounted for part of the week, the additional information that this day is a holiday has virtually no effect on the predicted value for this sample. 4.5 | Summary Advanced predictive modeling…",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 7,
+   "title": "5: Encoding Categorical Predictors",
+   "page": 110,
+   "summary": "Categorical or nominal predictors are those that contain qualitative data. For the OkCupid data, examples include education (e.g., high school, two-year college, college, etc.) and diet (e.g., anything, vegan, vegetarian, etc.).",
+   "sections": [
+    {
+     "num": "7.1",
+     "title": "5.1 Creating Dummy Variables for Unordered Categories",
+     "page": 111,
+     "summary": "As another example, a naive Bayes model (Section 12.1) can create a cross-tabulation between a categorical predictor and the outcome class and this frequency distribution is factored into the model’s probability…",
+     "items": [
+      "reference_cell"
+     ]
+    },
+    {
+     "num": "7.2",
+     "title": "5.2 Encoding Predictors with Many Categories",
+     "page": 113,
+     "summary": "correspond to the mean of the Sundays with a clear sky. But, the interpretation of each set of dummy variables does not change.",
+     "items": [
+      "mountain_view",
+      "menlo_park"
+     ]
+    },
+    {
+     "num": "7.3",
+     "title": "5.4 Supervised Encoding Methods",
+     "page": 119,
+     "summary": "dummy variable has a two-fold increase in the number of ones.",
+     "items": []
+    },
+    {
+     "num": "7.4",
+     "title": "5.5 Encodings for Ordered Data",
+     "page": 124,
+     "summary": "linear unit (ReLU) connections (introduced in Section 6.2.1). This allows the model additional complexity using nonlinear relationships.",
+     "items": [
+      "polynomial_contrasts"
+     ]
+    },
+    {
+     "num": "7.5",
+     "title": "5.6 Creating Features from Text Data",
+     "page": 126,
+     "summary": "higher-level polynomials are modeling important trends (e.g., octic patterns) and it might make sense to place a limit on the polynomial degree.",
+     "items": []
+    },
+    {
+     "num": "7.6",
+     "title": "5.7 Factors versus Dummy Variables in Tree-Based Models",
+     "page": 131,
+     "summary": "document frequency (tf-idf) statistic (Amati and Van R, 2002). Here the goal is to find words or terms that are important to individual documents in the collection of documents at hand.",
+     "items": [
+      "dummy_variables",
+      "conditional_inference",
+      "bagged_cart"
+     ]
+    },
+    {
+     "num": "7.7",
+     "title": "5.8 Summary",
+     "page": 136,
+     "summary": "Boosted C5.0 Tree C5.0 Rules C5.0 Tree CART Conditional Inference Forest Conditional Inference Tree Random Forest Stochastic Gradient Boosting Bagged CART Boosted C5.0 Rules Boosted C5.0 Tree C5.0 Rules C5.0 Tree CART…",
+     "items": []
+    },
+    {
+     "num": "7.8",
+     "title": "5.9 Computing",
+     "page": 137,
+     "summary": "Done well, feature engineering for categorical predictors can unlock important predictive information related to the outcome.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 8,
+   "title": "6: Engineering Numeric Predictors",
+   "page": 138,
+   "summary": "The previous chapter provided methods for skillfully modifying qualitative predictors. Often, other predictors have continuous, real number values. The objective of this chapter is to develop tools for converting these types of predictors into a form that a model can better utilize.",
+   "sections": [
+    {
+     "num": "8.1",
+     "title": "6.1 1:1 Transformations",
+     "page": 139,
+     "summary": "• contain relevant and overly redundant information.",
+     "items": [
+      "brown_purple"
+     ]
+    },
+    {
+     "num": "8.2",
+     "title": "6.2 1:Many Transformations",
+     "page": 143,
+     "summary": "Figure 6.3: The sale price and lot area data for the training set. 6.2 | 1:Many Transformations The previous chapter illustrated the process of creating multiple numeric indicator columns from a single qualitative…",
+     "items": []
+    },
+    {
+     "num": "8.3",
+     "title": "6.3 Many:Many Transformations",
+     "page": 150,
+     "summary": "When creating new features from multiple predictors, there is a possibility of correcting a variety of issues such as outliers or collinearity.",
+     "items": [
+      "blue_line",
+      "green_line",
+      "purple_lines",
+      "brown_line",
+      "pink_line",
+      "kernel"
+     ]
+    },
+    {
+     "num": "8.4",
+     "title": "6.4 Summary",
+     "page": 171,
+     "summary": "the new sample (denoted by a *) is relatively close to the bobcat and coyote centers. Different distance measures can be used where appropriate.",
+     "items": []
+    },
+    {
+     "num": "8.5",
+     "title": "6.5 Computing",
+     "page": 172,
+     "summary": "Finally, autoencoders, the spatial sign transformation, or distance and depth measures offer novel engineering approaches that can harness information in unlabeled data or dampen the effect of extreme samples.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 9,
+   "title": "7: Detecting Interaction Effects",
+   "page": 174,
+   "summary": "In problems where prediction is the primary purpose, the majority of variation in the response can be explained by the cumulative effect of the important individual predictors.",
+   "sections": [
+    {
+     "num": "9.1",
+     "title": "7.1 Guiding Principles in the Search for Interactions",
+     "page": 178,
+     "summary": "García-Magariños et al. (2009) showed that random forests were effective at identifying unknown interactions between single nucleotide polymorphisms; Lampa et al. (2014) found that a boosted tree model could uncover…",
+     "items": [
+      "node_node"
+     ]
+    },
+    {
+     "num": "9.2",
+     "title": "7.2 Practical Considerations",
+     "page": 181,
+     "summary": "the optimal approach to identifying important interaction terms will come from a combination of expert knowledge about the system being modeled as well as carefully thought-out search routines based on sound…",
+     "items": []
+    },
+    {
+     "num": "9.3",
+     "title": "7.3 The Brute-Force Approach to Identifying Predictive Interactions",
+     "page": 182,
+     "summary": "Figure 7.6: An illustration of the impact of the order of operations for preprocessing predictors and creating interaction terms based on the Stroke data. (a) Interactions terms are created, then all terms are…",
+     "items": [
+      "interaction_terms",
+      "main_effects"
+     ]
+    },
+    {
+     "num": "9.4",
+     "title": "7.4 Approaches when Complete Enumeration Is Practically Impossible",
+     "page": 189,
+     "summary": "Table 7.1: The top terms (predictors and pairwise interactions) selected by the glmnet procedure.",
+     "items": [
+      "living_area",
+      "interactions",
+      "complete_enumeration",
+      "building_type"
+     ]
+    },
+    {
+     "num": "9.5",
+     "title": "7.5 Other Potentially Useful Tools",
+     "page": 201,
+     "summary": "The largest contrast being between Townhouse End Units (TwnhsE) and two-family conversions (TwoFmCon, originally built as one-family dwelling).",
+     "items": []
+    },
+    {
+     "num": "9.6",
+     "title": "7.6 Summary",
+     "page": 202,
+     "summary": "Latitude This structure creates a set of disjoint interactions; the set of rules may not cover every combination of values for the predictors that are used in the rules.",
+     "items": []
+    },
+    {
+     "num": "9.7",
+     "title": "7.7 Computing",
+     "page": 203,
+     "summary": "and compare to models without these terms to determine the overall predictive improvement. The website http://bit.ly/fes-interact contains R programs for reproducing these analyses.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 10,
+   "title": "8: Handling Missing Data",
+   "page": 204,
+   "summary": "In fact, the chance that at least one data point is missing increases as the data set size increases. Missing data can occur any number of ways, some of which include the following. • Merging of source data sets: A simple example commonly occurs when two data sets are merged by a sample identifier (ID).",
+   "sections": [
+    {
+     "num": "10.1",
+     "title": "8.1 Understanding the Nature and Severity of Missing Information",
+     "page": 206,
+     "summary": "• Missing at random (MAR): the likelihood of a missing results is not equal for all data points (observed or unobserved).",
+     "items": [
+      "missing",
+      "scat_data",
+      "animal_scat",
+      "node_bobcat"
+     ]
+    },
+    {
+     "num": "10.2",
+     "title": "8.2 Models that Are Resistant to Missing Values",
+     "page": 212,
+     "summary": "Table 8.2: Animal scat samples by amount of missingness.",
+     "items": []
+    },
+    {
+     "num": "10.3",
+     "title": "8.3 Deletion of Data",
+     "page": 213,
+     "summary": "C5.0 (Quinlan, 1993; Kuhn and Johnson, 2013) takes a different approach. Based on the distribution of the predictor with missing data, fractional counts are used in subsequent splits.",
+     "items": []
+    },
+    {
+     "num": "10.4",
+     "title": "8.4 Encoding Missingness",
+     "page": 214,
+     "summary": "However, a handful of stations had excessive missingness. For these stations there is too much contiguous missing data to keep the stations in the analysis set.",
+     "items": []
+    },
+    {
+     "num": "10.5",
+     "title": "8.5 Imputation Methods",
+     "page": 215,
+     "summary": "The fact that something was going on here is important and this encoding helped identify its occurrence.",
+     "items": [
+      "imputation"
+     ]
+    },
+    {
+     "num": "10.6",
+     "title": "8.7 Summary",
+     "page": 220,
+     "summary": "There are situations where a data point isn’t missing but is also not complete.",
+     "items": []
+    },
+    {
+     "num": "10.7",
+     "title": "8.8 Computing",
+     "page": 221,
+     "summary": "Understanding the nature of the missing values can help to guide the decision process about how best to remove or impute the data.",
+     "items": []
+    }
+   ],
+   "block": "b2"
+  },
+  {
+   "num": 11,
+   "title": "9: Working with Profile Data",
+   "page": 222,
+   "summary": "Let’s review the previous data sets in terms of what has been predicted: • the price of a house in Iowa • daily train ridership at Clark and Lake • the species of a feces sample collected on a trail • a patient’s probability of having a stroke From these examples, the unit of prediction is fairly easy to determine…",
+   "sections": [
+    {
+     "num": "11.1",
+     "title": "9.1 Illustrative Data: Pharmaceutical Manufacturing Monitoring",
+     "page": 226,
+     "summary": "Taking the averages and then differences ignores the covariance term and results in noisier features. Complex data structures are very prevalent in medical studies.",
+     "items": []
+    },
+    {
+     "num": "11.2",
+     "title": "9.2 What Are the Experimental Unit and the Unit of Prediction?",
+     "page": 227,
+     "summary": "For example, because the cells are living, working organisms, they need the right temperature and sufficient food (glucose) to generate drug product.",
+     "items": [
+      "bioreactor",
+      "small_scale",
+      "wavelengths"
+     ]
+    },
+    {
+     "num": "11.3",
+     "title": "9.3 Reducing Background",
+     "page": 231,
+     "summary": "The next few sections describe sequences of preprocessing methods that are applied to this type of data.",
+     "items": []
+    },
+    {
+     "num": "11.4",
+     "title": "9.4 Reducing Other Noise",
+     "page": 232,
+     "summary": "8e+05 Wavenumber (cm−1) Intensity Figure 9.5: A polynomial baseline correction for the small-scale bioreactor 1, day 1 intensities. that are above zero, the spectra have been warped so that low-intensity regions are…",
+     "items": []
+    },
+    {
+     "num": "11.5",
+     "title": "9.5 Exploiting Correlation",
+     "page": 234,
+     "summary": "Figure 9.7: The moving average of lengths 5, 15, and 50 applied to the first day of the first small-scale bioreactor for wavelengths 950 through 1200.",
+     "items": []
+    },
+    {
+     "num": "11.6",
+     "title": "9.6 Impacts of Data Processing on Modeling",
+     "page": 236,
+     "summary": "Figure 9.9: Autocorrelations before and after taking derivatives of the spectra.",
+     "items": [
+      "profile_data",
+      "profile_preprocessing"
+     ]
+    },
+    {
+     "num": "11.7",
+     "title": "9.7 Summary",
+     "page": 241,
+     "summary": "Glucose Predicted Day Figure 9.13: A comparison of the observed and predicted glucose values for the large-scale bioreactor data. lead to better hold-out performance.",
+     "items": []
+    },
+    {
+     "num": "11.8",
+     "title": "9.8 Computing",
+     "page": 242,
+     "summary": "Transform no processing baseline standardized smoothed derivatives Figure 9.14: Cross-validation performance comparison using bioreactors, the experimental units, or naive resampling of rows. all data.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 12,
+   "title": "10: Feature Selection Overview",
+   "page": 244,
+   "summary": "Chapters 5 through 9 have provided tools for engineering features (or predictors) to put them in a form that enables models to better find the predictive signal relative to the outcome.",
+   "sections": [
+    {
+     "num": "12.1",
+     "title": "10.1 Goals of Feature Selection",
+     "page": 244,
+     "summary": "Chapters 5 through 9 have provided tools for engineering features (or predictors) to put them in a form that enables models to better find the predictive signal relative to the outcome.",
+     "items": []
+    },
+    {
+     "num": "12.2",
+     "title": "10.2 Classes of Feature Selection Methodologies",
+     "page": 245,
+     "summary": "Many models are complex in the ways that they relate the predictors to the outcome. For such models it is nearly impossible to decipher the relationship between any individual predictor and the outcome.",
+     "items": [
+      "feature_selection",
+      "selection_overview"
+     ]
+    },
+    {
+     "num": "12.3",
+     "title": "10.3 Effect of Irrelevant Features",
+     "page": 249,
+     "summary": "Figure 10.1: Examples of greedy and global search methods when solving functions with continuous inputs. predictive performance, then we could proceed to a wrapper method that is combined with a non-linear model.",
+     "items": [
+      "irrelevant_predictors",
+      "extra_predictors"
+     ]
+    },
+    {
+     "num": "12.4",
+     "title": "10.4 Overfitting to Predictors and External Validation",
+     "page": 252,
+     "summary": "0.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.00 False Positive Rate True Positive Rate model glmnet MARS bagged tree random forest Cubist boosted…",
+     "items": [
+      "feature_subset"
+     ]
+    },
+    {
+     "num": "12.5",
+     "title": "10.5 A Case Study",
+     "page": 255,
+     "summary": "It may be hard to conceptualize the idea that different sets of features may be selected during resampling.",
+     "items": []
+    },
+    {
+     "num": "12.6",
+     "title": "10.7 Computing",
+     "page": 257,
+     "summary": "apparent separation is due to random chance and an improper feature selection routine. 10.6 | Next Steps In the following chapters, the topics that were introduced here will be revisited with examples.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 13,
+   "title": "11: Greedy Search Methods",
+   "page": 258,
+   "summary": "In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.",
+   "sections": [
+    {
+     "num": "13.1",
+     "title": "11.2 Simple Filters",
+     "page": 258,
+     "summary": "In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.",
+     "items": [
+      "simple_filters",
+      "greedy_search",
+      "search_methods",
+      "external_resampling"
+     ]
+    },
+    {
+     "num": "13.2",
+     "title": "11.3 Recursive Feature Elimination",
+     "page": 265,
+     "summary": "filtering and modeling approach found a subset with credible signal.",
+     "items": [
+      "random_forest"
+     ]
+    },
+    {
+     "num": "13.3",
+     "title": "11.4 Stepwise Selection",
+     "page": 269,
+     "summary": "Figure 11.6: Mean and variability of predictor rankings. 11.4 | Stepwise Selection Stepwise selection was originally developed as a feature selection technique for linear regression models.",
+     "items": []
+    },
+    {
+     "num": "13.4",
+     "title": "11.5 Summary",
+     "page": 271,
+     "summary": "statistic, a logistic regression model was built for the OkCupid data. For illustration purposes, we are beginning with a model that contained terms for age, essay length, and an indicator for being Caucasian.",
+     "items": []
+    },
+    {
+     "num": "13.5",
+     "title": "11.6 Computing",
+     "page": 272,
+     "summary": "A simple approach to identifying potentially predictively important features is to evaluate each feature individually.",
+     "items": []
+    }
+   ],
+   "block": "b3"
+  },
+  {
+   "num": 14,
+   "title": "12: Global Search Methods",
+   "page": 274,
+   "summary": "As previously mentioned in Chapter 10, global search methods investigate a diverse potential set of solutions. In this chapter, two methods (genetic algorithms and simulated annealing) will be discussed in the context of selecting appropriate subsets of features.",
+   "sections": [
+    {
+     "num": "14.1",
+     "title": "12.1 Naive Bayes Models",
+     "page": 274,
+     "summary": "As previously mentioned in Chapter 10, global search methods investigate a diverse potential set of solutions.",
+     "items": [
+      "naive_bayes"
+     ]
+    },
+    {
+     "num": "14.2",
+     "title": "12.2 Simulated Annealing",
+     "page": 277,
+     "summary": "Table 12.1: Values used in the naive Bayes model computations.",
+     "items": [
+      "simulated_annealing",
+      "acceptance_probability",
+      "internal"
+     ]
+    },
+    {
+     "num": "14.3",
+     "title": "12.3 Genetic Algorithms",
+     "page": 287,
+     "summary": "Figure 12.6: Results when qualitative variables are decomposed into individual predictors. In terms of performance, the areas under the ROC curves for the three sets were 0.805 (10%), 0.799 (50%), and 0.804 (90%).",
+     "items": [
+      "genetic_algorithm",
+      "desirability_functions"
+     ]
+    },
+    {
+     "num": "14.4",
+     "title": "12.4 Test Set Results",
+     "page": 297,
+     "summary": "Figure 12.11: Internal performance profiles for naive Bayes models using the genetic algorithm in conjunction with desirability functions.",
+     "items": []
+    },
+    {
+     "num": "14.5",
+     "title": "12.5 Summary",
+     "page": 298,
+     "summary": "Figure 12.12: Test set results for two models derived from genetic algorithms.",
+     "items": []
+    },
+    {
+     "num": "14.6",
+     "title": "12.6 Computing",
+     "page": 299,
+     "summary": "methods were used with a radial basis support vector machine (2 tuning parameters) or a C5.0 model (3 tuning parameters), then the computation requirement would rise significantly.",
+     "items": [
+      "university_press"
+     ]
+    }
+   ],
+   "block": "b3"
+  }
+ ],
+ "items": {
+  "predictor_representations": {
+   "title": "Predictor representations",
+   "summary": "Instead, the re-working of predictors is more of an art, requiring the right tools and experience to find better predictor representations."
+  },
+  "https": {
+   "title": "Https",
+   "summary": "The data sets and R code are available in the GitHub repository https://github.com/topepo/FES."
+  },
+  "tools": {
+   "title": "Tools",
+   "summary": "Instead, the re-working of predictors is more of an art, requiring the right tools and experience to find better predictor representations."
+  },
+  "predictive_modeling": {
+   "title": "Predictive modeling",
+   "summary": "He has authored numerous R packages for predictive modeling and machine learning."
+  },
+  "model_model": {
+   "title": "Model model",
+   "summary": "The goal of this book is to help practitioners build better models by focusing on the predictors."
+  },
+  "important_concepts": {
+   "title": "Important Concepts",
+   "summary": "Important Concepts 1.2 | Important Concepts Before proceeding to specific strategies and methods, there are some key concepts that should be discussed."
+  },
+  "models_tend": {
+   "title": "Models tend",
+   "summary": "There have been experiments to judge which models tend to do better than others on average, notably Demsar (2006) and Fernandez-Delgado et al. (2014)."
+  },
+  "current_data": {
+   "title": "Current data",
+   "summary": "A number of these aspects are discussed here and additional details are provided in later chapters and references are given throughout this work. 1.2.1 | Overfitting Overfitting is the situation where a model fits very well to the current data but fails when predicting new samples."
+  },
+  "missing_data": {
+   "title": "Missing data",
+   "summary": "In addition, visualizations can be used to assist in understanding the nature of individual predictors including predictors’ skewness and missing data patterns."
+  },
+  "imaging_predictors": {
+   "title": "Imaging predictors",
+   "summary": "When the correlation filter is applied, the number of model terms might be substantially reduced. • The set of 19 imaging predictors."
+  },
+  "p_value_p_value": {
+   "title": "P-value p-value",
+   "summary": "Figure 2.4 presents the scatter of each predictor by stroke outcome with the p-value (top center) of the test to compare the improvement in ROC between the null model and model with each predictor."
+  },
+  "stroke_outcome": {
+   "title": "Stroke outcome",
+   "summary": "For the training data, several predictors provide marginal, but significant improvement in predicting stroke outcome as measured by the improvement in ROC."
+  },
+  "necrotic_core": {
+   "title": "Necrotic core",
+   "summary": "As an example, consider the distribution of the maximal cross-sectional area (mm2) of lipid-rich necrotic core (MaxLRNCArea, displayed in Figure 2.2a)."
+  },
+  "lipid_rich_necrotic": {
+   "title": "Lipid-rich necrotic",
+   "summary": "As an example, consider the distribution of the maximal cross-sectional area (mm2) of lipid-rich necrotic core (MaxLRNCArea, displayed in Figure 2.2a)."
+  },
+  "resample_resample": {
+   "title": "Resample resample",
+   "summary": "They are roughly analogous to the training and test sets described at the beginning of the chapter.24 A graphic of an example data hierarchy with an arbitrary number of resamples is shown in Figure 3.5."
+  },
+  "slice_slice": {
+   "title": "Slice slice",
+   "summary": "Clearly these predictors helped improve performance during these time slices."
+  },
+  "assessment_sets": {
+   "title": "Assessment sets",
+   "summary": "Since houses are contained in rows of the data, each row is allocated to either the analysis or assessment sets."
+  },
+  "fold_fold": {
+   "title": "Fold fold",
+   "summary": "There are a number of different flavors of resampling that will be described in the next four sections. 3.4.1 | V-Fold Cross-Validation and Its Variants Simple V -fold cross-validation creates V different versions of the original training set that have the same approximate size."
+  },
+  "predicted_values": {
+   "title": "Predicted values",
+   "summary": "The residuals are the difference between the observed outcome and predicted outcome values."
+  },
+  "measuring_performance": {
+   "title": "Measuring Performance",
+   "summary": "See Chapter 16 of Kuhn and Johnson (2013) for a detailed description of techniques for dealing with infrequent classes. 3.2 | Measuring Performance While often overlooked, the metric used to assess the effectiveness of a model to predict the outcome is very important and can influence the conclusions."
+  },
+  "relu_relu": {
+   "title": "Relu relu",
+   "summary": "Three different functions were used: traditional sigmoidal curves, tanh, or rectified linear unit functions (ReLU). • The dropout rate."
+  },
+  "clark_lake": {
+   "title": "Clark lake",
+   "summary": "For this illustration, we are interested in predicting the ridership at the Clark/Lake station in the Chicago Loop. (Source: Wikimedia Commons, Creative Commons license) For illustrating the importance of exploratory visualizations, we will focus on shortterm forecasting of daily ridership."
+  },
+  "lake_station": {
+   "title": "Lake station",
+   "summary": "As a simple example of the importance of understanding the response distribution, consider Figure 4.2 which displays a box plot of the response for the ridership at the Clark/Lake station."
+  },
+  "ridership": {
+   "title": "Ridership",
+   "summary": "Visualizations for Numeric Data: Exploring Train Ridership Data 4.2 | Visualizations for Numeric Data: Exploring Train Ridership Data 4.2.1 | Box Plots, Violin Plots, and Histograms Univariate visualizations are used to understand the distribution of a single variable."
+  },
+  "data_exploring": {
+   "title": "Data exploring",
+   "summary": "It is important to note that some of the most useful visualizations for exploring the data are not necessarily complex or difficult to create."
+  },
+  "exploring_train": {
+   "title": "Exploring Train",
+   "summary": "Visualizations for Numeric Data: Exploring Train Ridership Data 4.2 | Visualizations for Numeric Data: Exploring Train Ridership Data 4.2.1 | Box Plots, Violin Plots, and Histograms Univariate visualizations are used to understand the distribution of a single variable."
+  },
+  "dummy_variables": {
+   "title": "Dummy variables",
+   "summary": "A simple regression tree (Breiman et al., 1984) using the day of the week predictor for the Chicago data resulted in this simple split for prediction: if day in {Sun, Sat} then ridership = 4.4K else ridership = 17.3K Suppose the day of the week had been converted to dummy variables."
+  },
+  "polynomial_contrasts": {
+   "title": "Polynomial contrasts",
+   "summary": "Polynomial contrasts can extend to nonlinear shapes, too."
+  },
+  "conditional_inference": {
+   "title": "Conditional Inference",
+   "summary": "Each model contained 50 constituent trees. • Single C5.0 trees and single C5.0 rulesets (Quinlan, 1993; Kuhn and Johnson, 2013) • Single conditional inference trees (Hothorn et al., 2006)."
+  },
+  "reference_cell": {
+   "title": "Reference cell",
+   "summary": "An example of a contrast function is called the “reference cell” or “treatment” contrast, where one of the values of the predictor is left unaccounted for in the resulting dummy variables."
+  },
+  "mountain_view": {
+   "title": "Mountain view",
+   "summary": "Hash Feature Number Hash Integer Value 16 cols 256 cols belvedere tiburon berkeley martinez mountain view san leandro san mateo south san francisco in the data (Kuhn and Johnson, 2013)."
+  },
+  "bagged_cart": {
+   "title": "Bagged CART",
+   "summary": "The complexity parameter was chosen using the “one-standard error rule” that is internal to the recursive partitioning algorithm. • Bagged CART trees (Breiman, 1996)."
+  },
+  "menlo_park": {
+   "title": "Menlo Park",
+   "summary": "An example of a collision is hash number 14 which encodes for both Menlo Park and San Leandro."
+  },
+  "blue_line": {
+   "title": "Blue Line",
+   "summary": "After creating the first PCA score, the “leftover” information is represented by the length of the blue lines in panel (b)."
+  },
+  "green_line": {
+   "title": "Green Line",
+   "summary": "For example, the second component is strongly driven by stations along the Pink line (the dark red section), a section of the Blue line going towards the northwest, and a portion of the Green line that runs northbound of the city."
+  },
+  "purple_lines": {
+   "title": "Purple Lines",
+   "summary": "As seen in Figure 6.11, the stations on the Red and Purple lines61 that head due north along the coast have substantial positive effects on the second component."
+  },
+  "brown_line": {
+   "title": "Brown Line",
+   "summary": "For this component, the other important stations were along the Brownline (going northward) as well as the station for Rosemont (just before O’Hare airport)."
+  },
+  "pink_line": {
+   "title": "Pink Line",
+   "summary": "For example, the second component is strongly driven by stations along the Pink line (the dark red section), a section of the Blue line going towards the northwest, and a portion of the Green line that runs northbound of the city."
+  },
+  "kernel": {
+   "title": "Kernel",
+   "summary": "The specific techniques discussed here are principal component analysis (PCA), kernel PCA, independent component analysis (ICA), non-negative matrix factorization (NNMF), and partial least squares (PLS)."
+  },
+  "brown_purple": {
+   "title": "Brown purple",
+   "summary": ""
+  },
+  "interaction_terms": {
+   "title": "Interaction terms",
+   "summary": "This case demonstrates that we should be very thoughtful as to at what step interaction terms should be created."
+  },
+  "living_area": {
+   "title": "Living Area",
+   "summary": "In this set, several model terms show up multiple times (i.e., neighborhood, living area, etc.). 7.4 | Approaches when Complete Enumeration Is Practically Impossible As the number of predictors increases, the number of interaction terms to explore grows exponentially."
+  },
+  "interactions": {
+   "title": "Interactions",
+   "summary": "Table 7.1: The top terms (predictors and pairwise interactions) selected by the glmnet procedure."
+  },
+  "complete_enumeration": {
+   "title": "Complete Enumeration",
+   "summary": "In this set, several model terms show up multiple times (i.e., neighborhood, living area, etc.). 7.4 | Approaches when Complete Enumeration Is Practically Impossible As the number of predictors increases, the number of interaction terms to explore grows exponentially."
+  },
+  "main_effects": {
+   "title": "Main effects",
+   "summary": "For a linear regression model with two predictors, x1 and x2, the main effects model is: y = β0 + β1x1 + β2x2 + error."
+  },
+  "building_type": {
+   "title": "Building type",
+   "summary": "For example, there appears to be a potential interaction between the building type and the living area."
+  },
+  "node_node": {
+   "title": "Node node",
+   "summary": "A pictorial diagram of the effect hierarchy can be seen in Figure 7.4 for data that has three factors where the size of the nodes represents the likelihood that a term is predictive of the response."
+  },
+  "missing": {
+   "title": "Missing",
+   "summary": "Understanding the Nature and Severity of Missing Information • Missing at random (MAR): the likelihood of a missing results is not equal for all data points (observed or unobserved)."
+  },
+  "scat_data": {
+   "title": "Scat data",
+   "summary": "For illustrations, we will use the Chicago train ridership data (Chapter 4) and the scat data from Reid (2015) (previously seen in Section 6.3.3)."
+  },
+  "imputation": {
+   "title": "Imputation",
+   "summary": "Missing value imputation has a long history in statistics and has been thoroughly researched."
+  },
+  "animal_scat": {
+   "title": "Animal scat",
+   "summary": "The top of Figure 8.1 illustrates a heatmap of missing information for the animal scat data."
+  },
+  "node_bobcat": {
+   "title": "Node bobcat",
+   "summary": "CN < 8.7 ≥8.7 d13C < −24.2 ≥−24.2 Mass ≥5.44 < 5.44 Node 4 (n = 58) bobcat coyote Node 5 (n = 16) bobcat coyote Node 6 (n = 9) bobcat coyote Mass ≥8.79 < 8.79 Node 8 (n = 9) bobcat coyote Node 9 (n = 18) bobcat coyote Figure 8.6: A recursive partitioning tree for the animal scat data."
+  },
+  "bioreactor": {
+   "title": "Bioreactor",
+   "summary": "If the measurements indicate a potential problem, the manufacturing scientists overseeing the process can tweak the contents of the bioreactor to optimize the conditions for the cells."
+  },
+  "profile_data": {
+   "title": "Profile Data",
+   "summary": "Another solution would be to filter out highly correlated differences using the correlation filter (Section 2) across all profiles. 9.6 | Impacts of Data Processing on Modeling The amount of preprocessing could be considered a tuning parameter."
+  },
+  "profile_preprocessing": {
+   "title": "Profile preprocessing",
+   "summary": "Another solution would be to filter out highly correlated differences using the correlation filter (Section 2) across all profiles. 9.6 | Impacts of Data Processing on Modeling The amount of preprocessing could be considered a tuning parameter."
+  },
+  "small_scale": {
+   "title": "Small-scale",
+   "summary": "The goal is to create models on the data from the more numerous small-scale bioreactors and then evaluate if these results can accurately predict what is happening in the large-scale bioreactors."
+  },
+  "wavelengths": {
+   "title": "Wavelengths",
+   "summary": "Nearly 2600 wavelengths are measured each day for two weeks for each of 15 smallscale bioreactors."
+  },
+  "feature_selection": {
+   "title": "Feature selection",
+   "summary": "Feature Selection Overview in the available predictors and outcome."
+  },
+  "selection_overview": {
+   "title": "Selection Overview",
+   "summary": "Feature Selection Overview in the available predictors and outcome."
+  },
+  "feature_subset": {
+   "title": "Feature subset",
+   "summary": "But even if it is possible to find the global optimum with the available data, the identified subset may not be the true global optimum (if one exists) due to the inherent noise Feature Selection Overview in the available predictors and outcome."
+  },
+  "irrelevant_predictors": {
+   "title": "Irrelevant predictors",
+   "summary": "Before proceeding, let’s examine the effect of irrelevant predictors on different types of models and how the effect changes over different scenarios. 10.3 | Effect of Irrelevant Features How much do extraneous predictors hurt a model?"
+  },
+  "extra_predictors": {
+   "title": "Extra predictors",
+   "summary": "Before proceeding, let’s examine the effect of irrelevant predictors on different types of models and how the effect changes over different scenarios. 10.3 | Effect of Irrelevant Features How much do extraneous predictors hurt a model?"
+  },
+  "simple_filters": {
+   "title": "Simple Filters",
+   "summary": "Greedy Search Methods In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed."
+  },
+  "greedy_search": {
+   "title": "Greedy Search",
+   "summary": "Greedy Search Methods In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed."
+  },
+  "search_methods": {
+   "title": "Search Methods",
+   "summary": "Greedy Search Methods In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed."
+  },
+  "random_forest": {
+   "title": "Random forest",
+   "summary": "Random forest is one such case (Svetnik et al., 2003) and RFE will be demonstrated using this model for the Parkinson’s disease data."
+  },
+  "external_resampling": {
+   "title": "External resampling",
+   "summary": "The selected features within the internal resampling node are then passed to the corresponding external sampling node where the model tuning process is conducted."
+  },
+  "simulated_annealing": {
+   "title": "Simulated annealing",
+   "summary": "The latter point is helpful if the model will be scored using database systems. 12.2 | Simulated Annealing Annealing is the process of heating a metal or glass to remove imperfections and improve strength in the material."
+  },
+  "genetic_algorithm": {
+   "title": "Genetic algorithm",
+   "summary": "Given the variation in these results, there was no appreciable difference in performance across the different settings. 12.3 | Genetic Algorithms A genetic algorithm (GA) is an optimization tool that is based on concepts of evolution in population biology (Mitchell, 1998; Haupt et al., 1998)."
+  },
+  "naive_bayes": {
+   "title": "naive Bayes",
+   "summary": "Before proceeding, the naive Bayes classification model will be discussed."
+  },
+  "desirability_functions": {
+   "title": "Desirability functions",
+   "summary": "There are many different options (e.g., Bentley and Wakefield (1998), Xue et al. (2013), and others) but a simple and straightforward approach is through desirability functions (Harrington, 1965; Del Castillo et al., 1996; Mandal et al., 2007)."
+  },
+  "acceptance_probability": {
+   "title": "Acceptance probability",
+   "summary": "However, if the new feature set has worse performance, then an acceptance probability is calculated using the formula Pr[accept] = exp \u0014 −i c \u0012old −new old \u0013\u0015 in the case where better performance is associated with larger values."
+  },
+  "university_press": {
+   "title": "University Press",
+   "summary": "Princeton University Press, Princeton, New Jersey."
+  },
+  "internal": {
+   "title": "Internal",
+   "summary": "A nested resampling procedure would be more appropriate An internal resample of the data should be used to split it into a subset used for model fitting and another for evaluation."
+  }
+ },
+ "requires": {
+  "chapters": {
+   "3": [
+    1
+   ],
+   "4": [
+    2
+   ],
+   "5": [
+    2
+   ],
+   "6": [
+    1,
+    5
+   ],
+   "7": [
+    6
+   ],
+   "8": [
+    6,
+    1
+   ],
+   "9": [
+    7
+   ],
+   "10": [
+    6,
+    3
+   ],
+   "11": [
+    5
+   ],
+   "13": [
+    12
+   ],
+   "14": [
+    13,
+    10
+   ]
+  },
+  "items": {
+   "missing_data": [
+    "tools",
+    "predictive_modeling"
+   ],
+   "imaging_predictors": [
+    "predictive_modeling"
+   ],
+   "clark_lake": [
+    "tools"
+   ],
+   "lake_station": [
+    "tools"
+   ],
+   "ridership": [
+    "tools"
+   ],
+   "data_exploring": [
+    "tools"
+   ],
+   "exploring_train": [
+    "tools"
+   ],
+   "dummy_variables": [
+    "ridership"
+   ],
+   "conditional_inference": [
+    "ridership"
+   ],
+   "reference_cell": [
+    "ridership"
+   ],
+   "mountain_view": [
+    "ridership"
+   ],
+   "bagged_cart": [
+    "ridership"
+   ],
+   "menlo_park": [
+    "ridership"
+   ],
+   "blue_line": [
+    "ridership",
+    "tools"
+   ],
+   "green_line": [
+    "ridership",
+    "tools"
+   ],
+   "purple_lines": [
+    "ridership",
+    "tools"
+   ],
+   "brown_line": [
+    "ridership",
+    "tools"
+   ],
+   "pink_line": [
+    "ridership",
+    "tools"
+   ],
+   "kernel": [
+    "ridership",
+    "tools"
+   ],
+   "interaction_terms": [
+    "stroke_outcome",
+    "dummy_variables"
+   ],
+   "living_area": [
+    "dummy_variables"
+   ],
+   "interactions": [
+    "dummy_variables"
+   ],
+   "complete_enumeration": [
+    "dummy_variables"
+   ],
+   "main_effects": [
+    "stroke_outcome",
+    "dummy_variables"
+   ],
+   "building_type": [
+    "dummy_variables"
+   ],
+   "node_node": [
+    "predictive_modeling"
+   ],
+   "missing": [
+    "missing_data",
+    "ridership"
+   ],
+   "scat_data": [
+    "missing_data",
+    "ridership"
+   ],
+   "imputation": [
+    "missing_data",
+    "ridership"
+   ],
+   "animal_scat": [
+    "missing_data",
+    "ridership"
+   ],
+   "node_bobcat": [
+    "missing_data",
+    "ridership"
+   ],
+   "bioreactor": [
+    "assessment_sets"
+   ],
+   "profile_data": [
+    "assessment_sets"
+   ],
+   "profile_preprocessing": [
+    "assessment_sets"
+   ],
+   "small_scale": [
+    "assessment_sets"
+   ],
+   "wavelengths": [
+    "assessment_sets"
+   ],
+   "feature_subset": [
+    "assessment_sets"
+   ],
+   "simple_filters": [
+    "feature_selection"
+   ],
+   "greedy_search": [
+    "feature_selection"
+   ],
+   "search_methods": [
+    "feature_selection"
+   ],
+   "random_forest": [
+    "irrelevant_predictors",
+    "feature_selection"
+   ],
+   "external_resampling": [
+    "feature_selection"
+   ],
+   "simulated_annealing": [
+    "external_resampling",
+    "feature_subset"
+   ],
+   "genetic_algorithm": [
+    "feature_subset",
+    "feature_selection"
+   ],
+   "naive_bayes": [
+    "search_methods"
+   ],
+   "desirability_functions": [
+    "feature_subset",
+    "feature_selection"
+   ],
+   "acceptance_probability": [
+    "external_resampling",
+    "feature_subset"
+   ],
+   "university_press": [
+    "missing",
+    "missing_data"
+   ],
+   "internal": [
+    "external_resampling",
+    "feature_subset"
+   ]
+  }
+ }
+}

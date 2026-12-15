@@ -1,0 +1,1410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="tipo" for="node" attr.name="tipo" attr.type="string"/>
+  <key id="bloque" for="node" attr.name="bloque" attr.type="string"/>
+  <key id="pagina" for="node" attr.name="pagina" attr.type="string"/>
+  <key id="resumen" for="node" attr.name="resumen" attr.type="string"/>
+  <key id="relacion" for="edge" attr.name="relacion" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <node id="1">
+      <data key="label">Preface</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">12</data>
+      <data key="resumen">The goal of our previous work, Applied Predictive Modeling, was to elucidate a framework for constructing models that generate accurate predictions for future, yet-to-be-seen data.</data>
+    </node>
+    <node id="1.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="2">
+      <data key="label">Author Bios</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">16</data>
+      <data key="resumen">Max Kuhn, Ph.D., is a software engineer at RStudio. He worked in 18 years in drug discovery and medical diagnostics applying predictive models to real data. He has authored numerous R packages for predictive modeling and machine learning.</data>
+    </node>
+    <node id="2.1">
+      <data key="label">Ideas clave</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="3">
+      <data key="label">1: Introduction</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">18</data>
+      <data key="resumen">Statistical models have gained importance as they have become ubiquitous in modern society. They enable us by generating various types of predictions in our daily lives.</data>
+    </node>
+    <node id="3.1">
+      <data key="label">1.1 A Simple Example</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">21</data>
+      <data key="resumen">Feature engineering and variable selection can help mitigate many of these issues. The goal of this book is to help practitioners build better models by focusing on the predictors.</data>
+    </node>
+    <node id="3.2">
+      <data key="label">1.2 Important Concepts</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">24</data>
+      <data key="resumen">Before proceeding to specific strategies and methods, there are some key concepts that should be discussed. These concepts involve theoretical aspects of modeling as well as the practice of creating a model.</data>
+    </node>
+    <node id="3.3">
+      <data key="label">1.3 A More Complex Example</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">32</data>
+      <data key="resumen">{1,2,5} {1} {1,2} {1,2,3} {1,2,4} {1,2,5} {1} {1,2} {1,2,3} {1,2,4} {1,2,5} Feature Set RMSE (in Thousands of Rides) Figure 1.7: A series of model and feature set combinations for modeling train ridership in Chicago.</data>
+    </node>
+    <node id="3.4">
+      <data key="label">1.4 Feature Selection</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">34</data>
+      <data key="resumen">Techniques for discovering, representing, adding, and subtracting are discussed in subsequent chapters. 1.4 | Feature Selection In the previous example, new sets of features were derived sequentially to improve…</data>
+    </node>
+    <node id="3.5">
+      <data key="label">1.5 An Outline of the Book</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">35</data>
+      <data key="resumen">as numbers, it is common to encode such data as dummy or indicator variables.</data>
+    </node>
+    <node id="3.6">
+      <data key="label">1.6 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">37</data>
+      <data key="resumen">The feature engineering process as described in Chapters 5-9 can lead to many more predictors than what was contained in the original data.</data>
+    </node>
+    <node id="4">
+      <data key="label">2: Illustrative Example: Predicting Risk of Ischemic Stroke</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">38</data>
+      <data key="resumen">Illustrative Example: Predicting Risk of Ischemic Stroke As a primer to feature engineering, an abbreviated example is presented with a modeling process similar to the one shown in Figure 1.4.</data>
+    </node>
+    <node id="4.1">
+      <data key="label">2.2 Preprocessing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">40</data>
+      <data key="resumen">Table 2.1: Association between blockage categorization and stroke outcome.</data>
+    </node>
+    <node id="4.2">
+      <data key="label">2.3 Exploration</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">43</data>
+      <data key="resumen">Here, there are three pairs of predictors that show unacceptably high correlations: • vessel wall volume in mm3 (WallVol) and matrix volume (MATXVol), • maximum cross-sectional wall area in mm2 (MaxWallArea) and…</data>
+    </node>
+    <node id="4.3">
+      <data key="label">2.4 Predictive Modeling across Sets</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">47</data>
+      <data key="resumen">Figure 2.5: ROC curve for the maximum cross-sectional wall remodeling ratio (MaxRemodelingRatio) as a standalone predictor of stroke outcome based on the training data.</data>
+    </node>
+    <node id="4.4">
+      <data key="label">2.6 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">51</data>
+      <data key="resumen">How well did this predictor set do on the test set? The test set area under the ROC curve was estimated to be 0.69.</data>
+    </node>
+    <node id="5">
+      <data key="label">3: A Review of the Predictive Modeling Process</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">52</data>
+      <data key="resumen">Before diving into specific methodologies and techniques for modeling, there are necessary topics that should first be discussed and defined.</data>
+    </node>
+    <node id="5.1">
+      <data key="label">3.1 Illustrative Example: OkCupid Profile Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">52</data>
+      <data key="resumen">Before diving into specific methodologies and techniques for modeling, there are necessary topics that should first be discussed and defined.</data>
+    </node>
+    <node id="5.2">
+      <data key="label">3.2 Measuring Performance</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">53</data>
+      <data key="resumen">Of the 212 predictors that were used, there were clusters of variables for geographic location (i.e., town, p = 3), religious affiliation (p = 13), astrological sign (p = 15), children (p = 15), pets (p = 15), income…</data>
+    </node>
+    <node id="5.3">
+      <data key="label">3.3 Data Splitting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">63</data>
+      <data key="resumen">Figure 3.4: Examples of an ROC curve (a) and a precision-recall curve (b). to the probability of a customer clicking on an ad.</data>
+    </node>
+    <node id="5.4">
+      <data key="label">3.4 Resampling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">64</data>
+      <data key="resumen">models, and all of the other activities required to reach a final model. The test set is used only at the conclusion of these activities for estimating a final, unbiased assessment of the model’s performance.</data>
+    </node>
+    <node id="5.5">
+      <data key="label">3.5 Tuning Parameters and Overfitting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">73</data>
+      <data key="resumen">Another, more overt path to information leakage, can sometimes be seen in machine learning competitions where the training and test set data are given at the same time.</data>
+    </node>
+    <node id="5.6">
+      <data key="label">3.6 Model Optimization and Tuning</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">74</data>
+      <data key="resumen">Figure 3.10: A house in Ames in the test set (blue) along with its five closest neighbors from the training set (red). for the nearest neighbor model, a different distance metric could be used as well as difference…</data>
+    </node>
+    <node id="5.7">
+      <data key="label">3.7 Comparing Models Using the Training Set</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">78</data>
+      <data key="resumen">parameters specified in advance and the search does not adapt to look for novel values. There are other approaches that can be taken which do.</data>
+    </node>
+    <node id="5.8">
+      <data key="label">3.8 Feature Engineering without Overfitting</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">79</data>
+      <data key="resumen">Table 3.4: Matched resampling results for two models for predicting the OkCupid data. Because each model uses the same resampling sets, we can formally compare the performance between the models.</data>
+    </node>
+    <node id="5.9">
+      <data key="label">3.10 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 1–5: Predictor representations, Predictive modeling</data>
+      <data key="pagina">81</data>
+      <data key="resumen">Dec 16 Dec 18 Dec 20 Dec 22 Dec 24 Dec 26 Dec 28 Dec 30 Date Ridership Type Weekday Weekend DoW Sun Mon Tue Wed Thu Fri Sat Figure 3.12: The effect of adding holiday predictors to an SVM model created for the Chicago…</data>
+    </node>
+    <node id="6">
+      <data key="label">4: Exploratory Visualizations</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">82</data>
+      <data key="resumen">The driving goal in everything that we do in the modeling process is to find reproducible ways to explain the variation in the response.</data>
+    </node>
+    <node id="6.1">
+      <data key="label">4.1 Introduction to the Chicago Train Ridership Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">83</data>
+      <data key="resumen">These visualizations provide insights that should be used to inform the initial models.</data>
+    </node>
+    <node id="6.2">
+      <data key="label">4.2 Visualizations for Numeric Data: Exploring Train Ridership Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">86</data>
+      <data key="resumen">Univariate visualizations are used to understand the distribution of a single variable. A few common univariate visualizations are box-and-whisker plots (i.e., box plot), violin plots, or histograms.</data>
+    </node>
+    <node id="6.3">
+      <data key="label">4.3 Visualizations for Categorical Data: Exploring the OkCupid Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">100</data>
+      <data key="resumen">To illustrate different visualization techniques for qualitative data, the OkCupid data are used.</data>
+    </node>
+    <node id="6.4">
+      <data key="label">4.4 Postmodeling Exploratory Visualizations</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">105</data>
+      <data key="resumen">From the mosaic plot, it is clear that there are categories for each variable that have the largest cell frequencies (e.g., “never” drugs and “social” alcohol consumption).</data>
+    </node>
+    <node id="6.5">
+      <data key="label">4.6 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">109</data>
+      <data key="resumen">Because the model already accounted for part of the week, the additional information that this day is a holiday has virtually no effect on the predicted value for this sample. 4.5 | Summary Advanced predictive modeling…</data>
+    </node>
+    <node id="7">
+      <data key="label">5: Encoding Categorical Predictors</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">110</data>
+      <data key="resumen">Categorical or nominal predictors are those that contain qualitative data. For the OkCupid data, examples include education (e.g., high school, two-year college, college, etc.) and diet (e.g., anything, vegan, vegetarian, etc.).</data>
+    </node>
+    <node id="7.1">
+      <data key="label">5.1 Creating Dummy Variables for Unordered Categories</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">111</data>
+      <data key="resumen">As another example, a naive Bayes model (Section 12.1) can create a cross-tabulation between a categorical predictor and the outcome class and this frequency distribution is factored into the model’s probability…</data>
+    </node>
+    <node id="7.2">
+      <data key="label">5.2 Encoding Predictors with Many Categories</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">113</data>
+      <data key="resumen">correspond to the mean of the Sundays with a clear sky. But, the interpretation of each set of dummy variables does not change.</data>
+    </node>
+    <node id="7.3">
+      <data key="label">5.4 Supervised Encoding Methods</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">119</data>
+      <data key="resumen">dummy variable has a two-fold increase in the number of ones.</data>
+    </node>
+    <node id="7.4">
+      <data key="label">5.5 Encodings for Ordered Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">124</data>
+      <data key="resumen">linear unit (ReLU) connections (introduced in Section 6.2.1). This allows the model additional complexity using nonlinear relationships.</data>
+    </node>
+    <node id="7.5">
+      <data key="label">5.6 Creating Features from Text Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">126</data>
+      <data key="resumen">higher-level polynomials are modeling important trends (e.g., octic patterns) and it might make sense to place a limit on the polynomial degree.</data>
+    </node>
+    <node id="7.6">
+      <data key="label">5.7 Factors versus Dummy Variables in Tree-Based Models</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">131</data>
+      <data key="resumen">document frequency (tf-idf) statistic (Amati and Van R, 2002). Here the goal is to find words or terms that are important to individual documents in the collection of documents at hand.</data>
+    </node>
+    <node id="7.7">
+      <data key="label">5.8 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">136</data>
+      <data key="resumen">Boosted C5.0 Tree C5.0 Rules C5.0 Tree CART Conditional Inference Forest Conditional Inference Tree Random Forest Stochastic Gradient Boosting Bagged CART Boosted C5.0 Rules Boosted C5.0 Tree C5.0 Rules C5.0 Tree CART…</data>
+    </node>
+    <node id="7.8">
+      <data key="label">5.9 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">137</data>
+      <data key="resumen">Done well, feature engineering for categorical predictors can unlock important predictive information related to the outcome.</data>
+    </node>
+    <node id="8">
+      <data key="label">6: Engineering Numeric Predictors</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">138</data>
+      <data key="resumen">The previous chapter provided methods for skillfully modifying qualitative predictors. Often, other predictors have continuous, real number values. The objective of this chapter is to develop tools for converting these types of predictors into a form that a model can better utilize.</data>
+    </node>
+    <node id="8.1">
+      <data key="label">6.1 1:1 Transformations</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">139</data>
+      <data key="resumen">• contain relevant and overly redundant information.</data>
+    </node>
+    <node id="8.2">
+      <data key="label">6.2 1:Many Transformations</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">143</data>
+      <data key="resumen">Figure 6.3: The sale price and lot area data for the training set. 6.2 | 1:Many Transformations The previous chapter illustrated the process of creating multiple numeric indicator columns from a single qualitative…</data>
+    </node>
+    <node id="8.3">
+      <data key="label">6.3 Many:Many Transformations</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">150</data>
+      <data key="resumen">When creating new features from multiple predictors, there is a possibility of correcting a variety of issues such as outliers or collinearity.</data>
+    </node>
+    <node id="8.4">
+      <data key="label">6.4 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">171</data>
+      <data key="resumen">the new sample (denoted by a *) is relatively close to the bobcat and coyote centers. Different distance measures can be used where appropriate.</data>
+    </node>
+    <node id="8.5">
+      <data key="label">6.5 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">172</data>
+      <data key="resumen">Finally, autoencoders, the spatial sign transformation, or distance and depth measures offer novel engineering approaches that can harness information in unlabeled data or dampen the effect of extreme samples.</data>
+    </node>
+    <node id="9">
+      <data key="label">7: Detecting Interaction Effects</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">174</data>
+      <data key="resumen">In problems where prediction is the primary purpose, the majority of variation in the response can be explained by the cumulative effect of the important individual predictors.</data>
+    </node>
+    <node id="9.1">
+      <data key="label">7.1 Guiding Principles in the Search for Interactions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">178</data>
+      <data key="resumen">García-Magariños et al. (2009) showed that random forests were effective at identifying unknown interactions between single nucleotide polymorphisms; Lampa et al. (2014) found that a boosted tree model could uncover…</data>
+    </node>
+    <node id="9.2">
+      <data key="label">7.2 Practical Considerations</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">181</data>
+      <data key="resumen">the optimal approach to identifying important interaction terms will come from a combination of expert knowledge about the system being modeled as well as carefully thought-out search routines based on sound…</data>
+    </node>
+    <node id="9.3">
+      <data key="label">7.3 The Brute-Force Approach to Identifying Predictive Interactions</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">182</data>
+      <data key="resumen">Figure 7.6: An illustration of the impact of the order of operations for preprocessing predictors and creating interaction terms based on the Stroke data. (a) Interactions terms are created, then all terms are…</data>
+    </node>
+    <node id="9.4">
+      <data key="label">7.4 Approaches when Complete Enumeration Is Practically Impossible</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">189</data>
+      <data key="resumen">Table 7.1: The top terms (predictors and pairwise interactions) selected by the glmnet procedure.</data>
+    </node>
+    <node id="9.5">
+      <data key="label">7.5 Other Potentially Useful Tools</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">201</data>
+      <data key="resumen">The largest contrast being between Townhouse End Units (TwnhsE) and two-family conversions (TwoFmCon, originally built as one-family dwelling).</data>
+    </node>
+    <node id="9.6">
+      <data key="label">7.6 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">202</data>
+      <data key="resumen">Latitude This structure creates a set of disjoint interactions; the set of rules may not cover every combination of values for the predictors that are used in the rules.</data>
+    </node>
+    <node id="9.7">
+      <data key="label">7.7 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">203</data>
+      <data key="resumen">and compare to models without these terms to determine the overall predictive improvement. The website http://bit.ly/fes-interact contains R programs for reproducing these analyses.</data>
+    </node>
+    <node id="10">
+      <data key="label">8: Handling Missing Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">204</data>
+      <data key="resumen">In fact, the chance that at least one data point is missing increases as the data set size increases. Missing data can occur any number of ways, some of which include the following. • Merging of source data sets: A simple example commonly occurs when two data sets are merged by a sample identifier (ID).</data>
+    </node>
+    <node id="10.1">
+      <data key="label">8.1 Understanding the Nature and Severity of Missing Information</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">206</data>
+      <data key="resumen">• Missing at random (MAR): the likelihood of a missing results is not equal for all data points (observed or unobserved).</data>
+    </node>
+    <node id="10.2">
+      <data key="label">8.2 Models that Are Resistant to Missing Values</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">212</data>
+      <data key="resumen">Table 8.2: Animal scat samples by amount of missingness.</data>
+    </node>
+    <node id="10.3">
+      <data key="label">8.3 Deletion of Data</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">213</data>
+      <data key="resumen">C5.0 (Quinlan, 1993; Kuhn and Johnson, 2013) takes a different approach. Based on the distribution of the predictor with missing data, fractional counts are used in subsequent splits.</data>
+    </node>
+    <node id="10.4">
+      <data key="label">8.4 Encoding Missingness</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">214</data>
+      <data key="resumen">However, a handful of stations had excessive missingness. For these stations there is too much contiguous missing data to keep the stations in the analysis set.</data>
+    </node>
+    <node id="10.5">
+      <data key="label">8.5 Imputation Methods</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">215</data>
+      <data key="resumen">The fact that something was going on here is important and this encoding helped identify its occurrence.</data>
+    </node>
+    <node id="10.6">
+      <data key="label">8.7 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">220</data>
+      <data key="resumen">There are situations where a data point isn’t missing but is also not complete.</data>
+    </node>
+    <node id="10.7">
+      <data key="label">8.8 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 6–10: Clark lake, Dummy variables</data>
+      <data key="pagina">221</data>
+      <data key="resumen">Understanding the nature of the missing values can help to guide the decision process about how best to remove or impute the data.</data>
+    </node>
+    <node id="11">
+      <data key="label">9: Working with Profile Data</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">222</data>
+      <data key="resumen">Let’s review the previous data sets in terms of what has been predicted: • the price of a house in Iowa • daily train ridership at Clark and Lake • the species of a feces sample collected on a trail • a patient’s probability of having a stroke From these examples, the unit of prediction is fairly easy to determine…</data>
+    </node>
+    <node id="11.1">
+      <data key="label">9.1 Illustrative Data: Pharmaceutical Manufacturing Monitoring</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">226</data>
+      <data key="resumen">Taking the averages and then differences ignores the covariance term and results in noisier features. Complex data structures are very prevalent in medical studies.</data>
+    </node>
+    <node id="11.2">
+      <data key="label">9.2 What Are the Experimental Unit and the Unit of Prediction?</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">227</data>
+      <data key="resumen">For example, because the cells are living, working organisms, they need the right temperature and sufficient food (glucose) to generate drug product.</data>
+    </node>
+    <node id="11.3">
+      <data key="label">9.3 Reducing Background</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">231</data>
+      <data key="resumen">The next few sections describe sequences of preprocessing methods that are applied to this type of data.</data>
+    </node>
+    <node id="11.4">
+      <data key="label">9.4 Reducing Other Noise</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">232</data>
+      <data key="resumen">8e+05 Wavenumber (cm−1) Intensity Figure 9.5: A polynomial baseline correction for the small-scale bioreactor 1, day 1 intensities. that are above zero, the spectra have been warped so that low-intensity regions are…</data>
+    </node>
+    <node id="11.5">
+      <data key="label">9.5 Exploiting Correlation</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">234</data>
+      <data key="resumen">Figure 9.7: The moving average of lengths 5, 15, and 50 applied to the first day of the first small-scale bioreactor for wavelengths 950 through 1200.</data>
+    </node>
+    <node id="11.6">
+      <data key="label">9.6 Impacts of Data Processing on Modeling</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">236</data>
+      <data key="resumen">Figure 9.9: Autocorrelations before and after taking derivatives of the spectra.</data>
+    </node>
+    <node id="11.7">
+      <data key="label">9.7 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">241</data>
+      <data key="resumen">Glucose Predicted Day Figure 9.13: A comparison of the observed and predicted glucose values for the large-scale bioreactor data. lead to better hold-out performance.</data>
+    </node>
+    <node id="11.8">
+      <data key="label">9.8 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">242</data>
+      <data key="resumen">Transform no processing baseline standardized smoothed derivatives Figure 9.14: Cross-validation performance comparison using bioreactors, the experimental units, or naive resampling of rows. all data.</data>
+    </node>
+    <node id="12">
+      <data key="label">10: Feature Selection Overview</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">244</data>
+      <data key="resumen">Chapters 5 through 9 have provided tools for engineering features (or predictors) to put them in a form that enables models to better find the predictive signal relative to the outcome.</data>
+    </node>
+    <node id="12.1">
+      <data key="label">10.1 Goals of Feature Selection</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">244</data>
+      <data key="resumen">Chapters 5 through 9 have provided tools for engineering features (or predictors) to put them in a form that enables models to better find the predictive signal relative to the outcome.</data>
+    </node>
+    <node id="12.2">
+      <data key="label">10.2 Classes of Feature Selection Methodologies</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">245</data>
+      <data key="resumen">Many models are complex in the ways that they relate the predictors to the outcome. For such models it is nearly impossible to decipher the relationship between any individual predictor and the outcome.</data>
+    </node>
+    <node id="12.3">
+      <data key="label">10.3 Effect of Irrelevant Features</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">249</data>
+      <data key="resumen">Figure 10.1: Examples of greedy and global search methods when solving functions with continuous inputs. predictive performance, then we could proceed to a wrapper method that is combined with a non-linear model.</data>
+    </node>
+    <node id="12.4">
+      <data key="label">10.4 Overfitting to Predictors and External Validation</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">252</data>
+      <data key="resumen">0.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.000.00 0.25 0.50 0.75 1.00 False Positive Rate True Positive Rate model glmnet MARS bagged tree random forest Cubist boosted…</data>
+    </node>
+    <node id="12.5">
+      <data key="label">10.5 A Case Study</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">255</data>
+      <data key="resumen">It may be hard to conceptualize the idea that different sets of features may be selected during resampling.</data>
+    </node>
+    <node id="12.6">
+      <data key="label">10.7 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">257</data>
+      <data key="resumen">apparent separation is due to random chance and an improper feature selection routine. 10.6 | Next Steps In the following chapters, the topics that were introduced here will be revisited with examples.</data>
+    </node>
+    <node id="13">
+      <data key="label">11: Greedy Search Methods</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">258</data>
+      <data key="resumen">In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.</data>
+    </node>
+    <node id="13.1">
+      <data key="label">11.2 Simple Filters</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">258</data>
+      <data key="resumen">In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.</data>
+    </node>
+    <node id="13.2">
+      <data key="label">11.3 Recursive Feature Elimination</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">265</data>
+      <data key="resumen">filtering and modeling approach found a subset with credible signal.</data>
+    </node>
+    <node id="13.3">
+      <data key="label">11.4 Stepwise Selection</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">269</data>
+      <data key="resumen">Figure 11.6: Mean and variability of predictor rankings. 11.4 | Stepwise Selection Stepwise selection was originally developed as a feature selection technique for linear regression models.</data>
+    </node>
+    <node id="13.4">
+      <data key="label">11.5 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">271</data>
+      <data key="resumen">statistic, a logistic regression model was built for the OkCupid data. For illustration purposes, we are beginning with a model that contained terms for age, essay length, and an indicator for being Caucasian.</data>
+    </node>
+    <node id="13.5">
+      <data key="label">11.6 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">272</data>
+      <data key="resumen">A simple approach to identifying potentially predictively important features is to evaluate each feature individually.</data>
+    </node>
+    <node id="14">
+      <data key="label">12: Global Search Methods</data>
+      <data key="tipo">capitulo</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">274</data>
+      <data key="resumen">As previously mentioned in Chapter 10, global search methods investigate a diverse potential set of solutions. In this chapter, two methods (genetic algorithms and simulated annealing) will be discussed in the context of selecting appropriate subsets of features.</data>
+    </node>
+    <node id="14.1">
+      <data key="label">12.1 Naive Bayes Models</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">274</data>
+      <data key="resumen">As previously mentioned in Chapter 10, global search methods investigate a diverse potential set of solutions.</data>
+    </node>
+    <node id="14.2">
+      <data key="label">12.2 Simulated Annealing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">277</data>
+      <data key="resumen">Table 12.1: Values used in the naive Bayes model computations.</data>
+    </node>
+    <node id="14.3">
+      <data key="label">12.3 Genetic Algorithms</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">287</data>
+      <data key="resumen">Figure 12.6: Results when qualitative variables are decomposed into individual predictors. In terms of performance, the areas under the ROC curves for the three sets were 0.805 (10%), 0.799 (50%), and 0.804 (90%).</data>
+    </node>
+    <node id="14.4">
+      <data key="label">12.4 Test Set Results</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">297</data>
+      <data key="resumen">Figure 12.11: Internal performance profiles for naive Bayes models using the genetic algorithm in conjunction with desirability functions.</data>
+    </node>
+    <node id="14.5">
+      <data key="label">12.5 Summary</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">298</data>
+      <data key="resumen">Figure 12.12: Test set results for two models derived from genetic algorithms.</data>
+    </node>
+    <node id="14.6">
+      <data key="label">12.6 Computing</data>
+      <data key="tipo">seccion</data>
+      <data key="bloque">Capítulos 11–14: Bioreactor, Feature selection</data>
+      <data key="pagina">299</data>
+      <data key="resumen">methods were used with a radial basis support vector machine (2 tuning parameters) or a C5.0 model (3 tuning parameters), then the computation requirement would rise significantly.</data>
+    </node>
+    <node id="predictor_representations">
+      <data key="label">Predictor representations</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Instead, the re-working of predictors is more of an art, requiring the right tools and experience to find better predictor representations.</data>
+    </node>
+    <node id="https">
+      <data key="label">Https</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The data sets and R code are available in the GitHub repository https://github.com/topepo/FES.</data>
+    </node>
+    <node id="tools">
+      <data key="label">Tools</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Instead, the re-working of predictors is more of an art, requiring the right tools and experience to find better predictor representations.</data>
+    </node>
+    <node id="predictive_modeling">
+      <data key="label">Predictive modeling</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">He has authored numerous R packages for predictive modeling and machine learning.</data>
+    </node>
+    <node id="model_model">
+      <data key="label">Model model</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The goal of this book is to help practitioners build better models by focusing on the predictors.</data>
+    </node>
+    <node id="important_concepts">
+      <data key="label">Important Concepts</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Important Concepts 1.2 | Important Concepts Before proceeding to specific strategies and methods, there are some key concepts that should be discussed.</data>
+    </node>
+    <node id="models_tend">
+      <data key="label">Models tend</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">There have been experiments to judge which models tend to do better than others on average, notably Demsar (2006) and Fernandez-Delgado et al. (2014).</data>
+    </node>
+    <node id="current_data">
+      <data key="label">Current data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A number of these aspects are discussed here and additional details are provided in later chapters and references are given throughout this work. 1.2.1 | Overfitting Overfitting is the situation where a model fits very well to the current data but fails when predicting new samples.</data>
+    </node>
+    <node id="missing_data">
+      <data key="label">Missing data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In addition, visualizations can be used to assist in understanding the nature of individual predictors including predictors’ skewness and missing data patterns.</data>
+    </node>
+    <node id="imaging_predictors">
+      <data key="label">Imaging predictors</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">When the correlation filter is applied, the number of model terms might be substantially reduced. • The set of 19 imaging predictors.</data>
+    </node>
+    <node id="p_value_p_value">
+      <data key="label">P-value p-value</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Figure 2.4 presents the scatter of each predictor by stroke outcome with the p-value (top center) of the test to compare the improvement in ROC between the null model and model with each predictor.</data>
+    </node>
+    <node id="stroke_outcome">
+      <data key="label">Stroke outcome</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For the training data, several predictors provide marginal, but significant improvement in predicting stroke outcome as measured by the improvement in ROC.</data>
+    </node>
+    <node id="necrotic_core">
+      <data key="label">Necrotic core</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">As an example, consider the distribution of the maximal cross-sectional area (mm2) of lipid-rich necrotic core (MaxLRNCArea, displayed in Figure 2.2a).</data>
+    </node>
+    <node id="lipid_rich_necrotic">
+      <data key="label">Lipid-rich necrotic</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">As an example, consider the distribution of the maximal cross-sectional area (mm2) of lipid-rich necrotic core (MaxLRNCArea, displayed in Figure 2.2a).</data>
+    </node>
+    <node id="resample_resample">
+      <data key="label">Resample resample</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">They are roughly analogous to the training and test sets described at the beginning of the chapter.24 A graphic of an example data hierarchy with an arbitrary number of resamples is shown in Figure 3.5.</data>
+    </node>
+    <node id="slice_slice">
+      <data key="label">Slice slice</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Clearly these predictors helped improve performance during these time slices.</data>
+    </node>
+    <node id="assessment_sets">
+      <data key="label">Assessment sets</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Since houses are contained in rows of the data, each row is allocated to either the analysis or assessment sets.</data>
+    </node>
+    <node id="fold_fold">
+      <data key="label">Fold fold</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">There are a number of different flavors of resampling that will be described in the next four sections. 3.4.1 | V-Fold Cross-Validation and Its Variants Simple V -fold cross-validation creates V different versions of the original training set that have the same approximate size.</data>
+    </node>
+    <node id="predicted_values">
+      <data key="label">Predicted values</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The residuals are the difference between the observed outcome and predicted outcome values.</data>
+    </node>
+    <node id="measuring_performance">
+      <data key="label">Measuring Performance</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">See Chapter 16 of Kuhn and Johnson (2013) for a detailed description of techniques for dealing with infrequent classes. 3.2 | Measuring Performance While often overlooked, the metric used to assess the effectiveness of a model to predict the outcome is very important and can influence the conclusions.</data>
+    </node>
+    <node id="relu_relu">
+      <data key="label">Relu relu</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Three different functions were used: traditional sigmoidal curves, tanh, or rectified linear unit functions (ReLU). • The dropout rate.</data>
+    </node>
+    <node id="clark_lake">
+      <data key="label">Clark lake</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For this illustration, we are interested in predicting the ridership at the Clark/Lake station in the Chicago Loop. (Source: Wikimedia Commons, Creative Commons license) For illustrating the importance of exploratory visualizations, we will focus on shortterm forecasting of daily ridership.</data>
+    </node>
+    <node id="lake_station">
+      <data key="label">Lake station</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">As a simple example of the importance of understanding the response distribution, consider Figure 4.2 which displays a box plot of the response for the ridership at the Clark/Lake station.</data>
+    </node>
+    <node id="ridership">
+      <data key="label">Ridership</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Visualizations for Numeric Data: Exploring Train Ridership Data 4.2 | Visualizations for Numeric Data: Exploring Train Ridership Data 4.2.1 | Box Plots, Violin Plots, and Histograms Univariate visualizations are used to understand the distribution of a single variable.</data>
+    </node>
+    <node id="data_exploring">
+      <data key="label">Data exploring</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">It is important to note that some of the most useful visualizations for exploring the data are not necessarily complex or difficult to create.</data>
+    </node>
+    <node id="exploring_train">
+      <data key="label">Exploring Train</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Visualizations for Numeric Data: Exploring Train Ridership Data 4.2 | Visualizations for Numeric Data: Exploring Train Ridership Data 4.2.1 | Box Plots, Violin Plots, and Histograms Univariate visualizations are used to understand the distribution of a single variable.</data>
+    </node>
+    <node id="dummy_variables">
+      <data key="label">Dummy variables</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A simple regression tree (Breiman et al., 1984) using the day of the week predictor for the Chicago data resulted in this simple split for prediction: if day in {Sun, Sat} then ridership = 4.4K else ridership = 17.3K Suppose the day of the week had been converted to dummy variables.</data>
+    </node>
+    <node id="polynomial_contrasts">
+      <data key="label">Polynomial contrasts</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Polynomial contrasts can extend to nonlinear shapes, too.</data>
+    </node>
+    <node id="conditional_inference">
+      <data key="label">Conditional Inference</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Each model contained 50 constituent trees. • Single C5.0 trees and single C5.0 rulesets (Quinlan, 1993; Kuhn and Johnson, 2013) • Single conditional inference trees (Hothorn et al., 2006).</data>
+    </node>
+    <node id="reference_cell">
+      <data key="label">Reference cell</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">An example of a contrast function is called the “reference cell” or “treatment” contrast, where one of the values of the predictor is left unaccounted for in the resulting dummy variables.</data>
+    </node>
+    <node id="mountain_view">
+      <data key="label">Mountain view</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Hash Feature Number Hash Integer Value 16 cols 256 cols belvedere tiburon berkeley martinez mountain view san leandro san mateo south san francisco in the data (Kuhn and Johnson, 2013).</data>
+    </node>
+    <node id="bagged_cart">
+      <data key="label">Bagged CART</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The complexity parameter was chosen using the “one-standard error rule” that is internal to the recursive partitioning algorithm. • Bagged CART trees (Breiman, 1996).</data>
+    </node>
+    <node id="menlo_park">
+      <data key="label">Menlo Park</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">An example of a collision is hash number 14 which encodes for both Menlo Park and San Leandro.</data>
+    </node>
+    <node id="blue_line">
+      <data key="label">Blue Line</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">After creating the first PCA score, the “leftover” information is represented by the length of the blue lines in panel (b).</data>
+    </node>
+    <node id="green_line">
+      <data key="label">Green Line</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, the second component is strongly driven by stations along the Pink line (the dark red section), a section of the Blue line going towards the northwest, and a portion of the Green line that runs northbound of the city.</data>
+    </node>
+    <node id="purple_lines">
+      <data key="label">Purple Lines</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">As seen in Figure 6.11, the stations on the Red and Purple lines61 that head due north along the coast have substantial positive effects on the second component.</data>
+    </node>
+    <node id="brown_line">
+      <data key="label">Brown Line</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For this component, the other important stations were along the Brownline (going northward) as well as the station for Rosemont (just before O’Hare airport).</data>
+    </node>
+    <node id="pink_line">
+      <data key="label">Pink Line</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, the second component is strongly driven by stations along the Pink line (the dark red section), a section of the Blue line going towards the northwest, and a portion of the Green line that runs northbound of the city.</data>
+    </node>
+    <node id="kernel">
+      <data key="label">Kernel</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The specific techniques discussed here are principal component analysis (PCA), kernel PCA, independent component analysis (ICA), non-negative matrix factorization (NNMF), and partial least squares (PLS).</data>
+    </node>
+    <node id="brown_purple">
+      <data key="label">Brown purple</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen"></data>
+    </node>
+    <node id="interaction_terms">
+      <data key="label">Interaction terms</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">This case demonstrates that we should be very thoughtful as to at what step interaction terms should be created.</data>
+    </node>
+    <node id="living_area">
+      <data key="label">Living Area</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In this set, several model terms show up multiple times (i.e., neighborhood, living area, etc.). 7.4 | Approaches when Complete Enumeration Is Practically Impossible As the number of predictors increases, the number of interaction terms to explore grows exponentially.</data>
+    </node>
+    <node id="interactions">
+      <data key="label">Interactions</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Table 7.1: The top terms (predictors and pairwise interactions) selected by the glmnet procedure.</data>
+    </node>
+    <node id="complete_enumeration">
+      <data key="label">Complete Enumeration</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">In this set, several model terms show up multiple times (i.e., neighborhood, living area, etc.). 7.4 | Approaches when Complete Enumeration Is Practically Impossible As the number of predictors increases, the number of interaction terms to explore grows exponentially.</data>
+    </node>
+    <node id="main_effects">
+      <data key="label">Main effects</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For a linear regression model with two predictors, x1 and x2, the main effects model is: y = β0 + β1x1 + β2x2 + error.</data>
+    </node>
+    <node id="building_type">
+      <data key="label">Building type</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For example, there appears to be a potential interaction between the building type and the living area.</data>
+    </node>
+    <node id="node_node">
+      <data key="label">Node node</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A pictorial diagram of the effect hierarchy can be seen in Figure 7.4 for data that has three factors where the size of the nodes represents the likelihood that a term is predictive of the response.</data>
+    </node>
+    <node id="missing">
+      <data key="label">Missing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Understanding the Nature and Severity of Missing Information • Missing at random (MAR): the likelihood of a missing results is not equal for all data points (observed or unobserved).</data>
+    </node>
+    <node id="scat_data">
+      <data key="label">Scat data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">For illustrations, we will use the Chicago train ridership data (Chapter 4) and the scat data from Reid (2015) (previously seen in Section 6.3.3).</data>
+    </node>
+    <node id="imputation">
+      <data key="label">Imputation</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Missing value imputation has a long history in statistics and has been thoroughly researched.</data>
+    </node>
+    <node id="animal_scat">
+      <data key="label">Animal scat</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The top of Figure 8.1 illustrates a heatmap of missing information for the animal scat data.</data>
+    </node>
+    <node id="node_bobcat">
+      <data key="label">Node bobcat</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">CN &lt; 8.7 ≥8.7 d13C &lt; −24.2 ≥−24.2 Mass ≥5.44 &lt; 5.44 Node 4 (n = 58) bobcat coyote Node 5 (n = 16) bobcat coyote Node 6 (n = 9) bobcat coyote Mass ≥8.79 &lt; 8.79 Node 8 (n = 9) bobcat coyote Node 9 (n = 18) bobcat coyote Figure 8.6: A recursive partitioning tree for the animal scat data.</data>
+    </node>
+    <node id="bioreactor">
+      <data key="label">Bioreactor</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">If the measurements indicate a potential problem, the manufacturing scientists overseeing the process can tweak the contents of the bioreactor to optimize the conditions for the cells.</data>
+    </node>
+    <node id="profile_data">
+      <data key="label">Profile Data</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Another solution would be to filter out highly correlated differences using the correlation filter (Section 2) across all profiles. 9.6 | Impacts of Data Processing on Modeling The amount of preprocessing could be considered a tuning parameter.</data>
+    </node>
+    <node id="profile_preprocessing">
+      <data key="label">Profile preprocessing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Another solution would be to filter out highly correlated differences using the correlation filter (Section 2) across all profiles. 9.6 | Impacts of Data Processing on Modeling The amount of preprocessing could be considered a tuning parameter.</data>
+    </node>
+    <node id="small_scale">
+      <data key="label">Small-scale</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The goal is to create models on the data from the more numerous small-scale bioreactors and then evaluate if these results can accurately predict what is happening in the large-scale bioreactors.</data>
+    </node>
+    <node id="wavelengths">
+      <data key="label">Wavelengths</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Nearly 2600 wavelengths are measured each day for two weeks for each of 15 smallscale bioreactors.</data>
+    </node>
+    <node id="feature_selection">
+      <data key="label">Feature selection</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Feature Selection Overview in the available predictors and outcome.</data>
+    </node>
+    <node id="selection_overview">
+      <data key="label">Selection Overview</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Feature Selection Overview in the available predictors and outcome.</data>
+    </node>
+    <node id="feature_subset">
+      <data key="label">Feature subset</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">But even if it is possible to find the global optimum with the available data, the identified subset may not be the true global optimum (if one exists) due to the inherent noise Feature Selection Overview in the available predictors and outcome.</data>
+    </node>
+    <node id="irrelevant_predictors">
+      <data key="label">Irrelevant predictors</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Before proceeding, let’s examine the effect of irrelevant predictors on different types of models and how the effect changes over different scenarios. 10.3 | Effect of Irrelevant Features How much do extraneous predictors hurt a model?</data>
+    </node>
+    <node id="extra_predictors">
+      <data key="label">Extra predictors</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Before proceeding, let’s examine the effect of irrelevant predictors on different types of models and how the effect changes over different scenarios. 10.3 | Effect of Irrelevant Features How much do extraneous predictors hurt a model?</data>
+    </node>
+    <node id="simple_filters">
+      <data key="label">Simple Filters</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Greedy Search Methods In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.</data>
+    </node>
+    <node id="greedy_search">
+      <data key="label">Greedy Search</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Greedy Search Methods In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.</data>
+    </node>
+    <node id="search_methods">
+      <data key="label">Search Methods</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Greedy Search Methods In this chapter, greedy search methods such as simple univariate filters and recursive feature elimination are discussed.</data>
+    </node>
+    <node id="random_forest">
+      <data key="label">Random forest</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Random forest is one such case (Svetnik et al., 2003) and RFE will be demonstrated using this model for the Parkinson’s disease data.</data>
+    </node>
+    <node id="external_resampling">
+      <data key="label">External resampling</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The selected features within the internal resampling node are then passed to the corresponding external sampling node where the model tuning process is conducted.</data>
+    </node>
+    <node id="simulated_annealing">
+      <data key="label">Simulated annealing</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">The latter point is helpful if the model will be scored using database systems. 12.2 | Simulated Annealing Annealing is the process of heating a metal or glass to remove imperfections and improve strength in the material.</data>
+    </node>
+    <node id="genetic_algorithm">
+      <data key="label">Genetic algorithm</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Given the variation in these results, there was no appreciable difference in performance across the different settings. 12.3 | Genetic Algorithms A genetic algorithm (GA) is an optimization tool that is based on concepts of evolution in population biology (Mitchell, 1998; Haupt et al., 1998).</data>
+    </node>
+    <node id="naive_bayes">
+      <data key="label">naive Bayes</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Before proceeding, the naive Bayes classification model will be discussed.</data>
+    </node>
+    <node id="desirability_functions">
+      <data key="label">Desirability functions</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">There are many different options (e.g., Bentley and Wakefield (1998), Xue et al. (2013), and others) but a simple and straightforward approach is through desirability functions (Harrington, 1965; Del Castillo et al., 1996; Mandal et al., 2007).</data>
+    </node>
+    <node id="acceptance_probability">
+      <data key="label">Acceptance probability</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">However, if the new feature set has worse performance, then an acceptance probability is calculated using the formula Pr[accept] = exp  −i c old −new old  in the case where better performance is associated with larger values.</data>
+    </node>
+    <node id="university_press">
+      <data key="label">University Press</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">Princeton University Press, Princeton, New Jersey.</data>
+    </node>
+    <node id="internal">
+      <data key="label">Internal</data>
+      <data key="tipo">concepto</data>
+      <data key="bloque"></data>
+      <data key="pagina"></data>
+      <data key="resumen">A nested resampling procedure would be more appropriate An internal resample of the data should be used to split it into a subset used for model fitting and another for evaluation.</data>
+    </node>
+    <edge id="e0" source="1" target="1.1"><data key="relacion">contiene</data></edge>
+    <edge id="e1" source="1.1" target="predictor_representations"><data key="relacion">presenta</data></edge>
+    <edge id="e2" source="1.1" target="https"><data key="relacion">presenta</data></edge>
+    <edge id="e3" source="1.1" target="tools"><data key="relacion">presenta</data></edge>
+    <edge id="e4" source="2" target="2.1"><data key="relacion">contiene</data></edge>
+    <edge id="e5" source="2.1" target="predictive_modeling"><data key="relacion">presenta</data></edge>
+    <edge id="e6" source="3" target="3.1"><data key="relacion">contiene</data></edge>
+    <edge id="e7" source="3.1" target="model_model"><data key="relacion">presenta</data></edge>
+    <edge id="e8" source="3" target="3.2"><data key="relacion">contiene</data></edge>
+    <edge id="e9" source="3.2" target="important_concepts"><data key="relacion">presenta</data></edge>
+    <edge id="e10" source="3.2" target="models_tend"><data key="relacion">presenta</data></edge>
+    <edge id="e11" source="3.2" target="current_data"><data key="relacion">presenta</data></edge>
+    <edge id="e12" source="3" target="3.3"><data key="relacion">contiene</data></edge>
+    <edge id="e13" source="3" target="3.4"><data key="relacion">contiene</data></edge>
+    <edge id="e14" source="3" target="3.5"><data key="relacion">contiene</data></edge>
+    <edge id="e15" source="3.5" target="missing_data"><data key="relacion">presenta</data></edge>
+    <edge id="e16" source="3" target="3.6"><data key="relacion">contiene</data></edge>
+    <edge id="e17" source="4" target="4.1"><data key="relacion">contiene</data></edge>
+    <edge id="e18" source="4.1" target="p_value_p_value"><data key="relacion">presenta</data></edge>
+    <edge id="e19" source="4.1" target="necrotic_core"><data key="relacion">presenta</data></edge>
+    <edge id="e20" source="4.1" target="lipid_rich_necrotic"><data key="relacion">presenta</data></edge>
+    <edge id="e21" source="4" target="4.2"><data key="relacion">contiene</data></edge>
+    <edge id="e22" source="4.2" target="stroke_outcome"><data key="relacion">presenta</data></edge>
+    <edge id="e23" source="4" target="4.3"><data key="relacion">contiene</data></edge>
+    <edge id="e24" source="4.3" target="imaging_predictors"><data key="relacion">presenta</data></edge>
+    <edge id="e25" source="4" target="4.4"><data key="relacion">contiene</data></edge>
+    <edge id="e26" source="5" target="5.1"><data key="relacion">contiene</data></edge>
+    <edge id="e27" source="5.1" target="resample_resample"><data key="relacion">presenta</data></edge>
+    <edge id="e28" source="5.1" target="slice_slice"><data key="relacion">presenta</data></edge>
+    <edge id="e29" source="5.1" target="fold_fold"><data key="relacion">presenta</data></edge>
+    <edge id="e30" source="5" target="5.2"><data key="relacion">contiene</data></edge>
+    <edge id="e31" source="5.2" target="predicted_values"><data key="relacion">presenta</data></edge>
+    <edge id="e32" source="5.2" target="measuring_performance"><data key="relacion">presenta</data></edge>
+    <edge id="e33" source="5" target="5.3"><data key="relacion">contiene</data></edge>
+    <edge id="e34" source="5" target="5.4"><data key="relacion">contiene</data></edge>
+    <edge id="e35" source="5.4" target="assessment_sets"><data key="relacion">presenta</data></edge>
+    <edge id="e36" source="5" target="5.5"><data key="relacion">contiene</data></edge>
+    <edge id="e37" source="5" target="5.6"><data key="relacion">contiene</data></edge>
+    <edge id="e38" source="5.6" target="relu_relu"><data key="relacion">presenta</data></edge>
+    <edge id="e39" source="5" target="5.7"><data key="relacion">contiene</data></edge>
+    <edge id="e40" source="5" target="5.8"><data key="relacion">contiene</data></edge>
+    <edge id="e41" source="5" target="5.9"><data key="relacion">contiene</data></edge>
+    <edge id="e42" source="6" target="6.1"><data key="relacion">contiene</data></edge>
+    <edge id="e43" source="6.1" target="clark_lake"><data key="relacion">presenta</data></edge>
+    <edge id="e44" source="6.1" target="data_exploring"><data key="relacion">presenta</data></edge>
+    <edge id="e45" source="6" target="6.2"><data key="relacion">contiene</data></edge>
+    <edge id="e46" source="6.2" target="lake_station"><data key="relacion">presenta</data></edge>
+    <edge id="e47" source="6.2" target="ridership"><data key="relacion">presenta</data></edge>
+    <edge id="e48" source="6.2" target="exploring_train"><data key="relacion">presenta</data></edge>
+    <edge id="e49" source="6" target="6.3"><data key="relacion">contiene</data></edge>
+    <edge id="e50" source="6" target="6.4"><data key="relacion">contiene</data></edge>
+    <edge id="e51" source="6" target="6.5"><data key="relacion">contiene</data></edge>
+    <edge id="e52" source="7" target="7.1"><data key="relacion">contiene</data></edge>
+    <edge id="e53" source="7.1" target="reference_cell"><data key="relacion">presenta</data></edge>
+    <edge id="e54" source="7" target="7.2"><data key="relacion">contiene</data></edge>
+    <edge id="e55" source="7.2" target="mountain_view"><data key="relacion">presenta</data></edge>
+    <edge id="e56" source="7.2" target="menlo_park"><data key="relacion">presenta</data></edge>
+    <edge id="e57" source="7" target="7.3"><data key="relacion">contiene</data></edge>
+    <edge id="e58" source="7" target="7.4"><data key="relacion">contiene</data></edge>
+    <edge id="e59" source="7.4" target="polynomial_contrasts"><data key="relacion">presenta</data></edge>
+    <edge id="e60" source="7" target="7.5"><data key="relacion">contiene</data></edge>
+    <edge id="e61" source="7" target="7.6"><data key="relacion">contiene</data></edge>
+    <edge id="e62" source="7.6" target="dummy_variables"><data key="relacion">presenta</data></edge>
+    <edge id="e63" source="7.6" target="conditional_inference"><data key="relacion">presenta</data></edge>
+    <edge id="e64" source="7.6" target="bagged_cart"><data key="relacion">presenta</data></edge>
+    <edge id="e65" source="7" target="7.7"><data key="relacion">contiene</data></edge>
+    <edge id="e66" source="7" target="7.8"><data key="relacion">contiene</data></edge>
+    <edge id="e67" source="8" target="8.1"><data key="relacion">contiene</data></edge>
+    <edge id="e68" source="8.1" target="brown_purple"><data key="relacion">presenta</data></edge>
+    <edge id="e69" source="8" target="8.2"><data key="relacion">contiene</data></edge>
+    <edge id="e70" source="8" target="8.3"><data key="relacion">contiene</data></edge>
+    <edge id="e71" source="8.3" target="blue_line"><data key="relacion">presenta</data></edge>
+    <edge id="e72" source="8.3" target="green_line"><data key="relacion">presenta</data></edge>
+    <edge id="e73" source="8.3" target="purple_lines"><data key="relacion">presenta</data></edge>
+    <edge id="e74" source="8.3" target="brown_line"><data key="relacion">presenta</data></edge>
+    <edge id="e75" source="8.3" target="pink_line"><data key="relacion">presenta</data></edge>
+    <edge id="e76" source="8.3" target="kernel"><data key="relacion">presenta</data></edge>
+    <edge id="e77" source="8" target="8.4"><data key="relacion">contiene</data></edge>
+    <edge id="e78" source="8" target="8.5"><data key="relacion">contiene</data></edge>
+    <edge id="e79" source="9" target="9.1"><data key="relacion">contiene</data></edge>
+    <edge id="e80" source="9.1" target="node_node"><data key="relacion">presenta</data></edge>
+    <edge id="e81" source="9" target="9.2"><data key="relacion">contiene</data></edge>
+    <edge id="e82" source="9" target="9.3"><data key="relacion">contiene</data></edge>
+    <edge id="e83" source="9.3" target="interaction_terms"><data key="relacion">presenta</data></edge>
+    <edge id="e84" source="9.3" target="main_effects"><data key="relacion">presenta</data></edge>
+    <edge id="e85" source="9" target="9.4"><data key="relacion">contiene</data></edge>
+    <edge id="e86" source="9.4" target="living_area"><data key="relacion">presenta</data></edge>
+    <edge id="e87" source="9.4" target="interactions"><data key="relacion">presenta</data></edge>
+    <edge id="e88" source="9.4" target="complete_enumeration"><data key="relacion">presenta</data></edge>
+    <edge id="e89" source="9.4" target="building_type"><data key="relacion">presenta</data></edge>
+    <edge id="e90" source="9" target="9.5"><data key="relacion">contiene</data></edge>
+    <edge id="e91" source="9" target="9.6"><data key="relacion">contiene</data></edge>
+    <edge id="e92" source="9" target="9.7"><data key="relacion">contiene</data></edge>
+    <edge id="e93" source="10" target="10.1"><data key="relacion">contiene</data></edge>
+    <edge id="e94" source="10.1" target="missing"><data key="relacion">presenta</data></edge>
+    <edge id="e95" source="10.1" target="scat_data"><data key="relacion">presenta</data></edge>
+    <edge id="e96" source="10.1" target="animal_scat"><data key="relacion">presenta</data></edge>
+    <edge id="e97" source="10.1" target="node_bobcat"><data key="relacion">presenta</data></edge>
+    <edge id="e98" source="10" target="10.2"><data key="relacion">contiene</data></edge>
+    <edge id="e99" source="10" target="10.3"><data key="relacion">contiene</data></edge>
+    <edge id="e100" source="10" target="10.4"><data key="relacion">contiene</data></edge>
+    <edge id="e101" source="10" target="10.5"><data key="relacion">contiene</data></edge>
+    <edge id="e102" source="10.5" target="imputation"><data key="relacion">presenta</data></edge>
+    <edge id="e103" source="10" target="10.6"><data key="relacion">contiene</data></edge>
+    <edge id="e104" source="10" target="10.7"><data key="relacion">contiene</data></edge>
+    <edge id="e105" source="11" target="11.1"><data key="relacion">contiene</data></edge>
+    <edge id="e106" source="11" target="11.2"><data key="relacion">contiene</data></edge>
+    <edge id="e107" source="11.2" target="bioreactor"><data key="relacion">presenta</data></edge>
+    <edge id="e108" source="11.2" target="small_scale"><data key="relacion">presenta</data></edge>
+    <edge id="e109" source="11.2" target="wavelengths"><data key="relacion">presenta</data></edge>
+    <edge id="e110" source="11" target="11.3"><data key="relacion">contiene</data></edge>
+    <edge id="e111" source="11" target="11.4"><data key="relacion">contiene</data></edge>
+    <edge id="e112" source="11" target="11.5"><data key="relacion">contiene</data></edge>
+    <edge id="e113" source="11" target="11.6"><data key="relacion">contiene</data></edge>
+    <edge id="e114" source="11.6" target="profile_data"><data key="relacion">presenta</data></edge>
+    <edge id="e115" source="11.6" target="profile_preprocessing"><data key="relacion">presenta</data></edge>
+    <edge id="e116" source="11" target="11.7"><data key="relacion">contiene</data></edge>
+    <edge id="e117" source="11" target="11.8"><data key="relacion">contiene</data></edge>
+    <edge id="e118" source="12" target="12.1"><data key="relacion">contiene</data></edge>
+    <edge id="e119" source="12" target="12.2"><data key="relacion">contiene</data></edge>
+    <edge id="e120" source="12.2" target="feature_selection"><data key="relacion">presenta</data></edge>
+    <edge id="e121" source="12.2" target="selection_overview"><data key="relacion">presenta</data></edge>
+    <edge id="e122" source="12" target="12.3"><data key="relacion">contiene</data></edge>
+    <edge id="e123" source="12.3" target="irrelevant_predictors"><data key="relacion">presenta</data></edge>
+    <edge id="e124" source="12.3" target="extra_predictors"><data key="relacion">presenta</data></edge>
+    <edge id="e125" source="12" target="12.4"><data key="relacion">contiene</data></edge>
+    <edge id="e126" source="12.4" target="feature_subset"><data key="relacion">presenta</data></edge>
+    <edge id="e127" source="12" target="12.5"><data key="relacion">contiene</data></edge>
+    <edge id="e128" source="12" target="12.6"><data key="relacion">contiene</data></edge>
+    <edge id="e129" source="13" target="13.1"><data key="relacion">contiene</data></edge>
+    <edge id="e130" source="13.1" target="simple_filters"><data key="relacion">presenta</data></edge>
+    <edge id="e131" source="13.1" target="greedy_search"><data key="relacion">presenta</data></edge>
+    <edge id="e132" source="13.1" target="search_methods"><data key="relacion">presenta</data></edge>
+    <edge id="e133" source="13.1" target="external_resampling"><data key="relacion">presenta</data></edge>
+    <edge id="e134" source="13" target="13.2"><data key="relacion">contiene</data></edge>
+    <edge id="e135" source="13.2" target="random_forest"><data key="relacion">presenta</data></edge>
+    <edge id="e136" source="13" target="13.3"><data key="relacion">contiene</data></edge>
+    <edge id="e137" source="13" target="13.4"><data key="relacion">contiene</data></edge>
+    <edge id="e138" source="13" target="13.5"><data key="relacion">contiene</data></edge>
+    <edge id="e139" source="14" target="14.1"><data key="relacion">contiene</data></edge>
+    <edge id="e140" source="14.1" target="naive_bayes"><data key="relacion">presenta</data></edge>
+    <edge id="e141" source="14" target="14.2"><data key="relacion">contiene</data></edge>
+    <edge id="e142" source="14.2" target="simulated_annealing"><data key="relacion">presenta</data></edge>
+    <edge id="e143" source="14.2" target="acceptance_probability"><data key="relacion">presenta</data></edge>
+    <edge id="e144" source="14.2" target="internal"><data key="relacion">presenta</data></edge>
+    <edge id="e145" source="14" target="14.3"><data key="relacion">contiene</data></edge>
+    <edge id="e146" source="14.3" target="genetic_algorithm"><data key="relacion">presenta</data></edge>
+    <edge id="e147" source="14.3" target="desirability_functions"><data key="relacion">presenta</data></edge>
+    <edge id="e148" source="14" target="14.4"><data key="relacion">contiene</data></edge>
+    <edge id="e149" source="14" target="14.5"><data key="relacion">contiene</data></edge>
+    <edge id="e150" source="14" target="14.6"><data key="relacion">contiene</data></edge>
+    <edge id="e151" source="14.6" target="university_press"><data key="relacion">presenta</data></edge>
+    <edge id="e152" source="1" target="3"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e153" source="2" target="4"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e154" source="2" target="5"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e155" source="1" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e156" source="5" target="6"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e157" source="6" target="7"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e158" source="6" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e159" source="1" target="8"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e160" source="7" target="9"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e161" source="6" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e162" source="3" target="10"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e163" source="5" target="11"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e164" source="12" target="13"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e165" source="13" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e166" source="10" target="14"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e167" source="tools" target="missing_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e168" source="predictive_modeling" target="missing_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e169" source="predictive_modeling" target="imaging_predictors"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e170" source="tools" target="clark_lake"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e171" source="tools" target="lake_station"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e172" source="tools" target="ridership"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e173" source="tools" target="data_exploring"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e174" source="tools" target="exploring_train"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e175" source="ridership" target="dummy_variables"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e176" source="ridership" target="conditional_inference"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e177" source="ridership" target="reference_cell"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e178" source="ridership" target="mountain_view"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e179" source="ridership" target="bagged_cart"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e180" source="ridership" target="menlo_park"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e181" source="ridership" target="blue_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e182" source="tools" target="blue_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e183" source="ridership" target="green_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e184" source="tools" target="green_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e185" source="ridership" target="purple_lines"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e186" source="tools" target="purple_lines"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e187" source="ridership" target="brown_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e188" source="tools" target="brown_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e189" source="ridership" target="pink_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e190" source="tools" target="pink_line"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e191" source="ridership" target="kernel"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e192" source="tools" target="kernel"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e193" source="stroke_outcome" target="interaction_terms"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e194" source="dummy_variables" target="interaction_terms"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e195" source="dummy_variables" target="living_area"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e196" source="dummy_variables" target="interactions"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e197" source="dummy_variables" target="complete_enumeration"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e198" source="stroke_outcome" target="main_effects"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e199" source="dummy_variables" target="main_effects"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e200" source="dummy_variables" target="building_type"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e201" source="predictive_modeling" target="node_node"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e202" source="missing_data" target="missing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e203" source="ridership" target="missing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e204" source="missing_data" target="scat_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e205" source="ridership" target="scat_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e206" source="missing_data" target="imputation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e207" source="ridership" target="imputation"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e208" source="missing_data" target="animal_scat"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e209" source="ridership" target="animal_scat"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e210" source="missing_data" target="node_bobcat"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e211" source="ridership" target="node_bobcat"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e212" source="assessment_sets" target="bioreactor"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e213" source="assessment_sets" target="profile_data"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e214" source="assessment_sets" target="profile_preprocessing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e215" source="assessment_sets" target="small_scale"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e216" source="assessment_sets" target="wavelengths"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e217" source="assessment_sets" target="feature_subset"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e218" source="feature_selection" target="simple_filters"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e219" source="feature_selection" target="greedy_search"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e220" source="feature_selection" target="search_methods"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e221" source="irrelevant_predictors" target="random_forest"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e222" source="feature_selection" target="random_forest"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e223" source="feature_selection" target="external_resampling"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e224" source="external_resampling" target="simulated_annealing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e225" source="feature_subset" target="simulated_annealing"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e226" source="feature_subset" target="genetic_algorithm"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e227" source="feature_selection" target="genetic_algorithm"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e228" source="search_methods" target="naive_bayes"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e229" source="feature_subset" target="desirability_functions"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e230" source="feature_selection" target="desirability_functions"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e231" source="external_resampling" target="acceptance_probability"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e232" source="feature_subset" target="acceptance_probability"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e233" source="missing" target="university_press"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e234" source="missing_data" target="university_press"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e235" source="external_resampling" target="internal"><data key="relacion">prerrequisito</data></edge>
+    <edge id="e236" source="feature_subset" target="internal"><data key="relacion">prerrequisito</data></edge>
+  </graph>
+</graphml>
