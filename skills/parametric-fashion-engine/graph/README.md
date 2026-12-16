@@ -1,0 +1,2 @@
+# Grafo maestro v0.2
+189 nodos, 389 aristas. Integración de los tres JSON originales con IDs por fuente, clasificación léxica y ontología propuesta. No se fusionan sinónimos automáticamente ni se certifican fórmulas. Se preservan los conceptos y prerrequisitos de Donnanno y nodos/aristas Bunka; no se reproducen resúmenes. Validación estructural: IDs únicos y extremos existentes. Abrir index.html localmente para explorar vecinos. GraphML para Gephi; JSON y CSV para procesamiento. Las relaciones propuestas no son evidencia bibliográfica.
