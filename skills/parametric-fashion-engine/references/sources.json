@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "id": "donnanno-I",
+      "path": "grafos/tecnicas-de-patronaje-de-moda1-antonio-donnanno",
+      "status": "extracción TF-IDF; revisión semántica pendiente"
+    },
+    {
+      "id": "donnanno-II",
+      "path": "grafos/tecnicas-de-patronaje-de-moda-vol-ii-antonio-donnanno",
+      "status": "extracción TF-IDF; revisión semántica pendiente"
+    },
+    {
+      "id": "bunka-jackets",
+      "path": "bunka-fashion/jackets-and-vests",
+      "status": "revisión visual selectiva; sin moldes a escala"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rectangular-skirt",
+      "status": "regla geométrica propia, no atribuida a fuentes",
+      "formula": "ancho de panel terminado=(cadera+holgura)*frunce/2; ancho corte=ancho terminado+2*margen; alto corte=largo+jareta+dobladillo"
+    }
+  ]
+}
