@@ -1,0 +1,3721 @@
+{
+  "version": "0.2",
+  "sources": [
+    "grafos/tecnicas-de-patronaje-de-moda1-antonio-donnanno/grafo_tecnicas_de_patronaje_de_moda1_antonio_donnanno.json",
+    "grafos/tecnicas-de-patronaje-de-moda-vol-ii-antonio-donnanno/grafo_tecnicas_de_patronaje_de_moda_vol_ii_antonio_donnanno.json",
+    "bunka-fashion/jackets-and-vests/bunka_jackets.json"
+  ],
+  "nodes": [
+    {
+      "id": "m:0",
+      "label": "Antropometría",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "m:1",
+      "label": "Patrones base",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "m:2",
+      "label": "Transformaciones",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "m:3",
+      "label": "Materiales",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "m:4",
+      "label": "Construcción",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "m:5",
+      "label": "Validación",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "m:6",
+      "label": "Exportación",
+      "group": "ontología",
+      "status": "propuesta"
+    },
+    {
+      "id": "d1",
+      "label": "Donnanno I",
+      "group": "fuente",
+      "path": "grafos/tecnicas-de-patronaje-de-moda1-antonio-donnanno/grafo_tecnicas_de_patronaje_de_moda1_antonio_donnanno.json",
+      "sha": "fcfb8bc5450257449b3b14c5eb2cc8d7f54884d8"
+    },
+    {
+      "id": "d1:musculos",
+      "label": "Músculos",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:arqueadas_hacia",
+      "label": "Arqueadas hacia",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:hombros",
+      "label": "Hombros",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:tipos_formas",
+      "label": "Tipos formas",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:piernas",
+      "label": "Piernas",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:curvas_externas",
+      "label": "Curvas externas",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:linea",
+      "label": "Línea",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:patron_basico",
+      "label": "Patrón básico",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:cintura",
+      "label": "Cintura",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:trazar",
+      "label": "Trazar",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:dibujar",
+      "label": "Dibujar",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:centro",
+      "label": "Centro",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:falda",
+      "label": "Falda",
+      "group": "d1",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d1:c1",
+      "label": "2 - ESTERNOCLEIDOMASTOIDEO",
+      "group": "d1",
+      "page": 22,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d1:c2",
+      "label": "11 - SEMIMEMBRANOSO",
+      "group": "d1",
+      "page": 22,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d1:c3",
+      "label": "30 - LARGO MANGA",
+      "group": "d1",
+      "page": 30,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2",
+      "label": "Donnanno II",
+      "group": "fuente",
+      "path": "grafos/tecnicas-de-patronaje-de-moda-vol-ii-antonio-donnanno/grafo_tecnicas_de_patronaje_de_moda_vol_ii_antonio_donnanno.json",
+      "sha": "bb5bae09def301b39870489ab0df86e158b1ea1c"
+    },
+    {
+      "id": "d2:punto_trazar",
+      "label": "Punto trazar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:trazar_paralela",
+      "label": "Trazar paralela",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:inclinacion_deseada",
+      "label": "INCLINACIÓN DESEADA",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:base_raglan",
+      "label": "Base raglán",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:manga",
+      "label": "Manga",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:linea_hombro",
+      "label": "LINEA HOMBRO",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:canesu_delantero",
+      "label": "Canesú delantero",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:busto",
+      "label": "Busto",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:trazar",
+      "label": "Trazar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:canesu_cerrar",
+      "label": "Canesú cerrar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:medidas_adecuadas",
+      "label": "Medidas adecuadas",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:holgura_medidas",
+      "label": "Holgura medidas",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:manga_ensanchada",
+      "label": "Manga ensanchada",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:elongacion",
+      "label": "Elongación",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:manga_corta",
+      "label": "Manga corta",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:body",
+      "label": "Body",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:sujetador",
+      "label": "Sujetador",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:media_copa",
+      "label": "Media copa",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:malla_larga",
+      "label": "Malla larga",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:braga_faja",
+      "label": "Braga faja",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:nivel_axilar",
+      "label": "NIVEL AXILAR",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:chaqueta",
+      "label": "Chaqueta",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:chaleco",
+      "label": "Chaleco",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:pinza_especial",
+      "label": "PINZA ESPECIAL",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:bajo_cuello",
+      "label": "Bajo cuello",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:alzar_bajar",
+      "label": "Alzar bajar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:ampliar_reducir",
+      "label": "Ampliar reducir",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:bajar_alzar",
+      "label": "Bajar alzar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:escuadra_bajar",
+      "label": "Escuadra bajar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:escuadra_alzar",
+      "label": "Escuadra alzar",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:antonio_donnanno",
+      "label": "Antonio Donnanno",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:tecnicas",
+      "label": "Técnicas",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:patronaje",
+      "label": "Patronaje",
+      "group": "d2",
+      "status": "extracción automática no validada"
+    },
+    {
+      "id": "d2:c1",
+      "label": "Parte 1 (pág. 1): Técnicas",
+      "group": "d2",
+      "page": 1,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2:c2",
+      "label": "Parte 2 (pág. 44): CAMISA CON NERVADURAS EN EL HOMBRO",
+      "group": "d2",
+      "page": 44,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2:c3",
+      "label": "Parte 3 (pág. 96): VESTIDO CON PINZAS EN El CUELLO",
+      "group": "d2",
+      "page": 96,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2:c4",
+      "label": "Parte 4 (pág. 149): LA MODA ÍNTIMA",
+      "group": "d2",
+      "page": 149,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2:c5",
+      "label": "Parte 5 (pág. 190): CHALECOS Y CHAQUETAS DE HOMBRE",
+      "group": "d2",
+      "page": 190,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2:c6",
+      "label": "Parte 6 (pág. 226): DESARROLLO DE TALLAS",
+      "group": "d2",
+      "page": 226,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "d2:c7",
+      "label": "Parte 7 (pág. 257): a, ...",
+      "group": "d2",
+      "page": 257,
+      "status": "segmentación automática"
+    },
+    {
+      "id": "b",
+      "label": "Bunka Jackets & Vests",
+      "group": "fuente",
+      "path": "bunka-fashion/jackets-and-vests/bunka_jackets.json",
+      "sha": "832a58447939450c7538b7ef71766f8072fb2f00"
+    },
+    {
+      "id": "b:n0",
+      "label": "Bunka: Jackets & Vests",
+      "group": "b",
+      "page": 0,
+      "pdf_page": 0,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n1",
+      "label": "Fundamentos Bunka",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n2",
+      "label": "Busto",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n3",
+      "label": "Longitud de espalda",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n4",
+      "label": "Cintura",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n5",
+      "label": "Pinza de hombro",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n6",
+      "label": "Pinza de busto",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n7",
+      "label": "Pinzas de cintura",
+      "group": "b",
+      "page": 15,
+      "pdf_page": 17,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n8",
+      "label": "Nomenclatura del patrón",
+      "group": "b",
+      "page": 16,
+      "pdf_page": 18,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n9",
+      "label": "Chaquetas: tipologías",
+      "group": "b",
+      "page": 18,
+      "pdf_page": 20,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n10",
+      "label": "Sastre",
+      "group": "b",
+      "page": 20,
+      "pdf_page": 22,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n11",
+      "label": "Cierre sencillo",
+      "group": "b",
+      "page": 20,
+      "pdf_page": 22,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n12",
+      "label": "Cierre cruzado",
+      "group": "b",
+      "page": 20,
+      "pdf_page": 22,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n13",
+      "label": "Blazer",
+      "group": "b",
+      "page": 20,
+      "pdf_page": 22,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n14",
+      "label": "Inverness",
+      "group": "b",
+      "page": 21,
+      "pdf_page": 23,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n15",
+      "label": "Cardigan",
+      "group": "b",
+      "page": 21,
+      "pdf_page": 23,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n16",
+      "label": "Capelet",
+      "group": "b",
+      "page": 21,
+      "pdf_page": 23,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n17",
+      "label": "Safari",
+      "group": "b",
+      "page": 21,
+      "pdf_page": 23,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n18",
+      "label": "Camisera",
+      "group": "b",
+      "page": 22,
+      "pdf_page": 24,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n19",
+      "label": "Spencer",
+      "group": "b",
+      "page": 22,
+      "pdf_page": 24,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n20",
+      "label": "Jumpsuit",
+      "group": "b",
+      "page": 22,
+      "pdf_page": 24,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n21",
+      "label": "Traje Chanel",
+      "group": "b",
+      "page": 22,
+      "pdf_page": 24,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n22",
+      "label": "Túnica",
+      "group": "b",
+      "page": 23,
+      "pdf_page": 25,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n23",
+      "label": "Norfolk",
+      "group": "b",
+      "page": 23,
+      "pdf_page": 25,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n24",
+      "label": "Battle",
+      "group": "b",
+      "page": 23,
+      "pdf_page": 25,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n25",
+      "label": "Peplum",
+      "group": "b",
+      "page": 23,
+      "pdf_page": 25,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n26",
+      "label": "Con cinturón",
+      "group": "b",
+      "page": 24,
+      "pdf_page": 26,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n27",
+      "label": "Equitación",
+      "group": "b",
+      "page": 24,
+      "pdf_page": 26,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n28",
+      "label": "Tejido de punto",
+      "group": "b",
+      "page": 24,
+      "pdf_page": 26,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n29",
+      "label": "Cuero",
+      "group": "b",
+      "page": 24,
+      "pdf_page": 26,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n30",
+      "label": "Selección de tejidos",
+      "group": "b",
+      "page": 24,
+      "pdf_page": 26,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n31",
+      "label": "Patronaje de chaquetas",
+      "group": "b",
+      "page": 25,
+      "pdf_page": 27,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n32",
+      "label": "Redistribución de pinzas",
+      "group": "b",
+      "page": 25,
+      "pdf_page": 27,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n33",
+      "label": "Chaqueta sastre",
+      "group": "b",
+      "page": 26,
+      "pdf_page": 28,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n34",
+      "label": "Paneles delantero, lateral y espalda",
+      "group": "b",
+      "page": 27,
+      "pdf_page": 29,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n35",
+      "label": "Solapa y cuello sastre",
+      "group": "b",
+      "page": 28,
+      "pdf_page": 30,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n36",
+      "label": "Manga de dos piezas",
+      "group": "b",
+      "page": 29,
+      "pdf_page": 31,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n37",
+      "label": "Cruzada con solapa en pico",
+      "group": "b",
+      "page": 30,
+      "pdf_page": 32,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n38",
+      "label": "Cuello chal con corte princesa",
+      "group": "b",
+      "page": 33,
+      "pdf_page": 35,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n39",
+      "label": "Cuello camisero con corte princesa",
+      "group": "b",
+      "page": 36,
+      "pdf_page": 38,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n40",
+      "label": "Manga de una pieza",
+      "group": "b",
+      "page": 38,
+      "pdf_page": 40,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n41",
+      "label": "Solapas curvas",
+      "group": "b",
+      "page": 39,
+      "pdf_page": 41,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n42",
+      "label": "Expansión del peplum",
+      "group": "b",
+      "page": 40,
+      "pdf_page": 42,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n43",
+      "label": "Pliegues de copa de manga",
+      "group": "b",
+      "page": 42,
+      "pdf_page": 44,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n44",
+      "label": "Cardigan sin cuello",
+      "group": "b",
+      "page": 43,
+      "pdf_page": 45,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n45",
+      "label": "Prototipo y ajuste",
+      "group": "b",
+      "page": 46,
+      "pdf_page": 48,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n46",
+      "label": "Comprobación de patrones",
+      "group": "b",
+      "page": 46,
+      "pdf_page": 48,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n47",
+      "label": "Marcas de montaje",
+      "group": "b",
+      "page": 47,
+      "pdf_page": 49,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n48",
+      "label": "Distribución de holgura de copa",
+      "group": "b",
+      "page": 48,
+      "pdf_page": 50,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n49",
+      "label": "Márgenes de costura de prueba",
+      "group": "b",
+      "page": 49,
+      "pdf_page": 51,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n50",
+      "label": "Corte y marcado",
+      "group": "b",
+      "page": 50,
+      "pdf_page": 52,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n51",
+      "label": "Entretela",
+      "group": "b",
+      "page": 51,
+      "pdf_page": 53,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n52",
+      "label": "Hilvanado",
+      "group": "b",
+      "page": 52,
+      "pdf_page": 54,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n53",
+      "label": "Montaje de mangas y hombreras",
+      "group": "b",
+      "page": 54,
+      "pdf_page": 56,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n54",
+      "label": "Selección de hombreras",
+      "group": "b",
+      "page": 55,
+      "pdf_page": 57,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n55",
+      "label": "Prueba frontal, lateral y posterior",
+      "group": "b",
+      "page": 56,
+      "pdf_page": 58,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n56",
+      "label": "Arrugas diagonales de espalda",
+      "group": "b",
+      "page": 57,
+      "pdf_page": 59,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n57",
+      "label": "Corrección de longitud delantera",
+      "group": "b",
+      "page": 59,
+      "pdf_page": 61,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n58",
+      "label": "Tensión en copa de manga",
+      "group": "b",
+      "page": 59,
+      "pdf_page": 61,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n59",
+      "label": "Preparación definitiva",
+      "group": "b",
+      "page": 60,
+      "pdf_page": 62,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n60",
+      "label": "Márgenes definitivos",
+      "group": "b",
+      "page": 60,
+      "pdf_page": 62,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n61",
+      "label": "Cuello superior y vistas",
+      "group": "b",
+      "page": 61,
+      "pdf_page": 63,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n62",
+      "label": "Patrón de forro del cuerpo",
+      "group": "b",
+      "page": 62,
+      "pdf_page": 64,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n63",
+      "label": "Forro de manga",
+      "group": "b",
+      "page": 63,
+      "pdf_page": 65,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n64",
+      "label": "Corrección del hilo y corte",
+      "group": "b",
+      "page": 64,
+      "pdf_page": 66,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n65",
+      "label": "Casado de estampados",
+      "group": "b",
+      "page": 65,
+      "pdf_page": 67,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n66",
+      "label": "Corte del forro",
+      "group": "b",
+      "page": 68,
+      "pdf_page": 70,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n67",
+      "label": "Entretelas",
+      "group": "b",
+      "page": 69,
+      "pdf_page": 71,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n68",
+      "label": "Entretela termoadhesiva",
+      "group": "b",
+      "page": 70,
+      "pdf_page": 72,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n69",
+      "label": "Hilvanado en tejido definitivo",
+      "group": "b",
+      "page": 72,
+      "pdf_page": 74,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n70",
+      "label": "Confección de chaqueta",
+      "group": "b",
+      "page": 73,
+      "pdf_page": 75,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n71",
+      "label": "Forro completo",
+      "group": "b",
+      "page": 75,
+      "pdf_page": 77,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n72",
+      "label": "Sin forro",
+      "group": "b",
+      "page": 94,
+      "pdf_page": 96,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n73",
+      "label": "Método A sin forro",
+      "group": "b",
+      "page": 99,
+      "pdf_page": 101,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n74",
+      "label": "Método B sin forro",
+      "group": "b",
+      "page": 100,
+      "pdf_page": 102,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n75",
+      "label": "Método C sin forro",
+      "group": "b",
+      "page": 101,
+      "pdf_page": 103,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n76",
+      "label": "Semiforrada",
+      "group": "b",
+      "page": 106,
+      "pdf_page": 108,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n77",
+      "label": "Forro tres cuartos",
+      "group": "b",
+      "page": 108,
+      "pdf_page": 110,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n78",
+      "label": "Confección de componentes",
+      "group": "b",
+      "page": 111,
+      "pdf_page": 113,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n79",
+      "label": "Solapa en pico",
+      "group": "b",
+      "page": 111,
+      "pdf_page": 113,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n80",
+      "label": "Cuello chal",
+      "group": "b",
+      "page": 115,
+      "pdf_page": 117,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n81",
+      "label": "Cuello camisero con pie",
+      "group": "b",
+      "page": 118,
+      "pdf_page": 120,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n82",
+      "label": "Solapa curva",
+      "group": "b",
+      "page": 120,
+      "pdf_page": 122,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n83",
+      "label": "Bolsillo en costura A",
+      "group": "b",
+      "page": 125,
+      "pdf_page": 127,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n84",
+      "label": "Bolsillo en costura B",
+      "group": "b",
+      "page": 127,
+      "pdf_page": 129,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n85",
+      "label": "Bolsillo con tapa A",
+      "group": "b",
+      "page": 128,
+      "pdf_page": 130,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n86",
+      "label": "Bolsillo con tapa B",
+      "group": "b",
+      "page": 132,
+      "pdf_page": 134,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n87",
+      "label": "Bolsillo con tapa C",
+      "group": "b",
+      "page": 134,
+      "pdf_page": 136,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n88",
+      "label": "Bolsillo con tapa D",
+      "group": "b",
+      "page": 135,
+      "pdf_page": 137,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n89",
+      "label": "Bolsillo inclinado A",
+      "group": "b",
+      "page": 137,
+      "pdf_page": 139,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n90",
+      "label": "Bolsillo inclinado B",
+      "group": "b",
+      "page": 141,
+      "pdf_page": 143,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n91",
+      "label": "Bolsillo inclinado C",
+      "group": "b",
+      "page": 145,
+      "pdf_page": 147,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n92",
+      "label": "Bolsillo de doble vivo",
+      "group": "b",
+      "page": 147,
+      "pdf_page": 149,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n93",
+      "label": "Bolsillo de vivo",
+      "group": "b",
+      "page": 152,
+      "pdf_page": 154,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n94",
+      "label": "Bolsillo con pespunte decorativo",
+      "group": "b",
+      "page": 154,
+      "pdf_page": 156,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n95",
+      "label": "Abertura central con forro",
+      "group": "b",
+      "page": 155,
+      "pdf_page": 157,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n96",
+      "label": "Abertura central sin forro",
+      "group": "b",
+      "page": 158,
+      "pdf_page": 160,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n97",
+      "label": "Abertura central con forro parcial",
+      "group": "b",
+      "page": 159,
+      "pdf_page": 161,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n98",
+      "label": "Chalecos",
+      "group": "b",
+      "page": 161,
+      "pdf_page": 163,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n99",
+      "label": "Historia y definición",
+      "group": "b",
+      "page": 162,
+      "pdf_page": 164,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n100",
+      "label": "Tipos de chalecos",
+      "group": "b",
+      "page": 163,
+      "pdf_page": 165,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n101",
+      "label": "Patronaje de chaleco corto",
+      "group": "b",
+      "page": 164,
+      "pdf_page": 166,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n102",
+      "label": "Patronaje de chaleco largo",
+      "group": "b",
+      "page": 166,
+      "pdf_page": 168,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n103",
+      "label": "Patrón de confección corto",
+      "group": "b",
+      "page": 168,
+      "pdf_page": 170,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n104",
+      "label": "Costura de chaleco corto",
+      "group": "b",
+      "page": 169,
+      "pdf_page": 171,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n105",
+      "label": "Patrón de confección largo",
+      "group": "b",
+      "page": 173,
+      "pdf_page": 175,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n106",
+      "label": "Costura de chaleco largo",
+      "group": "b",
+      "page": 175,
+      "pdf_page": 177,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n107",
+      "label": "Referencias técnicas",
+      "group": "b",
+      "page": 181,
+      "pdf_page": 183,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n108",
+      "label": "Símbolos Bunka",
+      "group": "b",
+      "page": 181,
+      "pdf_page": 183,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n109",
+      "label": "Abreviaturas",
+      "group": "b",
+      "page": 182,
+      "pdf_page": 184,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n110",
+      "label": "Medidas JIS",
+      "group": "b",
+      "page": 183,
+      "pdf_page": 185,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n111",
+      "label": "Medidas Bunka",
+      "group": "b",
+      "page": 184,
+      "pdf_page": 186,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n112",
+      "label": "Patrón base femenino adulto",
+      "group": "b",
+      "page": 185,
+      "pdf_page": 187,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "b:n113",
+      "label": "Tabla de cálculo",
+      "group": "b",
+      "page": 186,
+      "pdf_page": 188,
+      "status": "revisión selectiva original"
+    },
+    {
+      "id": "p:bodice",
+      "label": "Corpiño base",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:skirt",
+      "label": "Falda base",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:sleeve",
+      "label": "Manga base",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:trousers",
+      "label": "Pantalón base",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:seam",
+      "label": "Correspondencia de costuras",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:scale",
+      "label": "Calibración de escala",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:svg",
+      "label": "SVG",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:dxf",
+      "label": "DXF",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    },
+    {
+      "id": "p:pdf",
+      "label": "PDF",
+      "group": "propuesta",
+      "status": "requisito de diseño; no regla verificada"
+    }
+  ],
+  "edges": [
+    {
+      "source": "d1",
+      "target": "d1:musculos",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:arqueadas_hacia",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:hombros",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:tipos_formas",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:piernas",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:curvas_externas",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:linea",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:patron_basico",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:cintura",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:trazar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:dibujar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:centro",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:falda",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:linea",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:linea",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:patron_basico",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:patron_basico",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:cintura",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:cintura",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:trazar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:trazar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:dibujar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:dibujar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:centro",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:centro",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:hombros",
+      "target": "d1:falda",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1:piernas",
+      "target": "d1:falda",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d1",
+      "target": "d1:c1",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1:c1",
+      "target": "d1:musculos",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:c2",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1:c2",
+      "target": "d1:arqueadas_hacia",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c2",
+      "target": "d1:hombros",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c2",
+      "target": "d1:tipos_formas",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c2",
+      "target": "d1:piernas",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c2",
+      "target": "d1:curvas_externas",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1",
+      "target": "d1:c3",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:linea",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:patron_basico",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:cintura",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:trazar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:dibujar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:centro",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c3",
+      "target": "d1:falda",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d1:c2",
+      "target": "d1:c3",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2",
+      "target": "d2:punto_trazar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:trazar_paralela",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:inclinacion_deseada",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:base_raglan",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:manga",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:linea_hombro",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:canesu_delantero",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:busto",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:trazar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:canesu_cerrar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:medidas_adecuadas",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:holgura_medidas",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:manga_ensanchada",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:elongacion",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:manga_corta",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:body",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:sujetador",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:media_copa",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:malla_larga",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:braga_faja",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:nivel_axilar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:chaqueta",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:chaleco",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:pinza_especial",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:bajo_cuello",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:alzar_bajar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:ampliar_reducir",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:bajar_alzar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:escuadra_bajar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:escuadra_alzar",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:antonio_donnanno",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:tecnicas",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:patronaje",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:linea_hombro",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:canesu_delantero",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:busto",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:trazar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:canesu_cerrar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:medidas_adecuadas",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:medidas_adecuadas",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:holgura_medidas",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:holgura_medidas",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:manga_ensanchada",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:manga_ensanchada",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:elongacion",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:elongacion",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:manga_corta",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:manga_corta",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:body",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:body",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:sujetador",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:sujetador",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:media_copa",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:media_copa",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:malla_larga",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:malla_larga",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:braga_faja",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:braga_faja",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:nivel_axilar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:nivel_axilar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:chaqueta",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:chaqueta",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:chaleco",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:chaleco",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:pinza_especial",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:pinza_especial",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:trazar",
+      "target": "d2:bajo_cuello",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:bajo_cuello",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:alzar_bajar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:alzar_bajar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:ampliar_reducir",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:ampliar_reducir",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:bajar_alzar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:bajar_alzar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:escuadra_bajar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:escuadra_bajar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:manga",
+      "target": "d2:escuadra_alzar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:busto",
+      "target": "d2:escuadra_alzar",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c1",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:punto_trazar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:trazar_paralela",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:inclinacion_deseada",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:base_raglan",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:manga",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c2",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:linea_hombro",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:canesu_delantero",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:busto",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:trazar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:canesu_cerrar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c3",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c3",
+      "target": "d2:medidas_adecuadas",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c3",
+      "target": "d2:holgura_medidas",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c3",
+      "target": "d2:manga_ensanchada",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c3",
+      "target": "d2:elongacion",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c3",
+      "target": "d2:manga_corta",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c4",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c4",
+      "target": "d2:body",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c4",
+      "target": "d2:sujetador",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c4",
+      "target": "d2:media_copa",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c4",
+      "target": "d2:malla_larga",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c4",
+      "target": "d2:braga_faja",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c5",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c5",
+      "target": "d2:nivel_axilar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c5",
+      "target": "d2:chaqueta",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c5",
+      "target": "d2:chaleco",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c5",
+      "target": "d2:pinza_especial",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c5",
+      "target": "d2:bajo_cuello",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c6",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c6",
+      "target": "d2:alzar_bajar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c6",
+      "target": "d2:ampliar_reducir",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c6",
+      "target": "d2:bajar_alzar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c6",
+      "target": "d2:escuadra_bajar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c6",
+      "target": "d2:escuadra_alzar",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2",
+      "target": "d2:c7",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "d2:c7",
+      "target": "d2:antonio_donnanno",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c7",
+      "target": "d2:tecnicas",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c7",
+      "target": "d2:patronaje",
+      "relation": "menciona",
+      "status": "original"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:c2",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:c3",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:c3",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:c4",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:c4",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:c5",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:c5",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c2",
+      "target": "d2:c6",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "d2:c1",
+      "target": "d2:c6",
+      "relation": "prerrequisito",
+      "status": "automático no validado"
+    },
+    {
+      "source": "b",
+      "target": "b:n0",
+      "relation": "contiene",
+      "status": "original"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n1",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n9",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n31",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n45",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n59",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n70",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n78",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n98",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n0",
+      "target": "b:n107",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n2",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n3",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n4",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n5",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n6",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n7",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n1",
+      "target": "b:n8",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n10",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n11",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n12",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n13",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n14",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n15",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n16",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n17",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n18",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n19",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n20",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n21",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n22",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n23",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n24",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n25",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n26",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n27",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n28",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n29",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n9",
+      "target": "b:n30",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n32",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n33",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n34",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n35",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n36",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n37",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n38",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n39",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n40",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n41",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n42",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n43",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n31",
+      "target": "b:n44",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n32",
+      "target": "b:n33",
+      "relation": "fundamenta",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n33",
+      "target": "b:n36",
+      "relation": "utiliza",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n39",
+      "target": "b:n40",
+      "relation": "utiliza",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n41",
+      "target": "b:n42",
+      "relation": "utiliza",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n41",
+      "target": "b:n43",
+      "relation": "utiliza",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n46",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n47",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n48",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n49",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n50",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n51",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n52",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n53",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n54",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n55",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n56",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n57",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n58",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n45",
+      "target": "b:n59",
+      "relation": "precede",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n60",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n61",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n62",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n63",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n64",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n65",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n66",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n67",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n68",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n69",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n59",
+      "target": "b:n70",
+      "relation": "precede",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n71",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n72",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n73",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n74",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n75",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n76",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n70",
+      "target": "b:n77",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n79",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n80",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n81",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n82",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n83",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n84",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n85",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n86",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n87",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n88",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n89",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n90",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n91",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n92",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n93",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n94",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n95",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n96",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n78",
+      "target": "b:n97",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n99",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n100",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n101",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n102",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n103",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n104",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n105",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n98",
+      "target": "b:n106",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n101",
+      "target": "b:n103",
+      "relation": "precede",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n102",
+      "target": "b:n105",
+      "relation": "precede",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n103",
+      "target": "b:n104",
+      "relation": "precede",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n105",
+      "target": "b:n106",
+      "relation": "precede",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n107",
+      "target": "b:n108",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n107",
+      "target": "b:n109",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n107",
+      "target": "b:n110",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n107",
+      "target": "b:n111",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n107",
+      "target": "b:n112",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n107",
+      "target": "b:n113",
+      "relation": "incluye",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "b:n112",
+      "target": "b:n32",
+      "relation": "fundamenta",
+      "status": "original; interpretación pedagógica posible"
+    },
+    {
+      "source": "m:0",
+      "target": "d1:hombros",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "d1:patron_basico",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d1:cintura",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d1:falda",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d1:c3",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "d2:base_raglan",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:manga",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d2:linea_hombro",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:canesu_delantero",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d2:busto",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:canesu_cerrar",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d2:medidas_adecuadas",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d2:holgura_medidas",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:manga_ensanchada",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:manga_ensanchada",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:3",
+      "target": "d2:elongacion",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:manga_corta",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d2:nivel_axilar",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:chaqueta",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:chaleco",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:pinza_especial",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:bajo_cuello",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:alzar_bajar",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:ampliar_reducir",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:bajar_alzar",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:escuadra_alzar",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "d2:c2",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "d2:c3",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:c3",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "d2:c5",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n0",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n2",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n4",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n5",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "b:n5",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n6",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "b:n6",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n7",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "b:n7",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "b:n8",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n9",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:3",
+      "target": "b:n28",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:3",
+      "target": "b:n30",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n31",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:2",
+      "target": "b:n32",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n33",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n35",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n36",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n38",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n39",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n40",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n43",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n44",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:5",
+      "target": "b:n45",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n49",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n53",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n58",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n61",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "b:n62",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n63",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:3",
+      "target": "b:n69",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n70",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n80",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n81",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n83",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n84",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n98",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n100",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n101",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n102",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "b:n103",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n104",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "b:n105",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:4",
+      "target": "b:n106",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n110",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:0",
+      "target": "b:n111",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "b:n112",
+      "relation": "clasifica",
+      "status": "propuesta léxica"
+    },
+    {
+      "source": "m:1",
+      "target": "p:bodice",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:1",
+      "target": "p:skirt",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:1",
+      "target": "p:sleeve",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:1",
+      "target": "p:trousers",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:5",
+      "target": "p:seam",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:5",
+      "target": "p:scale",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:6",
+      "target": "p:svg",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:6",
+      "target": "p:dxf",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:6",
+      "target": "p:pdf",
+      "relation": "incluye",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:0",
+      "target": "m:1",
+      "relation": "flujo de trabajo",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:1",
+      "target": "m:2",
+      "relation": "flujo de trabajo",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:3",
+      "target": "m:1",
+      "relation": "flujo de trabajo",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:2",
+      "target": "m:4",
+      "relation": "flujo de trabajo",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:4",
+      "target": "m:5",
+      "relation": "flujo de trabajo",
+      "status": "propuesta"
+    },
+    {
+      "source": "m:5",
+      "target": "m:6",
+      "relation": "flujo de trabajo",
+      "status": "propuesta"
+    }
+  ]
+}
