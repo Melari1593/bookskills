@@ -1,6 +1,9 @@
-# Bookskills Knowledge Engine v0.1.0
+# Bookskills Knowledge Engine v0.2.0
 
-Open index.html for the offline catalog and category relationships. Search is lexical, not semantic. Run `python apps/bookskills/validate.py` from a checkout to verify paths and graph endpoints. The orchestrator is an instruction-based skill, not an autonomous runtime. Index and HTML are snapshots and require regeneration after changes. Categories and edges are inferred, not audited dependencies.
+Desde la raíz del repositorio ejecuta `python -m http.server 8000` y abre `http://localhost:8000/apps/bookskills/`. El grafo SVG carga el JSON, permite filtrar y seleccionar nodos. La búsqueda es textual.
+
+Regenera con `python apps/bookskills/generate.py` y valida con `python apps/bookskills/validate.py`. GitHub Actions sincroniza cambios en SKILL.md en main; requiere permiso de escritura. Nuevas skills quedan sin clasificar hasta editar su categoría en el índice. Relaciones inferidas, no dependencias.
 
 ## Changelog
-- 0.1.0 (2026-12-16): initial catalog, thematic graph, explorer, structural validator and orchestrator.
+- 0.2.0: grafo SVG, generador y sincronización CI.
+- 0.1.0: catálogo, orquestador y validador.
