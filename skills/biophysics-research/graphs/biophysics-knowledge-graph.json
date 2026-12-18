@@ -1,0 +1,751 @@
+{
+  "version": "0.2.0",
+  "scope": "Exploratory scientific graph; not clinical validation",
+  "nodes": [
+    {
+      "id": "mechanotransduction",
+      "type": "mechanism",
+      "label": "mechanotransduction"
+    },
+    {
+      "id": "integrin",
+      "type": "mechanism",
+      "label": "integrin"
+    },
+    {
+      "id": "FAK",
+      "type": "mechanism",
+      "label": "FAK"
+    },
+    {
+      "id": "RhoA_ROCK",
+      "type": "mechanism",
+      "label": "RhoA ROCK"
+    },
+    {
+      "id": "YAP_TAZ",
+      "type": "mechanism",
+      "label": "YAP TAZ"
+    },
+    {
+      "id": "PIEZO1",
+      "type": "mechanism",
+      "label": "PIEZO1"
+    },
+    {
+      "id": "LINC",
+      "type": "mechanism",
+      "label": "LINC"
+    },
+    {
+      "id": "chromatin",
+      "type": "mechanism",
+      "label": "chromatin"
+    },
+    {
+      "id": "membrane_potential",
+      "type": "mechanism",
+      "label": "membrane potential"
+    },
+    {
+      "id": "ion_channels",
+      "type": "mechanism",
+      "label": "ion channels"
+    },
+    {
+      "id": "gap_junctions",
+      "type": "mechanism",
+      "label": "gap junctions"
+    },
+    {
+      "id": "diffusion",
+      "type": "mechanism",
+      "label": "diffusion"
+    },
+    {
+      "id": "perfusion",
+      "type": "mechanism",
+      "label": "perfusion"
+    },
+    {
+      "id": "viscoelasticity",
+      "type": "mechanism",
+      "label": "viscoelasticity"
+    },
+    {
+      "id": "stiffness",
+      "type": "property",
+      "label": "stiffness"
+    },
+    {
+      "id": "porosity",
+      "type": "property",
+      "label": "porosity"
+    },
+    {
+      "id": "pore_connectivity",
+      "type": "property",
+      "label": "pore connectivity"
+    },
+    {
+      "id": "conductivity",
+      "type": "property",
+      "label": "conductivity"
+    },
+    {
+      "id": "oxygen_transport",
+      "type": "property",
+      "label": "oxygen transport"
+    },
+    {
+      "id": "surface_chemistry",
+      "type": "property",
+      "label": "surface chemistry"
+    },
+    {
+      "id": "hydrogel",
+      "type": "material",
+      "label": "hydrogel"
+    },
+    {
+      "id": "GelMA",
+      "type": "material",
+      "label": "GelMA"
+    },
+    {
+      "id": "collagen",
+      "type": "material",
+      "label": "collagen"
+    },
+    {
+      "id": "alginate",
+      "type": "material",
+      "label": "alginate"
+    },
+    {
+      "id": "bacterial_cellulose",
+      "type": "material",
+      "label": "bacterial cellulose"
+    },
+    {
+      "id": "mycelium",
+      "type": "material",
+      "label": "mycelium"
+    },
+    {
+      "id": "hydroxyapatite",
+      "type": "material",
+      "label": "hydroxyapatite"
+    },
+    {
+      "id": "PCL",
+      "type": "material",
+      "label": "PCL"
+    },
+    {
+      "id": "TPMS",
+      "type": "architecture",
+      "label": "TPMS"
+    },
+    {
+      "id": "scaffold",
+      "type": "architecture",
+      "label": "scaffold"
+    },
+    {
+      "id": "AFM",
+      "type": "method",
+      "label": "AFM"
+    },
+    {
+      "id": "rheometry",
+      "type": "method",
+      "label": "rheometry"
+    },
+    {
+      "id": "micro_CT",
+      "type": "method",
+      "label": "micro CT"
+    },
+    {
+      "id": "patch_clamp",
+      "type": "method",
+      "label": "patch clamp"
+    },
+    {
+      "id": "impedance",
+      "type": "method",
+      "label": "impedance"
+    },
+    {
+      "id": "traction_force_microscopy",
+      "type": "method",
+      "label": "traction force microscopy"
+    },
+    {
+      "id": "viability_assay",
+      "type": "method",
+      "label": "viability assay"
+    },
+    {
+      "id": "tissue_engineering",
+      "type": "application",
+      "label": "tissue engineering"
+    },
+    {
+      "id": "cartilage",
+      "type": "application",
+      "label": "cartilage"
+    },
+    {
+      "id": "bone",
+      "type": "application",
+      "label": "bone"
+    },
+    {
+      "id": "asthma",
+      "type": "application",
+      "label": "asthma"
+    },
+    {
+      "id": "thyroid_cancer",
+      "type": "application",
+      "label": "thyroid cancer"
+    },
+    {
+      "id": "regeneration",
+      "type": "application",
+      "label": "regeneration"
+    },
+    {
+      "id": "Fick",
+      "type": "model",
+      "label": "Fick"
+    },
+    {
+      "id": "Nernst",
+      "type": "model",
+      "label": "Nernst"
+    },
+    {
+      "id": "Kelvin_Voigt",
+      "type": "model",
+      "label": "Kelvin Voigt"
+    },
+    {
+      "id": "Poiseuille",
+      "type": "model",
+      "label": "Poiseuille"
+    },
+    {
+      "id": "Darcy",
+      "type": "model",
+      "label": "Darcy"
+    }
+  ],
+  "edges": [
+    {
+      "source": "stiffness",
+      "target": "mechanotransduction",
+      "relation": "modulates",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "engler",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "integrin",
+      "target": "FAK",
+      "relation": "signals_to",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "FAK",
+      "target": "RhoA_ROCK",
+      "relation": "modulates",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "RhoA_ROCK",
+      "target": "YAP_TAZ",
+      "relation": "modulates",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "dupont",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "mechanotransduction",
+      "target": "PIEZO1",
+      "relation": "can_involve",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "coste",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "mechanotransduction",
+      "target": "integrin",
+      "relation": "can_involve",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "mechanotransduction",
+      "target": "LINC",
+      "relation": "can_involve",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "LINC",
+      "target": "chromatin",
+      "relation": "may_modulate",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "ion_channels",
+      "target": "membrane_potential",
+      "relation": "contribute_to",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "nelson",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "gap_junctions",
+      "target": "membrane_potential",
+      "relation": "couple_between_cells",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "membrane_potential",
+      "target": "regeneration",
+      "relation": "candidate_modulator",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PIEZO1",
+      "target": "ion_channels",
+      "relation": "is_a",
+      "status": "established_mechanism",
+      "evidence": {
+        "reference": "coste",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "diffusion",
+      "target": "oxygen_transport",
+      "relation": "contributes_to",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "nelson",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "perfusion",
+      "target": "oxygen_transport",
+      "relation": "contributes_to",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "nelson",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "porosity",
+      "target": "oxygen_transport",
+      "relation": "may_modulate",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "pore_connectivity",
+      "target": "perfusion",
+      "relation": "may_modulate",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "TPMS",
+      "target": "scaffold",
+      "relation": "candidate_architecture",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "scaffold",
+      "target": "tissue_engineering",
+      "relation": "used_in",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "hydrogel",
+      "target": "scaffold",
+      "relation": "candidate_material",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "GelMA",
+      "target": "hydrogel",
+      "relation": "forms",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "collagen",
+      "target": "hydrogel",
+      "relation": "can_form",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "alginate",
+      "target": "hydrogel",
+      "relation": "can_form",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "bacterial_cellulose",
+      "target": "scaffold",
+      "relation": "candidate_material",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "mycelium",
+      "target": "scaffold",
+      "relation": "candidate_material",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "hydroxyapatite",
+      "target": "bone",
+      "relation": "candidate_material",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PCL",
+      "target": "scaffold",
+      "relation": "candidate_material",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "hydrogel",
+      "target": "cartilage",
+      "relation": "candidate_material",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "AFM",
+      "target": "stiffness",
+      "relation": "estimates",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "rheometry",
+      "target": "viscoelasticity",
+      "relation": "measures",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "micro_CT",
+      "target": "porosity",
+      "relation": "estimates",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "micro_CT",
+      "target": "pore_connectivity",
+      "relation": "estimates",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "patch_clamp",
+      "target": "ion_channels",
+      "relation": "measures_currents_of",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "impedance",
+      "target": "conductivity",
+      "relation": "estimates",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "traction_force_microscopy",
+      "target": "mechanotransduction",
+      "relation": "characterizes",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "viability_assay",
+      "target": "scaffold",
+      "relation": "evaluates_cell_response_to",
+      "status": "measurement",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Fick",
+      "target": "diffusion",
+      "relation": "models",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "nelson",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Nernst",
+      "target": "membrane_potential",
+      "relation": "models_single_ion_equilibrium",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "nelson",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Kelvin_Voigt",
+      "target": "viscoelasticity",
+      "relation": "models",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "fung",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Poiseuille",
+      "target": "perfusion",
+      "relation": "idealized_model",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "nelson",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Darcy",
+      "target": "perfusion",
+      "relation": "porous_medium_model",
+      "status": "physical_principle",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "stiffness",
+      "target": "asthma",
+      "relation": "research_variable",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "stiffness",
+      "target": "thyroid_cancer",
+      "relation": "research_variable",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "surface_chemistry",
+      "target": "mechanotransduction",
+      "relation": "potential_confounder",
+      "status": "context_dependent",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "conductivity",
+      "target": "regeneration",
+      "relation": "research_variable",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "YAP_TAZ",
+      "target": "chromatin",
+      "relation": "research_link",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "mycelium",
+      "target": "porosity",
+      "relation": "characterize",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "bacterial_cellulose",
+      "target": "stiffness",
+      "relation": "characterize",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "scaffold",
+      "target": "oxygen_transport",
+      "relation": "design_constraint",
+      "status": "design_option",
+      "evidence": {
+        "reference": "review_needed",
+        "verification": "pending"
+      }
+    }
+  ],
+  "references": {
+    "engler": {
+      "citation": "Engler et al. Cell (2006).",
+      "doi": "10.1016/j.cell.2006.06.044"
+    },
+    "dupont": {
+      "citation": "Dupont et al. Nature (2011).",
+      "doi": "10.1038/nature10137"
+    },
+    "coste": {
+      "citation": "Coste et al. Science (2010).",
+      "doi": "10.1126/science.1193270"
+    },
+    "nelson": {
+      "citation": "Philip Nelson, Biological Physics: Energy, Information, Life."
+    },
+    "fung": {
+      "citation": "Y. C. Fung, Biomechanics: Mechanical Properties of Living Tissues."
+    },
+    "review_needed": {
+      "citation": "Literature search required; no specific source assigned."
+    }
+  }
+}
