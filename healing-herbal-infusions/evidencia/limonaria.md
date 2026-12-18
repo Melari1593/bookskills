@@ -1,4 +1,4 @@
-# Limonaria (*Cymbopogon citratus*): evidencia, seguridad y cocina molecular
+# Limonaria (*Cymbopogon citratus*): evidencia, seguridad, cocina molecular y maridaje
 
 Generado: 2026-11-11
 Áreas involucradas: literatura (PubMed), regulación (FDA, UE, Colombia), química de alimentos
@@ -176,15 +176,96 @@ Por qué funciona: la proporción es la del polvo de aceite de oliva de Lersch. 
 
 Seguridad: el aceite con hierba fresca puede causar botulismo. El jugo de limón no lo previene. Guarda el aceite y el polvo en la nevera y úsalos en 2–4 días. Para conservarlo más tiempo, el único método probado es remojar antes los tallos en ácido cítrico al 3 % (1:10) por 24 h o más (Penn State; ver la alerta "Aceite con hierba fresca y limón" de la skill healing-herbal-infusions).
 
-### 9.6 Maridaje (interpretación)
+### 9.6 Maridaje con base en odorantes (revisado el 2026-12-17)
 
-- El libro *Foodpairing* clasifica a la limonaria en el tipo de aroma cítrico, junto a los cítricos, la semilla de cilantro y el toronjil. Nombra al geranial y al neral como los compuestos de ese aroma.
-- Combinaciones coherentes con ese tipo de aroma: coco, jengibre, lima, mango, maracuyá, camarón y pescado blanco.
-- No hay tabla de odorantes compartidos verificada. Para un maridaje con base química, corre `/odorantes-clave` cuando exista un estudio de odorantes clave de la limonaria.
+**Fuente de los datos.** Base `odorantes-db` del repositorio (`python3 odorantes-db/scripts/consulta.py limonaria <alimento>`). La limonaria tiene 9 odorantes en la base: citral, geranial, neral, geraniol, nerol, citronelol, acetato de geranilo, limoneno y mirceno. **Todos están en nivel D** (GC-MS sin olfatometría). En PubMed sigue sin haber un estudio de odorantes clave de la limonaria (búsqueda del 2026-12-17). Por eso ningún puente pasa de confianza media.
+
+**Clasificación (libro *Foodpairing*).** La limonaria es del tipo de aroma **cítrico**, junto a los cítricos, la semilla de cilantro y el toronjil. El libro nombra al geranial y al neral como sus aldehídos del aroma a limón.
+
+| Candidato | Odorante compartido | Nivel en el candidato | Confianza | Fuente del candidato |
+|---|---|---|---|---|
+| Té negro | Geraniol (floral) | A (recombinación) | Media | [doi:10.1021/jf052495n](https://doi.org/10.1021/jf052495n) |
+| Naranja | Limoneno, geraniol | C | Media (2 moléculas) | [doi:10.1016/j.foodchem.2026.150703](https://doi.org/10.1016/j.foodchem.2026.150703) |
+| Lichi | Nerol, geraniol (floral dulce) | C | Media (2 moléculas) | [doi:10.1016/j.jfda.2017.07.013](https://doi.org/10.1016/j.jfda.2017.07.013) |
+| Jengibre | Geranial | C | Media | [doi:10.1021/acs.jafc.7b00559](https://doi.org/10.1021/acs.jafc.7b00559) |
+| Frambuesa | Geraniol | C | Media | [doi:10.1021/jf0498721](https://doi.org/10.1021/jf0498721) |
+| Fresa | Geraniol | C | Media | [doi:10.1021/jf2030924](https://doi.org/10.1021/jf2030924) |
+| Semilla de cilantro | Geraniol | D | Baja | [doi:10.3390/molecules29040844](https://doi.org/10.3390/molecules29040844) |
+
+Fuentes de la limonaria en la base: [doi:10.1080/27697061.2023.2245435](https://doi.org/10.1080/27697061.2023.2245435) y [doi:10.1016/j.heliyon.2021.e06744](https://doi.org/10.1016/j.heliyon.2021.e06744).
+
+**Sin odorante compartido en la base:** coco, mango, piña, cardamomo, laurel, canela, vainilla, cúrcuma, pimienta negra, nuez moscada y tomate. La versión anterior de esta sección proponía coco y mango por tradición; con la base, son **contraste**, no puente.
+
+**Estrategias (interpretación con el marco del libro):**
+
+- **Puente:** jengibre (geranial) y naranja (limoneno y geraniol) refuerzan la nota de limón.
+- **Overtoning cítrico-floral:** té negro, lichi, frambuesa y fresa suman la nota floral del geraniol y del nerol.
+- **Contraste:** coco (notas lácteas y tostadas) y camarón o pescado blanco (tipo animal) dan un plato más dinámico.
+- **Matriz:** el citral es poco soluble en agua. En bebidas se nota bien recién hecho; para que dure, ponlo en grasa (leche de coco, crema, aceite) o en una emulsión (sección 8).
+- **Ácido al final:** el citral se degrada más rápido a pH 3 ([Kim 2018](https://doi.org/10.1007/s10068-018-0532-9)). Añade el jugo de naranja o de lima al servir.
+
+### 9.7 Té frío de limonaria, jengibre y té negro (receta de maridaje)
+
+**Objetivo:** bebida fría sin azúcar con puente de limón (geranial) y nota floral (geraniol). Es una preparación de cocina, no una dosis medicinal.
+
+**Ingredientes** (1 L, 4 vasos de 250 g)
+
+| Ingrediente | g |
+|---|---|
+| Agua fría | 1000 |
+| Tallos y hojas frescas de limonaria, machacados y picados | 40 |
+| Jengibre fresco en rodajas finas | 15 |
+| Té negro en hebras | 8 |
+| Cáscara de naranja, solo la parte de color | 5 |
+| Jugo de naranja (al servir, 15 g por vaso) | 60 |
+
+1. Pon la limonaria, el jengibre, la cáscara y el té en un frasco de vidrio.
+2. Añade el agua fría. Tapa.
+3. Deja en la nevera, lejos de la luz, 8 h.
+4. Cuela con un colador fino.
+5. Al servir, añade 15 g de jugo de naranja por vaso.
+6. Úsalo en 24 h *(propuesta, sin validar)*.
+
+**Por qué funciona (interpretación).** La infusión en frío no evapora el citral ni lo calienta. El jugo va al final porque el ácido degrada el citral. El té aporta amargor y astringencia; la naranja, acidez: son 2 sabores básicos sin azúcar.
+
+**Seguridad.**
+- Limonaria: no en menores de 2 años ni en la lactancia; en el embarazo, sin dosis medicinales; con enfermedad renal, no a diario por tiempo largo (sección 6).
+- Té negro: tiene cafeína. Sus taninos frenan la absorción del hierro; con anemia, embarazo o niños, tómalo 1 h antes o después de las comidas (regla de la skill, Hurrell 1999).
+- Jengibre: con warfarina, controla el INR (alerta de la skill).
+
+### 9.8 Lichi, frambuesa y coco tostado con jarabe frío de limonaria (receta de maridaje)
+
+**Objetivo:** postre de 5 ingredientes con puente floral (geraniol y nerol) y contraste tostado.
+
+**Ingredientes** (4 porciones)
+
+| Ingrediente | g |
+|---|---|
+| Infusión concentrada de limonaria (receta 9.1), fría | 200 |
+| Azúcar | 80 |
+| Goma xantana (0,2 % del jarabe) | 0,56 |
+| Lichi pelado y sin semilla | 240 |
+| Frambuesas | 120 |
+| Coco rallado sin azúcar | 20 |
+| Jugo de lima (al servir) | 10 |
+
+1. Disuelve el azúcar en la infusión a menos de 40 °C. El jarabe queda con unos 29 °Brix *(cálculo)*.
+2. Dispersa la xantana con la licuadora de inmersión 30 s. Enfría el jarabe en la nevera, tapado y lejos de la luz.
+3. Tuesta el coco en una sartén seca a fuego medio, 3–4 min, hasta un dorado claro. Deja enfriar.
+4. Reparte 60 g de lichi y 30 g de frambuesa por plato.
+5. Añade el jugo de lima al jarabe justo al servir. Pon 70 g de jarabe por plato.
+6. Termina con 5 g de coco tostado por plato.
+
+**Balance (marco del libro).** Dulce (jarabe, lichi) y ácido (frambuesa, lima). Blando (lichi) y crocante (coco). Cinco ingredientes de sabor: limonaria, lichi, frambuesa, coco y lima.
+
+**Seguridad.**
+- Lichi: contiene hipoglicina A y MCPG. En porciones de postre el riesgo es bajo. No des cantidades grandes a niños pequeños en ayunas (alerta S7 de `ferrandi-fruits-nuts`).
+- Azúcar: unos 20 g por porción *(cálculo)*. En diabetes, cuéntalo.
+- Limonaria: mismas reglas que en 9.7.
 
 ## 10. Huecos y limitaciones
 
-1. No encontré estudios de odorantes clave de la limonaria (AEDA, OAV o recombinación) en PubMed.
+1. No encontré estudios de odorantes clave de la limonaria (AEDA, OAV o recombinación) en PubMed. La búsqueda se repitió el 2026-12-17 sin resultados. Los 9 odorantes de `odorantes-db` son de nivel D, así que los puentes de la sección 9.6 son de confianza media como máximo.
 2. No confirmé la existencia de una monografía de la EMA ni de una monografía de la OMS. Falta revisar los buscadores de las dos instituciones.
 3. La cifra "50-70 mL/kg" del Vademécum es dudosa. Hay que verificarla en el PDF.
 4. Los estudios clínicos son pequeños, de un solo centro y casi todos sin placebo adecuado.
@@ -216,3 +297,5 @@ Seguridad: el aceite con hierba fresca puede causar botulismo. El jugo de limón
 | BVS | 2026-11-11 | Vademécum Colombiano de Plantas Medicinales, PDF | Caracteres 300000–400000 | Monografía de limoncillo encontrada |
 | CosIng Checker | 2026-11-11 | Citral, alergeno UE | — | Anexo III, entrada 70 |
 | bookskills | 2026-11-11 | Grep "lemongrass\|citral\|cymbopogon" | — | foodpairing cap. 5 y 7; Ferrandi cap. 9; sin entrada en odorantes-db |
+| PubMed | 2026-12-17 | (lemongrass OR Cymbopogon citratus) AND (odorant OR olfactometry OR "odor activity") | Relevancia | 45 (10 revisados); ninguno es estudio de odorantes clave |
+| odorantes-db | 2026-12-17 | consulta.py limonaria + 18 candidatos | — | Puentes con té negro, naranja, lichi, jengibre, frambuesa, fresa y semilla de cilantro; sin puente con coco ni mango |

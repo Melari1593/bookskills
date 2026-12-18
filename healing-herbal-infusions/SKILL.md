@@ -190,6 +190,7 @@ Revisión de evidencia del 2026-11-11 en [`evidencia/limonaria.md`](evidencia/li
 - **Riñón:** con enfermedad renal o fármacos nefrotóxicos, evita el uso diario prolongado. Si se usa, vigila la creatinina.
 - **Aceite esencial en la piel:** el citral causa dermatitis de contacto. Haz siempre la prueba en la piel.
 - **En cocina:** el citral se degrada con el ácido y la luz. Añade el limón al final, guarda la infusión lejos de la luz y úsala el mismo día. Las técnicas moleculares con limonaria están en el informe.
+- **Maridaje (revisado el 2026-12-17):** la limonaria es del tipo de aroma cítrico. Según `odorantes-db`, comparte geranial con el jengibre, limoneno y geraniol con la naranja, nerol y geraniol con el lichi, y geraniol con el té negro, la frambuesa y la fresa. No comparte odorantes con el coco ni el mango: esos son contraste. Todos sus odorantes son de nivel D, así que la confianza máxima es media. El informe trae dos recetas de maridaje (té frío con jengibre y té negro; lichi con frambuesa y coco tostado).
 
 ### 17. Bebidas con evidencia clínica (fuera del libro)
 
@@ -377,7 +378,7 @@ Archivos de apoyo:
 - [`evidencia/diarrea.md`](evidencia/diarrea.md): revisión de fitoterapia en diarrea con tabla de evidencia, receta tipo y DOI.
 - [`evidencia/moringa.md`](evidencia/moringa.md): revisión de moringa con composición, evidencia por desenlace, seguridad, afirmaciones comerciales y receta tipo.
 - [`evidencia/fatiga.md`](evidencia/fatiga.md): revisión de tulsi, ortiga, avena verde y valeriana en fatiga, estrés y sueño, con aporte real de minerales de las infusiones y receta tipo de apoyo.
-- [`evidencia/limonaria.md`](evidencia/limonaria.md): revisión de limonaria con evidencia por uso, seguridad, regulación (FDA, UE, Vademécum Colombiano), química del citral y 5 preparaciones de gastronomía molecular.
+- [`evidencia/limonaria.md`](evidencia/limonaria.md): revisión de limonaria con evidencia por uso, seguridad, regulación (FDA, UE, Vademécum Colombiano), química del citral, 5 preparaciones de gastronomía molecular y el maridaje por odorantes con 2 recetas.
 - [`evidencia/goji.md`](evidencia/goji.md): revisión de goji con lo que dice Duke (2002), evidencia por desenlace (lípidos, pigmento macular, glucemia), interacción con warfarina, alergia por LTP y log de búsqueda.
 - [`evidencia/jujube-higo.md`](evidencia/jujube-higo.md): revisión de jujube e higo seco con lo que dice Duke (2002), evidencia en estreñimiento, metabolismo y sueño (semilla de azufaifa ácida), fitofotodermatitis, aflatoxinas y log de búsqueda.
 - [`evidencia/chocolate.md`](evidencia/chocolate.md): 5 bebidas de chocolate con técnica FERRANDI y molecular, reglas de cacao natural, evidencia y seguridad (cafeína, hierro, metales, sifón).
