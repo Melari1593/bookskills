@@ -4,7 +4,7 @@ Documento de recetas y evidencia · actualizado 2026-12-17
 
 ## Resumen
 
-Treinta preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Treinta y dos preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -1853,7 +1853,15 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - **Lactantes y niños pequeños:** la EFSA (2024) consideró insuficientes los datos de la goma guar en alimentos para lactantes (`gastronomia-molecular/hidrocoloides.md`). No apliques estas dosis en menores de 1 año.
 - **Tolerancia:** dolor abdominal, gases, diarrea y cólicos fueron los efectos adversos más frecuentes con la goma guar ([Pittler 2001](<https://doi.org/10.1016/s0002-9343(01)00702-1>)).
 
-## 30. Limonaria (*Cymbopogon citratus*): infusión en frío con tope de dosis y de días
+## 30. Caqui (*Diospyros kaki*)
+
+*Sección pendiente de traer a este documento.* La skill `/nutraceuticos` ya la lista: crema fría de pulpa madura con leche entera y xantana 0,25 %, 50 g de pulpa por porción de 100 g; punto crítico de seguridad: diospirobezoar (no tras cirugía gástrica ni con gastroparesia), nunca fruto astringente, alergia cruzada con plátano.
+
+## 31. Café y té (yuanyang negro)
+
+*Sección pendiente de traer a este documento.* La skill `/nutraceuticos` ya la lista: café filtrado y té negro sin leche, a 60 °C o menos o frío, con aire de té con lecitina 0,6 %, unos 70 mg de cafeína por porción; puntos críticos: cafeína (400 mg/día; 200 mg en embarazo), tomarla 1 h antes de comer por el hierro, el café sin filtrar sube el LDL y no servir a más de 65 °C.
+
+## 32. Limonaria (*Cymbopogon citratus*): infusión en frío con tope de dosis y de días
 
 **Antes de la receta: esta sección no tiene una indicación nutracéutica respaldada.** La limonaria entra al documento como **ingrediente de cocina con un techo de seguridad**, no como nutracéutico con una dosis eficaz. Es la primera sección del documento cuyo objetivo principal es limitar la exposición, no entregar un compuesto.
 
@@ -1917,7 +1925,7 @@ Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infus
 
 **Dónde está el resto.** La ficha completa de la limonaria (composición, química del citral, regulación de la FDA y la UE, 5 preparaciones moleculares, maridaje por odorantes y 2 recetas de maridaje) está en `healing-herbal-infusions/evidencia/limonaria.md` del repositorio `Melari1593/bookskills`.
 
-## 31. Seguridad para todas las preparaciones
+## 33. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -2046,13 +2054,13 @@ Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infus
 - Separa metformina, digoxina y penicilina al menos 2 h; con insulina o sulfonilureas, vigila la glucosa.
 - Pregunta por asma o alergia a la goma guar; compra con registro sanitario (pentaclorofenol y dioxinas en 2007).
 
-**Limonaria (sección 30)**
+**Limonaria (sección 32)**
 
 - Riñón: no la uses a diario por más de 10 días; con enfermedad renal o fármacos nefrotóxicos, evítala y mide creatinina y eGFR.
 - No en menores de 2 años ni en lactancia (Vademécum Colombiano); en embarazo, sin dosis medicinales ni aceite esencial.
 - No es fuente de hierro ni tratamiento de la anemia, y no sirve como hipnótico ni ansiolítico por vía oral.
 
-## 32. Huecos y log de búsqueda
+## 34. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
