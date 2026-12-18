@@ -27,3 +27,6 @@ Si están disponibles, combinar con biotech-research, biotextile-engineering, bi
 
 ## Seguridad y rigor
 No extrapolar rigidez de cultivo a prescripción clínica. Para tejidos humanos, considerar biocompatibilidad, esterilidad, ética y regulación. No presentar bioelectricidad experimental como terapia establecida. Las fuentes no verificadas deben identificarse explícitamente.
+
+## Grafo científico v0.2.0
+Consultar graphs/biophysics-knowledge-graph.json antes de formular rutas mecanísticas. Usar scripts/graph.py para búsqueda, vecinos, rutas dirigidas y vacíos. Una ruta no demuestra causalidad; conservar status y evidence de cada arista. Todas las referencias iniciales están pendientes de verificación bibliográfica. Las conexiones del grafo global son afinidades entre skills, no evidencia científica.
