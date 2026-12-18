@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 2026-12-03
+Documento de recetas y evidencia · actualizado 2026-12-17
 
 ## Resumen
 
-Veintinueve preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Treinta preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ Veintinueve preparaciones llevan un nutracéutico en una porción medida. La té
 | Cardamomo (dosis de ensayo) | Terpenos volátiles que se pierden con el calor y en el polvo guardado; 3 g de sabor fuerte; cáscara que se asienta | Lassi frío de yogur entero con vaina recién molida y xantana 0,2 %, en dos porciones pesadas | 1,5 g de cardamomo verde por porción; 2 porciones = 3 g/día | Baja a moderada: triglicéridos −14 a −21 mg/dL; HbA1c y HOMA-IR con evidencia baja; presión sin cambio relevante |
 | Achiote (bixina y tocotrienoles) | Bixina liposoluble que se degrada con calor, luz, oxígeno y pH alcalino; la dosis de ensayo solo existe en extractos | Aceite tibio a 60 °C (no freír la semilla) y vinagreta fría con limón y xantana 0,25 % | 20 g de vinagreta = 10 g de aceite de achiote; bixina ≤ 4,6 mg (techo teórico) | Baja: el extracto (300–600 mg/día de tocotrienol) bajó marcadores de resorción ósea; como alimento, sin cambios en lípidos |
 | Guar (PHGG y goma guar) | La goma viscosa forma grumos y un bolo que obstruye si se toma seca; la PHGG produce gases | Nivel A: PHGG disuelta en bebida. Nivel B: goma guar hidratada en el vórtice de la licuadora dentro de una crema tibia, como primer plato | A: 6 g de PHGG/día. B: 5 g de goma guar por comida, máximo 15 g/día | Moderada: goma guar baja colesterol total (−19 a −20 mg/dL) y LDL (−16 a −17 mg/dL); HbA1c −0,47 %; peso sin efecto. Baja: PHGG mejora la distensión en SII |
+| Limonaria (Cymbopogon citratus) | No hay compuesto que dosificar ni indicación respaldada; el citral se degrada con ácido, luz y hierro; el riesgo renal depende de la dosis y del tiempo | Infusión en frío de 8 h en nevera, hoja seca pesada, una sola porción al día (la porción única es el control de dosis) | 2 g de hoja seca en 250 g de agua; máximo 10 días seguidos y 20 de descanso | Baja y de la misma cohorte sin control: sube hematocrito y hemoglobina, pero baja la eGFR a los 30 días. Contradicha para sueño y ansiedad por vía oral |
 
 **Reglas de uso en consulta**
 
@@ -1852,7 +1853,71 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - **Lactantes y niños pequeños:** la EFSA (2024) consideró insuficientes los datos de la goma guar en alimentos para lactantes (`gastronomia-molecular/hidrocoloides.md`). No apliques estas dosis en menores de 1 año.
 - **Tolerancia:** dolor abdominal, gases, diarrea y cólicos fueron los efectos adversos más frecuentes con la goma guar ([Pittler 2001](<https://doi.org/10.1016/s0002-9343(01)00702-1>)).
 
-## 30. Seguridad para todas las preparaciones
+## 30. Limonaria (*Cymbopogon citratus*): infusión en frío con tope de dosis y de días
+
+**Antes de la receta: esta sección no tiene una indicación nutracéutica respaldada.** La limonaria entra al documento como **ingrediente de cocina con un techo de seguridad**, no como nutracéutico con una dosis eficaz. Es la primera sección del documento cuyo objetivo principal es limitar la exposición, no entregar un compuesto.
+
+**Por qué.** El único ensayo que informó un beneficio sistémico (más hemoglobina y hematocrito) y el único que informó un daño (caída de la filtración glomerular) son **la misma cohorte**: 105 adultos de 18 a 35 años, sin grupo control, que tomaron infusiones de 2, 4 u 8 g de hoja en polvo una vez al día por 30 días ([Ekpenyong 2015a](https://doi.org/10.1089/jmf.2013.0184); [Ekpenyong 2015b](https://doi.org/10.1053/j.jrn.2014.08.005)). No se puede tomar el beneficio y descartar el riesgo: vienen del mismo diseño.
+
+**El problema.**
+
+- **Dosis y tiempo.** A los 30 días, la depuración de creatinina y la eGFR bajaron en **todos** los grupos, incluido el de 2 g. A los 10 días, con 2 o 4 g no cambiaron ([Ekpenyong 2015b](https://doi.org/10.1053/j.jrn.2014.08.005)).
+- **El aroma se pierde.** El citral se degrada con el ácido (más rápido a pH 3), la luz ultravioleta y el hierro ferroso ([Kim 2018](https://doi.org/10.1007/s10068-018-0532-9); [Ay 2019](https://doi.org/10.1021/acs.jafc.8b07034)).
+- **No hay compuesto que dosificar.** No existe un estudio de odorantes clave ni un marcador de exposición validado para la hoja. No se puede decir cuánto citral llega a la taza.
+
+**La técnica.** Pesa la hoja seca, prepara la infusión **en frío** y sirve **una sola porción al día**. El frío evita evaporar el citral y no concentra la infusión por error. La porción única es el control de dosis: una jarra para varios días lleva a tomar más de 2 g diarios *(interpretación)*.
+
+**Ingredientes** (1 porción al día)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Agua fría | 250 | 99,2 |
+| Hoja de limonaria seca, picada fina | 2,0 | 0,79 |
+
+Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infusions` sustituye hoja seca por el doble de hoja fresca *(interpretación)*.
+
+**Proceso**
+
+1. Pesa 2,0 g de hoja seca en una báscula de 0,1 g. No la midas en manojos: el peso cambia mucho.
+2. Pon la hoja y el agua fría en un frasco de vidrio. Tapa.
+3. Deja en la nevera, lejos de la luz, 8 h.
+4. Cuela con un colador fino.
+5. Toma la porción completa en el día.
+6. Si quieres un toque ácido, añade el jugo de limón o de naranja al servir, no antes.
+7. **Tope:** una porción al día, máximo 10 días seguidos. Después, descansa 20 días *(interpretación con Ekpenyong 2015b: a los 10 días, 2 g no cambiaron la eGFR; a los 30 días, sí)*.
+
+**Por qué funciona.** La infusión en frío extrae el aroma sin evaporar el citral ni hervir la hoja. El ácido va al final porque degrada el citral. El tope de días viene del único estudio que midió función renal con esta forma de preparación.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Aroma débil | Hoja vieja o infusión corta | Usa hoja del año; sube el tiempo a 12 h en nevera; no subas los gramos |
+| Sabor a heno o amargo | Hoja hervida o tallo leñoso | No hiervas; usa la parte tierna de la hoja |
+| El aroma se apaga en horas | Luz o ácido añadido antes | Frasco opaco; añade el cítrico al servir |
+| Ganas de preparar una jarra grande | Comodidad | No la hagas: la porción única es el control de dosis |
+
+**Evidencia clínica** (según PubMed). Toda la evidencia por vía oral es de **confianza baja**: estudios pequeños, de un solo grupo de investigación, sin grupo control o sin análisis por intención de tratar.
+
+- **Baja (serie roja), misma cohorte que el riesgo renal:** con 2, 4 u 8 g/día por 30 días subieron el hematocrito, la hemoglobina y los eritrocitos; el VCM, la HCM y la CHCM no cambiaron. Los leucocitos bajaron, salvo neutrófilos y linfocitos ([Ekpenyong 2015a](https://doi.org/10.1089/jmf.2013.0184)). **No la uses como tratamiento de la anemia:** no hubo grupo control y el mismo diseño mostró caída de la eGFR.
+- **Contradicha (sueño y ansiedad por vía oral):** la infusión no mejoró el sueño ni la ansiedad inducida en un ensayo controlado doble ciego ([Leite 1986](<https://doi.org/10.1016/0378-8741(86)90074-7>)).
+- **Baja (ansiedad por inhalación, no por vía oral):** en 38 pacientes de periodoncia, inhalar el aceite esencial bajó la ansiedad, la presión sistólica y diastólica y la frecuencia cardiaca ([Maybodi 2025](https://doi.org/10.1186/s12906-025-04834-w)). Es aromaterapia: no aplica a la infusión que se bebe.
+- **Baja (candidiasis oral):** en 90 personas con VIH, la infusión de limonaria se comparó con violeta de genciana al 0,5 %. **Por intención de tratar no hubo diferencia**; solo el análisis de quienes completaron favoreció a las ramas de limón y limonaria ([Wright 2009](https://doi.org/10.1016/j.phymed.2008.07.015)). Es un enjuague, no un nutracéutico.
+- **Baja (pitiriasis versicolor), tópica:** el aceite esencial curó al 60 %, frente a más del 80 % con ketoconazol al 2 % ([Carmo 2013](https://doi.org/10.1590/abd1806-4841.20131800)). El comparador fue mejor.
+- **Qué aporta esta receta:** sabor, aroma y líquido. No entrega una dosis conocida de ningún compuesto activo *(interpretación)*.
+
+**Seguridad**
+
+- **Riñón (lo más importante):** con infusión de 2 a 8 g diarios por 30 días bajaron la eGFR y la depuración de creatinina, según la dosis y el tiempo. La creatinina sérica y urinaria subió en todos los grupos; la urea sérica subió con 4 y 8 g ([Ekpenyong 2015b](https://doi.org/10.1053/j.jrn.2014.08.005)). Con enfermedad renal, trasplante o fármacos nefrotóxicos, no la uses a diario. Si una persona la toma a diario desde hace semanas, mide creatinina y eGFR.
+- **Niños y lactancia:** el Vademécum Colombiano la contraindica en menores de 2 años y en la lactancia.
+- **Embarazo:** no hay datos en humanos. El citral tuvo efectos reproductivos en animales. No uses aceite esencial ni dosis medicinales.
+- **Aceite esencial:** no lo tomes por vía oral. En la piel, el citral (geranial y neral) es alergeno de declaración obligatoria en la UE (Reglamento 1223/2009, Anexo III, entrada 70): diluye y haz prueba en la piel.
+- **Interacciones:** no encontré estudios de interacción con medicamentos. Trátalo como dato faltante, no como ausencia de riesgo.
+- **No la presentes** como hipnótico, ansiolítico, fuente de hierro ni tratamiento de la anemia.
+
+**Dónde está el resto.** La ficha completa de la limonaria (composición, química del citral, regulación de la FDA y la UE, 5 preparaciones moleculares, maridaje por odorantes y 2 recetas de maridaje) está en `healing-herbal-infusions/evidencia/limonaria.md` del repositorio `Melari1593/bookskills`.
+
+## 31. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -1981,7 +2046,13 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - Separa metformina, digoxina y penicilina al menos 2 h; con insulina o sulfonilureas, vigila la glucosa.
 - Pregunta por asma o alergia a la goma guar; compra con registro sanitario (pentaclorofenol y dioxinas en 2007).
 
-## 31. Huecos y log de búsqueda
+**Limonaria (sección 30)**
+
+- Riñón: no la uses a diario por más de 10 días; con enfermedad renal o fármacos nefrotóxicos, evítala y mide creatinina y eGFR.
+- No en menores de 2 años ni en lactancia (Vademécum Colombiano); en embarazo, sin dosis medicinales ni aceite esencial.
+- No es fuente de hierro ni tratamiento de la anemia, y no sirve como hipnótico ni ansiolítico por vía oral.
+
+## 32. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -2006,6 +2077,7 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 - Cardamomo: pérdida de terpenos en la molienda casera y en 12 h de nevera; equivalencia entre 1,5 g en bebida y las cápsulas; vaina entera frente a semilla sola; seguridad de 3 g/día en embarazo, lactancia y litiasis biliar.
 - Achiote: bixina y tocotrienoles de la semilla colombiana; rendimiento de la extracción en aceite a 60 °C frente al freído tradicional; vida útil del aceite y de la vinagreta; interacciones de los tocotrienoles con anticoagulantes.
 - Guar: viscosidad de la crema con 1,43 % de goma guar y su efecto glucémico frente a la goma en agua; intervalo real con los medicamentos; PHGG y absorción de hierro en humanos; seguridad en embarazo; normas del INVIMA para la PHGG.
+- Limonaria: no hay estudio de odorantes clave ni marcador de exposición al citral; la señal renal y la hematológica vienen de una sola cohorte sin grupo control; falta replicación independiente; no hay datos de interacción con medicamentos ni de seguridad en el embarazo; el tope de 10 días es una interpretación del día 10 del estudio renal, no una pauta publicada.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -2079,5 +2151,6 @@ Ambas son **dosis de ensayo**, no dosis de alimento.
 | "partially hydrolyzed guar gum"\[Title\] AND (meta-analysis OR systematic review OR randomized); "guar gum"\[Title\] AND (meta-analysis OR randomized controlled trial) (03-12-2026) | 25 / 73 | Niv 2016, Yasukawa 2019, Chan 2022, Linetzky Waitzberg 2012, Han 2026, Alam 2000, Alam 2015, Freitas 2006, Cantón Blanco 2017, Abe 2023, Setayesh 2023, Lin 2021, Li 2023, Javad Alaeian 2023, Lalor 1990, Cherta-Murillo 2025, Watson 2019, Pittler 2001 |
 | guar\[Title\] AND (esophageal obstruction OR occupational asthma OR dioxin OR pentachlorophenol); "guar gum"\[Title\] AND (digoxin OR metformin OR penicillin) (03-12-2026) | 8 / 36 | Lewis 1992, Ranft 1983, Malo 1990, Lagier 1990, Dumanoglu 2022, Gin 1989, Huupponen 1984 |
 | Web: guar gum India pentachlorophenol dioxins 2007 European Commission (03-12-2026) | — | Decisión 2008/352/CE, Reglamento (UE) 258/2010 y Reglamento de Ejecución (UE) 2015/175 |
+| Cymbopogon citratus randomized controlled trial humans; lemongrass infusion renal function creatinine clearance; citral oral bioavailability pharmacokinetics human (17-12-2026) | 6 / 1 / 1 | Ekpenyong 2015a (J Med Food), Ekpenyong 2015b (J Ren Nutr), Maybodi 2025, Wright 2009, Carmo 2013; sin datos de farmacocinética oral del citral en humanos |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
