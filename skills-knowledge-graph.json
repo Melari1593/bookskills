@@ -224,6 +224,11 @@
       "id": "understanding-nutrition-knowledge-graph",
       "path": "skills/understanding-nutrition-knowledge-graph/SKILL.md",
       "category": "alimentos"
+    },
+    {
+      "id": "biophysics-research",
+      "path": "skills/biophysics-research/SKILL.md",
+      "category": "biotecnologia"
     }
   ],
   "edges": [
@@ -885,6 +890,48 @@
       "source": "super-powders-katrine-van-wyk",
       "target": "understanding-nutrition-knowledge-graph",
       "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "ahern-biochemistry",
+      "type": "complementary-skill",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "bioelectronic-fungal-machines",
+      "type": "complementary-skill",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "biophilic-biodesign",
+      "type": "complementary-skill",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "haider-biomaterial-fabrication",
+      "type": "complementary-skill",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "bar-meir-fluid-mechanics",
+      "type": "complementary-skill",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "grafo-cientifico",
+      "type": "complementary-skill",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "bookskills-orchestrator",
+      "type": "complementary-skill",
       "status": "inferred"
     }
   ]
