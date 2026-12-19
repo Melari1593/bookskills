@@ -2002,6 +2002,10 @@ Dos porciones al día dan los 40 g de ajonjolí de los ensayos.
 - **Niños:** no apliques el nivel B. La dosis de los ensayos es de adultos.
 - **Embarazo y lactancia:** no buscado a esta dosis. Trátalo como dato faltante.
 
+**Esta receta no tiene aroma a ajonjolí tostado.** El tostado a 110 °C protege la grasa, pero queda por debajo del umbral de Maillard: no se forman las pirazinas, los tioles ni los fenoles ahumados. Los estudios de aroma tostaron la semilla entre 170 y 260 °C ([Zhao 2025](https://doi.org/10.1016/j.foodres.2025.117567)). Son dos productos distintos y no se piden a la vez.
+
+Si quieres las dos cosas en el mismo plato, usa **dos ajonjolíes**: los 20 g de pasta a 110 °C para la dosis, y una pizca aparte tostada a 200 °C, espolvoreada encima, para el aroma. No cuentes esa pizca dentro de los 40 g del día.
+
 **Dónde está el resto.** El perfil aromático del ajonjolí tostado y sus puentes con el café están en `odorantes-db`. El aceite de ajonjolí como medio y el *oil pulling* están en `healing-herbal-infusions/evidencia/ajonjoli.md`.
 
 ## 34. Seguridad para todas las preparaciones
