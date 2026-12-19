@@ -46,6 +46,11 @@
       "category": "diseno"
     },
     {
+      "id": "biophysics-research",
+      "path": "skills/biophysics-research/SKILL.md",
+      "category": "biotecnologia"
+    },
+    {
       "id": "bookskills-orchestrator",
       "path": "skills/bookskills-orchestrator/SKILL.md",
       "category": "grafos"
@@ -224,11 +229,6 @@
       "id": "understanding-nutrition-knowledge-graph",
       "path": "skills/understanding-nutrition-knowledge-graph/SKILL.md",
       "category": "alimentos"
-    },
-    {
-      "id": "biophysics-research",
-      "path": "skills/biophysics-research/SKILL.md",
-      "category": "biotecnologia"
     }
   ],
   "edges": [
@@ -295,6 +295,12 @@
     {
       "source": "ahern-biochemistry",
       "target": "bioflowers-colombia",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "ahern-biochemistry",
+      "target": "biophysics-research",
       "type": "shared-category",
       "status": "inferred"
     },
@@ -396,6 +402,12 @@
     },
     {
       "source": "bioelectronic-fungal-machines",
+      "target": "biophysics-research",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "bioelectronic-fungal-machines",
       "target": "haider-biomaterial-fabrication",
       "type": "shared-category",
       "status": "inferred"
@@ -409,6 +421,12 @@
     {
       "source": "bioelectronic-fungal-machines",
       "target": "origami-biotech",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "bioflowers-colombia",
+      "target": "biophysics-research",
       "type": "shared-category",
       "status": "inferred"
     },
@@ -457,6 +475,24 @@
     {
       "source": "biophilic-biodesign",
       "target": "precolombian-design-colombia",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "haider-biomaterial-fabrication",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "modulo-fitoquimico",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "biophysics-research",
+      "target": "origami-biotech",
       "type": "shared-category",
       "status": "inferred"
     },
@@ -890,48 +926,6 @@
       "source": "super-powders-katrine-van-wyk",
       "target": "understanding-nutrition-knowledge-graph",
       "type": "shared-category",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "ahern-biochemistry",
-      "type": "complementary-skill",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "bioelectronic-fungal-machines",
-      "type": "complementary-skill",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "biophilic-biodesign",
-      "type": "complementary-skill",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "haider-biomaterial-fabrication",
-      "type": "complementary-skill",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "bar-meir-fluid-mechanics",
-      "type": "complementary-skill",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "grafo-cientifico",
-      "type": "complementary-skill",
-      "status": "inferred"
-    },
-    {
-      "source": "biophysics-research",
-      "target": "bookskills-orchestrator",
-      "type": "complementary-skill",
       "status": "inferred"
     }
   ]
