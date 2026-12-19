@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 2026-12-17
+Documento de recetas y evidencia · actualizado 19 de diciembre de 2026
 
 ## Resumen
 
-Treinta y dos preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Treinta y tres preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ Treinta y dos preparaciones llevan un nutracéutico en una porción medida. La t
 | Achiote (bixina y tocotrienoles) | Bixina liposoluble que se degrada con calor, luz, oxígeno y pH alcalino; la dosis de ensayo solo existe en extractos | Aceite tibio a 60 °C (no freír la semilla) y vinagreta fría con limón y xantana 0,25 % | 20 g de vinagreta = 10 g de aceite de achiote; bixina ≤ 4,6 mg (techo teórico) | Baja: el extracto (300–600 mg/día de tocotrienol) bajó marcadores de resorción ósea; como alimento, sin cambios en lípidos |
 | Guar (PHGG y goma guar) | La goma viscosa forma grumos y un bolo que obstruye si se toma seca; la PHGG produce gases | Nivel A: PHGG disuelta en bebida. Nivel B: goma guar hidratada en el vórtice de la licuadora dentro de una crema tibia, como primer plato | A: 6 g de PHGG/día. B: 5 g de goma guar por comida, máximo 15 g/día | Moderada: goma guar baja colesterol total (−19 a −20 mg/dL) y LDL (−16 a −17 mg/dL); HbA1c −0,47 %; peso sin efecto. Baja: PHGG mejora la distensión en SII |
 | Limonaria (Cymbopogon citratus) | No hay compuesto que dosificar ni indicación respaldada; el citral se degrada con ácido, luz y hierro; el riesgo renal depende de la dosis y del tiempo | Infusión en frío de 8 h en nevera, hoja seca pesada, una sola porción al día (la porción única es el control de dosis) | 2 g de hoja seca en 250 g de agua; máximo 10 días seguidos y 20 de descanso | Baja y de la misma cohorte sin control: sube hematocrito y hemoglobina, pero baja la eGFR a los 30 días. Contradicha para sueño y ansiedad por vía oral |
+| Ajonjolí (Sesamum indicum) | La semilla entera no se digiere; molida se enrancia; 40 g/día no se comen solos; la cáscara concentra calcio y oxalato | Tostado suave a 110 °C, molienda al momento y salsa fría emulsionada con agua añadida de a 5 g y limón al final | Nivel A: 15 g de ajonjolí molido. Nivel B: 20 g por porción, 2 porciones = 40 g/día | Moderada en diabetes tipo 2 (LDL −29, colesterol total −33, HbA1c −0,98 %); baja en artrosis de rodilla a 40 g/día; presión solo −3,2 mmHg en los ensayos de buena calidad |
 
 **Reglas de uso en consulta**
 
@@ -1925,7 +1926,85 @@ Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infus
 
 **Dónde está el resto.** La ficha completa de la limonaria (composición, química del citral, regulación de la FDA y la UE, 5 preparaciones moleculares, maridaje por odorantes y 2 recetas de maridaje) está en `healing-herbal-infusions/evidencia/limonaria.md` del repositorio `Melari1593/bookskills`.
 
-## 33. Seguridad para todas las preparaciones
+## 33. Ajonjolí (*Sesamum indicum*): salsa fría de ajonjolí molido al momento
+
+**Objetivo.** Llevar el ajonjolí a la dosis de los ensayos: **40 g al día de semilla molida**, en dos porciones de 20 g. Es la dosis que usaron los ensayos de lípidos, glucemia y artrosis de rodilla.
+
+- **Nivel A, dosis de alimento:** 15 g de ajonjolí molido como aderezo.
+- **Nivel B, dosis de ensayo:** 2 porciones de salsa al día, 20 g de ajonjolí cada una.
+
+**Antes de la receta: el ajonjolí es un alergeno mayor.** Pregunta por alergia **antes** de indicarla. Esta es la sección del documento con el punto de seguridad más estrecho: la dosis mínima que provocó una reacción fue de **30 mg de semilla**, menos de lo que pesa media cucharadita ([Morisset 2003](https://doi.org/10.1046/j.1365-2222.2003.01734.x)).
+
+**El problema.**
+
+- **La semilla entera no se digiere.** Pasa casi intacta por el tubo digestivo *(interpretación)*. Los ensayos usaron semilla molida o en polvo, no entera.
+- **Molida se oxida.** El ajonjolí tiene mucha grasa poliinsaturada. Molido y guardado, se enrancia *(interpretación)*.
+- **40 g es mucho para comer solo.** Repartirlo en una salsa es la única forma práctica de llegar a la dosis sin comer dos puñados de semilla *(interpretación)*.
+- **La cáscara concentra el calcio y el oxalato.** El ajonjolí sin descascarar aporta más calcio; el descascarado, menos. Ninguna de las dos formas está medida en este documento.
+
+**La técnica.** Tuesta suave, muele al momento y emulsiona en frío. La pasta de ajonjolí recién molida se espesa al añadir agua y después se afloja: esa es la emulsión que hace la salsa. El limón y el agua fría evitan calentar la grasa.
+
+**Ingredientes** (1 porción de unos 51 g, con 20 g de ajonjolí)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Ajonjolí entero, tostado suave y molido al momento | 20,0 | 39,1 |
+| Agua fría | 24,0 | 46,9 |
+| Jugo de limón | 6,0 | 11,7 |
+| Ajo rallado | 1,0 | 1,96 |
+| Sal fina | 0,2 | 0,39 |
+
+Dos porciones al día dan los 40 g de ajonjolí de los ensayos.
+
+**Proceso**
+
+1. Pesa el ajonjolí en una báscula de 0,1 g.
+2. Tuesta a 110 °C por 12 min, moviendo dos veces. No lo dores: a más temperatura la grasa se oxida *(regla tomada de la sección 23, semillas de calabaza)*.
+3. Deja enfriar por completo.
+4. Muele en molinillo hasta una pasta. Muele solo lo que vas a usar en el día.
+5. Pon la pasta en un tazón. Añade el ajo y la sal.
+6. Añade el agua fría de a 5 g, batiendo con tenedor. La pasta se endurece primero. Sigue batiendo: se afloja y se vuelve cremosa.
+7. Añade el jugo de limón al final.
+8. Sirve sobre verduras, lentejas, pollo frío o arepa. No la calientes.
+9. Guarda en la nevera y úsala el mismo día *(propuesta, sin validar)*.
+
+**Por qué funciona.** Moler rompe la cáscara y libera la grasa y los lignanos: la semilla entera sale sin digerir. El agua añadida de a poco invierte la emulsión de la pasta, primero rígida y después cremosa. El frío y el mismo día limitan la oxidación de la grasa poliinsaturada *(interpretación)*.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| La pasta se endurece y no afloja | Agua añadida de golpe | Sigue batiendo y añade agua de a 5 g |
+| Sabor amargo | Tostado muy fuerte o semilla vieja | Baja a 110 °C y 10 min; usa semilla del año |
+| Salsa que se separa en la nevera | Reposo largo | Bátela otra vez con 5 g de agua; úsala el mismo día |
+| Arenosa | Molienda corta | Muele 60 s más; el molinillo debe estar seco |
+| Rancia o con olor a pintura | Ajonjolí molido guardado | Muele solo la porción del día |
+
+**Evidencia clínica** (según PubMed)
+
+- **Moderada (lípidos y glucemia en diabetes tipo 2):** en 13 estudios con 731 participantes y evaluación GRADE, el ajonjolí bajó la glucosa en ayunas 28,48 mg/dL, la HbA1c 0,98 %, la glucosa posprandial 15,90 mg/dL, el LDL 29,72 mg/dL, el colesterol total 32,76 mg/dL y los triglicéridos 33,46 mg/dL ([Mirzababaei 2025](https://doi.org/10.1016/j.dsx.2025.103264)). En 10 ensayos, bajaron los triglicéridos 37,61 mg/dL, el colesterol total 32,69 mg/dL y el LDL 28,72 mg/dL, sin cambio en HDL, peso ni IMC ([Hosseini 2024](https://doi.org/10.1016/j.numecd.2024.01.020)).
+- **Baja a moderada (glucemia):** en 8 ensayos con 395 personas con diabetes tipo 2, la glucosa en ayunas bajó 28,61 mg/dL y la HbA1c 0,99 %. La insulina en ayunas no cambió ([Sohouli 2023](https://doi.org/10.1002/ptr.7918)). En otros 8 ensayos, la glucosa bajó 21,31 mg/dL y la HbA1c 0,75 %, sin cambio en HOMA-IR ([Hadi 2022](https://doi.org/10.1002/ptr.7379)).
+- **Baja (lípidos en población general):** en 10 ensayos controlados, el colesterol total, el LDL y el HDL **no cambiaron**. Solo bajaron los triglicéridos (−0,24 mmol/L) ([Khalesi 2016](https://doi.org/10.1017/S0007114515005012)). El efecto grande sobre el colesterol se vio en diabetes, no en población sana.
+- **Baja (presión arterial), con una advertencia:** en 8 ensayos con 843 personas, la sistólica bajó 7,83 mmHg y la diastólica 5,83 mmHg, pero con heterogeneidad casi total (I² = 99 % y 98 %). Al limitar el análisis a los 4 ensayos de buena calidad, la sistólica bajó solo 3,23 mmHg y la diastólica no cambió ([Khalesi 2017](https://doi.org/10.1002/jsfa.8361)). **Usa la cifra de los ensayos buenos, no la del total.**
+- **Baja (artrosis de rodilla), a esta misma dosis:** 40 g/día de ajonjolí por 2 meses, junto al tratamiento estándar, mejoraron el dolor, el KOOS y la prueba Timed Up and Go frente al control ([Eftekhar Sadat 2013](https://doi.org/10.1111/1756-185X.12133)). En la misma cohorte bajaron la malondialdehído y la PCR ultrasensible dentro del grupo, pero solo la IL-6 difirió entre grupos ([Khadem Haghighian 2015](https://pubmed.ncbi.nlm.nih.gov/25871017/)).
+- **Baja (sesamina aislada, no es esta receta):** en 7 ensayos con 212 participantes, la sesamina bajó el colesterol total 10,89 mg/dL, el LDL 8,43 mg/dL y la sistólica 3,66 mmHg. No cambió el HDL, los triglicéridos, la diastólica ni el peso ([Sun 2022](https://doi.org/10.3389/fendo.2022.842152)). La sesamina en cápsulas es un suplemento, no la semilla.
+- **Tópico (fuera de este documento):** el aceite de ajonjolí en la piel tiene metaanálisis para dolor por trauma de extremidad ([Zeraatkar 2024](https://doi.org/10.1111/iwj.14907)) y para flebitis por infusión ([Hosseini 2025](https://doi.org/10.1016/j.ctim.2024.103122)). Ver la ficha de `healing-herbal-infusions`.
+
+**Seguridad**
+
+- **Alergia (lo más importante):** la prevalencia va de 0,1 % a 0,9 % según la región y la edad, las reacciones pueden ser graves o mortales, y se resuelve en 20 % a 50 % de los casos ([Oriel 2024](https://doi.org/10.1016/j.jaip.2023.11.008)). En pruebas de provocación, el 42 % de las reacciones al ajonjolí tuvo síntomas respiratorios, más que con huevo (12 %) o maní (20 %); el umbral más bajo fue de 30 mg de semilla, y 5 de 6 provocaciones con **aceite** de ajonjolí fueron positivas, con choque anafiláctico a 1 y a 5 mL ([Morisset 2003](https://doi.org/10.1046/j.1365-2222.2003.01734.x)).
+  - La pasta concentra proteína. Quien tolera semillas sueltas puede reaccionar a la pasta ([Oriel 2024](https://doi.org/10.1016/j.jaip.2023.11.008)).
+  - En Estados Unidos, el ajonjolí es el noveno alergeno mayor y debe declararse en la etiqueta desde el 1 de enero de 2023 ([FDA, FASTER Act](https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen)). No verifiqué la norma de etiquetado de Colombia.
+- **Antidiabéticos:** la HbA1c bajó cerca de 1 punto en los metaanálisis de diabetes. Con insulina o sulfonilureas, vigila la glucemia y avisa al médico tratante.
+- **Antihipertensivos:** el efecto real es pequeño (unos 3 mmHg), pero vigila la presión si ya toma antihipertensivos *(interpretación)*.
+- **Calorías:** 40 g de ajonjolí son unos 230 kcal *(cálculo con 575 kcal/100 g; valor de tabla, no verificado en esta búsqueda)*. Cuéntalas.
+- **Oxalato y cálculos renales:** el ajonjolí aporta oxalato. No encontré una cifra verificada para la semilla en esta búsqueda. Con litiasis de oxalato de calcio, no uses el nivel B sin valoración.
+- **Niños:** no apliques el nivel B. La dosis de los ensayos es de adultos.
+- **Embarazo y lactancia:** no buscado a esta dosis. Trátalo como dato faltante.
+
+**Dónde está el resto.** El perfil aromático del ajonjolí tostado y sus puentes con el café están en `odorantes-db`. El aceite de ajonjolí como medio y el *oil pulling* están en `healing-herbal-infusions/evidencia/ajonjoli.md`.
+
+## 34. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -2060,7 +2139,13 @@ Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infus
 - No en menores de 2 años ni en lactancia (Vademécum Colombiano); en embarazo, sin dosis medicinales ni aceite esencial.
 - No es fuente de hierro ni tratamiento de la anemia, y no sirve como hipnótico ni ansiolítico por vía oral.
 
-## 34. Huecos y log de búsqueda
+**Ajonjolí (sección 33)**
+
+- Alergeno mayor: pregunta por alergia antes de indicarla; el umbral más bajo descrito fue de 30 mg de semilla y hubo choque con 1 mL de aceite.
+- La pasta concentra proteína: quien tolera semillas sueltas puede reaccionar a la pasta.
+- Con antidiabéticos vigila la glucemia (HbA1c baja cerca de 1 punto); con litiasis de oxalato, no uses el nivel B sin valoración.
+
+## 35. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -2086,6 +2171,7 @@ Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infus
 - Achiote: bixina y tocotrienoles de la semilla colombiana; rendimiento de la extracción en aceite a 60 °C frente al freído tradicional; vida útil del aceite y de la vinagreta; interacciones de los tocotrienoles con anticoagulantes.
 - Guar: viscosidad de la crema con 1,43 % de goma guar y su efecto glucémico frente a la goma en agua; intervalo real con los medicamentos; PHGG y absorción de hierro en humanos; seguridad en embarazo; normas del INVIMA para la PHGG.
 - Limonaria: no hay estudio de odorantes clave ni marcador de exposición al citral; la señal renal y la hematológica vienen de una sola cohorte sin grupo control; falta replicación independiente; no hay datos de interacción con medicamentos ni de seguridad en el embarazo; el tope de 10 días es una interpretación del día 10 del estudio renal, no una pauta publicada.
+- Ajonjolí: oxalato y calcio de la semilla con cáscara y sin cáscara; cuánto lignano queda tras el tostado a 110 °C; estabilidad de la pasta recién molida en nevera; norma de etiquetado de alergenos en Colombia; seguridad de 40 g/día en embarazo y en niños.
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -2160,5 +2246,7 @@ Equivalencia con hoja fresca: unos 4 g, porque la regla de `healing-herbal-infus
 | guar\[Title\] AND (esophageal obstruction OR occupational asthma OR dioxin OR pentachlorophenol); "guar gum"\[Title\] AND (digoxin OR metformin OR penicillin) (03-12-2026) | 8 / 36 | Lewis 1992, Ranft 1983, Malo 1990, Lagier 1990, Dumanoglu 2022, Gin 1989, Huupponen 1984 |
 | Web: guar gum India pentachlorophenol dioxins 2007 European Commission (03-12-2026) | — | Decisión 2008/352/CE, Reglamento (UE) 258/2010 y Reglamento de Ejecución (UE) 2015/175 |
 | Cymbopogon citratus randomized controlled trial humans; lemongrass infusion renal function creatinine clearance; citral oral bioavailability pharmacokinetics human (17-12-2026) | 6 / 1 / 1 | Ekpenyong 2015a (J Med Food), Ekpenyong 2015b (J Ren Nutr), Maybodi 2025, Wright 2009, Carmo 2013; sin datos de farmacocinética oral del citral en humanos |
+| sesame\[Title\] AND meta-analysis\[pt\]; sesamin\[Title\] AND (randomized OR trial OR supplementation); sesame knee osteoarthritis randomized (19-12-2026) | 12 / 39 / 3 | Mirzababaei 2025, Hosseini 2024, Sohouli 2023, Hadi 2022, Khalesi 2016, Khalesi 2017, Sun 2022, Eftekhar Sadat 2013, Khadem Haghighian 2015, Zeraatkar 2024, Hosseini 2025 |
+| sesame allergy prevalence anaphylaxis threshold; web: FASTER Act sesame ninth major allergen (19-12-2026) | 3 / — | Oriel 2024, Morisset 2003, FDA (FASTER Act, vigente desde el 1 de enero de 2023) |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
