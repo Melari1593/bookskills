@@ -149,7 +149,9 @@ Odorantes compartidos encontrados en PubMed:
 | 2-furfuriltiol | Café tostado, azufrado | Clave al tostar (Poisson 2009, doi:10.1021/jf901683v; Gigl 2021, doi:10.1021/acs.jafc.1c06163) | Entre los FD más altos en semilla tostada (Tamura 2010, doi:10.1021/jf100623a) | Alta |
 | Furaneol (HDMF) | Caramelo | FD/OAV altos (Chen 2025, doi:10.3390/foods14183192) | FD alto (Tamura 2010); OAV alto en aceite (Jia 2019, doi:10.1111/jfbc.12786) | Alta |
 | 4-vinilguayacol | Clavo | OAV alto (Chen 2025); aumenta al tostar (Czerny 2000, doi:10.1021/jf990609n) | FD alto (Tamura 2010); clave en pasta (Yang 2024, doi:10.1016/j.foodchem.2024.139809) | Alta |
-| Guayacol, 4-etilguayacol | Ahumado | Chen 2025; Czerny 2000 | Clave del ahumado del aceite (Zhao 2025, doi:10.1016/j.foodres.2025.117567) | Alta |
+| Guayacol, 4-etilguayacol, 4-vinilguayacol | Ahumado | Chen 2025; Czerny 2000 | **Nivel A** por reconstrucción sensorial en el aceite de semilla tostada a 220 °C; guayacol y 4-etilguayacol con efecto aditivo completo sobre la intensidad ahumada (Zhao 2025, doi:10.1016/j.foodres.2025.117567) | Alta |
 | Alquilpirazinas (2-etil-3-metil-, 2-etil-3,5-dimetil-) | Tostado, frutos secos | FD 2048 en café turco (Turan Ayseli 2020, doi:10.1016/j.foodchem.2020.127821) | 2-etil-3-metilpirazina clave en pasta (Yang 2024) | Media-alta |
+
+**La temperatura decide:** este perfil es de semilla tostada entre 170 y 260 °C. Por debajo del umbral de Maillard no se forman los guayacoles, las pirazinas ni los tioles, así que un ajonjolí tostado suave (110 °C) no puentea con el café *(interpretación)*.
 
 Diferencias: el café aporta ésteres frutales, dicetonas, sotolón y β-damascenona; el ajonjolí, tiazoles y 2-acetil-1,4,5,6-tetrahidropiridina (Kuang 2025, doi:10.1016/j.foodchem.2025.146671). Implicaciones: overtoning tostado–caramelo (café + ajonjolí + caramelo), café recién preparado porque el 2-furfuriltiol se une a melanoidinas y se pierde (Gigl 2021), ajonjolí tostado al momento, contraste frutal (naranja, frutos rojos) a través de los ésteres del café.

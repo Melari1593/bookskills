@@ -32,6 +32,7 @@ python3 scripts/pruebas.py                        # integridad, regresión, sin�
 
 ## Límites
 
+- El lote 13 (2026-12-19) sube el guayacol y el 4-vinilguayacol del ajonjolí tostado a **nivel A** y añade el 4-etilguayacol (A) y el 4-metilfenol (C), desde un estudio de reconstrucción sensorial del aroma ahumado del aceite (Zhao 2025, doi:10.1016/j.foodres.2025.117567). Con eso el ajonjolí tostado pasa a tener 3 odorantes de nivel A y su puente con el café sube a 6 compartidos.
 - Solo 10 de los 60 estudios tenían texto completo de acceso abierto. Los demás se extrajeron del resumen, así que faltan cifras de FD/OAV y algunos compuestos.
 - Los FD y OAV no se comparan entre estudios: dependen del método y la matriz.
 - La asignación de tipo de aroma (14 tipos de Foodpairing) es una heurística por palabras del descriptor.

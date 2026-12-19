@@ -17,6 +17,7 @@ El libro *Healing Herbal Infusions* no trata el ajonjolí. Usa el aceite de oliv
 - **Como medio de infusión:** sirve igual que el aceite de oliva, con una regla nueva: es un **alergeno mayor**. Un ungüento con base de ajonjolí deja de ser apto para quien tiene esa alergia, aunque la hierba infundida sea inocua.
 - **En boca (*oil pulling*):** es el aceite más estudiado de los tres. Mejora la encía frente a enjuagues sin clorhexidina, pero la clorhexidina sigue siendo mejor para la placa. La certeza de la evidencia es **muy baja**.
 - **En la piel:** hay metaanálisis para dolor por trauma de extremidad y para flebitis por infusión. En artrosis de rodilla no fue inferior al diclofenaco gel en algunos desenlaces, pero no en todos.
+- **Para maridar (§9):** el ajonjolí **tostado fuerte** tiene tres odorantes de nivel A, todos ahumados. Puentea con café (6 compartidos), corteza de pan, salsa de soya y vainilla. El tostado suave de la receta dosificada **no** tiene ese perfil.
 - **No reemplaza el cepillado, la seda dental ni un antibiótico.**
 
 ## 3. Estrategia de búsqueda
@@ -135,15 +136,118 @@ Para el ungüento, sigue la proporción del libro: ½ taza de aceite + ½ oz (�
 - No uses aceite para quemaduras: el aceite retiene el calor (regla 11).
 - No conviertas el enjuague en una golosina ni lo dejes al alcance de niños.
 
-## 9. Maridaje de aroma
+## 9. Maridaje por odorantes (revisión del 2026-12-19)
 
-El ajonjolí **tostado** está en la base `odorantes-db` (lote 1). Comparte con el café tostado 2-furfuriltiol, furaneol, 4-vinilguayacol, guayacol y alquilpirazinas, con confianza alta en varios. Consulta con:
+### 9.1 La advertencia que va primero: la temperatura decide el aroma
 
-```bash
-python3 odorantes-db/scripts/consulta.py ajonjoli_tostado cafe_tostado
-```
+**Todo este maridaje es del ajonjolí tostado a temperatura alta.** Los estudios tostaron la semilla entre **170 y 260 °C**; el perfil de referencia del aroma ahumado se fijó en la muestra de **220 °C por 20 min** ([Zhao 2025](https://doi.org/10.1016/j.foodres.2025.117567)).
 
-El aceite **sin tostar** no tiene ese perfil. No le atribuyas el aroma del tostado.
+La salsa dosificada de `nutraceuticos` §33 tuesta a **110 °C** para no oxidar la grasa. A esa temperatura no hay reacción de Maillard, así que **no se forman las pirazinas, los tioles ni los fenoles ahumados**: esa salsa no tiene el perfil de abajo *(interpretación a partir del umbral de Maillard, que `gastronomia-molecular` marca como dato no confirmado)*.
+
+Son dos productos distintos y no se pueden pedir a la vez:
+
+| Quieres | Tuesta a | Qué obtienes | Qué pierdes |
+|---|---|---|---|
+| La dosis del ensayo (40 g/día) | 110 °C, 12 min | Lignanos y grasa poco oxidada | El aroma tostado |
+| El aroma para maridar | 200–220 °C, 15–20 min | Guayacoles, pirazinas y tioles | Grasa más oxidada; no uses esa porción para el nivel B |
+
+Si quieres las dos cosas en un mismo plato, usa **dos ajonjolíes**: la pasta a 110 °C para la dosis y una pizca tostada fuerte, encima, para el aroma.
+
+### 9.2 Perfil del ajonjolí tostado
+
+24 odorantes en `odorantes-db`, de los cuales **tres son de nivel A** (confirmados por reconstrucción sensorial, el escalón más alto):
+
+| Odorante | Olor | Tipo | Nivel | Nota |
+|---|---|---|---|---|
+| Guayacol | dulce y ahumado | leñoso | **A** | Efecto **aditivo completo** sobre la intensidad ahumada |
+| 4-etilguayacol | ahumado | leñoso | **A** | Efecto aditivo completo |
+| 4-vinilguayacol | ahumado | leñoso | **A** | Efecto aditivo **parcial** |
+| 3-metil-1-buteno-1-tioles (Z y E) | — | — | B | **OAV ≈ 2400.** Su firma propia |
+| 2-metil-1-buteno-1-tioles (Z y E) | — | — | B | OAV ≈ 960. Su firma propia |
+| 2-furfuriltiol, 2-tiofenometanotiol | a café | tostado | C | |
+| 2-etil-6-metilpirazina, 2,4-dimetiltiazol | tostado, a papa asada | tostado | C | |
+| 2,6-dietilpirazina | a nuez | frutos secos | C | |
+| Furaneol (HDMF) | a caramelo | caramelo | C | |
+| 4-metilfenol | ahumado | leñoso | C | Identificado, **no** confirmado en la reconstrucción |
+
+Fuentes: [Zhao 2025](https://doi.org/10.1016/j.foodres.2025.117567) (nivel A), [Tamura 2010](https://doi.org/10.1021/jf100623a), [Tamura 2011](https://doi.org/10.1021/jf202183y), [Yin 2021](https://doi.org/10.1016/j.foodres.2021.110794), [Chen 2025](https://doi.org/10.3390/foods15010146).
+
+**Su firma son los butenotioles.** No los comparte con ningún otro alimento de la base, y sus OAV (960 y 2400) son los más altos de su perfil. Son tioles: se pierden rápido. Por eso el ajonjolí tostado sabe a ajonjolí **recién tostado** y no a otra cosa.
+
+### 9.3 Puentes verificados
+
+Consulta con `python3 odorantes-db/scripts/consulta.py ajonjoli_tostado <alimento>`.
+
+| Pareja | Compartidos | Nivel A en ambos lados | Lectura |
+|---|---|---|---|
+| **Café tostado** | **6** | guayacol, 4-vinilguayacol | El puente más fuerte de la base. Además 2-furfuriltiol, 4-etilguayacol, furaneol y 2-etil-6-metilpirazina |
+| **Corteza de pan** | 3 | guayacol, 4-vinilguayacol | Ahumado puro. Explica el pan con ajonjolí sin recurrir a la tradición |
+| **Maní tostado** | 3 | — | 4-vinilguayacol, 2-metil-3-furantiol (tostado, cárnico), furaneol |
+| **Avellana tostada** | 3 | — | Dos tioles de café: 2-furfuriltiol y 2-tiofenometanotiol |
+| **Salsa de soya** | 2 | **4-etilguayacol** | La tradición asiática **sí** tiene base molecular, y de nivel A |
+| **Vainilla** | 1 | **guayacol** | Un solo puente, pero de nivel A en ambos. El menos obvio |
+
+**Sin puente útil** (solo furaneol, o nada): cacao, té negro, matcha, piña, mango, lichi, fresa, frambuesa, tomate, cebolla, mantequilla, zanahoria.
+
+**Cuidado con el furaneol.** Está en 11 de los 38 alimentos de la base. Un puente que sea solo furaneol **no es señal fuerte**: indica que los dos tienen una nota de caramelo, nada más. En la tabla de arriba el furaneol cuenta como apoyo, nunca como el puente principal.
+
+### 9.4 Qué implica para el plato *(interpretación)*
+
+- **Overtoning tostado-ahumado:** café, ajonjolí y corteza de pan comparten el mismo eje leñoso de nivel A. Los tres juntos dan profundidad sin que ninguno domine. Es el caso de libro.
+- **Maní y avellana son más de lo mismo.** Comparten el eje tostado pero no aportan nada nuevo; úsalos por textura, no por aroma.
+- **Soya es el puente que paga mejor en cocina salada,** porque suma umami y sal a un puente de nivel A. La vinagreta de ajonjolí y soya no es solo costumbre.
+- **Vainilla es la apuesta interesante:** un solo odorante compartido, pero de nivel A en los dos, y de tipos de aroma lejanos (caramelo contra tostado). Es un contraste con anclaje, no un salto al vacío.
+- **Contraste:** los butenotioles no tienen con qué puentear, así que para un plato dinámico usa cítrico (naranja) o verde, que no comparten nada y cortan la grasa.
+- **Matriz:** estos odorantes son hidrofóbicos. Se perciben en grasa, no en agua. Por eso el aceite rinde más que una infusión *(interpretación)*.
+
+### 9.5 Dos reglas de proceso, con fuente
+
+- **No lo guardes molido ni oxidado.** Añadir aceite **fresco** al modelo de Maillard aumentó los aromas tostado, a nuez, dulce y graso; con aceite **oxidado** apareció olor oxidado y **bajaron** los aromas característicos ([Hu 2024](https://doi.org/10.1016/j.foodres.2024.114397)). La regla "muele solo lo del día" ya no es solo interpretación.
+- **Los lignanos del propio ajonjolí moldean su aroma.** La sesamina, la sesamolina y el sesamol **redujeron** la mayoría de pirazinas, aldehídos y cetonas activas, pero **subieron** la percepción de tostado, a nuez y a palomitas, y **bajaron** el verde y el rancio. El sesamol fue el más potente ([Yin 2024](https://doi.org/10.1016/j.foodchem.2024.140079)). Menos compuestos no significó menos aroma característico.
+
+### 9.6 Vinagreta de ajonjolí y soya (puente de nivel A)
+
+| Ingrediente | g | % |
+|---|---|---|
+| Aceite de ajonjolí tostado | 30,0 | 42,9 |
+| Agua fría | 20,0 | 28,6 |
+| Salsa de soya | 10,0 | 14,3 |
+| Jugo de limón | 8,0 | 11,4 |
+| Goma xantana | 0,175 | 0,25 |
+| Ajonjolí tostado a 200 °C, molido grueso, para terminar | 2,0 | — |
+
+1. Dispersa la xantana en el aceite con batidora de inmersión. En aceite no se apelmaza.
+2. Añade el agua y la soya. Bate 30 s.
+3. Añade el limón al final.
+4. Tuesta aparte 2 g de ajonjolí a **200 °C por 15 min**, muele grueso y espolvorea al servir.
+5. Sirve fría. No la calientes: los tioles y los guayacoles son volátiles.
+
+**Por qué funciona.** El 4-etilguayacol está en los dos ingredientes con nivel A, así que el eje ahumado se suma en vez de competir. La soya aporta umami y sal, que la receta no tenía. El limón al final corta la grasa sin cocer el aroma.
+
+**Seguridad.** Alergeno doble: ajonjolí **y** soya. Decláralos. La soya trae sodio: cuéntalo si hay hipertensión. Ver §6.1.
+
+### 9.7 Crema de café y ajonjolí (overtoning, 6 odorantes compartidos)
+
+| Ingrediente | g | % |
+|---|---|---|
+| Leche entera fría | 150,0 | 73,5 |
+| Café filtrado frío, fuerte | 40,0 | 19,6 |
+| Pasta de ajonjolí tostado a 200 °C | 12,0 | 5,9 |
+| Panela rallada | 2,0 | 1,0 |
+| Goma xantana | 0,45 | 0,22 |
+
+1. Tuesta 12 g de ajonjolí a 200 °C por 15 min. Deja enfriar y muele a pasta.
+2. Dispersa la xantana en la panela seca. Así no forma grumos.
+3. Licúa la leche fría, el café y la pasta. Añade la mezcla de xantana con la licuadora andando.
+4. Sirve de inmediato, fría.
+
+**Por qué funciona.** Seis odorantes compartidos, dos de ellos de nivel A en ambos lados (guayacol y 4-vinilguayacol) y el 2-furfuriltiol, que es la nota a café de los dos. Es overtoning: el café no tapa al ajonjolí porque recorren el mismo eje.
+
+**Seguridad.** 40 g de café filtrado aportan cafeína: cuéntala dentro de los 400 mg/día (200 mg en embarazo). El café y el ajonjolí **frenan la absorción del hierro**: no la tomes con una preparación con hierro ni junto a las comidas si hay anemia (ver `nutraceuticos` §23 y §33). Alergeno: ajonjolí.
+
+### 9.8 Lo que no debes prometer
+
+**El aroma del ajonjolí no es un ansiolítico.** Dos estudios en ratones tras estrés por inmersión hallaron menos conducta de ansiedad al inhalar aroma de aceite de ajonjolí, y señalaron la 2,5-dimetilpirazina y el guayacol como activos ([Takemoto 2020](https://doi.org/10.3390/molecules25245915), [Takemoto 2022](https://doi.org/10.3390/molecules27092661)). **Son animales, no personas.** No lo presentes como aromaterapia para la ansiedad ni para el estrés. Es la misma regla que aplicamos a la limonaria.
 
 ## 10. Huecos y datos no confirmados
 
@@ -154,6 +258,9 @@ El aceite **sin tostar** no tiene ese perfil. No le atribuyas el aroma del tosta
 - Oxalato y calcio de la semilla con cáscara y sin cáscara (ver `nutraceuticos` §33).
 - Enjuague bucal en embarazo: sin estudios.
 - Monografía EMA/HMPC del *Sesamum indicum*: no verificada.
+- Umbral exacto de Maillard en el tostado del ajonjolí: la frontera entre 110 °C (sin aroma tostado) y 170 °C (con aroma) no está medida. Los estudios no probaron temperaturas intermedias.
+- Descriptores de olor de los butenotioles: la base no los trae; el resumen del estudio solo da sus OAV.
+- Odorantes del aceite prensado en frío **sin tostar**: Yin 2021 lo usó como comparación, pero la base solo extrajo los del tostado.
 
 ## 11. Recomendación para la skill
 
@@ -162,6 +269,8 @@ El aceite **sin tostar** no tiene ese perfil. No le atribuyas el aroma del tosta
 3. Ofrece el enjuague bucal solo a adultos que saben escupir, como complemento del cepillado, y di que la certeza es muy baja.
 4. Para la vía oral dosificada, remite a `nutraceuticos` §33.
 5. No lo uses en quemaduras ni en niños que no saben escupir.
+6. Para maridar por aroma, usa ajonjolí tostado a 200–220 °C y léelo en §9. No confundas esa porción con la dosis del nivel B de `nutraceuticos` §33, que se tuesta a 110 °C y no tiene ese perfil.
+7. No presentes el aroma del ajonjolí como ansiolítico: la evidencia es en ratones (§9.8).
 
 ## 12. Log de búsqueda
 
@@ -173,6 +282,8 @@ El aceite **sin tostar** no tiene ese perfil. No le atribuyas el aroma del tosta
 | PubMed | 2026-12-19 | `sesame[Title] AND (meta-analysis[Publication Type])` | 12 |
 | PubMed | 2026-12-19 | `sesamin[Title] AND (randomized OR trial OR supplementation)` | 39 |
 | Web (FDA) | 2026-12-19 | `FASTER Act sesame ninth major food allergen labeling` | página oficial de la FDA |
+| PubMed | 2026-12-19 | `sesame oil aroma odorants` | 30 (6 leídos) |
+| odorantes-db | 2026-12-19 | `consulta.py ajonjoli_tostado` y pares con café, maní, corteza de pan, avellana, soya, vainilla, matcha, té negro y cacao | 24 odorantes; 6 parejas con puente |
 
 ## 13. Referencias
 
@@ -188,3 +299,11 @@ El aceite **sin tostar** no tiene ese perfil. No le atribuyas el aroma del tosta
 10. Zeraatkar M, et al. Topical sesame oil for limb trauma pain: systematic review with GRADE. *Int Wound J*. 2024. [doi:10.1111/iwj.14907](https://doi.org/10.1111/iwj.14907)
 11. Hosseini SJ, et al. Topical sesame oil for infusion phlebitis. *Complement Ther Med*. 2025. [doi:10.1016/j.ctim.2024.103122](https://doi.org/10.1016/j.ctim.2024.103122)
 12. FDA. The FASTER Act: Sesame Is the Ninth Major Food Allergen. [fda.gov](https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen)
+13. Zhao TP, et al. Molecular sensory basis of the smoky aroma in sesame oil. *Food Res Int*. 2025;221(Pt 4):117567. [doi:10.1016/j.foodres.2025.117567](https://doi.org/10.1016/j.foodres.2025.117567)
+14. Hu BB, et al. Interaction between lipid oxidation and the Maillard reaction model on aroma formation in fragrant sesame oil. *Food Res Int*. 2024;186:114397. [doi:10.1016/j.foodres.2024.114397](https://doi.org/10.1016/j.foodres.2024.114397)
+15. Yin WT, et al. Sesame lignans modulate aroma formation in sesame oil. *Food Chem*. 2024;457:140079. [doi:10.1016/j.foodchem.2024.140079](https://doi.org/10.1016/j.foodchem.2024.140079)
+16. Takemoto H, et al. Effects of sesame oil aroma on mice after water immersion stress. *Molecules*. 2020;25(24):5915. [doi:10.3390/molecules25245915](https://doi.org/10.3390/molecules25245915)
+17. Takemoto H, et al. Stress-relieving effects of sesame oil aroma and identification of the active components. *Molecules*. 2022;27(9):2661. [doi:10.3390/molecules27092661](https://doi.org/10.3390/molecules27092661)
+18. Tamura H, et al. Key odorants in roasted sesame seed oil. *J Agric Food Chem*. 2011. [doi:10.1021/jf202183y](https://doi.org/10.1021/jf202183y)
+19. Yin WT, et al. Aroma of roasted and cold-pressed sesame oil. *Food Res Int*. 2021;150:110794. [doi:10.1016/j.foodres.2021.110794](https://doi.org/10.1016/j.foodres.2021.110794)
+20. Chen, et al. Volatile profile of sesame oil by roasting condition. *Foods*. 2025;15(1):146. [doi:10.3390/foods15010146](https://doi.org/10.3390/foods15010146)
