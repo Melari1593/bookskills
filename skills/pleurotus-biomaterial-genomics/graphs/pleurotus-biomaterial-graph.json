@@ -1,0 +1,627 @@
+{
+  "version": "0.1.0",
+  "nodes": [
+    {
+      "id": "PC9:80078",
+      "type": "gene",
+      "label": "PC9:80078"
+    },
+    {
+      "id": "Vmh3",
+      "type": "protein",
+      "label": "Vmh3"
+    },
+    {
+      "id": "PC15:1114379",
+      "type": "gene",
+      "label": "PC15:1114379"
+    },
+    {
+      "id": "PC9:115427",
+      "type": "gene",
+      "label": "PC9:115427"
+    },
+    {
+      "id": "putative GPI protein",
+      "type": "protein",
+      "label": "putative GPI protein"
+    },
+    {
+      "id": "PC15:1089609",
+      "type": "gene",
+      "label": "PC15:1089609"
+    },
+    {
+      "id": "PC9:117301",
+      "type": "gene",
+      "label": "PC9:117301"
+    },
+    {
+      "id": "putative acetylglucosaminyltransferase",
+      "type": "protein",
+      "label": "putative acetylglucosaminyltransferase"
+    },
+    {
+      "id": "PC15:1089988",
+      "type": "gene",
+      "label": "PC15:1089988"
+    },
+    {
+      "id": "PC9:114382",
+      "type": "gene",
+      "label": "PC9:114382"
+    },
+    {
+      "id": "barwin-like protein",
+      "type": "protein",
+      "label": "barwin-like protein"
+    },
+    {
+      "id": "PC15:172522",
+      "type": "gene",
+      "label": "PC15:172522"
+    },
+    {
+      "id": "PC9:116525",
+      "type": "gene",
+      "label": "PC9:116525"
+    },
+    {
+      "id": "unknown protein",
+      "type": "protein",
+      "label": "unknown protein"
+    },
+    {
+      "id": "PC15:1067734",
+      "type": "gene",
+      "label": "PC15:1067734"
+    },
+    {
+      "id": "CHS",
+      "type": "candidate_family",
+      "label": "CHS"
+    },
+    {
+      "id": "chitin synthase",
+      "type": "protein",
+      "label": "chitin synthase"
+    },
+    {
+      "id": "chitin",
+      "type": "mechanism",
+      "label": "chitin"
+    },
+    {
+      "id": "stiffness",
+      "type": "property",
+      "label": "stiffness"
+    },
+    {
+      "id": "FKS",
+      "type": "candidate_family",
+      "label": "FKS"
+    },
+    {
+      "id": "glucan synthase",
+      "type": "protein",
+      "label": "glucan synthase"
+    },
+    {
+      "id": "beta glucan",
+      "type": "mechanism",
+      "label": "beta glucan"
+    },
+    {
+      "id": "cohesion",
+      "type": "property",
+      "label": "cohesion"
+    },
+    {
+      "id": "GH18",
+      "type": "candidate_family",
+      "label": "GH18"
+    },
+    {
+      "id": "chitinase",
+      "type": "protein",
+      "label": "chitinase"
+    },
+    {
+      "id": "chitin remodeling",
+      "type": "mechanism",
+      "label": "chitin remodeling"
+    },
+    {
+      "id": "degradation",
+      "type": "property",
+      "label": "degradation"
+    },
+    {
+      "id": "AA9",
+      "type": "candidate_family",
+      "label": "AA9"
+    },
+    {
+      "id": "LPMO",
+      "type": "protein",
+      "label": "LPMO"
+    },
+    {
+      "id": "cellulose remodeling",
+      "type": "mechanism",
+      "label": "cellulose remodeling"
+    },
+    {
+      "id": "hybrid fiber properties",
+      "type": "property",
+      "label": "hybrid fiber properties"
+    },
+    {
+      "id": "LACC10",
+      "type": "candidate_family",
+      "label": "LACC10"
+    },
+    {
+      "id": "laccase",
+      "type": "protein",
+      "label": "laccase"
+    },
+    {
+      "id": "lignin remodeling",
+      "type": "mechanism",
+      "label": "lignin remodeling"
+    },
+    {
+      "id": "FBH1",
+      "type": "candidate_family",
+      "label": "FBH1"
+    },
+    {
+      "id": "FBH1 hydrophobin",
+      "type": "protein",
+      "label": "FBH1 hydrophobin"
+    },
+    {
+      "id": "mycelial development",
+      "type": "mechanism",
+      "label": "mycelial development"
+    },
+    {
+      "id": "porosity",
+      "type": "property",
+      "label": "porosity"
+    },
+    {
+      "id": "VMH2",
+      "type": "candidate_family",
+      "label": "VMH2"
+    },
+    {
+      "id": "Vmh2",
+      "type": "protein",
+      "label": "Vmh2"
+    },
+    {
+      "id": "interfacial assembly",
+      "type": "mechanism",
+      "label": "interfacial assembly"
+    },
+    {
+      "id": "cell adhesion",
+      "type": "property",
+      "label": "cell adhesion"
+    },
+    {
+      "id": "hydrophobicity",
+      "type": "property",
+      "label": "hydrophobicity"
+    },
+    {
+      "id": "MycoDerm",
+      "type": "biomaterial",
+      "label": "MycoDerm"
+    },
+    {
+      "id": "MycoCell",
+      "type": "biomaterial",
+      "label": "MycoCell"
+    },
+    {
+      "id": "MycoLuffa",
+      "type": "biomaterial",
+      "label": "MycoLuffa"
+    }
+  ],
+  "edges": [
+    {
+      "source": "PC9:80078",
+      "target": "Vmh3",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC15:1114379",
+      "target": "Vmh3",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC9:115427",
+      "target": "putative GPI protein",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC15:1089609",
+      "target": "putative GPI protein",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC9:117301",
+      "target": "putative acetylglucosaminyltransferase",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC15:1089988",
+      "target": "putative acetylglucosaminyltransferase",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC9:114382",
+      "target": "barwin-like protein",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC15:172522",
+      "target": "barwin-like protein",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC9:116525",
+      "target": "unknown protein",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "PC15:1067734",
+      "target": "unknown protein",
+      "relation": "annotated_as",
+      "status": "reported_annotation",
+      "evidence": {
+        "reference": "10.1111/1462-2920.13360",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "CHS",
+      "target": "chitin synthase",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "chitin synthase",
+      "target": "chitin",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "chitin",
+      "target": "stiffness",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "FKS",
+      "target": "glucan synthase",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "glucan synthase",
+      "target": "beta glucan",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "beta glucan",
+      "target": "cohesion",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "GH18",
+      "target": "chitinase",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "chitinase",
+      "target": "chitin remodeling",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "chitin remodeling",
+      "target": "degradation",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "AA9",
+      "target": "LPMO",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "LPMO",
+      "target": "cellulose remodeling",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "cellulose remodeling",
+      "target": "hybrid fiber properties",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "LACC10",
+      "target": "laccase",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "laccase",
+      "target": "lignin remodeling",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "lignin remodeling",
+      "target": "hybrid fiber properties",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "FBH1",
+      "target": "FBH1 hydrophobin",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "FBH1 hydrophobin",
+      "target": "mycelial development",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "mycelial development",
+      "target": "porosity",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "VMH2",
+      "target": "Vmh2",
+      "relation": "candidate_encoding",
+      "status": "candidate",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Vmh2",
+      "target": "interfacial assembly",
+      "relation": "associated_with",
+      "status": "family_mechanism",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "interfacial assembly",
+      "target": "cell adhesion",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "Vmh3",
+      "target": "hydrophobicity",
+      "relation": "contributes_to",
+      "status": "reported_experiment",
+      "evidence": {
+        "reference": "10.1093/lambio/ovad048",
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "hydrophobicity",
+      "target": "cell adhesion",
+      "relation": "potentially_modulates",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "stiffness",
+      "target": "MycoDerm",
+      "relation": "design_target",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "cohesion",
+      "target": "MycoDerm",
+      "relation": "design_target",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "cell adhesion",
+      "target": "MycoDerm",
+      "relation": "design_target",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "porosity",
+      "target": "MycoCell",
+      "relation": "design_target",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "degradation",
+      "target": "MycoCell",
+      "relation": "design_target",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    },
+    {
+      "source": "hybrid fiber properties",
+      "target": "MycoLuffa",
+      "relation": "design_target",
+      "status": "hypothesis",
+      "evidence": {
+        "reference": null,
+        "verification": "pending"
+      }
+    }
+  ]
+}
