@@ -1,0 +1,2 @@
+# MycoProteome-01
+Pregunta: asociación entre perfiles moleculares y propiedades físicas según sustrato. Comparar medio de referencia, celulosa, guadua, plátano, estropajo y pectina. Usar lotes independientes, aleatorización y controles de procesamiento. Medir RNA-seq, DIA-MS, quitina/glucanos, porosidad, módulo hidratado, humectabilidad y degradación. Ajustar por humedad y densidad; validar por lotes independientes. Evaluar citocompatibilidad únicamente tras inactivación y caracterización de seguridad. Protocolo conceptual, no validado.
