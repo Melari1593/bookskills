@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafo: agentes de voz en vivo</title>
+<meta name="claude:search" content="Mapa interactivo de un libro técnico sobre agentes de IA de voz en vivo: 20 capítulos, 112 secciones y 101 conceptos clave unidos por prerrequisitos. Se busca un tema, se cambia entre vistas de capítulos, conceptos o completa, y se traza la ruta de lectura hacia cualquier nodo. Grafo de conocimiento, mapa conceptual, red de dependencias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --paper:#E9EFED; --grid:#D7E0DD; --ink:#172A3A; --ink2:#4A5A66; --line:#B9C6C3;
+  --panel:#F7FAF9; --focus:#2F4FA8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px 10px;border-bottom:1.5px solid var(--ink);background:var(--paper);z-index:5}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;line-height:1.1}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:.8rem;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.views button{font:600 .85rem "Barlow Semi Condensed",sans-serif;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;min-height:36px}
+.views button+button{border-left:1.5px solid var(--ink)}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;max-width:380px;margin-left:auto}
+.search input{width:100%;font:500 .95rem "Barlow",sans-serif;padding:8px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:38px}
+.results{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--ink);border-radius:4px;max-height:50vh;overflow:auto;z-index:20;display:none}
+.results li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:8px;border-radius:3px;cursor:pointer;font-size:.9rem;box-sizing:border-box}
+.results li button:hover,.results li button:focus-visible{background:var(--paper)}
+.results .k{font:600 .75rem "Barlow Semi Condensed";color:var(--ink2);min-width:44px}
+main{position:relative;flex:1;min-height:0}
+#graph{width:100%;height:100%;display:block;touch-action:none;cursor:grab;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+#graph:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;background:rgba(247,250,249,.94);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:calc(100% - 24px)}
+.legend button{all:unset;display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;padding:3px 2px;border-radius:3px}
+.legend button[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.legend button:focus-visible{outline:2px solid var(--focus)}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.shapes{display:flex;gap:12px;font-size:.75rem;color:var(--ink2);border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.shapes span{display:flex;align-items:center;gap:4px}
+.tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);font:600 1.1rem "Barlow";cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70%;font-size:.82rem;color:var(--ink2);background:rgba(247,250,249,.9);padding:5px 10px;border-radius:3px;pointer-events:none;transition:opacity .4s}
+/* panel */
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1.5px solid var(--ink);overflow:auto;padding:18px 20px 28px;transform:translateX(102%);transition:transform .25s ease;z-index:10}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.p-kind{font:600 .8rem "Barlow Semi Condensed";display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.p-title{font:700 1.45rem/1.15 "Barlow Semi Condensed";margin:6px 40px 4px 0}
+.p-meta{font-size:.85rem;color:var(--ink2);margin-bottom:12px}
+.formula{font:italic 500 1.15rem/1.5 "Source Serif 4",Georgia,serif;background:#fff;border-left:3px solid currentColor;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.p-desc{line-height:1.55;font-size:.95rem;margin:0 0 14px;max-width:62ch}
+.trace-btn{width:100%;font:600 .95rem "Barlow Semi Condensed";padding:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer;margin:4px 0 16px;min-height:42px}
+.trace-btn[aria-pressed="true"]{background:transparent;color:var(--ink)}
+.p-sec h3{font:600 .9rem "Barlow Semi Condensed";margin:14px 0 6px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:4px}
+.p-list{list-style:none;margin:0;padding:0}
+.p-list li button{all:unset;display:flex;gap:8px;align-items:baseline;width:100%;padding:6px 4px;cursor:pointer;border-radius:3px;font-size:.9rem;line-height:1.3;box-sizing:border-box}
+.p-list li button:hover,.p-list li button:focus-visible{background:#E4ECEA}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
+ol.path{margin:0;padding-left:1.4em}
+ol.path li{margin:0}
+ol.path li button{padding-left:0}
+.empty{font-size:.85rem;color:var(--ink2);margin:0}
+/* graph */
+.link{stroke:var(--line);stroke-width:1;fill:none}
+.link.req{stroke:#7F8F99;stroke-width:1.1}
+.link.data{stroke-dasharray:2 3}
+.node text{font:500 11px "Barlow Semi Condensed",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.ch text.lbl{font-size:13px;font-weight:700}
+.node text.num{font:700 12px "Barlow Semi Condensed";fill:#fff;stroke:none}
+.node{cursor:pointer}
+.node .shape{stroke:var(--paper);stroke-width:1.5}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.dim{opacity:.1}
+.link.hot{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.link.hot{animation:none}#panel{transition:none}}
+@media (max-width:720px){
+  header{padding:10px 12px 8px}
+  h1{font-size:1.1rem}
+  .search{max-width:none;flex-basis:100%;order:3}
+  #panel{top:auto;left:0;width:100%;max-height:62%;border-left:0;border-top:1.5px solid var(--ink);transform:translateY(102%);border-radius:10px 10px 0 0}
+  .legend{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;bottom:8px;left:8px;right:8px;padding:6px 8px;gap:10px}
+  .legend button{white-space:nowrap}
+  .shapes{display:none}
+  .hint{left:12px;right:12px;transform:none;top:auto;bottom:56px;max-width:none;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Grafo del libro</h1>
+  <div class="views" role="group" aria-label="Vista">
+    <button data-view="ch" aria-pressed="true">Capítulos</button>
+    <button data-view="eq" aria-pressed="false" id="eqBtn"></button>
+    <button data-view="all" aria-pressed="false">Completo</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el grafo">
+    <ul class="results" id="results" role="listbox"></ul>
+  </div>
+</header>
+<main>
+  <svg id="graph" aria-label="Grafo de conceptos"></svg>
+  <div class="hint" id="hint">Toca un nodo para ver qué contiene y qué necesitas saber antes</div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <button id="zin" aria-label="Acercar">+</button>
+    <button id="zout" aria-label="Alejar">−</button>
+    <button id="fit" aria-label="Ajustar a pantalla">⤢</button>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const GRAPH = {"meta": {"title": "Construcción de agentes de voz en vivo como grafo", "subtitle": "Heiko Hotz y Sokratis Kartakis (O'Reilly, 1.ª ed., 2026; edición en español): 6 partes, 20 capítulos, secciones y conceptos clave", "language": "es", "itemLabel": "Concepto clave", "itemLabelPlural": "Conceptos clave", "searchHint": "Buscar: A2A, MCP, interrupción, AgentOps, 13.6…"}, "blocks": {"fund": {"name": "I. Fundamentos"}, "live": {"name": "II. Experiencias en vivo"}, "agen": {"name": "III. Sistemas agénticos"}, "prot": {"name": "IV. Protocolos abiertos"}, "sint": {"name": "V. Sistema integrado"}, "prod": {"name": "VI. Producción"}}, "chapters": [{"num": 1, "title": "Agentes inteligentes e IA colaborativa", "page": 37, "block": "fund", "summary": "Historia de los agentes en cinco etapas, definición de agente de IA y construcción del ciclo de ejecución de un agente desde cero, sin framework, hasta llegar a agentes que llaman a otros agentes.", "sections": [{"num": "1.1", "title": "El nacimiento de los agentes", "page": 38, "items": ["etapas"]}, {"num": "1.2", "title": "¿Qué es un agente de IA?", "page": 51, "items": ["agente"]}, {"num": "1.3", "title": "Definición de acciones: cómo los agentes actúan mediante herramientas", "page": 53, "items": ["fcall"]}, {"num": "1.4", "title": "Orquestación del núcleo de un agente", "page": 60, "items": ["nucleo", "limite_ej", "ciclo_ej"]}, {"num": "1.5", "title": "Agentes que llaman a agentes: el poder de los sistemas multiagente", "page": 89, "items": ["multi_intro"]}]}, {"num": 2, "title": "Comprensión de la multimodalidad: más allá del texto", "page": 98, "block": "fund", "summary": "Cómo los modelos perciben y generan voz, audio, imagen y video: del pipeline en cascada a los modelos multimodales nativos con un espacio de representación compartido.", "sections": [{"num": "2.1", "title": "El mundo sensorial de la IA: de los pipelines a las interfaces multimodales nativas", "page": 99, "items": ["cascada", "nativo", "embeddings"]}, {"num": "2.2", "title": "Cómo dar oídos a la IA: la mecánica del habla y el audio", "page": 113, "items": ["cod_acust", "audio_nat"]}, {"num": "2.3", "title": "Cómo dar ojos a la IA: la mecánica de la visión por computadora", "page": 116, "items": ["parches"]}, {"num": "2.4", "title": "El trabajo de la fusión: procesamiento de entradas simultáneas", "page": 119, "items": ["fusion"]}, {"num": "2.5", "title": "Generación de salidas multimodales", "page": 122}]}, {"num": 3, "title": "Diseño de la arquitectura para la interacción de IA en tiempo real", "page": 127, "block": "live", "summary": "Primera aplicación de voz en vivo, paso a paso: navegador que captura audio, proxy de backend, WebSocket y sesión de Gemini Live API, con manejo de interrupciones.", "sections": [{"num": "3.1", "title": "El ciclo de voz en tiempo real", "page": 128, "items": ["ciclo_voz"]}, {"num": "3.2", "title": "Manos a la obra: creación de tu primera aplicación de voz en vivo", "page": 129, "items": ["arq_vivo", "eco", "liveapi", "pcm", "barge"], "summary": "Incluye los pasos 1 a 5: frontend estático, captura de audio, apertura de la sesión, eventos de vuelta y detención ante interrupción."}, {"num": "3.3", "title": "Revisión final", "page": 156}, {"num": "3.4", "title": "Qué resuelve y qué no resuelve esta arquitectura", "page": 159}]}, {"num": 4, "title": "Interacciones avanzadas en vivo: video, herramientas e instrucciones del sistema", "page": 162, "block": "live", "summary": "Amplía la aplicación de voz con instrucciones del sistema y elección de voz, contexto de cámara y pantalla, y herramientas locales controladas, todavía en entorno local.", "sections": [{"num": "4.1", "title": "Cómo guiar la sesión con instrucciones y voz", "page": 163, "items": ["instr_sis"]}, {"num": "4.2", "title": "Incorporación de contexto visual", "page": 167, "items": ["ctx_visual"]}, {"num": "4.3", "title": "Incorporación de un uso controlado de herramientas", "page": 178, "items": ["herr_loc"]}, {"num": "4.4", "title": "Prueba de la interfaz receptiva", "page": 189}]}, {"num": 5, "title": "Componentes centrales de un framework de agentes", "page": 196, "block": "agen", "summary": "Los cinco aspectos que un framework une: runtime, memoria, herramientas, coordinación e instrucciones, ilustrados con un asistente de reembolsos, y cómo elegir un estilo de framework.", "sections": [{"num": "5.1", "title": "Runtime: cómo mantener en marcha al agente", "page": 201, "items": ["runtime", "estado"]}, {"num": "5.2", "title": "Memoria: cómo mantener vivo el contexto adecuado", "page": 212, "items": ["mem_corta", "mem_larga"]}, {"num": "5.3", "title": "Herramientas: cómo convertir la intención en acción acotada", "page": 218, "items": ["esquema_h"]}, {"num": "5.4", "title": "Coordinación: cómo dividir el trabajo sin perder el control", "page": 226, "items": ["delegacion", "topologias"]}, {"num": "5.5", "title": "Instrucciones: cómo darle al agente su mandato", "page": 234, "items": ["instr_estr"]}, {"num": "5.6", "title": "Elección de un estilo de framework", "page": 238}]}, {"num": 6, "title": "Diseño y creación de agentes", "page": 246, "block": "agen", "summary": "Diseñar un agente en cuatro pasos, construirlo con ADK, darle herramientas y convertir el agente de matemáticas en un agente de voz en vivo con backend y frontend.", "sections": [{"num": "6.1", "title": "Diseño de tu agente", "page": 248, "items": ["diseno4"]}, {"num": "6.2", "title": "Inicialización del entorno", "page": 254}, {"num": "6.3", "title": "Creación del agente básico", "page": 256, "items": ["adk_agent"]}, {"num": "6.4", "title": "Incorporación de herramientas al agente básico", "page": 263}, {"num": "6.5", "title": "Conversión de nuestro agente de matemáticas en un agente en vivo", "page": 269, "items": ["agente_vivo"]}, {"num": "6.6", "title": "Mejora y evaluación del agente", "page": 287}]}, {"num": 7, "title": "Sistemas multiagente: colaboración y orquestación", "page": 293, "block": "agen", "summary": "De monolito a microservicios: diseño e implementación de un asistente docente multiagente con ADK, callbacks para robustez y un agente en vivo que orquesta especialistas de texto.", "sections": [{"num": "7.1", "title": "Diseño de tu sistema multiagente", "page": 295, "items": ["micro"]}, {"num": "7.2", "title": "Implementación de tu primer sistema multiagente", "page": 304, "items": ["secuencial", "callbacks"]}, {"num": "7.3", "title": "Conversión de tu sistema multiagente en un sistema en vivo", "page": 322, "items": ["orq_vivo"]}]}, {"num": 8, "title": "El protocolo Agent2Agent", "page": 331, "block": "prot", "summary": "A2A como estándar para que agentes de distintos frameworks colaboren: principios, Agent Card, tareas, mensajes, partes, artefactos, mecanismos de transporte y seguridad.", "sections": [{"num": "8.1", "title": "Principios y capacidades de A2A", "page": 332, "items": ["a2a"]}, {"num": "8.2", "title": "Los actores principales en A2A", "page": 339}, {"num": "8.3", "title": "Agent Card: la tarjeta de presentación de un agente", "page": 343, "items": ["card"]}, {"num": "8.4", "title": "Componentes principales de A2A", "page": 351, "items": ["tarea", "artefacto", "partes"]}, {"num": "8.5", "title": "Mecanismos de comunicación de A2A", "page": 364, "items": ["transp_a2a"]}, {"num": "8.6", "title": "A2A y seguridad", "page": 370, "items": ["seg_a2a"]}]}, {"num": 9, "title": "Implementación de agentes compatibles con A2A", "page": 378, "block": "prot", "summary": "Tres implementaciones de referencia: publicar un agente de LangGraph por A2A, encapsular un agente existente sin reescribirlo y componer especialistas bajo un coordinador.", "sections": [{"num": "9.1", "title": "El patrón adaptador de A2A", "page": 379, "items": ["executor"]}, {"num": "9.2", "title": "Configuración del código local", "page": 382}, {"num": "9.3", "title": "Implementación de referencia 1: llamadas entre frameworks", "page": 383, "items": ["jsonrpc"]}, {"num": "9.4", "title": "Implementación de referencia 2: encapsulación de un agente existente sin reescribirlo", "page": 397}, {"num": "9.5", "title": "Implementación de referencia 3: composición de especialistas mediante A2A", "page": 403, "items": ["coord_inv"]}, {"num": "9.6", "title": "Contratos de respuesta del cliente", "page": 411, "items": ["resp_def"]}]}, {"num": 10, "title": "El Model Context Protocol: estandarización de la interacción con herramientas", "page": 421, "block": "prot", "summary": "Por qué la llamada a funciones nativa no escala y cómo MCP define un límite estándar entre host, cliente y servidor, con sus primitivas y transportes.", "sections": [{"num": "10.1", "title": "Limitaciones arquitectónicas de la llamada a funciones nativa", "page": 422, "items": ["lim_fc"]}, {"num": "10.2", "title": "La arquitectura de MCP: un límite dinámico entre host y servidor", "page": 426, "items": ["hcs", "descub"]}, {"num": "10.3", "title": "Primitivas de MCP: el vocabulario del protocolo", "page": 434, "items": ["prim_srv", "prim_cli"]}, {"num": "10.4", "title": "La capa de transporte: canales de comunicación", "page": 442, "items": ["transp_mcp"]}]}, {"num": 11, "title": "Implementación de agentes habilitados para MCP y servidores de herramientas", "page": 446, "block": "prot", "summary": "Un servidor MCP de datos bursátiles y un agente analista de ADK que lo usa como cliente: descubrimiento, llamadas, imágenes, verificación, depuración con MCP Inspector y producción.", "sections": [{"num": "11.1", "title": "El escenario del agente de datos bursátiles", "page": 446}, {"num": "11.2", "title": "Configuración del código del capítulo 11", "page": 450}, {"num": "11.3", "title": "Creación del servidor bursátil MCP", "page": 452, "items": ["srv_mcp"]}, {"num": "11.4", "title": "Habilitación del agente de ADK como cliente MCP", "page": 456, "items": ["mcptoolset"]}, {"num": "11.5", "title": "Definición del agente de datos bursátiles", "page": 458}, {"num": "11.6", "title": "Ejecución de una consulta a través del agente", "page": 459}, {"num": "11.7", "title": "El flujo de ejecución", "page": 461}, {"num": "11.8", "title": "Manejo de cargas útiles de imágenes", "page": 464}, {"num": "11.9", "title": "Verificación del servidor y del cliente", "page": 467}, {"num": "11.10", "title": "Depuración manual opcional con MCP Inspector", "page": 469, "items": ["inspector"]}, {"num": "11.11", "title": "Consideraciones para producción", "page": 473}]}, {"num": 12, "title": "Arquitectura de referencia: un sistema integrado de agentes en vivo", "page": 477, "block": "sint", "summary": "Une la API en vivo, el framework de agentes, los especialistas A2A y las herramientas MCP en una sola arquitectura, la ejecuta en local y la despliega en Cloud Run para usarla desde el teléfono.", "sections": [{"num": "12.1", "title": "Establecimiento de los límites de los servicios", "page": 480, "items": ["arq_ref"]}, {"num": "12.2", "title": "Seguimiento del ciclo de vida de la solicitud", "page": 489, "items": ["ciclo_sol"]}, {"num": "12.3", "title": "Implementación de las interfaces de los servicios", "page": 497}, {"num": "12.4", "title": "Ejecución y verificación local", "page": 503}, {"num": "12.5", "title": "Despliegue en Cloud Run y apertura de la aplicación en tu teléfono", "page": 505, "items": ["cloudrun"]}, {"num": "12.6", "title": "Simplificaciones y antipatrones", "page": 515}]}, {"num": 13, "title": "Operaciones asíncronas y tareas de larga duración en un sistema de agentes integrado", "page": 519, "block": "sint", "summary": "Pasar del pensamiento de solicitud-respuesta al ciclo de vida de tareas: qué aporta ADK, A2A y MCP, humano en el circuito como suspensión, cancelación, idempotencia y observabilidad.", "sections": [{"num": "13.1", "title": "El patrón central: del envío a la finalización", "page": 521, "items": ["envio_fin"]}, {"num": "13.2", "title": "Responsabilidades entre ADK, A2A y MCP", "page": 524}, {"num": "13.3", "title": "ADK y herramientas de larga duración", "page": 530, "items": ["long_tool"]}, {"num": "13.4", "title": "A2A: delegación de trabajo de larga duración a agentes remotos", "page": 532}, {"num": "13.5", "title": "MCP: trabajo de herramientas de larga duración y límites del protocolo", "page": 537}, {"num": "13.6", "title": "Humano en el circuito como suspensión asíncrona", "page": 540, "items": ["hitl"]}, {"num": "13.7", "title": "Puesta en práctica del ciclo de vida de las tareas", "page": 546, "items": ["idempot", "fantasma"]}, {"num": "13.8", "title": "Seguimiento del flujo de trabajo asíncrono de extremo a extremo", "page": 559}, {"num": "13.9", "title": "Antipatrones que se deben evitar", "page": 563}, {"num": "13.10", "title": "Lista de verificación para producción", "page": 564}]}, {"num": 14, "title": "Diseño de la experiencia de usuario para un sistema multiagente, multimodal y en vivo", "page": 569, "block": "sint", "summary": "Cómo convertir el estado del backend en control para el usuario: voz para intención e interrupción, pantalla para detalle y revisión, estados legibles, aprobación, recuperación y accesibilidad.", "sections": [{"num": "14.1", "title": "Por qué la experiencia de usuario multiagente en vivo es diferente", "page": 570}, {"num": "14.2", "title": "Del chat en vivo al espacio de trabajo en vivo", "page": 571, "items": ["espacio"]}, {"num": "14.3", "title": "Diseño que prioriza la voz y se potencia con lo visual", "page": 575, "items": ["voz_visual"]}, {"num": "14.4", "title": "Legibilidad del estado e interrupción", "page": 579, "items": ["estados_ux"]}, {"num": "14.5", "title": "Estructuración del espacio de trabajo asíncrono", "page": 593, "items": ["ui_gen"]}, {"num": "14.6", "title": "Confianza, aprobación y recuperación", "page": 600, "items": ["procedencia"]}, {"num": "14.7", "title": "Personalización y diseño inclusivo", "page": 608, "items": ["accesib"]}, {"num": "14.8", "title": "Recorrido de extremo a extremo por la experiencia de usuario", "page": 619}, {"num": "14.9", "title": "Patrones y antipatrones de experiencia de usuario", "page": 623}, {"num": "14.10", "title": "Lista de verificación de la experiencia de usuario para producción", "page": 626}]}, {"num": 15, "title": "El nacimiento de AgentOps: introducción a una plataforma de operacionalización de agentes", "page": 630, "block": "prod", "summary": "Evolución de DevOps a MLOps, GenAIOps y AgentOps, con los pilares de personas, procesos y tecnología y una plataforma unificada para llevar agentes a producción.", "sections": [{"num": "15.1", "title": "De MLOps a AgentOps: definición del cambio para los sistemas agénticos", "page": 630, "items": ["evol_ops"]}, {"num": "15.2", "title": "Lo esencial de MLOps y GenAIOps: personas, procesos y tecnología", "page": 643, "items": ["ppt", "juez"]}, {"num": "15.3", "title": "AgentOps: puesta en producción de agentes a escala", "page": 693, "items": ["plat_ops"]}, {"num": "15.4", "title": "Unificación de MLOps y GenAI/AgentOps", "page": 712}]}, {"num": 16, "title": "Evaluación y pruebas de sistemas de agentes en vivo", "page": 716, "block": "prod", "summary": "De la evaluación clásica de texto (un turno, varios turnos, memoria, simuladores, métricas) a la evaluación de voz en vivo: transcripciones, audio nativo e interrupciones.", "sections": [{"num": "16.1", "title": "Evaluación clásica de agentes", "page": 717, "items": ["trayectoria", "dorado", "simulador"]}, {"num": "16.2", "title": "Evaluación de agentes de voz en vivo", "page": 748, "items": ["eval_transc", "eval_audio", "met_interr"]}]}, {"num": 17, "title": "Gestión de herramientas a escala", "page": 767, "block": "prod", "summary": "Organizar y reutilizar miles de herramientas: registro centralizado, generalistas frente a especialistas, abstracción de API, MCP y modelos organizacionales.", "sections": [{"num": "17.1", "title": "El panorama de las herramientas", "page": 767}, {"num": "17.2", "title": "El registro de herramientas: una única fuente de verdad", "page": 774, "items": ["reg_herr"]}, {"num": "17.3", "title": "Estrategias de selección de herramientas: generalista frente a especialista", "page": 781, "items": ["gen_esp"]}, {"num": "17.4", "title": "Entornos de herramientas distribuidos y el registro de herramientas centralizado", "page": 786}, {"num": "17.5", "title": "Estandarización del repositorio", "page": 796}, {"num": "17.6", "title": "Consolidación de herramientas con abstracción de API", "page": 798, "items": ["api_first"]}, {"num": "17.7", "title": "Estandarización con Model Context Protocol", "page": 803}, {"num": "17.8", "title": "Registro de herramientas y estructura organizacional", "page": 805, "items": ["modelos_org"]}]}, {"num": 18, "title": "Cómo compartir y gobernar agentes como servicios y componentes reutilizables", "page": 814, "block": "prod", "summary": "Tres pilares de gobernanza contra la proliferación de agentes: catálogo de plantillas, registro de agentes y puerta de enlace con políticas de acceso.", "sections": [{"num": "18.1", "title": "El catálogo de plantillas de agentes: estandarización en el código fuente", "page": 815, "items": ["plantillas"]}, {"num": "18.2", "title": "El registro de agentes: del repositorio al servicio reutilizable", "page": 825, "items": ["reg_agentes"]}, {"num": "18.3", "title": "La puerta de enlace de agentes: de «¿quién existe?» a «¿quién tiene acceso?»", "page": 837, "items": ["gateway", "brecha_id"]}, {"num": "18.4", "title": "El ciclo de vida completo: todo en conjunto", "page": 849}]}, {"num": 19, "title": "Seguridad, privacidad e IA responsable", "page": 855, "block": "prod", "summary": "Defensa en profundidad en ocho capas, barreras de protección para agentes multimodales con un patrón de puerta de enlace y enfoques para propagar la identidad del usuario.", "sections": [{"num": "19.1", "title": "Las ocho capas de defensa: un enfoque de abajo hacia arriba", "page": 856, "items": ["ocho_capas", "inyeccion"]}, {"num": "19.2", "title": "IA responsable para agentes multimodales en vivo", "page": 907, "items": ["barreras"]}, {"num": "19.3", "title": "Cómo resolver la brecha de identidad: propagación de la identidad del usuario", "page": 932, "items": ["obo", "token_ex", "id_gest"]}]}, {"num": 20, "title": "Despliegue y escalado del sistema integrado", "page": 953, "block": "prod", "summary": "Un pipeline de CI/CD único desde el código hasta producción, con pruebas IA contra IA, registro como código, estrategias de lanzamiento y control de versiones: una fábrica de agentes.", "sections": [{"num": "20.1", "title": "La base de CI/CD: del código al contenedor", "page": 956, "items": ["cicd"]}, {"num": "20.2", "title": "Despliegue en desarrollo: el pipeline agéntico", "page": 962}, {"num": "20.3", "title": "De preproducción a producción: controles de calidad y gobernanza automatizada", "page": 969, "items": ["ia_vs_ia", "reg_codigo"]}, {"num": "20.4", "title": "Estrategias de lanzamiento para producción", "page": 978, "items": ["lanzamiento"]}, {"num": "20.5", "title": "El bucle infinito: orquestación de múltiples ciclos de vida", "page": 984, "items": ["versionado"]}]}], "items": {"etapas": {"title": "Etapas 0–4 de los agentes", "summary": "Evolución desde agentes heredados con reglas hasta modelos fundacionales con prompts, con recuperación de contexto, con acciones y, por último, sistemas multiagente.", "formula": "heredados → FM + prompt → + contexto → + acciones → multiagente"}, "agente": {"title": "Agente de IA", "summary": "Sistema autónomo que percibe su entorno, decide y usa herramientas para alcanzar un objetivo; no es solo un invocador de herramientas."}, "fcall": {"title": "Llamada a funciones", "summary": "El modelo recibe esquemas de herramientas y responde con un nombre de función y sus argumentos, en lugar de texto libre.", "formula": "consulta → razonamiento → {función, argumentos}"}, "nucleo": {"title": "Núcleo del agente", "summary": "Tres componentes esenciales: el modelo como motor de razonamiento, las herramientas y las instrucciones.", "formula": "Núcleo = modelo fundacional + herramientas + instrucciones"}, "limite_ej": {"title": "Límite de ejecución estricto", "summary": "El modelo nunca ejecuta tu código: solo pide una llamada; tu aplicación decide, ejecuta y devuelve el resultado."}, "ciclo_ej": {"title": "Ciclo de ejecución de varios turnos", "summary": "Bucle en el que el resultado de cada herramienta vuelve al historial hasta que el modelo genera la respuesta final.", "formula": "solicitud → llamada → ejecución → resultado → … → respuesta"}, "multi_intro": {"title": "Agente como herramienta", "summary": "Un agente puede exponer a otro agente como si fuera una herramienta; es la semilla de los sistemas multiagente."}, "cascada": {"title": "Pipeline en cascada", "summary": "Encadena reconocimiento de voz, modelo de texto y síntesis de voz; suma latencia y pierde tono y emoción entre etapas.", "formula": "voz → STT → LLM → TTS → voz"}, "nativo": {"title": "Modelo multimodal nativo", "summary": "Un solo modelo procesa y genera varias modalidades sin convertirlas antes a texto."}, "embeddings": {"title": "Espacio de representación compartido", "summary": "Tokens y embeddings de distintas modalidades viven en un mismo espacio vectorial, lo que permite razonar entre ellas."}, "cod_acust": {"title": "Codificador acústico", "summary": "Convierte la señal de audio en representaciones que el modelo puede procesar junto al resto de tokens."}, "audio_nat": {"title": "Generación de audio nativa", "summary": "El modelo produce el audio directamente, lo que conserva prosodia y reduce la latencia frente a un TTS separado."}, "parches": {"title": "Parches visuales y video en el tiempo", "summary": "Las imágenes se dividen en parches que se vuelven tokens; el video se procesa como una secuencia de fotogramas muestreados."}, "fusion": {"title": "Fusión multimodal", "summary": "Integración de entradas que llegan a la vez (voz y cámara, por ejemplo) en una sola interpretación del contexto."}, "ciclo_voz": {"title": "Ciclo de voz en tiempo real", "summary": "Escuchar, procesar y responder de forma continua y en streaming, no por turnos de solicitud y respuesta completos."}, "arq_vivo": {"title": "Navegador – proxy – sesión en vivo", "summary": "El navegador envía audio por WebSocket a un proxy de backend que abre la sesión con el modelo y guarda la clave fuera del cliente.", "formula": "navegador ⇄ WebSocket ⇄ proxy backend ⇄ Live API"}, "eco": {"title": "Cancelación de eco en el navegador", "summary": "Razón para usar una aplicación web: el navegador evita que el micrófono capte la propia voz del agente."}, "liveapi": {"title": "Gemini Live API", "summary": "API de streaming bidireccional que recibe audio y devuelve audio y transcripciones en una sesión persistente."}, "pcm": {"title": "Captura de audio PCM", "summary": "El navegador captura audio PCM a 16 kHz y lo envía en fragmentos al proxy.", "formula": "audio/pcm;rate=16000"}, "barge": {"title": "Interrupción (barge-in)", "summary": "Modelo de micrófono abierto: si la persona habla, se detiene y vacía la cola de reproducción del agente."}, "instr_sis": {"title": "Instrucciones del sistema y voz", "summary": "Configuración de la sesión que fija rol, reglas y voz del asistente antes de la conversación."}, "ctx_visual": {"title": "Contexto de cámara y pantalla", "summary": "Fotogramas de la cámara o de la pantalla compartida se envían a la sesión para que el agente vea lo que la persona ve."}, "herr_loc": {"title": "Herramientas locales controladas", "summary": "El backend declara herramientas, recibe las llamadas del modelo, las ejecuta de forma acotada y devuelve el resultado a la sesión."}, "runtime": {"title": "Runtime del agente", "summary": "Mantiene el ciclo de inicio y ejecución, el flujo de control, la ejecución no bloqueante y la concurrencia."}, "estado": {"title": "Estado de la sesión", "summary": "Datos de la conversación en curso (qué eligió el usuario, en qué paso va) que el runtime guarda entre turnos."}, "mem_corta": {"title": "Memoria a corto plazo", "summary": "Espacio de trabajo de la conversación actual."}, "mem_larga": {"title": "Memoria a largo plazo", "summary": "Base de conocimiento persistente entre sesiones, como las preferencias del usuario."}, "esquema_h": {"title": "Esquema y registro de herramientas", "summary": "Definir cada herramienta con un esquema y registrarla para que el modelo la seleccione y se ejecute de forma segura."}, "delegacion": {"title": "Delegación a especialistas", "summary": "Traspasar una parte del trabajo a un subagente con el contexto necesario."}, "topologias": {"title": "Topologías de coordinación", "summary": "Subagentes, equipos y patrones (secuencial, paralelo, agente como herramienta) para repartir el trabajo."}, "instr_estr": {"title": "Instrucciones estructuradas", "summary": "Mandato explícito del agente; necesario pero no suficiente: los límites reales los ponen el código y las herramientas."}, "diseno4": {"title": "Diseño en cuatro pasos", "summary": "Propósito y herramientas, contexto necesario, instrucciones centrales y ejemplos de ejecución.", "formula": "propósito → contexto → instrucciones → ejemplos"}, "adk_agent": {"title": "Agente de ADK", "summary": "Instancia de agente con modelo, instrucciones y herramientas, ejecutada mediante un runner y una sesión."}, "agente_vivo": {"title": "De modelo en streaming a agente en vivo", "summary": "El framework gestiona el streaming bidireccional de audio y las herramientas del agente en una sola sesión en vivo."}, "micro": {"title": "Agentes como microservicios", "summary": "Dividir un agente monolítico en especialistas, elegir el patrón de colaboración y diseñar el intercambio de contexto."}, "secuencial": {"title": "Patrón secuencial multiagente", "summary": "Los especialistas se ejecutan en orden y cada uno usa el resultado del anterior."}, "callbacks": {"title": "Callbacks", "summary": "Ganchos antes y después de llamadas al modelo o a herramientas para validar, bloquear o registrar."}, "orq_vivo": {"title": "Agente en vivo como orquestador", "summary": "Un único agente de voz en vivo atiende a la persona y delega en un equipo multiagente de texto en segundo plano."}, "a2a": {"title": "A2A y ejecución opaca", "summary": "Protocolo entre agentes que no expone el funcionamiento interno: asíncrono primero, independiente de la modalidad y listo para la empresa."}, "card": {"title": "Agent Card", "summary": "Documento JSON publicado por el agente que describe sus habilidades, su endpoint y su autenticación para el descubrimiento."}, "tarea": {"title": "Tarea A2A", "summary": "Unidad de trabajo con identidad y estados (en curso, requiere entrada, requiere autenticación, terminada…)."}, "artefacto": {"title": "Artefactos frente a mensajes", "summary": "Los mensajes llevan la conversación y el progreso; los artefactos son los entregables finales."}, "partes": {"title": "Partes", "summary": "Átomos del contenido: texto, archivo o datos estructurados dentro de mensajes y artefactos."}, "transp_a2a": {"title": "Mecanismos de comunicación A2A", "summary": "Solicitud/respuesta con sondeo, streaming con eventos enviados por el servidor y notificaciones push por webhook.", "formula": "síncrono · SSE · webhooks"}, "seg_a2a": {"title": "Seguridad en A2A", "summary": "Autenticación, transporte seguro, autorización con RBAC y verificación de webhooks."}, "executor": {"title": "Adaptador con AgentExecutor", "summary": "La lógica del framework queda detrás de un AgentExecutor; el servidor A2A traduce el protocolo hacia esa lógica."}, "jsonrpc": {"title": "Endpoint JSON-RPC anunciado en la tarjeta", "summary": "El cliente descubre el endpoint en la Agent Card y llama al agente remoto sin importar su framework."}, "coord_inv": {"title": "Coordinador de especialistas A2A", "summary": "Un coordinador delega en servicios especialistas remotos y combina sus resultados."}, "resp_def": {"title": "Manejo defensivo de respuestas", "summary": "Verificar qué llegó (artefactos de archivo, datos estructurados) antes de confiar en la respuesta remota."}, "lim_fc": {"title": "Cuatro restricciones de la llamada a funciones", "summary": "Código de enlace por proveedor, seguridad y control, máquina de estados ad hoc y conjunto estático de herramientas."}, "hcs": {"title": "Host, cliente y servidor MCP", "summary": "El host orquesta y aplica política; el cliente mantiene la sesión; el servidor expone capacidades.", "formula": "host ⊃ cliente ⇄ servidor"}, "descub": {"title": "Inicialización y descubrimiento", "summary": "Al iniciar, cliente y servidor negocian capacidades y el host descubre qué ofrece cada servidor."}, "prim_srv": {"title": "Primitivas del servidor", "summary": "Herramientas, recursos y prompts que el servidor ofrece al host."}, "prim_cli": {"title": "Primitivas del cliente", "summary": "Capacidades que el servidor puede pedir al cliente.", "formula": "roots · sampling · elicitation"}, "transp_mcp": {"title": "Transportes de MCP", "summary": "stdio para un servidor local como subproceso; Streamable HTTP para servidores remotos y compartidos."}, "srv_mcp": {"title": "Servidor de herramientas MCP", "summary": "Programa independiente que expone herramientas (cotizaciones, gráficos) y se puede probar por separado."}, "mcptoolset": {"title": "McpToolset", "summary": "Componente de ADK que conecta al agente con un servidor MCP y le entrega las herramientas descubiertas."}, "inspector": {"title": "MCP Inspector", "summary": "Cliente de depuración para inspeccionar y probar un servidor MCP a nivel de protocolo."}, "arq_ref": {"title": "Arquitectura de referencia integrada", "summary": "Navegador, backend en vivo, host de agentes, especialistas A2A y servidor de herramientas MCP como servicios separados.", "formula": "navegador → backend vivo → host ADK → A2A → MCP"}, "ciclo_sol": {"title": "Ciclo de vida de la solicitud", "summary": "Recorrido de una petición hablada a través de todos los servicios hasta la respuesta en voz."}, "cloudrun": {"title": "Despliegue en Cloud Run", "summary": "Imagen de runtime, clave del modelo en Secret Manager y despliegue de cada servicio en Cloud Run."}, "envio_fin": {"title": "Del envío a la finalización", "summary": "El trabajo recibe un ID duradero y estado persistente; la conexión puede cerrarse mientras la tarea continúa.", "formula": "enviar → ID de tarea → progreso → resultado"}, "long_tool": {"title": "Herramienta de larga duración", "summary": "Herramienta que devuelve un estado pendiente y se completa después, sin bloquear al agente."}, "hitl": {"title": "Humano en el circuito", "summary": "Aprobación, autenticación o entrada del usuario tratadas como puntos de suspensión de la tarea."}, "idempot": {"title": "Idempotencia", "summary": "Repetir una solicitud no debe duplicar el efecto; requisito oculto de los reintentos."}, "fantasma": {"title": "Tiempos de espera y tareas fantasma", "summary": "Expiración y limpieza de tareas que quedaron sin dueño o sin terminar."}, "espacio": {"title": "Espacio de trabajo en vivo", "summary": "La conversación convive con paneles duraderos de tareas, resultados y fuentes, más allá de una ventana de chat."}, "voz_visual": {"title": "Voz primero, visual de apoyo", "summary": "La voz transmite intención e interrupción; la pantalla aporta detalle, revisión y recuperación."}, "estados_ux": {"title": "Estados legibles del sistema", "summary": "Escuchando, pensando, hablando o trabajando en segundo plano deben verse; la actividad del agente se muestra sin exponer la maquinaria."}, "ui_gen": {"title": "Interfaz de usuario generativa", "summary": "El agente envía componentes de interfaz además de texto o voz."}, "procedencia": {"title": "Procedencia, aprobación y recuperación", "summary": "Mostrar fuentes, pedir aprobación en pasos de riesgo y presentar errores con una vía de recuperación."}, "accesib": {"title": "Accesibilidad multimodal", "summary": "Ofrecer otra vía cuando la voz o lo visual no es la modalidad adecuada para la persona."}, "evol_ops": {"title": "De DevOps a AgentOps", "summary": "Cada etapa hereda la anterior y añade lo propio: modelos, aplicaciones generativas y, por último, autonomía.", "formula": "DevOps → MLOps → GenAIOps → AgentOps"}, "ppt": {"title": "Personas, procesos y tecnología", "summary": "Los tres pilares para organizar roles, flujos de trabajo y plataforma."}, "juez": {"title": "LLM como juez", "summary": "Un modelo evalúa salidas de otro modelo con criterios definidos cuando no hay respuesta exacta."}, "plat_ops": {"title": "Plataforma unificada de AgentOps", "summary": "Componentes compartidos (registros, evaluación, monitoreo, despliegue) para crear y operar agentes a escala."}, "trayectoria": {"title": "Evaluación de trayectoria", "summary": "Comparar la secuencia de herramientas usada por el agente con la esperada, además de la respuesta final."}, "dorado": {"title": "Conjunto de datos dorado", "summary": "Casos de referencia con la respuesta y la trayectoria esperadas."}, "simulador": {"title": "Simuladores de usuario", "summary": "Un agente simula al usuario para generar conversaciones de prueba de varios turnos."}, "eval_transc": {"title": "Evaluación basada en transcripciones", "summary": "Convertir el audio en texto para reutilizar métricas clásicas; pierde tono, ritmo y emoción."}, "eval_audio": {"title": "Evaluación multimodal nativa", "summary": "Un modelo juez escucha el audio sin procesar y califica aspectos que el texto no capta."}, "met_interr": {"title": "Métricas de interrupción", "summary": "Con interrupciones simuladas en una fracción de las interacciones, se mide si el agente calla, cambia de tema y retoma.", "formula": "latencia de interrupción · cambio de contexto · retención del contexto"}, "reg_herr": {"title": "Registro de herramientas", "summary": "Catálogo central para descubrir, gobernar y reutilizar herramientas distribuidas por la empresa."}, "gen_esp": {"title": "Generalista frente a especialista", "summary": "Agentes con acceso a todo frente a agentes con listas de herramientas seleccionadas."}, "api_first": {"title": "Estrategia API-first", "summary": "Exponer capacidades como API estables para que los agentes no dependan de implementaciones internas."}, "modelos_org": {"title": "Modelos organizacionales", "summary": "Funcional (descentralizado), centralizado o federado (híbrido) para gestionar el registro."}, "plantillas": {"title": "Catálogo de plantillas de agentes", "summary": "Moldes con estructura de carpetas estándar para que cada agente nuevo nazca conforme a las normas."}, "reg_agentes": {"title": "Registro de agentes", "summary": "Inventario de agentes en ejecución: la «comida» frente a la «receta» del catálogo; amplía la Agent Card con metadatos empresariales."}, "gateway": {"title": "Puerta de enlace de agentes", "summary": "Plano de control que aplica políticas de acceso entre usuarios y agentes."}, "brecha_id": {"title": "Brecha de identidad", "summary": "El agente actúa con su propia identidad y pierde la del usuario que lo invocó."}, "ocho_capas": {"title": "Ocho capas de defensa", "summary": "Seguridad de abajo hacia arriba.", "formula": "infraestructura · red · datos · aplicación IA · agente · IAM · registro · GRC"}, "inyeccion": {"title": "Inyección de prompt", "summary": "Riesgo principal de la capa de aplicación: instrucciones maliciosas en la entrada o en el contenido recuperado."}, "barreras": {"title": "Barreras de protección multimodales", "summary": "Del filtrado de texto a una puerta de enlace que revisa audio, imagen y texto mediante agentes en segundo plano."}, "obo": {"title": "Flujo On-Behalf-Of (OBO)", "summary": "El agente obtiene un token para actuar en nombre del usuario."}, "token_ex": {"title": "Intercambio de tokens", "summary": "Una autoridad de autorización de agentes intercambia tokens para acotar permisos.", "formula": "RFC 8693"}, "id_gest": {"title": "Identidades de agente administradas", "summary": "Agentes sin secretos guardados, con identidad gestionada por la plataforma."}, "cicd": {"title": "CI/CD de agentes", "summary": "Pipeline que construye, prueba y empaqueta cada agente en un contenedor."}, "ia_vs_ia": {"title": "Pruebas IA contra IA", "summary": "En preproducción, agentes simulados prueban al agente nuevo antes de aprobarlo."}, "reg_codigo": {"title": "Registro como código", "summary": "El alta en los registros de agentes y herramientas se automatiza dentro del pipeline."}, "lanzamiento": {"title": "Despliegues azul/verde y canario", "summary": "Cambiar todo el tráfico entre dos entornos idénticos o enviar al agente nuevo solo una parte del tráfico."}, "versionado": {"title": "Contratos y versiones", "summary": "MCP y A2A como contratos estándar que desacoplan equipos; control de versiones y retención del ciclo de vida."}}, "requires": {"chapters": {"2": [1], "3": [2], "4": [3], "5": [1], "6": [4, 5], "7": [6], "8": [7], "9": [8], "10": [5], "11": [10, 6], "12": [9, 11], "13": [12], "14": [13], "15": [7], "16": [15], "17": [15, 10], "18": [17, 9], "19": [18], "20": [19, 16, 12]}, "sections": {"1.4": ["1.3"], "1.5": ["1.4"], "2.2": ["2.1"], "2.3": ["2.1"], "2.4": ["2.2", "2.3"], "2.5": ["2.4"], "3.1": ["2.1"], "3.2": ["3.1"], "3.4": ["3.2"], "4.1": ["3.2"], "4.2": ["3.2", "2.3"], "4.3": ["3.2", "1.4"], "4.4": ["4.1", "4.2", "4.3"], "5.1": ["1.4"], "5.3": ["1.3"], "5.4": ["1.5"], "5.5": ["5.3"], "5.6": ["5.1", "5.2", "5.3", "5.4", "5.5"], "6.1": ["5.5"], "6.3": ["6.1", "6.2"], "6.4": ["6.3", "5.3"], "6.5": ["6.4", "3.2"], "6.6": ["6.4"], "7.1": ["5.4"], "7.2": ["7.1", "6.4"], "7.3": ["7.2", "6.5"], "8.1": ["7.1"], "8.3": ["8.2"], "8.4": ["8.1"], "8.5": ["8.4"], "8.6": ["8.5"], "9.1": ["8.4"], "9.3": ["9.1", "8.3"], "9.4": ["9.1"], "9.5": ["9.3"], "9.6": ["8.4"], "10.1": ["5.3"], "10.2": ["10.1"], "10.3": ["10.2"], "10.4": ["10.2"], "11.3": ["10.3", "10.4"], "11.4": ["11.3", "6.4"], "11.7": ["11.4"], "11.8": ["11.7"], "11.10": ["11.3"], "11.11": ["11.9"], "12.1": ["7.3", "9.5", "11.4"], "12.2": ["12.1"], "12.3": ["12.1"], "12.4": ["12.3"], "12.5": ["12.4"], "12.6": ["12.5"], "13.1": ["12.2"], "13.2": ["13.1"], "13.3": ["13.2"], "13.4": ["13.2", "8.5"], "13.5": ["13.2", "10.4"], "13.6": ["13.3"], "13.7": ["13.1"], "13.8": ["13.4", "13.6", "13.7"], "14.3": ["3.2"], "14.4": ["3.2"], "14.5": ["13.7"], "14.6": ["13.6"], "14.8": ["14.4", "14.5", "14.6"], "15.3": ["15.1", "15.2"], "15.4": ["15.3"], "16.1": ["15.2"], "16.2": ["16.1", "3.2"], "17.2": ["17.1"], "17.3": ["17.2"], "17.4": ["17.2"], "17.6": ["17.2"], "17.7": ["17.6", "10.2"], "17.8": ["17.4"], "18.1": ["15.3"], "18.2": ["18.1", "8.3"], "18.3": ["18.2"], "18.4": ["18.3"], "19.1": ["15.3"], "19.2": ["19.1"], "19.3": ["18.3"], "20.1": ["15.3"], "20.2": ["20.1"], "20.3": ["20.2", "16.2", "18.2"], "20.4": ["20.3"], "20.5": ["20.4", "12.1"]}, "items": {"agente": ["etapas"], "nucleo": ["agente", "fcall"], "limite_ej": ["fcall"], "ciclo_ej": ["nucleo", "limite_ej"], "multi_intro": ["ciclo_ej"], "nativo": ["cascada"], "embeddings": ["nativo"], "cod_acust": ["embeddings"], "audio_nat": ["nativo"], "parches": ["embeddings"], "fusion": ["cod_acust", "parches"], "ciclo_voz": ["nativo"], "arq_vivo": ["ciclo_voz"], "liveapi": ["audio_nat", "ciclo_voz"], "pcm": ["arq_vivo"], "eco": ["arq_vivo"], "barge": ["ciclo_voz", "eco"], "instr_sis": ["liveapi"], "ctx_visual": ["liveapi", "parches"], "herr_loc": ["liveapi", "limite_ej"], "runtime": ["ciclo_ej"], "estado": ["runtime"], "mem_larga": ["mem_corta"], "esquema_h": ["fcall"], "delegacion": ["multi_intro"], "topologias": ["delegacion"], "instr_estr": ["nucleo"], "diseno4": ["instr_estr", "esquema_h"], "adk_agent": ["runtime", "diseno4"], "agente_vivo": ["adk_agent", "liveapi"], "micro": ["topologias"], "secuencial": ["micro", "adk_agent"], "callbacks": ["adk_agent"], "orq_vivo": ["agente_vivo", "secuencial"], "a2a": ["micro"], "card": ["a2a"], "tarea": ["a2a"], "artefacto": ["tarea"], "partes": ["artefacto"], "transp_a2a": ["tarea"], "seg_a2a": ["transp_a2a"], "executor": ["tarea"], "jsonrpc": ["card", "executor"], "coord_inv": ["jsonrpc", "delegacion"], "resp_def": ["partes"], "lim_fc": ["esquema_h"], "hcs": ["lim_fc"], "descub": ["hcs"], "prim_srv": ["descub"], "prim_cli": ["hcs"], "transp_mcp": ["hcs"], "srv_mcp": ["prim_srv", "transp_mcp"], "mcptoolset": ["srv_mcp", "adk_agent"], "inspector": ["srv_mcp"], "arq_ref": ["orq_vivo", "coord_inv", "mcptoolset"], "ciclo_sol": ["arq_ref"], "cloudrun": ["arq_ref"], "envio_fin": ["ciclo_sol", "tarea"], "long_tool": ["envio_fin"], "hitl": ["long_tool"], "idempot": ["envio_fin"], "fantasma": ["envio_fin"], "espacio": ["envio_fin"], "voz_visual": ["barge"], "estados_ux": ["voz_visual"], "ui_gen": ["espacio"], "procedencia": ["hitl"], "accesib": ["voz_visual"], "ppt": ["evol_ops"], "plat_ops": ["ppt"], "trayectoria": ["ciclo_ej", "dorado"], "simulador": ["dorado"], "eval_transc": ["trayectoria"], "eval_audio": ["juez", "audio_nat"], "met_interr": ["eval_audio", "simulador", "barge"], "reg_herr": ["esquema_h", "plat_ops"], "gen_esp": ["reg_herr"], "api_first": ["reg_herr"], "modelos_org": ["reg_herr"], "plantillas": ["plat_ops"], "reg_agentes": ["plantillas", "card"], "gateway": ["reg_agentes"], "brecha_id": ["gateway"], "inyeccion": ["ocho_capas"], "barreras": ["inyeccion"], "obo": ["brecha_id"], "token_ex": ["obo"], "id_gest": ["token_ex"], "cicd": ["plat_ops"], "ia_vs_ia": ["cicd", "simulador"], "reg_codigo": ["cicd", "reg_agentes"], "lanzamiento": ["ia_vs_ia"], "versionado": ["lanzamiento", "a2a", "hcs"]}}};
+</script>
+<script>
+// ---------- build graph ----------
+const M=Object.assign({title:"Grafo del libro",subtitle:"",language:"es",itemLabel:"Concepto clave",itemLabelPlural:"Conceptos",resourceLabel:"Apéndice",resourceLabelPlural:"Apéndices",searchHint:"Buscar…",pageLabel:"Página",chapterLabel:"Capítulo",sectionLabel:"Sección"},GRAPH.meta||{});
+document.title=M.title;
+document.getElementById("ttl").innerHTML=esc(M.title)+(M.subtitle?"<small>"+esc(M.subtitle)+"</small>":"");
+document.getElementById("eqBtn").textContent=M.itemLabelPlural;
+document.getElementById("q").placeholder=M.searchHint;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const PALETTE=["#2F4FA8","#B0622A","#16808A","#6F7C24","#7A5BA6","#A83F5A","#5B6770","#2E7D4F","#9A6B12","#3D6E8F"];
+const BLOCKS={};
+Object.entries(GRAPH.blocks||{}).forEach(([k,v],i)=>BLOCKS[k]={name:v.name||k,color:v.color||PALETTE[i%PALETTE.length]});
+if(!Object.keys(BLOCKS).length) BLOCKS.main={name:"Contenido",color:PALETTE[0]};
+const firstBlock=Object.keys(BLOCKS)[0];
+const hasRes=(GRAPH.resources||[]).length>0;
+if(hasRes) BLOCKS.__res={name:M.resourceLabelPlural,color:"#8B969C"};
+const nodes=[], links=[], byId={};
+function add(n){nodes.push(n);byId[n.id]=n;}
+const itemHome={};
+(GRAPH.chapters||[]).forEach((c,ci)=>{
+  const b=BLOCKS[c.block]?c.block:firstBlock, cid="ch"+c.num;
+  add({id:cid,type:"ch",num:c.num,label:c.title,page:c.page,block:b,desc:c.summary,order:(ci+1)*1000,idx:ci});
+  (c.sections||[]).forEach((s,si)=>{
+    const sid="s"+s.num;
+    add({id:sid,type:"sec",num:String(s.num),label:s.title,page:s.page,block:b,ch:c.num,desc:s.summary,order:(ci+1)*1000+si+1});
+    links.push({source:cid,target:sid,kind:"contains"});
+    (s.items||[]).forEach(e=>{if(!itemHome[e])itemHome[e]=sid;links.push({source:sid,target:"i:"+e,kind:"defines"});});
+  });
+});
+Object.entries(GRAPH.items||{}).forEach(([id,it])=>{
+  const home=byId[itemHome[id]];
+  add({id:"i:"+id,type:"eq",label:it.title,formula:it.formula,ref:it.ref,desc:it.summary,block:home?home.block:firstBlock,ch:home?home.ch:null,home:home?home.id:null,order:home?home.order+.5:99999});
+});
+(GRAPH.resources||[]).forEach((r,ri)=>{
+  add({id:"r:"+r.id,type:"apx",num:r.id,label:M.resourceLabel+" "+r.id+": "+r.title,short:r.title,page:r.page,block:"__res",desc:r.summary,order:900000+ri});
+  (r.usedBy||[]).forEach(s=>{if(byId["s"+s])links.push({source:"s"+s,target:"r:"+r.id,kind:"data"});});
+});
+const RQ=GRAPH.requires||{};
+const addReq=(map,pre,lvl)=>Object.entries(map||{}).forEach(([a,bs])=>bs.forEach(b=>{if(byId[pre+a]&&byId[pre+b])links.push({source:pre+a,target:pre+b,kind:"req",lvl});}));
+addReq(RQ.chapters,"ch","ch");addReq(RQ.sections,"s","sec");addReq(RQ.items,"i:","eq");
+const CH_DEP={};Object.entries(RQ.chapters||{}).forEach(([a,bs])=>CH_DEP[a]=bs.map(String));
+// adjacency
+nodes.forEach(n=>{n.out=[];n.inn=[];});
+links.forEach(l=>{byId[l.source].out.push(l);byId[l.target].inn.push(l);});
+
+// ---------- prerequisite trace ----------
+function trace(id){
+  const start=byId[id], set=new Set([id]), q=[];
+  const push=x=>{if(!set.has(x)){set.add(x);q.push(x);}};
+  const reqOf=n=>n.out.filter(l=>l.kind==="req").map(l=>l.target);
+  reqOf(start).forEach(push);
+  if(start.type==="sec") start.out.filter(l=>l.kind==="defines").forEach(l=>reqOf(byId[l.target]).forEach(push));
+  while(q.length){const n=byId[q.shift()];reqOf(n).forEach(push);}
+  // where to read each equation
+  const read=new Set(set);
+  [...set].forEach(x=>{const n=byId[x];if(n.type==="eq"&&n.home)read.add(n.home);});
+  return {set,read};
+}
+
+// ---------- rendering ----------
+const svg=d3.select("#graph"), root=svg.append("g");
+const defs=svg.append("defs");
+defs.append("marker").attr("id","arr").attr("viewBox","0 -4 8 8").attr("refX",8).attr("refY",0)
+  .attr("markerWidth",6).attr("markerHeight",6).attr("orient","auto")
+  .append("path").attr("d","M0,-4L8,0L0,4").attr("fill","#7F8F99");
+const gL=root.append("g"), gN=root.append("g");
+let view="ch", sim=null, selected=null, traceOn=false, hidden=new Set();
+const zoom=d3.zoom().scaleExtent([.2,5]).on("zoom",e=>{root.attr("transform",e.transform);labelLOD(e.transform.k);});
+svg.call(zoom).on("dblclick.zoom",null);
+const posCache={};
+const R=n=>n.type==="ch"?17:n.type==="eq"?7:n.type==="apx"?8:4.5;
+const col=n=>BLOCKS[n.block].color;
+
+function viewFilter(n){
+  if(hidden.has(n.block)) return false;
+  if(view==="ch") return n.type==="ch";
+  if(view==="eq") return n.type==="eq";
+  return true;
+}
+function linkFilter(l,ids){
+  if(!ids.has(l.source.id||l.source)||!ids.has(l.target.id||l.target)) return false;
+  if(view==="all") return l.kind!=="req"||l.lvl!=="ch";
+  return l.kind==="req";
+}
+let curNodes=[], curLinks=[], nodeSel, linkSel;
+function render(){
+  const w=svg.node().clientWidth, h=svg.node().clientHeight;
+  curNodes=nodes.filter(viewFilter).map(n=>{const c=posCache[n.id];return Object.assign(n,c?{x:c.x,y:c.y}:{});});
+  const ids=new Set(curNodes.map(n=>n.id));
+  curLinks=links.filter(l=>linkFilter(l,ids)).map(l=>({source:l.source.id||l.source,target:l.target.id||l.target,kind:l.kind,lvl:l.lvl}));
+  // initial layout by chapter order along a spiral so chapters keep reading order
+  curNodes.forEach(n=>{
+    if(n.x==null){const ci=(byId["ch"+(n.ch??n.num)]||{idx:20}).idx+1, a=ci*0.62, r=60+ci*22;
+      n.x=w/2+Math.cos(a)*r+(Math.random()-.5)*30; n.y=h/2+Math.sin(a)*r+(Math.random()-.5)*30;}
+  });
+  if(view==="ch"){
+    const depth={},seen=new Set();
+    const dep=c=>{c=String(c);if(depth[c]!=null)return depth[c];if(seen.has(c))return 0;seen.add(c);
+      return depth[c]=(CH_DEP[c]||[]).reduce((m,p)=>Math.max(m,dep(p)+1),0);};
+    const rows={};curNodes.forEach(n=>{const d=dep(n.num);(rows[d]=rows[d]||[]).push(n);});
+    const rowH=w<720?96:92, maxPer=w<720?3:6; let y=50;
+    Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(d=>{const arr=rows[d].sort((a,b)=>a.idx-b.idx);
+      for(let k=0;k<arr.length;k+=maxPer){const part=arr.slice(k,k+maxPer);
+        const sp=Math.min(w<720?125:250,(w-24)/part.length);
+        part.forEach((n,i)=>{n.fx=w/2+(i-(part.length-1)/2)*sp;n.fy=y;n.wrap=Math.max(11,Math.min(22,Math.floor(sp/7.2)));});
+        y+=rowH;}});
+  } else curNodes.forEach(n=>{n.fx=null;n.fy=null;});
+  linkSel=gL.selectAll("path").data(curLinks,d=>d.source+">"+d.target).join("path")
+    .attr("class",d=>"link "+d.kind).attr("marker-end",d=>d.kind==="req"?"url(#arr)":null);
+  nodeSel=gN.selectAll("g.node").data(curNodes,d=>d.id).join(enter=>{
+    const g=enter.append("g").attr("class",d=>"node "+d.type).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>d.label);
+    g.append("path").attr("class","shape");
+    g.append("text").attr("class","num");
+    g.append("text").attr("class","lbl");
+    return g;
+  });
+  nodeSel.select(".shape").attr("fill",col).attr("d",d=>{
+    const r=R(d);
+    if(d.type==="eq") return `M0,${-r*1.25}L${r*1.25},0L0,${r*1.25}L${-r*1.25},0Z`;
+    if(d.type==="apx") return `M${-r},${-r}h${2*r}v${2*r}h${-2*r}Z`;
+    return d3.arc()({innerRadius:0,outerRadius:r,startAngle:0,endAngle:2*Math.PI});
+  });
+  nodeSel.select(".num").text(d=>d.type==="ch"?d.num:d.type==="apx"?d.num:"").attr("text-anchor","middle").attr("dy","0.36em")
+    .style("font-size",d=>d.type==="apx"?"9px":null);
+  const lbl=nodeSel.select(".lbl").text(null).selectAll("tspan").remove();
+  nodeSel.select(".lbl").each(function(d){
+    const t=d3.select(this), txt=d.type==="sec"?d.num+" "+d.label:d.type==="apx"?d.short:d.label;
+    if(view==="ch"){
+      t.attr("x",0).attr("y",R(d)+15).attr("dy",null).attr("text-anchor","middle");
+      const words=txt.split(" "),lines=[];let cur="";
+      words.forEach(wd=>{if((cur+" "+wd).trim().length>(d.wrap||19)&&cur){lines.push(cur);cur=wd;}else cur=(cur+" "+wd).trim();});lines.push(cur);
+      lines.forEach((ln,i)=>t.append("tspan").attr("x",0).attr("dy",i?"1.1em":0).text(ln));
+    } else t.attr("x",R(d)+5).attr("y",0).attr("dy","0.35em").attr("text-anchor",null).text(txt);
+  });
+  nodeSel.on("click",(e,d)=>{e.stopPropagation();select(d.id);})
+    .on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(d.id);}})
+    .call(d3.drag().on("start",(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;}).on("end",(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
+  if(sim) sim.stop();
+  const ld={contains:34,defines:22,data:70,req:view==="all"?110:90};
+  const ls={contains:.7,defines:.9,data:.08,req:view==="all"?.04:.35};
+  const lsf=l=>view==="all"&&l.kind==="req"&&l.lvl==="eq"?.008:ls[l.kind];
+  sim=d3.forceSimulation(curNodes)
+    .force("link",d3.forceLink(curLinks).id(d=>d.id).distance(l=>ld[l.kind]).strength(lsf))
+    .force("charge",d3.forceManyBody().strength(d=>view==="all"?(d.type==="ch"?-260:-45):-320))
+    .force("collide",d3.forceCollide(d=>R(d)+(view==="all"?3:22)))
+    .force("x",d3.forceX(w/2).strength(.04)).force("y",d3.forceY(h/2).strength(.05))
+    .on("tick",ticked).on("end",()=>{curNodes.forEach(n=>posCache[n.id]={x:n.x,y:n.y});});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<300;i++)sim.tick();ticked();}
+  setTimeout(fit, view==="ch"?150:view==="all"?1400:900);
+  labelLOD(d3.zoomTransform(svg.node()).k);
+  applyHighlight();
+}
+function ticked(){
+  linkSel.attr("d",d=>{
+    const s=d.source,t=d.target;
+    if(d.kind!=="req") return `M${s.x},${s.y}L${t.x},${t.y}`;
+    const dx=t.x-s.x,dy=t.y-s.y,dist=Math.hypot(dx,dy)||1,r=R(t)+(t.type==="eq"?4:3);
+    const tx=t.x-dx/dist*r, ty=t.y-dy/dist*r;
+    return `M${s.x},${s.y}Q${(s.x+tx)/2+dy*.12},${(s.y+ty)/2-dx*.12} ${tx},${ty}`;
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+function labelLOD(k){
+  if(!nodeSel) return;
+  nodeSel.select(".lbl").style("display",d=>{
+    if(selected&&(d.id===selected||(traceOn&&curTrace&&curTrace.read.has(d.id)))) return null;
+    if(d.type==="ch"||view!=="all") return null;
+    if(d.type==="eq"||d.type==="apx") return k>1.1?null:"none";
+    return k>1.8?null:"none";
+  });
+}
+function fit(sub){
+  const set=(Array.isArray(sub)?sub:curNodes).filter(n=>n.x!=null);
+  if(!set.length) return;
+  let w=svg.node().clientWidth,h=svg.node().clientHeight,ox=0;
+  const panelOpen=panel.classList.contains("open"), mobile=w<720;
+  if(panelOpen&&!mobile){w-=400;} if(panelOpen&&mobile){h*=.4;}
+  let oy=0; if(mobile&&!panelOpen){h-=56;}
+  const xs=set.map(n=>n.x),ys=set.map(n=>n.y);
+  const padR=view==="ch"?60:150, padB=view==="ch"?50:30;
+  const x0=Math.min(...xs)-(view==="ch"?60:30),x1=Math.max(...xs)+padR,y0=Math.min(...ys)-30,y1=Math.max(...ys)+padB;
+  const k=Math.min(2.2,.92*Math.min(w/(x1-x0),h/(y1-y0)));
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(w/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k));
+}
+d3.select("#zin").on("click",()=>svg.transition().call(zoom.scaleBy,1.4));
+d3.select("#zout").on("click",()=>svg.transition().call(zoom.scaleBy,1/1.4));
+d3.select("#fit").on("click",()=>fit());
+svg.on("click",()=>closePanel());
+
+// ---------- highlight ----------
+let curTrace=null;
+function applyHighlight(){
+  if(!nodeSel) return;
+  nodeSel.classed("sel",d=>d.id===selected);
+  if(!selected){nodeSel.classed("dim",false);linkSel.classed("dim",false).classed("hot",false);labelLOD(d3.zoomTransform(svg.node()).k);return;}
+  let keep;
+  if(traceOn&&curTrace){keep=curTrace.read;}
+  else{keep=new Set([selected]);byId[selected].out.concat(byId[selected].inn).forEach(l=>{keep.add(l.source.id||l.source);keep.add(l.target.id||l.target);});}
+  nodeSel.classed("dim",d=>!keep.has(d.id));
+  linkSel.classed("dim",d=>!(keep.has(d.source.id)&&keep.has(d.target.id)))
+    .classed("hot",d=>traceOn&&d.kind==="req"&&keep.has(d.source.id)&&keep.has(d.target.id));
+  labelLOD(d3.zoomTransform(svg.node()).k);
+}
+
+// ---------- panel ----------
+const panel=document.getElementById("panel");
+const kindName={ch:M.chapterLabel,sec:M.sectionLabel,eq:M.itemLabel,apx:M.resourceLabel};
+function item(id,prefix){
+  const n=byId[id];
+  const t=n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label;
+  return `<li><button data-go="${esc(id)}"><span class="dot" style="background:${col(n)}"></span><span>${esc(t)}</span></button></li>`;
+}
+function list(title,ids,ordered){
+  if(!ids.length) return "";
+  ids=[...new Set(ids)].sort((a,b)=>byId[a].order-byId[b].order);
+  return `<div class="p-sec"><h3>${title}</h3>${ordered?'<ol class="p-list path">':'<ul class="p-list">'}${ids.map(i=>item(i)).join("")}${ordered?"</ol>":"</ul>"}</div>`;
+}
+function select(id,center){
+  selected=id;traceOn=false;curTrace=null;
+  const n=byId[id];
+  if(!curNodes.includes(n)){view=n.type==="ch"?"ch":n.type==="eq"?"eq":"all";hidden.delete(n.block);syncViewBtns();syncLegend();render();setTimeout(()=>centerOn(id),view==="all"?1500:1000);}
+  else if(center) centerOn(id);
+  const outT=k=>n.out.filter(l=>l.kind===k).map(l=>l.target.id||l.target);
+  const inT=k=>n.inn.filter(l=>l.kind===k).map(l=>l.source.id||l.source);
+  let html=`<button class="close" aria-label="Cerrar">×</button>
+   <div class="p-kind"><span class="dot" style="background:${col(n)}"></span>${esc(kindName[n.type])} · ${esc(BLOCKS[n.block].name)}</div>
+   <div class="p-title">${esc(n.type==="sec"?n.num+" "+n.label:n.type==="ch"?n.num+". "+n.label:n.label)}</div>`;
+  const meta=[];
+  if(n.page) meta.push(M.pageLabel+" "+n.page);
+  if(n.type==="sec") meta.push(M.chapterLabel+" "+n.ch+": "+byId["ch"+n.ch].label);
+  if(n.type==="eq"){if(n.ref)meta.push(M.itemLabel+" "+n.ref);if(n.home)meta.push(M.sectionLabel+" "+byId[n.home].num);}
+  if(meta.length) html+=`<div class="p-meta">${esc(meta.join(". "))}</div>`;
+  if(n.formula) html+=`<div class="formula" style="color:${col(n)}"><span style="color:var(--ink)">${esc(n.formula)}</span></div>`;
+  if(n.desc) html+=`<p class="p-desc">${esc(n.desc)}</p>`;
+  if(n.type!=="apx") html+=`<button class="trace-btn" id="traceBtn" aria-pressed="false">Trazar prerrequisitos</button><div id="pathBox"></div>`;
+  if(n.type==="ch") html+=list("Secciones",outT("contains"),true)+list(M.itemLabelPlural+" clave",outT("contains").flatMap(s=>byId[s].out.filter(l=>l.kind==="defines").map(l=>l.target.id||l.target)))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"));
+  if(n.type==="sec") html+=list(M.itemLabelPlural+" que presenta",outT("defines"))+list("Se apoya en",outT("req"))+list("Lo usan después",inT("req"))+list(M.resourceLabelPlural+" que consulta",outT("data"));
+  if(n.type==="eq") html+=list("Se deriva de o usa",outT("req"))+list("Base de",inT("req"))+list("Dónde se presenta",inT("defines"));
+  if(n.type==="apx") html+=list("Se consulta en",inT("data"));
+  panel.innerHTML=html;panel.classList.add("open");
+  panel.querySelector(".close").onclick=closePanel;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  const tb=document.getElementById("traceBtn");
+  if(tb) tb.onclick=()=>{traceOn=!traceOn;tb.setAttribute("aria-pressed",traceOn);tb.textContent=traceOn?"Quitar trazado":"Trazar prerrequisitos";
+    curTrace=traceOn?trace(id):null;
+    const box=document.getElementById("pathBox");
+    if(traceOn){const ids=[...curTrace.read].filter(x=>x!==id&&byId[x].type!=="eq");
+      box.innerHTML=ids.length?list("Ruta de lectura sugerida, en orden del libro",ids,true):'<p class="empty">No depende de otros temas: es un punto de partida.</p>';
+      box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+    else box.innerHTML="";
+    applyHighlight();
+    if(traceOn) fit(curNodes.filter(x=>curTrace.read.has(x.id)));};
+  document.getElementById("hint").style.opacity=0;
+  applyHighlight();
+}
+function closePanel(){panel.classList.remove("open");selected=null;traceOn=false;curTrace=null;applyHighlight();}
+function centerOn(id){
+  const n=byId[id];if(n.x==null) return;
+  const w=svg.node().clientWidth,h=svg.node().clientHeight,k=Math.max(1.3,d3.zoomTransform(svg.node()).k);
+  const mobile=w<720, cx=mobile?w/2:(w-400)/2, cy=mobile?h*.28:h/2;
+  svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(cx-k*n.x,cy-k*n.y).scale(k));
+}
+
+// ---------- controls ----------
+function syncViewBtns(){document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;syncViewBtns();closePanel();render();});
+const legend=document.getElementById("legend");
+function syncLegend(){
+  legend.innerHTML=Object.entries(BLOCKS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${!hidden.has(k)}"><span class="sw" style="background:${v.color}"></span>${esc(v.name)}</button>`).join("")+
+  `<div class="shapes"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#172A3A"/></svg>${esc(M.chapterLabel.toLowerCase())} o ${esc(M.sectionLabel.toLowerCase())}</span><span><svg width="12" height="12"><path d="M6 0L12 6L6 12L0 6Z" fill="#172A3A"/></svg>${esc(M.itemLabel.toLowerCase())}</span>${hasRes?`<span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="#172A3A"/></svg>${esc(M.resourceLabel.toLowerCase())}</span>`:""}</div>`;
+  legend.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const k=b.dataset.b;hidden.has(k)?hidden.delete(k):hidden.add(k);syncLegend();render();});
+}
+syncLegend();
+// search
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const t=norm(q.value.trim());
+  if(t.length<2){res.style.display="none";return;}
+  const hits=nodes.filter(n=>norm((n.num||"")+" "+n.label+" "+(n.formula||"")+" "+(n.desc||"")).includes(t))
+    .sort((a,b)=>(norm(a.label).includes(t)?0:1)-(norm(b.label).includes(t)?0:1)||a.order-b.order).slice(0,14);
+  res.innerHTML=hits.length?hits.map(n=>`<li><button data-go="${esc(n.id)}"><span class="k">${esc(n.type==="sec"?n.num:n.type==="ch"?n.num:n.type==="eq"?"·":n.num)}</span><span>${esc(n.type==="apx"?n.short:n.label)}</span></button></li>`).join(""):'<li style="padding:8px;font-size:.9rem">Sin coincidencias. Prueba con otra palabra o un número de sección.</li>';
+  res.style.display="block";
+  res.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{res.style.display="none";q.value="";q.blur();select(b.dataset.go,true);});
+});
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=res.querySelector("[data-go]");if(f)f.click();}if(e.key==="Escape"){res.style.display="none";}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))res.style.display="none";});
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>fit(),200);});
+render();
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+</script>
+</body>
+</html>
