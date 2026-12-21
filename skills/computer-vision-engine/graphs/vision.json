@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "image"
+    },
+    {
+      "id": "calibration"
+    },
+    {
+      "id": "mask"
+    },
+    {
+      "id": "skeleton"
+    },
+    {
+      "id": "morphometry"
+    },
+    {
+      "id": "trajectory"
+    },
+    {
+      "id": "frequency"
+    },
+    {
+      "id": "polygon"
+    },
+    {
+      "id": "mesh"
+    },
+    {
+      "id": "validation"
+    },
+    {
+      "id": "Corke"
+    },
+    {
+      "id": "Blanchet-Charbit"
+    }
+  ],
+  "edges": [
+    {
+      "source": "image",
+      "target": "mask",
+      "relation": "supports"
+    },
+    {
+      "source": "calibration",
+      "target": "morphometry",
+      "relation": "supports"
+    },
+    {
+      "source": "mask",
+      "target": "skeleton",
+      "relation": "supports"
+    },
+    {
+      "source": "skeleton",
+      "target": "morphometry",
+      "relation": "supports"
+    },
+    {
+      "source": "trajectory",
+      "target": "frequency",
+      "relation": "supports"
+    },
+    {
+      "source": "polygon",
+      "target": "mesh",
+      "relation": "supports"
+    },
+    {
+      "source": "mesh",
+      "target": "validation",
+      "relation": "supports"
+    },
+    {
+      "source": "morphometry",
+      "target": "validation",
+      "relation": "supports"
+    },
+    {
+      "source": "frequency",
+      "target": "validation",
+      "relation": "supports"
+    },
+    {
+      "source": "Corke",
+      "target": "calibration",
+      "relation": "supports"
+    },
+    {
+      "source": "Blanchet-Charbit",
+      "target": "image",
+      "relation": "supports"
+    }
+  ]
+}
