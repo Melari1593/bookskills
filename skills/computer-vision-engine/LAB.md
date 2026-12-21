@@ -1,0 +1,3 @@
+# Research Lab v0.2.0
+From this directory: `python -m pip install -r requirements.txt` then `python -m pytest tests`.
+Three executable prototypes: calibrated mask measurements, frequency from tracked coordinates, polygon extrusion. Default pixel size means pixel units; supply physical scale explicitly. Junctions are pixel-cluster proxies, diameter is a distance-transform estimate. No video tracking, segmentation model, multiview reconstruction or clinical validation yet. Notebook assumes skill root on Python path. Graph is a small manually curated starter, not a merged book graph. Synthetic tests are supplied, not evidence of real-world performance.
