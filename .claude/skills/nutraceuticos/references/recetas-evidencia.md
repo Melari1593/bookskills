@@ -1,10 +1,10 @@
 # Nutracéuticos con gastronomía molecular: recetas y evidencia
 
-Documento de recetas y evidencia · actualizado 19 de diciembre de 2026
+Documento de recetas y evidencia · actualizado 23 de diciembre de 2026
 
 ## Resumen
 
-Treinta y tres preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
+Treinta y cuatro preparaciones llevan un nutracéutico en una porción medida. La técnica molecular resuelve un problema concreto de cada compuesto: solubilidad, oxidación, supervivencia o suspensión. Las porciones dan **dosis de alimento**, salvo donde se indica cómo llegar a la dosis de los ensayos.
 
 | Compuesto | Problema | Técnica | Por porción | Evidencia clínica |
 | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ Treinta y tres preparaciones llevan un nutracéutico en una porción medida. La 
 | Guar (PHGG y goma guar) | La goma viscosa forma grumos y un bolo que obstruye si se toma seca; la PHGG produce gases | Nivel A: PHGG disuelta en bebida. Nivel B: goma guar hidratada en el vórtice de la licuadora dentro de una crema tibia, como primer plato | A: 6 g de PHGG/día. B: 5 g de goma guar por comida, máximo 15 g/día | Moderada: goma guar baja colesterol total (−19 a −20 mg/dL) y LDL (−16 a −17 mg/dL); HbA1c −0,47 %; peso sin efecto. Baja: PHGG mejora la distensión en SII |
 | Limonaria (Cymbopogon citratus) | No hay compuesto que dosificar ni indicación respaldada; el citral se degrada con ácido, luz y hierro; el riesgo renal depende de la dosis y del tiempo | Infusión en frío de 8 h en nevera, hoja seca pesada, una sola porción al día (la porción única es el control de dosis) | 2 g de hoja seca en 250 g de agua; máximo 10 días seguidos y 20 de descanso | Baja y de la misma cohorte sin control: sube hematocrito y hemoglobina, pero baja la eGFR a los 30 días. Contradicha para sueño y ansiedad por vía oral |
 | Ajonjolí (Sesamum indicum) | La semilla entera no se digiere; molida se enrancia; 40 g/día no se comen solos; la cáscara concentra calcio y oxalato | Tostado suave a 110 °C, molienda al momento y salsa fría emulsionada con agua añadida de a 5 g y limón al final | Nivel A: 15 g de ajonjolí molido. Nivel B: 20 g por porción, 2 porciones = 40 g/día | Moderada en diabetes tipo 2 (LDL −29, colesterol total −33, HbA1c −0,98 %); baja en artrosis de rodilla a 40 g/día; presión solo −3,2 mmHg en los ensayos de buena calidad |
+| Batido de proteína | El polvo hace grumos; el calor lo cuaja; la fruta ácida lo precipita entre pH 4 y 6; la sal favorece la agregación; la proteína vegetal sedimenta | Mezcla en seco de xantana con el polvo, hidratación en frío de a poco y suspensión con xantana 0,156 %; licuado de 30 s y reposo de 2 min | Nivel A: 20 g de proteína por porción. Nivel B: 0,4 g/kg en la toma, con techo diario de 1,62 g/kg | Moderada en masa y fuerza solo con entrenamiento (+0,30 kg de masa libre de grasa; techo 1,62 g/kg/día); vegetal igual que animal a 6 semanas o más; baja a muy baja en sarcopenia, sin alcanzar el mínimo clínicamente importante |
 
 **Reglas de uso en consulta**
 
@@ -2008,7 +2009,87 @@ Si quieres las dos cosas en el mismo plato, usa **dos ajonjolíes**: los 20 g de
 
 **Dónde está el resto.** El perfil aromático del ajonjolí tostado y sus puentes con el café están en `odorantes-db`. El aceite de ajonjolí como medio y el *oil pulling* están en `healing-herbal-infusions/evidencia/ajonjoli.md`.
 
-## 34. Seguridad para todas las preparaciones
+## 34. Batido de proteína: dosis por toma y techo diario
+
+**Objetivo.** Llevar una toma de proteína a la dosis que usaron los ensayos, en una bebida que no se corte, no haga grumos y no sedimente.
+
+- **Nivel A, dosis de alimento:** 20 g de proteína del polvo por porción.
+- **Nivel B, dosis de ensayo:** **0,4 g de proteína por kg de peso en esta toma**, dentro de un techo diario de **1,62 g/kg/día** contando toda la comida del día.
+
+Para una persona de 70 kg: 28 g en esta toma, y un máximo de unos 113 g de proteína en todo el día. **Por encima de 1,62 g/kg/día el suplemento no añade más masa magra** ([Morton 2018](https://doi.org/10.1136/bjsports-2017-097608)).
+
+**Esta sección es distinta a las demás del documento.** La proteína en polvo no es un nutracéutico: es un alimento concentrado. Su evidencia es de **masa y fuerza junto con entrenamiento de resistencia**, no de salud general. Sin entrenamiento, el batido es solo comida líquida.
+
+**El problema.**
+
+- **El polvo hace grumos.** Añadido de golpe al líquido forma “ojos de pez”: la superficie se hidrata y encapsula polvo seco adentro.
+- **El calor lo cuaja.** Las condiciones en que el suero se desnaturaliza y agrega dependen del pH, del tipo y la cantidad de sales, de la concentración de proteína y del tiempo ([Ryan 2013](https://doi.org/10.1111/1750-3841.12207)). No hay una sola temperatura segura.
+- **La fruta ácida lo precipita.** La zona de pH 4 a 6 es la de riesgo. A pH 4,0 el suero resiste mejor; entre 5,5 y 6,0 agrega y precipita ([Zhao 2017](https://doi.org/10.1002/jsfa.7904)).
+- **La sal favorece la agregación.** Un aislado al 5 % calentado a 80 °C agregó con 100 mM de NaCl y dio dispersión turbia ([Wang 2013](https://doi.org/10.1021/jf304506n)).
+- **La proteína vegetal sedimenta** y deja arenosidad al fondo del vaso *(interpretación)*.
+
+**La técnica.** Dispersa en seco, hidrata en frío y suspende con xantana. Nada de calor.
+
+**Ingredientes** (1 porción de unos 289 g, con 25 g de proteína del polvo)
+
+| Ingrediente | g | % del total |
+| --- | --- | --- |
+| Leche entera fría | 200,0 | 69,2 |
+| Aislado de proteína de suero (lee la etiqueta: 70–90 % de proteína) | 28,0 | 9,69 |
+| Banano maduro | 60,0 | 20,8 |
+| Goma xantana | 0,45 | 0,156 |
+| Canela de Ceilán molida | 0,5 | 0,17 |
+
+Los 28 g de polvo dan 25 g de proteína solo si el polvo es de 90 %. **Haz la cuenta con la etiqueta de tu lote**, no con esta tabla: `g de polvo = g de proteína que buscas × 100 / % de la etiqueta`. La leche suma su propia proteína; cuéntala aparte desde su etiqueta.
+
+**Proceso**
+
+1. Pesa el polvo y la xantana en una báscula de 0,01 g.
+2. **Mezcla en seco** la xantana con el polvo de proteína y la canela. Revuelve 20 s. El polvo de proteína cumple aquí el papel del azúcar en la regla de dispersión *(adaptación de la regla de 10 veces el peso en sólido seco; no validada para proteína)*.
+3. Pon la mitad de la leche **fría** en el vaso. Añade la mezcla seca de a poco, batiendo con tenedor.
+4. Añade el resto de la leche y el banano.
+5. Licúa 30 s. No más: la proteína de suero es tensoactiva y hace espuma.
+6. Deja reposar 2 min para que baje la espuma.
+7. Sirve frío. **No lo calientes y no lo hiervas.**
+8. Si lo dejas en la nevera, bátelo otra vez antes de tomarlo.
+
+**Por qué funciona.** Mezclar la xantana con el polvo seco evita los grumos de las dos: cada partícula queda separada antes de tocar el agua. La xantana al 0,156 % sube la viscosidad lo justo para sostener en suspensión el polvo que no se disuelve, sin volver la bebida babosa. El frío mantiene la proteína en su forma nativa. La leche aporta un pH cercano a neutro, lejos de la zona de precipitación.
+
+**Si falla**
+
+| Síntoma | Causa | Corrección |
+| --- | --- | --- |
+| Grumos (“ojos de pez”) | Polvo añadido de golpe o al líquido caliente | Mezcla en seco primero y añade de a poco sobre líquido frío |
+| Se corta o se separa en copos | Fruta ácida (maracuyá, piña, naranja) con leche, o calor | Usa aislado de suero sin leche, o cambia a banano, papaya o mango |
+| Arenoso al fondo | Proteína vegetal o cacao que no se disuelve | Sube la xantana a 0,25 % y bate otra vez antes de servir |
+| Demasiada espuma | Licuado largo | Licúa 30 s y deja reposar 2 min |
+| Baboso o gomoso | Exceso de xantana | Baja a 0,1 %; la textura viscosa no se corrige quitando líquido |
+| Sabor amargo o astringente | Propio del aislado | Añade el banano maduro y la canela; no añadas más azúcar |
+
+**Evidencia clínica** (según PubMed)
+
+- **Moderada (masa y fuerza con entrenamiento):** en 49 estudios con 1863 participantes, el suplemento de proteína sumó 2,49 kg en una repetición máxima, 0,30 kg de masa libre de grasa y 310 µm² de área de fibra. El efecto **baja con la edad** y es **mayor en personas ya entrenadas**. El techo está en 1,62 g/kg/día ([Morton 2018](https://doi.org/10.1136/bjsports-2017-097608)).
+- **Moderada (momento y tipo):** en una red de 116 ensayos con 4711 participantes, tomarla **después del ejercicio** fue lo mejor para masa (+0,54 kg de masa libre de grasa) y **en la noche** lo mejor para fuerza (+2,85 kg de agarre, +12,12 kg de prensa de pierna). Las proteínas lácteas, la carne roja y las mezclas sirvieron para ambas. **Ningún momento ni tipo mejoró el rendimiento físico** medido por Timed Up and Go, caminata de 6 min o velocidad de marcha ([Zhou 2024](https://doi.org/10.1123/ijsnem.2023-0118)).
+- **Moderada (vegetal igual que animal):** en 9 estudios con 266 participantes y 6 semanas o más, la **soya dio los mismos resultados que el suero** en fuerza y masa magra, aunque en agudo el suero estimule más la síntesis ([Messina 2018](https://doi.org/10.1123/ijsnem.2018-0071)). La proteína vegetal no es inferior a largo plazo.
+- **Baja a muy baja (sarcopenia):** en 7 ensayos con 591 adultos mayores con sarcopenia, el suero con entrenamiento subió la masa apendicular (DME 0,24) y el agarre 2,31 kg, **pero la diferencia no superó el mínimo clínicamente importante** y la certeza fue baja a muy baja por GRADE ([Cuyul-Vásquez 2023](https://doi.org/10.3390/nu15153424)).
+- **Baja (recuperación):** efectos pequeños a medianos del suero en recuperar la función contráctil entre 24 y 96 h, en solo 13 ensayos ([Davies 2018](https://doi.org/10.3390/nu10020221)).
+
+**Seguridad**
+
+- **Riñón sano: no lo daña.** En 28 ensayos con 1358 adultos **sin enfermedad renal**, la tasa de filtración glomerular fue algo mayor después de la dieta alta en proteína, pero **el cambio de filtración no difirió** entre grupos (DME 0,11; p = 0,16) ([Devries 2018](https://doi.org/10.1093/jn/nxy197)).
+- **Riñón enfermo: al revés.** En enfermedad renal crónica la recomendación es una dieta **baja** en proteína, de base vegetal, para reducir la hiperfiltración glomerular ([Kalantar-Zadeh 2021](<https://doi.org/10.1016/S0140-6736(21)00519-5>)). Con enfermedad renal conocida, esta receta no aplica sin indicación de nefrología.
+- **Metales pesados, con la cifra real:** un informe de consumidores halló que el promedio de **3 porciones al día** superaba los límites máximos propuestos por la USP, y otro estudio halló niveles elevados en el **40 % de 133 productos**. Pero la evaluación de riesgo dio un índice de peligro **menor de 1** incluso en el peor escenario, y el plomo en sangre modelado quedó por debajo de 5 µg/dL. Los índices más altos fueron de los polvos **“ganadores de masa”**; los más bajos, de los de **suero** ([Bandara 2020](https://doi.org/10.1016/j.toxrep.2020.08.001)).
+  - Regla práctica: usa **una porción al día**, prefiere suero sobre “ganador de masa”, y pide el análisis del lote.
+- **Alergia a la proteína de leche de vaca:** el suero y la caseína la contienen. No es lo mismo que intolerancia a la lactosa.
+- **Intolerancia a la lactosa:** el aislado tiene menos lactosa que el concentrado. Si hay síntomas, cambia a aislado o a proteína vegetal.
+- **Niños:** no apliques el nivel B. Las dosis de los ensayos son de adultos.
+- **Embarazo y lactancia:** no buscado a esta dosis. Trátalo como dato faltante.
+- **No reemplaza comidas.** El batido es una toma, no un sustituto de almuerzo.
+- **Hierro:** si hay anemia, no lo tomes junto a una preparación con hierro (ver secciones 21, 22 y 24).
+
+**Dónde está el resto.** La técnica de la proteína en bebidas (grumos, calor, ácido, sal, espuma y sedimentación) está en `gastronomia-molecular/references/proteina-en-bebidas.md`. Qué polvos herbales se pueden añadir a un batido y cuáles no, en `healing-herbal-infusions/evidencia/batidos-proteina.md`.
+
+## 35. Seguridad para todas las preparaciones
 
 | Situación del paciente | Curcumina | Omega-3 | Probióticos | Moringa |
 | --- | --- | --- | --- | --- |
@@ -2149,7 +2230,13 @@ Si quieres las dos cosas en el mismo plato, usa **dos ajonjolíes**: los 20 g de
 - La pasta concentra proteína: quien tolera semillas sueltas puede reaccionar a la pasta.
 - Con antidiabéticos vigila la glucemia (HbA1c baja cerca de 1 punto); con litiasis de oxalato, no uses el nivel B sin valoración.
 
-## 35. Huecos y log de búsqueda
+**Batido de proteína (sección 34)**
+
+- Riñón sano: no afecta la filtración glomerular. Riñón enfermo: la indicación es dieta **baja** en proteína; no apliques esta receta sin nefrología.
+- Metales pesados: usa una porción al día, prefiere suero sobre “ganador de masa” y pide el análisis del lote.
+- Alergia a proteína de leche de vaca (distinta de la intolerancia a la lactosa); no apliques el nivel B en niños; sin datos en embarazo.
+
+## 36. Huecos y log de búsqueda
 
 **Datos no confirmados**
 
@@ -2176,6 +2263,7 @@ Si quieres las dos cosas en el mismo plato, usa **dos ajonjolíes**: los 20 g de
 - Guar: viscosidad de la crema con 1,43 % de goma guar y su efecto glucémico frente a la goma en agua; intervalo real con los medicamentos; PHGG y absorción de hierro en humanos; seguridad en embarazo; normas del INVIMA para la PHGG.
 - Limonaria: no hay estudio de odorantes clave ni marcador de exposición al citral; la señal renal y la hematológica vienen de una sola cohorte sin grupo control; falta replicación independiente; no hay datos de interacción con medicamentos ni de seguridad en el embarazo; el tope de 10 días es una interpretación del día 10 del estudio renal, no una pauta publicada.
 - Ajonjolí: oxalato y calcio de la semilla con cáscara y sin cáscara; cuánto lignano queda tras el tostado a 110 °C; estabilidad de la pasta recién molida en nevera; norma de etiquetado de alergenos en Colombia; seguridad de 40 g/día en embarazo y en niños.
+- Batido de proteína: dosis máxima útil **por toma** (el techo de 1,62 g/kg es diario, no por toma); contenido de proteína de los polvos vendidos en Colombia frente a lo que declara la etiqueta; análisis de metales pesados de lotes disponibles en el país; seguridad de 0,4 g/kg por toma en embarazo; estabilidad de la xantana mezclada en seco con polvo de proteína (regla adaptada, sin validar).
 
 **Próximo paso sugerido.** Para indicar dosis terapéuticas de curcumina, cambia la cúrcuma por un extracto estandarizado con mg declarados y ajusta la receta con la misma emulsión.
 
@@ -2252,5 +2340,7 @@ Si quieres las dos cosas en el mismo plato, usa **dos ajonjolíes**: los 20 g de
 | Cymbopogon citratus randomized controlled trial humans; lemongrass infusion renal function creatinine clearance; citral oral bioavailability pharmacokinetics human (17-12-2026) | 6 / 1 / 1 | Ekpenyong 2015a (J Med Food), Ekpenyong 2015b (J Ren Nutr), Maybodi 2025, Wright 2009, Carmo 2013; sin datos de farmacocinética oral del citral en humanos |
 | sesame\[Title\] AND meta-analysis\[pt\]; sesamin\[Title\] AND (randomized OR trial OR supplementation); sesame knee osteoarthritis randomized (19-12-2026) | 12 / 39 / 3 | Mirzababaei 2025, Hosseini 2024, Sohouli 2023, Hadi 2022, Khalesi 2016, Khalesi 2017, Sun 2022, Eftekhar Sadat 2013, Khadem Haghighian 2015, Zeraatkar 2024, Hosseini 2025 |
 | sesame allergy prevalence anaphylaxis threshold; web: FASTER Act sesame ninth major allergen (19-12-2026) | 3 / — | Oriel 2024, Morisset 2003, FDA (FASTER Act, vigente desde el 1 de enero de 2023) |
+| protein supplementation resistance training muscle mass meta-analysis; plant versus animal protein supplementation lean mass strength meta-analysis (23-12-2026) | 62 / 1 | Morton 2018, Zhou 2024, Cuyul-Vásquez 2023, Davies 2018, Messina 2018 |
+| high protein diet renal function healthy; protein supplements heavy metal content; whey protein beverage denaturation aggregation heat pH stability (23-12-2026) | 251 / 970 / 18 | Devries 2018, Kalantar-Zadeh 2021, Bandara 2020, Ryan 2013, Zhao 2017, Wang 2013 |
 
 Fuentes técnicas: `hidrocoloides.md` y `tecnicas.md`, repositorio Melari1593/bookskills, skill gastronomia-molecular (Lersch, *Texture* v2.2; Harvard/edX). Los enlaces DOI de cada artículo están en su sección.
