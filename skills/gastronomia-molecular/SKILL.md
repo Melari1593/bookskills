@@ -7,7 +7,7 @@ description: "Técnicas y química de la gastronomía molecular con dosis verifi
 
 # Gastronomía molecular
 
-**Generada:** 2026-11-10 · **Actualizada:** 2026-12-03 · **Fuentes:** PubMed, JECFA, EFSA, FDA (21 CFR, Food Code, GRAS), USDA FSIS, FSA, Codex, normas de Colombia, y *Texture* de Lersch (v2.2) para dosis técnicas.
+**Generada:** 2026-11-10 · **Actualizada:** 2026-12-23 · **Fuentes:** PubMed, JECFA, EFSA, FDA (21 CFR, Food Code, GRAS), USDA FSIS, FSA, Codex, normas de Colombia, y *Texture* de Lersch (v2.2) para dosis técnicas.
 
 Esta skill tiene dos capas:
 - **Técnica:** qué agente usar, a qué concentración, a qué temperatura y qué hacer si falla.
@@ -26,6 +26,7 @@ Lee el archivo que corresponde antes de dar cifras. No des concentraciones de me
 | [`references/reacciones.md`](references/reacciones.md) | Explicar por qué pasa algo; diseñar sabor, color o textura con química | Maillard y acrilamida, caramelización, proteínas, almidón, emulsiones, agua y calor (con altitud), pH y color, fermentación y umami |
 | [`references/nixtamalizacion.md`](references/nixtamalizacion.md) | Nixtamalizar maíz; masa para tortilla, arepa o tamal; micotoxinas del maíz; seguridad de la cal | Receta base en gramos (cal 1 %, agua 3:1, reposo 8–12 h), química del pericarpio, calcio, niacina, fitato y almidón; reducción de aflatoxinas y fumonisinas; acrilamida en totopos; quemaduras oculares por cal |
 | [`references/aceite-clavo.md`](references/aceite-clavo.md) | Usar aceite esencial o infusionado de clavo en comida; dosificar eugenol; intoxicación o alergia por clavo | Tres productos (especia, aceite infusionado, aceite esencial); IDA de eugenol 0–2,5 mg/kg (JECFA); solución madre al 1 %, aderezo a 0,25 g/kg y aceite infusionado a 60 °C; evidencia dental; intoxicación infantil y alergia de contacto |
+| [`references/proteina-en-bebidas.md`](references/proteina-en-bebidas.md) | Batidos de proteína: grumos, cuajo por calor, corte con fruta ácida, arenosidad y espuma | Dispersión en seco de la xantana con el polvo; zona de riesgo de pH 4 a 6; la sal favorece la agregación; xantana 0,15–0,25 % para suspender; 3 recetas base (lácteo, ácido sin leche, vegetal) y tabla de fallas |
 
 Cada archivo termina con referencias (DOI o URL), log de búsqueda y **datos no confirmados**. Si una cifra está en "datos no confirmados", dilo y no la inventes.
 
@@ -95,6 +96,7 @@ Las cifras vienen de `references/tecnicas.md` y `references/reacciones.md`.
 | **Ceviche y ácidos** | El limón desnaturaliza la proteína, pero **no pasteuriza**. Redujo *Salmonella* solo 1–2 log y no mata *Anisakis*. Para pescado crudo, congela antes a −20 °C por 7 días o a −35 °C por 15 h. |
 | **Acrilamida** | Se forma por encima de 120 °C con baja humedad. En papa: remoja 30 min a 2 h, fríe por debajo de 175 °C y busca un color dorado claro, no café. No guardes la papa por debajo de 6 °C. |
 | **Cal (nixtamalización)** | El hidróxido de calcio es un álcali fuerte: hay quemaduras graves de córnea, también en niños. Usa guantes y gafas, cal de grado alimentario y frasco rotulado fuera del alcance de los niños. Si entra al ojo, lava con agua abundante y ve a urgencias. La nixtamalización reduce las micotoxinas, pero no limpia un maíz mohoso: desecha antes los granos dañados. Ver `nixtamalizacion.md`. |
+| **Proteína en bebida** | No la calientes ni la hiervas: se cuaja, y la temperatura de agregación depende del pH, de las sales, de la concentración y del tiempo, así que no hay una cifra única. Con fruta ácida (maracuyá, piña, naranja) usa aislado de suero en agua, sin leche y sin caseína. No añadas sal a una bebida de proteína que vayas a calentar. Prepárala al momento: es un medio rico para bacterias y no se puede pasteurizar en casa. Ver `proteina-en-bebidas.md`. |
 | **Aceite esencial de clavo** | No lo midas en gotas: pésalo o usa una solución madre al 1 %. Respeta la IDA de eugenol (0–2,5 mg/kg/día, JECFA); en cocina, no pases de 0,25 g de aceite esencial por kg. La ingestión en niños causó depresión del SNC, acidosis, coagulación intravascular diseminada y necrosis hepática: frasco con tapa de seguridad, fuera de su alcance. Ver `aceite-clavo.md`. |
 | **Ahumado y asado fuerte** | Generan hidrocarburos aromáticos policíclicos y aminas heterocíclicas. Evita el contacto directo con la llama y la carne carbonizada. |
 | **Alergenos y origen** | La lecitina de soja se declara como alergeno en la UE. La gelatina es de cerdo, res o pescado (restricciones religiosas). El origen de la maltodextrina importa en celiaquía. |

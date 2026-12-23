@@ -7,13 +7,13 @@ description: Nutracéuticos para consulta clínica con recetas de gastronomía m
 
 # Nutracéuticos: recetas dosificadas y evidencia
 
-**Actualizada:** 2026-12-19 · **Uso:** consulta clínica de Espacio Clínico · Dra. Karla.
+**Actualizada:** 2026-12-23 · **Uso:** consulta clínica de Espacio Clínico · Dra. Karla.
 
 Esta skill tiene cuatro partes:
 
 | Parte | Archivo | Contenido |
 |---|---|---|
-| Recetas y evidencia | `references/recetas-evidencia.md` | 33 preparaciones con gramos, proceso, fallas, evidencia por nivel de confianza, seguridad y log de búsqueda |
+| Recetas y evidencia | `references/recetas-evidencia.md` | 34 preparaciones con gramos, proceso, fallas, evidencia por nivel de confianza, seguridad y log de búsqueda |
 | Grafo del libro | `references/grafo_flavonoids.json`, `assets/grafo_flavonoids_as_nutraceuticals.html`, `scripts/ruta.py` | *Flavonoids as Nutraceuticals* (Kesharwani et al., Apple Academic Press, 2024): 13 capítulos, 184 secciones, 43 conceptos, 84 prerrequisitos |
 | Grafo del libro | `references/grafo_functional_foods.json`, `assets/grafo_functional_foods_chronic_diseases.html`, `scripts/ruta.py --grafo cronicas` | *Applications of Functional Foods and Nutraceuticals for Chronic Diseases, Vol. I* (Mohan, Abdollahi y Pathak, eds., CRC Press, 2023): 15 capítulos, 189 secciones, 50 conceptos, 67 prerrequisitos |
 | Grafo del libro | `references/grafo_prenatal.json`, `assets/grafo_nutraceuticos_prenatal_materno.html`, `scripts/ruta.py --grafo prenatal` | *Nutraceuticals for Prenatal, Maternal and Offspring's Nutritional Health* (Bhatt, Miraghajani, Pathak y otros, eds., CRC Press): 19 capítulos, 195 secciones, 56 conceptos, 71 prerrequisitos |
@@ -57,8 +57,9 @@ Responde en español. Usa frases cortas, una instrucción por frase y la condici
 | 31 | Café y té (yuanyang negro) | Pendiente de traer al documento | Pendiente |
 | 32 | Limonaria (*Cymbopogon citratus*) | Infusión en frío de 8 h con hoja seca pesada, una sola porción al día: 2 g en 250 g de agua, máximo 10 días seguidos | Sin indicación respaldada; la eGFR bajó a los 30 días con 2–8 g/día; no en menores de 2 años ni lactancia; no es fuente de hierro |
 | 33 | Ajonjolí (*Sesamum indicum*) | Tostado suave a 110 °C, molienda al momento y salsa fría emulsionada con agua de a 5 g: 20 g por porción, 2 porciones = 40 g/día (dosis de los ensayos) | **Alergeno mayor:** pregunta por alergia antes; el umbral más bajo descrito fue 30 mg de semilla y hubo choque con 1 mL de aceite; la pasta concentra proteína; con antidiabéticos vigila la glucemia; con litiasis de oxalato, no uses el nivel B |
+| 34 | Batido de proteína | Mezcla en seco de xantana con el polvo, hidratación en frío de a poco y xantana 0,156 %; licuado de 30 s y reposo de 2 min. Nivel A: 20 g de proteína. Nivel B: 0,4 g/kg en la toma, techo diario de 1,62 g/kg | **No es un nutracéutico, es alimento concentrado:** su evidencia es solo con entrenamiento. Riñón sano no se afecta, pero en enfermedad renal la indicación es dieta **baja** en proteína; metales pesados (una porción al día, suero mejor que "ganador de masa"); alergia a proteína de leche de vaca; no en niños |
 
-Las secciones 34 y 35 traen la tabla de seguridad por situación del paciente, los datos no confirmados y el log de búsqueda de PubMed.
+Las secciones 35 y 36 traen la tabla de seguridad por situación del paciente, los datos no confirmados y el log de búsqueda de PubMed.
 
 **Especias.** El perfil aromático, la evidencia de salud y la seguridad de 12 especias están en el documento [Especias: odorantes clave, salud y seguridad](https://claude.ai/artifact/4CDxKYH1jZVe7VdBJ5gYms). Sus odorantes están en `odorantes-db` (lote 12); consúltalos con `python3 odorantes-db/scripts/consulta.py jengibre cardamomo`.
 
@@ -69,7 +70,7 @@ Las secciones 34 y 35 traen la tabla de seguridad por situación del paciente, l
 1. **Si el compuesto está en el documento:** lee su sección completa antes de dar cifras. Copia gramos, porcentajes y citas tal como están. No des concentraciones de memoria.
 2. **Si piden la receta:** entrega objetivo, tabla de ingredientes, proceso numerado, "por qué funciona", tabla de fallas y seguridad.
 3. **Si piden evidencia:** separa los niveles de confianza (alta, moderada, baja, preclínica). Cita con enlace DOI. Marca *(interpretación)* lo que no viene de una fuente.
-4. **Si la pregunta es clínica:** revisa primero la sección 34 (seguridad por situación del paciente). Di cuándo la receta da dosis de alimento y cuándo da dosis de ensayo.
+4. **Si la pregunta es clínica:** revisa primero la sección 35 (seguridad por situación del paciente). Di cuándo la receta da dosis de alimento y cuándo da dosis de ensayo.
 5. **Si el compuesto no está en el documento:** sigue el método de abajo y ofrece agregarlo como sección nueva.
 
 ## Método para agregar un nutracéutico nuevo
