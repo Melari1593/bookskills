@@ -2,7 +2,7 @@
 name: mycoplastic-bioremediation
 description: Investiga micorremediación de polímeros, evidencia de mineralización, enzimas y alternativas de embalaje de micelio.
 ---
-# MycoPlastic Bioremediation v0.2.0
+# MycoPlastic Bioremediation v0.3.0
 ## Flujo
 1. Identificar polímero, aditivos, origen y pretratamiento; confirmar mediante ATR-FTIR cuando sea posible.
 2. Consultar references/evidence.md y buscar literatura primaria actualizada. Registrar DOI, cepa, polímero, controles, condiciones, duración y limitaciones.
@@ -27,3 +27,10 @@ Informe con nivel de evidencia, trazabilidad, controles, incertidumbres y altern
 - Investigación: research/research-gaps.md e industrial-feasibility.md.
 ## Estado de validación
 Versión inicial ampliada: familias candidatas, no accesiones verificadas; registros genómicos y secretómicos pendientes de recuperación; código y explorador pendientes de pruebas de ejecución. No constituye validación experimental.
+
+## Módulos v0.3
+- Ejecutar scripts/research.py para recuperar metadatos públicos de Europe PMC y UniProt, con errores explícitos y salida JSON. No confundir anotación con actividad.
+- Usar evidence/record-template.json y scripts/evidence.py para clasificación A/B/C/D/U tras revisión manual.
+- Consultar research/reproducible-workflow.md para trazabilidad, dominios, ortología y estructuras existentes.
+- Ejecutar python -m unittest discover -s tests para verificar el clasificador.
+- Estado: recuperación en vivo y pruebas pendientes; ortología, PRIDE y estructuras son pasos documentados, no integraciones automáticas. No se han recuperado nuevas accesiones en esta publicación.
