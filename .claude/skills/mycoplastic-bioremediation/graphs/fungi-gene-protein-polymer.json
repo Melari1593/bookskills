@@ -111,6 +111,110 @@
     {
       "id": "13C-CO2",
       "type": "process_or_assay"
+    },
+    {
+      "id": "LDPE",
+      "type": "polymer"
+    },
+    {
+      "id": "UV-treated PE",
+      "type": "substrate"
+    },
+    {
+      "id": "untreated PE",
+      "type": "substrate"
+    },
+    {
+      "id": "hydrophobicity",
+      "type": "property"
+    },
+    {
+      "id": "crystallinity",
+      "type": "property"
+    },
+    {
+      "id": "accessible surface",
+      "type": "property"
+    },
+    {
+      "id": "molecular weight",
+      "type": "property"
+    },
+    {
+      "id": "closed cells",
+      "type": "property"
+    },
+    {
+      "id": "additives",
+      "type": "property"
+    },
+    {
+      "id": "genome",
+      "type": "evidence_layer"
+    },
+    {
+      "id": "transcriptome",
+      "type": "evidence_layer"
+    },
+    {
+      "id": "proteome",
+      "type": "evidence_layer"
+    },
+    {
+      "id": "secretome",
+      "type": "evidence_layer"
+    },
+    {
+      "id": "fragmentation",
+      "type": "process"
+    },
+    {
+      "id": "microplastics",
+      "type": "risk"
+    },
+    {
+      "id": "ecotoxicity",
+      "type": "risk"
+    },
+    {
+      "id": "carbon balance",
+      "type": "assay"
+    },
+    {
+      "id": "DSC",
+      "type": "assay"
+    },
+    {
+      "id": "SEM",
+      "type": "assay"
+    },
+    {
+      "id": "LC-MS/MS",
+      "type": "assay"
+    },
+    {
+      "id": "RNA-seq",
+      "type": "assay"
+    },
+    {
+      "id": "nanoSIMS",
+      "type": "assay"
+    },
+    {
+      "id": "biomass carbon",
+      "type": "outcome"
+    },
+    {
+      "id": "Vaksmaa2024",
+      "type": "publication"
+    },
+    {
+      "id": "EPE-specific evidence gap",
+      "type": "research_gap"
+    },
+    {
+      "id": "protein accession gap",
+      "type": "research_gap"
     }
   ],
   "edges": [
@@ -118,103 +222,336 @@
       "source": "EPE",
       "target": "PE",
       "relation": "probable composition",
-      "status": "unconfirmed sample"
+      "status": "unconfirmed sample",
+      "evidence_level": "U"
     },
     {
       "source": "Parengyodontium album",
       "target": "mineralization",
-      "relation": "reported for pretreated PE",
-      "status": "primary source pending verification"
+      "relation": "mineralizes UV-treated labeled PE",
+      "status": "verified primary study with abiotic comparison",
+      "evidence_level": "A",
+      "source_id": "Vaksmaa2024",
+      "substrate": "UV-treated PE",
+      "rate_percent_per_day": 0.044,
+      "duration_days": 9,
+      "limitation": "not demonstrated for EPE packaging or specific enzymes"
     },
     {
       "source": "Pleurotus ostreatus",
       "target": "LAC",
       "relation": "family candidate",
-      "status": "general biology"
+      "status": "general biology",
+      "evidence_level": "U"
     },
     {
       "source": "Trametes versicolor",
       "target": "LAC",
       "relation": "family candidate",
-      "status": "general biology"
+      "status": "general biology",
+      "evidence_level": "U"
     },
     {
       "source": "LAC",
       "target": "oxidation",
       "relation": "candidate contribution",
-      "status": "hypothesis for PE"
+      "status": "hypothesis for PE",
+      "evidence_level": "U"
     },
     {
       "source": "mnp",
       "target": "oxidation",
       "relation": "candidate contribution",
-      "status": "hypothesis for PE"
+      "status": "hypothesis for PE",
+      "evidence_level": "U"
     },
     {
       "source": "lip",
       "target": "oxidation",
       "relation": "candidate contribution",
-      "status": "hypothesis for PE"
+      "status": "hypothesis for PE",
+      "evidence_level": "U"
     },
     {
       "source": "vp",
       "target": "oxidation",
       "relation": "candidate contribution",
-      "status": "hypothesis for PE"
+      "status": "hypothesis for PE",
+      "evidence_level": "U"
     },
     {
       "source": "aao",
       "target": "oxidation",
       "relation": "candidate contribution",
-      "status": "hypothesis for PE"
+      "status": "hypothesis for PE",
+      "evidence_level": "U"
     },
     {
       "source": "glo",
       "target": "oxidation",
       "relation": "candidate contribution",
-      "status": "hypothesis for PE"
+      "status": "hypothesis for PE",
+      "evidence_level": "U"
     },
     {
       "source": "hfb",
       "target": "adhesion",
       "relation": "candidate",
-      "status": "hypothesis"
+      "status": "hypothesis",
+      "evidence_level": "U"
     },
     {
       "source": "oxidation",
       "target": "chain scission",
       "relation": "may precede",
-      "status": "hypothesis"
+      "status": "hypothesis",
+      "evidence_level": "U"
     },
     {
       "source": "chain scission",
       "target": "assimilation",
       "relation": "may enable",
-      "status": "hypothesis"
+      "status": "hypothesis",
+      "evidence_level": "U"
     },
     {
       "source": "assimilation",
       "target": "mineralization",
       "relation": "may lead to",
-      "status": "hypothesis"
+      "status": "hypothesis",
+      "evidence_level": "U"
     },
     {
       "source": "oxidation",
       "target": "FTIR",
       "relation": "assessed by",
-      "status": "method"
+      "status": "method",
+      "evidence_level": "U"
     },
     {
       "source": "chain scission",
       "target": "SEC",
       "relation": "assessed by",
-      "status": "method"
+      "status": "method",
+      "evidence_level": "U"
     },
     {
       "source": "mineralization",
       "target": "13C-CO2",
       "relation": "assessed by",
-      "status": "method"
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "PE",
+      "target": "hydrophobicity",
+      "relation": "property",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "PE",
+      "target": "crystallinity",
+      "relation": "property",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "PE",
+      "target": "accessible surface",
+      "relation": "property",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "PE",
+      "target": "molecular weight",
+      "relation": "property",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "EPE",
+      "target": "LDPE",
+      "relation": "possible composition",
+      "status": "unconfirmed sample",
+      "evidence_level": "U"
+    },
+    {
+      "source": "EPE",
+      "target": "closed cells",
+      "relation": "typical morphology",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "EPE",
+      "target": "additives",
+      "relation": "composition unknown",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "closed cells",
+      "target": "accessible surface",
+      "relation": "may limit",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "crystallinity",
+      "target": "DSC",
+      "relation": "assessed by",
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "molecular weight",
+      "target": "SEC",
+      "relation": "assessed by",
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "fragmentation",
+      "target": "SEM",
+      "relation": "surface assessment",
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "fragmentation",
+      "target": "microplastics",
+      "relation": "potential outcome",
+      "status": "risk",
+      "evidence_level": "U"
+    },
+    {
+      "source": "microplastics",
+      "target": "ecotoxicity",
+      "relation": "requires assessment",
+      "status": "risk",
+      "evidence_level": "U"
+    },
+    {
+      "source": "genome",
+      "target": "transcriptome",
+      "relation": "expression requires evidence",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "transcriptome",
+      "target": "RNA-seq",
+      "relation": "assessed by",
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "transcriptome",
+      "target": "proteome",
+      "relation": "translation not guaranteed",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "proteome",
+      "target": "LC-MS/MS",
+      "relation": "assessed by",
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "proteome",
+      "target": "secretome",
+      "relation": "extracellular subset",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "secretome",
+      "target": "protein accession gap",
+      "relation": "requires verified records",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "EPE",
+      "target": "EPE-specific evidence gap",
+      "relation": "no direct evidence in reviewed study",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "Vaksmaa2024",
+      "target": "UV-treated PE",
+      "relation": "studied",
+      "status": "verified",
+      "source_id": "Vaksmaa2024",
+      "evidence_level": "U"
+    },
+    {
+      "source": "Vaksmaa2024",
+      "target": "untreated PE",
+      "relation": "comparison",
+      "status": "verified",
+      "source_id": "Vaksmaa2024",
+      "evidence_level": "U"
+    },
+    {
+      "source": "UV-treated PE",
+      "target": "mineralization",
+      "relation": "observed with P. album",
+      "status": "verified",
+      "evidence_level": "A",
+      "source_id": "Vaksmaa2024"
+    },
+    {
+      "source": "untreated PE",
+      "target": "mineralization",
+      "relation": "reported below 0.0001 percent per day",
+      "status": "verified",
+      "source_id": "Vaksmaa2024",
+      "evidence_level": "U"
+    },
+    {
+      "source": "Vaksmaa2024",
+      "target": "biomass carbon",
+      "relation": "minor incorporation after UV",
+      "status": "verified",
+      "source_id": "Vaksmaa2024",
+      "evidence_level": "U"
+    },
+    {
+      "source": "biomass carbon",
+      "target": "nanoSIMS",
+      "relation": "assessed by",
+      "status": "method",
+      "evidence_level": "U"
+    },
+    {
+      "source": "mineralization",
+      "target": "carbon balance",
+      "relation": "component",
+      "status": "conceptual",
+      "evidence_level": "U"
+    },
+    {
+      "source": "fragmentation",
+      "target": "carbon balance",
+      "relation": "residual carbon component",
+      "status": "conceptual",
+      "evidence_level": "U"
+    }
+  ],
+  "version": "0.3.1",
+  "sources": [
+    {
+      "id": "Vaksmaa2024",
+      "doi": "10.1016/j.scitotenv.2024.172819",
+      "pmid": "38679106",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38679106/",
+      "dataset_doi": "10.25850/nioz/7b.b.jg"
     }
   ]
 }
