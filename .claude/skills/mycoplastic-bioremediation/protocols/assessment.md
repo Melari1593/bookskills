@@ -1,0 +1,2 @@
+# Evaluación conceptual
+Comparar polímero intacto y preoxidado con controles abióticos equivalentes, blancos de respiración y referencia biodegradable. Definir replicación y análisis estadístico antes del estudio. Caracterizar FTIR, SEC, DSC, SEM y productos residuales. Usar trazado isotópico cuando sea viable para atribuir CO2 al polímero. Evaluar microplásticos y ecotoxicidad antes de cualquier afirmación ambiental. No constituye protocolo de cultivo ni autorización de liberación.
