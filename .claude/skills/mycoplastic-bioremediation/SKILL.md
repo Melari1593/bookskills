@@ -2,7 +2,7 @@
 name: mycoplastic-bioremediation
 description: Investiga micorremediación de polímeros, evidencia de mineralización, enzimas y alternativas de embalaje de micelio.
 ---
-# MycoPlastic Bioremediation v0.1.0
+# MycoPlastic Bioremediation v0.2.0
 ## Flujo
 1. Identificar polímero, aditivos, origen y pretratamiento; confirmar mediante ATR-FTIR cuando sea posible.
 2. Consultar references/evidence.md y buscar literatura primaria actualizada. Registrar DOI, cepa, polímero, controles, condiciones, duración y limitaciones.
@@ -16,3 +16,14 @@ No recomendar cultivo doméstico de hongos oportunistas o fitopatógenos, enriqu
 Complementar biotech-research, genome-to-proteome y biophysics-research si están disponibles; no asumir que están instaladas.
 ## Salida
 Informe con nivel de evidencia, trazabilidad, controles, incertidumbres y alternativas de sustitución del EPE.
+
+## Módulos v0.2
+- Genómica: genomics/gene-families.csv y genome-annotations.json. Recuperar accesiones reales por especie y cepa; no inventarlas.
+- Proteómica: proteomics/enzyme-candidates.csv y secretome-evidence.json. Distinguir predicción, expresión, secreción y actividad demostrada.
+- Polímeros: polymers/polymer-properties.json. No extrapolar resultados entre PE, PET, PU, PP, PS y PVC.
+- Grafo: graphs/fungi-gene-protein-polymer.json y interactive-graph.html (explorador de relaciones local).
+- Modelos: models/carbon_balance.py y molecular_weight.py, además del modelo anterior.
+- Evidencia: evidence/scientific-evidence.csv; verificar fuentes primarias antes de promover una hipótesis a evidencia.
+- Investigación: research/research-gaps.md e industrial-feasibility.md.
+## Estado de validación
+Versión inicial ampliada: familias candidatas, no accesiones verificadas; registros genómicos y secretómicos pendientes de recuperación; código y explorador pendientes de pruebas de ejecución. No constituye validación experimental.
