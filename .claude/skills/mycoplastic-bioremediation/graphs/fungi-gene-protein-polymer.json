@@ -215,6 +215,76 @@
     {
       "id": "protein accession gap",
       "type": "research_gap"
+    },
+    {
+      "id": "Pleurotus ostreatus:POX2",
+      "type": "gene",
+      "label": "POX2"
+    },
+    {
+      "id": "Q12739",
+      "type": "protein",
+      "label": "Laccase-2",
+      "accession": "Q12739",
+      "existence": "protein level",
+      "review": "reviewed",
+      "length": 533
+    },
+    {
+      "id": "Trametes versicolor:LCC2",
+      "type": "gene",
+      "label": "LCC2"
+    },
+    {
+      "id": "Q12718",
+      "type": "protein",
+      "label": "Laccase-2",
+      "accession": "Q12718",
+      "existence": "protein level",
+      "review": "reviewed",
+      "length": 519
+    },
+    {
+      "id": "Trametes versicolor:LCC4",
+      "type": "gene",
+      "label": "LCC4"
+    },
+    {
+      "id": "Q12719",
+      "type": "protein",
+      "label": "Laccase-4",
+      "accession": "Q12719",
+      "existence": "homology",
+      "review": "reviewed",
+      "length": 520
+    },
+    {
+      "id": "Trametes versicolor:lac5",
+      "type": "gene",
+      "label": "lac5"
+    },
+    {
+      "id": "G9M4T7",
+      "type": "protein",
+      "label": "Laccase",
+      "accession": "G9M4T7",
+      "existence": "transcript level",
+      "review": "unreviewed",
+      "length": 524
+    },
+    {
+      "id": "Pleurotus ostreatus:poxA1b",
+      "type": "gene",
+      "label": "poxA1b"
+    },
+    {
+      "id": "O60199",
+      "type": "protein",
+      "label": "Laccase",
+      "accession": "O60199",
+      "existence": "not checked",
+      "review": "not checked",
+      "length": null
     }
   ],
   "edges": [
@@ -542,9 +612,160 @@
       "relation": "residual carbon component",
       "status": "conceptual",
       "evidence_level": "U"
+    },
+    {
+      "source": "Pleurotus ostreatus",
+      "target": "Pleurotus ostreatus:POX2",
+      "relation": "annotated gene",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12739",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Pleurotus ostreatus:POX2",
+      "target": "Q12739",
+      "relation": "annotated protein product",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12739",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Q12739",
+      "target": "LAC",
+      "relation": "laccase family",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12739",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Trametes versicolor",
+      "target": "Trametes versicolor:LCC2",
+      "relation": "annotated gene",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12718",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Trametes versicolor:LCC2",
+      "target": "Q12718",
+      "relation": "annotated protein product",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12718",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Q12718",
+      "target": "LAC",
+      "relation": "laccase family",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12718",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Trametes versicolor",
+      "target": "Trametes versicolor:LCC4",
+      "relation": "annotated gene",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12719",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Trametes versicolor:LCC4",
+      "target": "Q12719",
+      "relation": "annotated protein product",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12719",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Q12719",
+      "target": "LAC",
+      "relation": "laccase family",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12719",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Trametes versicolor",
+      "target": "Trametes versicolor:lac5",
+      "relation": "annotated gene",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:G9M4T7",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Trametes versicolor:lac5",
+      "target": "G9M4T7",
+      "relation": "annotated protein product",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:G9M4T7",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "G9M4T7",
+      "target": "LAC",
+      "relation": "laccase family",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:G9M4T7",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Pleurotus ostreatus",
+      "target": "Pleurotus ostreatus:poxA1b",
+      "relation": "annotated gene",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:O60199",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Pleurotus ostreatus:poxA1b",
+      "target": "O60199",
+      "relation": "annotated protein product",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:O60199",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "O60199",
+      "target": "LAC",
+      "relation": "laccase family",
+      "status": "UniProt record verified; PE activity not established",
+      "evidence_level": "U",
+      "source_id": "UniProt:O60199",
+      "evidence_axis": "molecular annotation"
+    },
+    {
+      "source": "Q12718",
+      "target": "secretome",
+      "relation": "secreted according to publication-linked annotation",
+      "status": "UniProt verified",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12718"
+    },
+    {
+      "source": "Q12719",
+      "target": "secretome",
+      "relation": "secretion inferred by similarity",
+      "status": "prediction",
+      "evidence_level": "U",
+      "source_id": "UniProt:Q12719"
     }
   ],
-  "version": "0.3.1",
+  "version": "0.3.2",
   "sources": [
     {
       "id": "Vaksmaa2024",
@@ -552,6 +773,31 @@
       "pmid": "38679106",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38679106/",
       "dataset_doi": "10.25850/nioz/7b.b.jg"
+    },
+    {
+      "id": "UniProt:Q12739",
+      "url": "https://www.uniprot.org/uniprotkb/Q12739/entry",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "UniProt:Q12718",
+      "url": "https://www.uniprot.org/uniprotkb/Q12718/entry",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "UniProt:Q12719",
+      "url": "https://www.uniprot.org/uniprotkb/Q12719/entry",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "UniProt:G9M4T7",
+      "url": "https://www.uniprot.org/uniprotkb/G9M4T7/entry",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "UniProt:O60199",
+      "url": "https://www.uniprot.org/uniprotkb/O60199/entry",
+      "accessed": "2026-12-23"
     }
   ]
 }
