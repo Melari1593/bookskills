@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "PE",
+      "type": "polymer"
+    },
+    {
+      "id": "laccase",
+      "type": "enzyme"
+    },
+    {
+      "id": "hydrophobin",
+      "type": "protein"
+    },
+    {
+      "id": "Pleurotus ostreatus",
+      "type": "fungus"
+    },
+    {
+      "id": "oxidation",
+      "type": "process"
+    },
+    {
+      "id": "adhesion",
+      "type": "process"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Pleurotus ostreatus",
+      "target": "laccase",
+      "relation": "produces",
+      "status": "general biological knowledge"
+    },
+    {
+      "source": "laccase",
+      "target": "oxidation",
+      "relation": "candidate contribution",
+      "status": "hypothesis for PE"
+    },
+    {
+      "source": "hydrophobin",
+      "target": "adhesion",
+      "relation": "may facilitate",
+      "status": "candidate"
+    },
+    {
+      "source": "oxidation",
+      "target": "PE",
+      "relation": "may modify",
+      "status": "hypothesis"
+    }
+  ]
+}
