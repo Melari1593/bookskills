@@ -1,4 +1,4 @@
-"""Combina los grafos de Dalet, Rosenfarb y Patzek en un solo grafo.json con puentes de puntos y evidencia de PubMed.
+"""Combina los grafos de Dalet, Rosenfarb, Patzek y Cheng en un solo grafo.json con puentes de puntos y evidencia de PubMed.
 Uso: python3 -I combinar.py <bookskills_dir> <salida.json>
 """
 import json, re, sys, glob, collections
@@ -9,6 +9,7 @@ BOOKS = [
     ("D", "dal", "Dalet · Autoacupresión", G + "dalet-acupressure-self-care/grafo_dalet_acupressure.json", "Dalet"),
     ("R", "ros", "Rosenfarb · Ojos", G + "rosenfarb-healing-your-eyes/grafo_rosenfarb_healing_eyes.json", "Rosenfarb"),
     ("P", "pat", "Patzek · Mujeres", G + "patzek-mtc-para-mujeres/grafo_patzek_mtc_mujeres.json", "Patzek"),
+    ("C", "cmm", "Cheng · Mente", G + "chinese-medicine-for-the-mind/grafo.json", "Cheng"),
 ]
 CODE = re.compile(r"\b(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|GB|LR|CV|GV)(\d{1,2})\b")
 
@@ -19,7 +20,7 @@ for f in glob.glob(B + "/.claude/skills/acupuntura-puntos/references/*.md"):
         PIN.setdefault(m.group(1), m.group(2).strip())
 EMB = {"LI4", "SP6", "BL60", "BL67", "GB21", "BL31", "BL32", "BL33", "BL34"}
 
-out = {"meta": {"title": "Acupresión en tres libros: Dalet, Rosenfarb y Patzek",
+out = {"meta": {"title": "Acupresión en cuatro libros: Dalet, Rosenfarb, Patzek y Cheng",
                 "subtitle": "Grafo combinado con puntos compartidos, evidencia de PubMed y alertas de seguridad (consulta 2026-11-26)",
                 "itemLabel": "Punto o concepto", "itemLabelPlural": "Puntos y conceptos",
                 "chapterLabel": "Capítulo", "searchHint": "SP6, náuseas, migraña…"},
@@ -60,12 +61,13 @@ for s, cs in pat["puntos"].items():
     for c in cs:
         c = "BL40" if c == "BL54" else c  # numeración antigua del libro: V 54 = BL40
         use[c]["Patzek"].append("P" + s)
-ros = json.load(open(BOOKS[1][3], encoding="utf-8"))
-for c in ros["chapters"]:
-    for s in c["sections"]:
-        txt = s.get("summary", "") + " " + " ".join(ros["items"][i]["title"] + " " + ros["items"][i].get("summary", "") for i in s.get("items", []))
-        for m in set(a + b for a, b in CODE.findall(txt)):
-            use[m]["Rosenfarb"].append("R" + s["num"])
+for P, _, _, path, short in [BOOKS[1], BOOKS[3]]:  # Rosenfarb y Cheng: códigos OMS en el texto
+    bk = json.load(open(path, encoding="utf-8"))
+    for c in bk["chapters"]:
+        for s in c["sections"]:
+            txt = s.get("summary", "") + " " + " ".join(bk["items"][i]["title"] + " " + bk["items"][i].get("summary", "") for i in s.get("items", []))
+            for m in set(a + b for a, b in CODE.findall(txt)):
+                use[m][short].append(P + s["num"])
 
 # ---------- capítulo X1: puntos compartidos ----------
 shared = sorted([c for c in use if len(use[c]) >= 2], key=lambda c: (-len(use[c]), -sum(map(len, use[c].values())), c))
@@ -88,7 +90,7 @@ EV = [
  ("X2.1", "Dolor y aparato locomotor", ["D3.7", "D3.8", "D3.9", "D7.1", "P3.6"], [
   ("ev_lumbar", "Evidencia: acupresión en lumbalgia crónica", "Revisión sistemática 2020 de 6 ECA (468 adultos): todos encontraron menos dolor y discapacidad y mejor sueño, sin efectos adversos graves. Son pocos estudios y pequeños (PMID 32379678, doi:10.1016/j.ctcp.2020.101146).", []),
   ("ev_migr", "Evidencia: acupuntura en la prevención de la migraña", "Cochrane 2016, 22 ECA (4985 personas): reduce la frecuencia de crisis frente a no tratar; frente a la acupuntura simulada el efecto es pequeño; es al menos similar a los fármacos preventivos, con menos efectos adversos. Certeza moderada. Se refiere a agujas, no a acupresión (PMID 27351677, doi:10.1002/14651858.CD001218.pub3).", ["x_li4", "x_gb20"])]),
- ("X2.2", "Sueño, ánimo y digestión", ["D12.2", "D12.3", "D10.6", "D4.5", "P3.4", "P4.9", "P4.11"], [
+ ("X2.2", "Sueño, ánimo y digestión", ["D12.2", "D12.3", "D10.6", "D4.5", "P3.4", "P4.9", "P4.11", "C4.6", "C5.6", "C6.8", "C7.6", "C9.6"], [
   ("ev_insomnio", "Evidencia: acupresión en insomnio", "Metanálisis 2025 (42 ECA de higiene del sueño): la acupresión fue superior a la sola educación en higiene del sueño (ISI, 1,9 puntos), con 86 % de ensayos de alto riesgo de sesgo (PMID 40449065, doi:10.1016/j.smrv.2025.102109). En el insomnio por quimioterapia, la acupresión auricular mejoró el sueño en 14 ECA de baja calidad (PMID 40472678, doi:10.1016/j.explore.2025.103188). La terapia cognitivo-conductual sigue siendo el primer tratamiento.", []),
   ("ev_ansiedad", "Evidencia: acupresión en ansiedad", "Metanálisis 2022 de 27 ECA: reduce la ansiedad, sobre todo antes de una cirugía, con heterogeneidad muy alta (PMID 35085025, doi:10.1089/jicm.2020.0256). La acupresión auricular también la reduce (25 ECA, sesgo en 23) (PMID 38417402, doi:10.1159/000537734).", ["x_pc6"]),
   ("ev_estren", "Evidencia: acupresión en estreñimiento", "Acupresión auricular, 34 ECA (2023): más deposiciones espontáneas, certeza baja a muy baja (PMID 37908337, doi:10.3389/fphys.2023.1257660). Masaje abdominal, 23 estudios (2024): más deposiciones y menos síntomas; la variante con acupresión tuvo el mayor efecto, con pocos estudios (PMID 39531948, doi:10.1016/j.ijnurstu.2024.104936).", ["x_st36"])]),
@@ -109,7 +111,7 @@ EV = [
   ("ev_aur_sintesis", "Síntesis: auriculoterapia", "Resumen de revisiones 2018: complemento útil en insomnio y dolor. Revisiones 2023–2025 con efecto en ansiedad, estreñimiento e insomnio por quimioterapia, siempre con calidad baja.", ["p_ev_auricular", "ev_ansiedad", "ev_estren", "ev_insomnio"])]),
 ]
 x2 = {"num": "X2", "title": "Evidencia de PubMed por tema", "block": "x",
-      "summary": "Revisiones sistemáticas que cruzan los tres libros. Cada sección traza las secciones de los libros que tratan el tema.", "sections": []}
+      "summary": "Revisiones sistemáticas que cruzan los libros. Cada sección traza las secciones de los libros que tratan el tema.", "sections": []}
 for sn, st, secs, its in EV:
     sec = {"num": sn, "title": st, "items": []}
     for iid, t, s, req in its:
@@ -120,21 +122,21 @@ for sn, st, secs, its in EV:
 
 # ---------- capítulo X3: seguridad ----------
 emb_use = "; ".join(f"{c}: " + ", ".join(sorted({s for v in use[c].values() for s in v})) for c in sorted(EMB) if c in use)
-x3 = {"num": "X3", "title": "Seguridad común", "block": "x", "summary": "Alertas que valen para los tres libros.", "sections": [
+x3 = {"num": "X3", "title": "Seguridad común", "block": "x", "summary": "Alertas que valen para los cuatro libros.", "sections": [
   {"num": "X3.1", "title": "Puntos prohibidos en el embarazo", "items": ["x_prohibidos"]},
   {"num": "X3.2", "title": "Hierbas y fórmulas con riesgo", "items": ["x_hierbas"]},
   {"num": "X3.3", "title": "Cuándo no sustituir el tratamiento", "items": ["x_derivar"]}]}
 out["items"]["x_prohibidos"] = {"title": "Puntos prohibidos en el embarazo", "summary": "LI4, SP6, BL60, BL67, GB21, BL31–BL34, Zigong, Duyin y el abdomen bajo no se estimulan en el embarazo, salvo indicación profesional (BL67 con moxa para la presentación de nalgas). Uso en los libros: " + emb_use + "."}
-out["items"]["x_hierbas"] = {"title": "Hierbas y fórmulas con riesgo", "summary": "Acónito (fu zi) en You Gui Wan de Rosenfarb y en 4 fórmulas de Patzek: cardiotóxico. Toosendan: hepatotóxico. Mu tong: riesgo de sustitución por Aristolochia. Danggui: potencia la warfarina. Pinellia y coptis: prudencia en el embarazo."}
+out["items"]["x_hierbas"] = {"title": "Hierbas y fórmulas con riesgo", "summary": "Acónito (fu zi) en You Gui Wan de Rosenfarb y en 4 fórmulas de Patzek: cardiotóxico. Toosendan: hepatotóxico. Mu tong: riesgo de sustitución por Aristolochia. Danggui: potencia la warfarina. Pinellia y coptis: prudencia en el embarazo. En Cheng: cinabrio (mercurio) en Tian Wang Bu Xin Dan, acónito en Zhen Wu Tang, Mu Tong en Dang Gui Si Ni Tang, Acorus (beta-asarona) en An Shen Ding Zhi Wan, ginseng y danggui con warfarina, y regaliz en uso prolongado (pseudohiperaldosteronismo). Detalle en grafos/chinese-medicine-for-the-mind/alertas.md."}
 out["items"]["x_derivar"] = {"title": "Cuándo derivar", "summary": "Pérdida de visión, dolor ocular, glaucoma o DMAE húmeda; hipertensión o edema en el embarazo (preeclampsia); fiebre con mastitis; sangrado uterino anormal; dolor torácico. La acupresión es complemento, no sustituto."}
 out["requires"]["items"]["x_prohibidos"] = [k for k in ["p_prohibidos", "p_evitar_emb", "p_bl67"] if k in out["items"]]
-out["requires"]["items"]["x_hierbas"] = [k for k in ["r_you_gui", "p_ev_toxicas", "p_danggui", "p_f_zhenwu"] if k in out["items"]]
+out["requires"]["items"]["x_hierbas"] = [k for k in ["r_you_gui", "p_ev_toxicas", "p_danggui", "p_f_zhenwu", "c_f_tian_wang_bu_xin_dan", "c_f_zhen_wu_tang", "c_f_dang_gui_si_ni_tang", "c_f_an_shen_ding_zhi_wan", "c_p_ren_shen"] if k in out["items"]]
 out["requires"]["items"]["x_derivar"] = [k for k in ["r_ultimo_recurso", "p_o_hta"] if k in out["items"]]
 out["requires"]["sections"]["X3.1"] = [s for s in ["D11.4", "P4.1", "P2.15"] if s in sectitle]
 
 out["blocks"]["x"] = {"name": "Puentes: puntos, evidencia y seguridad"}
 out["chapters"] += [x1, x2, x3]
-out["requires"]["chapters"].update({"X1": ["D0", "P2"], "X2": ["X1"], "X3": ["X1"]})
+out["requires"]["chapters"].update({"X1": ["D0", "P2", "C3"], "X2": ["X1"], "X3": ["X1"]})
 out["resources"].append({"id": "PM", "title": "PubMed: revisiones sistemáticas (2026-11-26)", "usedBy": [s["num"] for s in x2["sections"]],
                          "summary": "acupressure insomnia / low back pain / anxiety / constipation; acupuncture migraine Cochrane; dry eye; myopia; labour pain; IVF; pregnancy lumbopelvic."})
 json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
