@@ -1,0 +1,14 @@
+interface:
+  display_name: Biotechnology Academy
+  short_description: Curso de biotecnología e investigación aplicada
+  default_prompt: Usa $biotechnology-academy para iniciar mi curso con una evaluación
+    diagnóstica.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

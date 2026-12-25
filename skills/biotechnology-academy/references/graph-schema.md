@@ -1,0 +1,6 @@
+# Grafo v0.1
+JSON: { "schema_version":"1.0", "nodes":[{"id":"...","type":"...","label":"..."}], "edges":[{"source":"...","target":"...","relation":"...","kind":"pedagogical|empirical|hypothesis","evidence":"NA|A|B|C|D|U","source_ref":"...","status":"curricular|verified|pending","context":"...","rationale":"..."}] }.
+Tipos: module, week, competency, concept, project, gene, protein, metabolite, organism, pathway, biophysical_property, biomaterial, technique, disease, application, publication, hypothesis.
+Prerrequisitos y cobertura del currículo: kind=pedagogical, evidence=NA, status=curricular, source_ref=references/curriculum.json. No son afirmaciones mecanísticas.
+Aristas empíricas: kind=empirical, evidence=A/B/C solo si status=verified y existe referencia comprobada y contexto; U si pendiente. Hipótesis: kind=hypothesis, evidence=D/U, status=pending. Registrar context y rationale. Para niveles A/B/C exigir referencia DOI/PMID/URL y verificar contra fuente antes de añadir (motor no consulta internet). No confundir coocurrencia con causalidad.
+Usar IDs estables y preservar el historial; añadir relaciones nuevas con merge-graph. El motor rechaza colisiones incompatibles. CSV separado de nodos y aristas; GraphML interoperable; Mermaid como representación estructural. Grafo inicial solo contiene relaciones curriculares, no resultados empíricos.

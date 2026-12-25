@@ -1,0 +1,14 @@
+# Semana 1 — Del problema científico a una solución biotecnológica
+**Pregunta:** ¿Cómo convertir una necesidad clínica o ambiental en una hipótesis comprobable?
+Objetivos: distinguir biotecnología de investigación básica; formular una hipótesis y un control; diferenciar descubrimiento de validación.
+Preconceptos: célula, biomolécula, observación, variable.
+Fundamentos: la biotecnología usa sistemas biológicos o sus componentes para obtener un resultado útil. La investigación puede identificar una asociación; un prototipo prueba una función bajo condiciones específicas; la validación requiere evidencias independientes ajustadas al uso pretendido.
+Mecanismo conceptual: necesidad → pregunta → hipótesis → medición → comparación con control → interpretación → revisión. Un biomarcador se mide mediante un ensayo; detectar una diferencia en un grupo no demuestra capacidad diagnóstica individual ni causalidad.
+Caso didáctico sintético: evaluar un marcador de asma con datos inventados para enseñanza (sin pacientes): 8/10 positivos en grupo caso, 3/10 positivos en grupo comparación. Sensibilidad=8/10=0,8; especificidad=7/10=0,7 bajo etiquetas y umbral simulados. No son estimaciones clínicas; muestra pequeña y sin validación externa.
+Práctica: generar una tabla 2×2 a partir de esos conteos, calcular ambas proporciones y explicar tres posibles sesgos. Entregar tabla, cálculo, interpretación y pregunta de seguimiento; sin datos reales ni indicaciones clínicas.
+Lectura crítica: buscar una revisión metodológica sobre validación de biomarcadores y un artículo primario de asma; registrar identificadores verificables, población, controles, resultados y limitaciones. Hasta recuperarlos, no atribuir conclusiones a artículos concretos.
+Preguntas evaluativas (presentar sin respuestas): 1. Define biotecnología. 2. Distingue hipótesis de observación. 3. Formula una hipótesis refutable. 4. Identifica variable independiente. 5. Identifica variable dependiente. 6. Explica un control. 7. Calcula sensibilidad del ejemplo. 8. Calcula especificidad. 9. Explica por qué asociación no implica causalidad. 10. Propón una validación independiente.
+Flashcards: biotecnología/uso tecnológico de componentes biológicos; hipótesis/proposición refutable; control/comparador; sensibilidad/proporción de positivos entre casos; especificidad/proporción de negativos entre no casos; validez externa/generalización; confusión/variable que distorsiona asociación; replicación/repetición independiente.
+Glosario: hipótesis/hypothesis; ensayo/assay; control/control; biomarcador/biomarker; validación/validation.
+Vacíos: representatividad, tamaño de muestra, sesgo, reproducibilidad. Oportunidad: un flujo computacional de evaluación de candidatos, sin prometer utilidad clínica.
+Referencias: consultar fuentes de evidence.md y verificar artículos para el objetivo particular.
