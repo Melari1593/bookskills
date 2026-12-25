@@ -282,9 +282,87 @@
       "type": "protein",
       "label": "Laccase",
       "accession": "O60199",
-      "existence": "not checked",
-      "review": "not checked",
-      "length": null
+      "existence": "transcript level",
+      "review": "unreviewed",
+      "length": 533,
+      "metadata_checked": "2026-12-25",
+      "structural_cross_reference": "AlphaFold DB listed in UniProt; individual model confidence not verified in this update"
+    },
+    {
+      "id": "PDB:1GYC",
+      "type": "protein_structure",
+      "label": "Lacasa-2 experimental",
+      "accession": "1GYC",
+      "method": "X-ray diffraction",
+      "resolution_angstrom": 1.9,
+      "r_work": 0.159,
+      "r_free": 0.212,
+      "residues": 499,
+      "chain": "A",
+      "reference_accession": "Q12718",
+      "reference_sequence_discrepancies": 7,
+      "limitation": "Mapped to Q12718; mature chain and sequence discrepancies in wwPDB validation report. Not identical to full reference sequence.",
+      "source_id": "PDB:1GYC",
+      "validation_source_id": "wwPDB:1GYC-validation"
+    },
+    {
+      "id": "AlphaFold:Q12718",
+      "type": "protein_structure",
+      "label": "Modelo AlphaFold Q12718",
+      "accession": "AF-Q12718-F1",
+      "method": "computed model",
+      "global_plddt": 96.03,
+      "residues": 519,
+      "reference_accession": "Q12718",
+      "limitation": "Predicted coordinates; confidence is not experimental validation, substrate affinity, or PE activity.",
+      "source_id": "AlphaFold:Q12718"
+    },
+    {
+      "id": "AlphaFold:Q12719",
+      "type": "protein_structure",
+      "label": "Modelo AlphaFold Q12719",
+      "accession": "AF-Q12719-F1",
+      "method": "computed model",
+      "global_plddt": 95.31,
+      "residues": 520,
+      "reference_accession": "Q12719",
+      "limitation": "Predicted coordinates; confidence is not experimental validation, substrate affinity, or PE activity.",
+      "source_id": "AlphaFold:Q12719"
+    },
+    {
+      "id": "AlphaFold:Q12739",
+      "type": "protein_structure",
+      "label": "Modelo AlphaFold Q12739",
+      "accession": "AF-Q12739-F1",
+      "method": "computed model",
+      "global_plddt": 93.34,
+      "residues": 533,
+      "reference_accession": "Q12739",
+      "limitation": "Predicted coordinates; confidence is not experimental validation, substrate affinity, or PE activity.",
+      "source_id": "AlphaFold:Q12739"
+    },
+    {
+      "id": "EC:1.10.3.2",
+      "type": "enzyme_function",
+      "label": "Lacasa (oxidación de sustratos fenólicos)",
+      "source_id": "Piontek2002"
+    },
+    {
+      "id": "CAZy:AA1_1",
+      "type": "enzyme_family",
+      "label": "Auxiliary activity 1, subfamily 1 (laccases)",
+      "source_id": "CAZy:AA1_1-characterized"
+    },
+    {
+      "id": "four-copper centers",
+      "type": "structural_feature",
+      "label": "Cuatro centros de cobre observados",
+      "source_id": "PDB:1GYC"
+    },
+    {
+      "id": "structural evidence gap",
+      "type": "research_gap",
+      "label": "Estructura no demuestra degradación de PE/EPE"
     }
   ],
   "edges": [
@@ -763,9 +841,138 @@
       "status": "prediction",
       "evidence_level": "U",
       "source_id": "UniProt:Q12719"
+    },
+    {
+      "source": "Q12718",
+      "target": "PDB:1GYC",
+      "relation": "experimentally determined mapped structure",
+      "status": "X-ray; sequence differences documented",
+      "evidence_level": "U",
+      "evidence_axis": "structural experimental",
+      "source_id": "PDB:1GYC",
+      "limitation": "No PE activity inferred"
+    },
+    {
+      "source": "Q12718",
+      "target": "AlphaFold:Q12718",
+      "relation": "has computed structure model",
+      "status": "AlphaFold prediction",
+      "evidence_level": "U",
+      "evidence_axis": "structural computational",
+      "source_id": "AlphaFold:Q12718",
+      "limitation": "No direct PE activity established"
+    },
+    {
+      "source": "Q12719",
+      "target": "AlphaFold:Q12719",
+      "relation": "has computed structure model",
+      "status": "AlphaFold prediction",
+      "evidence_level": "U",
+      "evidence_axis": "structural computational",
+      "source_id": "AlphaFold:Q12719",
+      "limitation": "No direct PE activity established"
+    },
+    {
+      "source": "Q12739",
+      "target": "AlphaFold:Q12739",
+      "relation": "has computed structure model",
+      "status": "AlphaFold prediction",
+      "evidence_level": "U",
+      "evidence_axis": "structural computational",
+      "source_id": "AlphaFold:Q12739",
+      "limitation": "No direct PE activity established"
+    },
+    {
+      "source": "PDB:1GYC",
+      "target": "four-copper centers",
+      "relation": "observed metal cofactors",
+      "status": "four copper atoms in crystal structure",
+      "evidence_level": "U",
+      "evidence_axis": "structural experimental",
+      "source_id": "PDB:1GYC"
+    },
+    {
+      "source": "Q12718",
+      "target": "EC:1.10.3.2",
+      "relation": "annotated laccase function",
+      "status": "publication-backed enzyme class; not PE substrate specificity",
+      "evidence_level": "U",
+      "evidence_axis": "biochemical function",
+      "source_id": "UniProt:Q12718"
+    },
+    {
+      "source": "Q12739",
+      "target": "EC:1.10.3.2",
+      "relation": "annotated laccase function",
+      "status": "curated annotation; not PE substrate specificity",
+      "evidence_level": "U",
+      "evidence_axis": "molecular annotation",
+      "source_id": "UniProt:Q12739"
+    },
+    {
+      "source": "Q12719",
+      "target": "EC:1.10.3.2",
+      "relation": "annotated laccase function",
+      "status": "homology-based annotation; not PE substrate specificity",
+      "evidence_level": "U",
+      "evidence_axis": "molecular annotation",
+      "source_id": "UniProt:Q12719"
+    },
+    {
+      "source": "G9M4T7",
+      "target": "EC:1.10.3.2",
+      "relation": "annotated laccase function",
+      "status": "automatic annotation",
+      "evidence_level": "U",
+      "evidence_axis": "molecular annotation",
+      "source_id": "UniProt:G9M4T7"
+    },
+    {
+      "source": "O60199",
+      "target": "EC:1.10.3.2",
+      "relation": "annotated laccase function",
+      "status": "automatic annotation; transcript-level evidence",
+      "evidence_level": "U",
+      "evidence_axis": "molecular annotation",
+      "source_id": "UniProt:O60199"
+    },
+    {
+      "source": "Q12718",
+      "target": "CAZy:AA1_1",
+      "relation": "classified in characterized subfamily",
+      "status": "CAZy curated structural entry",
+      "evidence_level": "U",
+      "evidence_axis": "enzyme classification",
+      "source_id": "CAZy:AA1_1-structure"
+    },
+    {
+      "source": "Q12739",
+      "target": "CAZy:AA1_1",
+      "relation": "classified in characterized subfamily",
+      "status": "CAZy characterized entry",
+      "evidence_level": "U",
+      "evidence_axis": "enzyme classification",
+      "source_id": "CAZy:AA1_1-characterized"
+    },
+    {
+      "source": "EC:1.10.3.2",
+      "target": "structural evidence gap",
+      "relation": "known function is not polymer substrate evidence",
+      "status": "methodological boundary",
+      "evidence_level": "U",
+      "evidence_axis": "evidence limitation",
+      "source_id": "Piontek2002"
+    },
+    {
+      "source": "structural evidence gap",
+      "target": "EPE-specific evidence gap",
+      "relation": "does not resolve polymer-specific evidence",
+      "status": "no direct enzyme–EPE validation in reviewed sources",
+      "evidence_level": "U",
+      "evidence_axis": "evidence limitation"
     }
   ],
-  "version": "0.3.2",
+  "version": "0.3.3",
   "sources": [
     {
       "id": "Vaksmaa2024",
@@ -797,7 +1004,49 @@
     {
       "id": "UniProt:O60199",
       "url": "https://www.uniprot.org/uniprotkb/O60199/entry",
-      "accessed": "2026-12-23"
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "PDB:1GYC",
+      "url": "https://www.rcsb.org/structure/1GYC",
+      "doi": "10.2210/pdb1GYC/pdb",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "Piontek2002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12163489/",
+      "doi": "10.1074/jbc.M204571200",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "wwPDB:1GYC-validation",
+      "url": "https://files.rcsb.org/validation/view/1gyc_full_validation.pdf",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "AlphaFold:Q12718",
+      "url": "https://www.rcsb.org/structure/AF_AFQ12718F1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "AlphaFold:Q12719",
+      "url": "https://www.rcsb.org/structure/AF_AFQ12719F1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "AlphaFold:Q12739",
+      "url": "https://www.rcsb.org/structure/AF_AFQ12739F1",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "CAZy:AA1_1-characterized",
+      "url": "https://www.cazy.org/AA1_1_characterized.html",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "CAZy:AA1_1-structure",
+      "url": "https://www.cazy.org/AA1_1_structure.html",
+      "accessed": "2026-12-25"
     }
   ]
 }
