@@ -1,9 +1,9 @@
 ---
 name: biotechnology-academy
-description: Diseñar y ejecutar un curso universitario de biotecnología aplicada de 48 semanas, impartir clases adaptativas en español, evaluar competencias, crear prácticas computacionales seguras, proyectos de investigación, portafolios y grafos de conocimiento con trazabilidad. Usar al iniciar, continuar, repasar o personalizar formación en biotecnología, ómicas, biofísica, biomateriales, ingeniería tisular, terapia génica, bioprocesos, biosensores e innovación.
+description: Diseñar y ejecutar un curso universitario de biotecnología aplicada de 48 semanas, impartir clases adaptativas en español, evaluar competencias, crear laboratorio virtual reproducible, notebooks de bioinformática, banco de preguntas, panel de seguimiento, proyectos de investigación, portafolios y grafos de conocimiento con trazabilidad. Usar al iniciar, continuar, repasar o personalizar formación en biotecnología, ómicas, biofísica, biomateriales, ingeniería tisular, terapia génica, bioprocesos, biosensores e innovación.
 ---
 
-# Biotechnology Academy v0.1.0
+# Biotechnology Academy v0.2.0
 
 ## Flujo de trabajo
 1. Identificar modo: iniciar, lección, práctica, evaluar, repasar, proyecto, investigar, grafo o progreso. Si no hay estado, partir de la evaluación diagnóstica y el currículo de `references/curriculum.json`; no asumir competencias por profesión.
@@ -29,3 +29,11 @@ Ejecutar desde el directorio de la skill o usar la ruta absoluta al script.
 Los porcentajes se obtienen de evidencias y rúbricas, nunca por inferencia. Los artefactos deben existir o ser identificables por el usuario; el motor no evalúa su calidad. No sobrescribir archivos de estado o grafos sin intención explícita.
 - Para revisar un repaso vencido ya realizado: `python scripts/academy.py complete-review --state curso.json --week 1 --due AAAA-MM-DD`.
 - El grafo inicial ya exportado está en `references/seed-graph/`; generar una copia nueva antes de ampliarlo.
+
+
+## Laboratorio y evaluación v0.2
+- Leer `references/virtual-lab.md` y `references/lab-manifest.json`. Seleccionar prácticas por semana y nivel, ejecutar únicamente notebooks incluidos y revisar salidas, no afirmar ejecución si falla. Los datos de las prácticas iniciales son sintéticos y no constituyen validación clínica. No ejecutar notebooks externos sin revisión explícita.
+- `python scripts/lab.py list` lista prácticas; `python scripts/lab.py run --id LAB01 --out ./resultados` ejecuta y guarda notebook con resultados; `python scripts/lab.py run-all --out ./resultados` ejecuta todo. Abrir los .ipynb originales en un entorno Jupyter/Colab compatible para edición. El ejecutor local acepta solamente los notebooks incluidos.
+- Consultar `references/question-bank.json` por módulo. Generar formulario sin claves con `python scripts/quiz.py create --module M07 --count 10 --seed 42 --out quiz.json`. Respuestas de opción múltiple: JSON {"answers":{"Q...":"A",...}}; calificar con `python scripts/quiz.py grade --quiz quiz.json --answers answers.json`. Entregar explicación tras completar. No cerrar una semana únicamente por aprobar un cuestionario.
+- Abrir `assets/dashboard.html` localmente; cargar el estado JSON de `academy.py` mediante selector. El panel no almacena ni transmite datos y no modifica el estado. Puede presentar un estado vacío como ejemplo, pero no llamarlo avance real.
+- Mantener el esquema de estado 0.1.0 para compatibilidad; la versión curricular de la skill es 0.2.0. Continuar utilizando `academy.py record` para registrar únicamente resultados revisados y explícitos. No sustituir puntajes previos.

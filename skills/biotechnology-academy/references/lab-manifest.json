@@ -1,0 +1,85 @@
+{
+  "version": "0.2.0",
+  "labs": [
+    {
+      "id": "LAB01",
+      "title": "Composición de secuencias sintéticas",
+      "week": 18,
+      "objective": "Calcular longitud, composición y GC; distinguir bases ambiguas.",
+      "notebook": "assets/notebooks/lab01.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "¿Por qué excluir N del denominador y reportarlo por separado? Composición no demuestra identidad, función ni homología."
+    },
+    {
+      "id": "LAB02",
+      "title": "Transcriptómica: cambios de expresión",
+      "week": 19,
+      "objective": "Calcular log2 fold change descriptivo en valores normalizados sintéticos.",
+      "notebook": "assets/notebooks/lab02.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "Valores arbitrarios ya normalizados; no se modelan dispersión, tamaño muestral ni lotes. No afirmar significación estadística."
+    },
+    {
+      "id": "LAB03",
+      "title": "Estadística: ajuste por pruebas múltiples",
+      "week": 19,
+      "objective": "Aplicar Benjamini–Hochberg a p-valores inventados y comparar.",
+      "notebook": "assets/notebooks/lab03.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "El control FDR depende de supuestos sobre las pruebas; los p-valores son sintéticos y no provienen de experimentos."
+    },
+    {
+      "id": "LAB04",
+      "title": "Proteómica: replicados y valores ausentes",
+      "week": 20,
+      "objective": "Calcular media, CV muestral y fracción de ausentes.",
+      "notebook": "assets/notebooks/lab04.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "No imputar por defecto. Ausencia puede significar límite de detección, no ausencia de proteína."
+    },
+    {
+      "id": "LAB05",
+      "title": "Epigenética: diferencias de metilación",
+      "week": 10,
+      "objective": "Comparar beta-valores sintéticos de sitios anónimos.",
+      "notebook": "assets/notebooks/lab05.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "La metilación se mide en escala 0–1 aquí. Cambios pueden reflejar mezcla celular, lotes o confusión; no demuestran regulación causal."
+    },
+    {
+      "id": "LAB06",
+      "title": "Biomarcadores: matriz de confusión",
+      "week": 11,
+      "objective": "Calcular sensibilidad, especificidad y valores predictivos con etiquetas sintéticas.",
+      "notebook": "assets/notebooks/lab06.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "Los umbrales son didácticos, no recomendaciones. Separar selección de umbral y evaluación en pacientes independientes; VPP/VPN dependen de prevalencia."
+    },
+    {
+      "id": "LAB07",
+      "title": "Integración multiómica y correlación",
+      "week": 21,
+      "objective": "Alinear muestras por identificador y calcular correlación descriptiva.",
+      "notebook": "assets/notebooks/lab07.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "Cuatro pares sintéticos no permiten generalización. Correlación no prueba relación causal y puede verse afectada por lotes o confusión."
+    },
+    {
+      "id": "LAB08",
+      "title": "Evaluación de modelos y fuga de datos",
+      "week": 43,
+      "objective": "Separar muestras por individuo y evaluar un clasificador de referencia sintético.",
+      "notebook": "assets/notebooks/lab08.ipynb",
+      "data": "synthetic",
+      "minutes": 45,
+      "limitations": "La exactitud del ejemplo no representa rendimiento clínico. Separar por paciente, ajustar preprocesamiento dentro de entrenamiento y evaluar externamente."
+    }
+  ]
+}
