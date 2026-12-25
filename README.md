@@ -43,6 +43,17 @@ python3 atlas/build.py
 
 `Graphify/graph.html` es un grafo de conocimiento interactivo de *Harry's Cosmeticology* (Vol. 1, Vol. 2 y Sostenibilidad): 2129 conceptos y 6434 relaciones entre ingredientes, anatomía, mecanismos, afecciones y regulación. El reporte está en `Graphify/GRAPH_REPORT.md`; detalles en [`Graphify/README.md`](Graphify/README.md). La skill `harrys-cosmeticology` incluye una copia del grafo y `scripts/graph_query.py` para consultarlo; `python3 Graphify/build.py` regenera ambos.
 
+## Graphify — Matemáticas y biotecnología
+
+Dos grafos más hechos con graphify, con el mismo visor interactivo y reporte que el de Harry's Cosmeticology:
+
+| Grafo | Libros | Tamaño |
+|---|---|---|
+| [`Graphify/matematicas/graph.html`](Graphify/matematicas/graph.html) | 10: Perelman (*Álgebra recreativa*, *Matemática recreativa*), Garrity, *Calculus Made Easy*, *The Cartoon Guide to Calculus*, las guías manga de cálculo y de regresión, *Essential Statistics for Non-STEM Data Analysts*, *First Course in Algorithms Through Puzzles* y *GMAT Critical Reasoning* | 349 nodos, 468 aristas, 24 comunidades |
+| [`Graphify/biotecnologia/graph.html`](Graphify/biotecnologia/graph.html) | 5: *Biodesign*, *Biomaterials for Organ and Tissue Regeneration*, *Bioluminescence: Chemical Principles and Methods*, *Biomimetics: A Molecular Perspective* y *Biohacking* (en alemán) | 1047 nodos, 1314 aristas, 88 comunidades |
+
+Cada carpeta tiene el reporte (`GRAPH_REPORT.md`), los datos (`graph.json`) y un README con la lista de libros y las limitaciones ([matemáticas](Graphify/matematicas/README.md), [biotecnología](Graphify/biotecnologia/README.md)). Las relaciones son de extracción automática: verifícalas en el libro antes de citarlas.
+
 ## Grafo de hemodinamia
 
 [`Graphify/hemodinamia-grafo.html`](Graphify/hemodinamia-grafo.html) es el mapa interactivo autocontenido del manual de José Rafael López Luciano. Incluye buscador, tres vistas y trazado de prerrequisitos. La skill [`hemodinamia-grafo`](.claude/skills/hemodinamia-grafo/SKILL.md) contiene el JSON de datos y `scripts/ruta.py` para consultar rutas desde la terminal. Las conexiones son una interpretación pedagógica; las recomendaciones clínicas históricas del manual deben contrastarse con fuentes vigentes.
