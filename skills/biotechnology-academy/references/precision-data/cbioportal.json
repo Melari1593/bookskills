@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.6.0",
+  "source": "cbioportal",
+  "accession": "thca_tcga_pan_can_atlas_2018",
+  "url": "https://www.cbioportal.org/api/studies/thca_tcga_pan_can_atlas_2018",
+  "retrieved_at": "2026-12-26T18:12:29.129084+00:00",
+  "http_headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "7a9391eefbc66a42821282430cb0133bd5d0f8184e3fe81a5fb6945b84063dff",
+  "raw_bytes": 3743,
+  "raw_stored": false,
+  "payload": {
+    "accession": "thca_tcga_pan_can_atlas_2018",
+    "name": "Thyroid Carcinoma (TCGA, PanCancer Atlas)",
+    "citation": "TCGA, Cell 2018",
+    "reference_genome": "hg19",
+    "counts": {
+      "allSampleCount": 500,
+      "sequencedSampleCount": 490,
+      "cnaSampleCount": 497,
+      "mrnaRnaSeqSampleCount": 0,
+      "mrnaRnaSeqV2SampleCount": 498,
+      "mrnaMicroarraySampleCount": 0,
+      "miRnaSampleCount": 0,
+      "methylationHm27SampleCount": 0,
+      "rppaSampleCount": 369,
+      "massSpectrometrySampleCount": 0,
+      "completeSampleCount": 480
+    },
+    "scope": "study_metadata_not_independent_validation",
+    "cohort_family": "TCGA"
+  },
+  "record_sha256": "c42d3a5b6257538e5efbbf59e4b788777c9ad84e1fc38e146e33a21c0252d4e8"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.6.0",
+  "source": "gdc",
+  "accession": "TCGA-THCA",
+  "url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22%3D%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%22TCGA-THCA%22%7D%7D%2C%7B%22op%22%3A%22%3D%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%22open%22%7D%7D%5D%7D&size=0&facets=data_type",
+  "retrieved_at": "2026-12-26T18:12:25.994528+00:00",
+  "http_headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "12abce5e24ae66d2797fceeaf610506ede434afdb6e315e38ef00b27f9225140",
+  "raw_bytes": 1021,
+  "raw_stored": false,
+  "payload": {
+    "accession": "TCGA-THCA",
+    "cohort_family": "TCGA-THCA",
+    "open_file_total": 12723,
+    "file_counts": {
+      "Copy Number Segment": 1638,
+      "Gene Level Copy Number": 1493,
+      "Slide Image": 1158,
+      "Masked Intensities": 1142,
+      "Masked Copy Number Segment": 1025,
+      "Biospecimen Supplement": 1024,
+      "Allele-specific Copy Number Segment": 1011,
+      "Isoform Expression Quantification": 573,
+      "miRNA Expression Quantification": 573,
+      "Gene Expression Quantification": 572,
+      "Methylation Beta Value": 571,
+      "Clinical Supplement": 549,
+      "Pathology Report": 515,
+      "Masked Somatic Mutation": 498,
+      "Protein Expression Quantification": 381
+    },
+    "scope": "file_counts_not_patients"
+  },
+  "record_sha256": "27f89ea8f84ef2d5aef2eae278b306d4a2c143fbbcd6da1818c219e753cbd3a2"
+}

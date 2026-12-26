@@ -1,0 +1,73 @@
+{
+  "file_hashes": {
+    "external.csv": "e6f877af9077240888374af0fa57dc8d1d73b4599c4b3acfb51ec10d724c2c09",
+    "train.csv": "bc9af8930c34ed4a5fec00edc08b8fa67306a8214d89d055812d397d4e76f205",
+    "rna.csv": "ab504dd8e578bd409c75531480bdbd8fa298b2775f6e870c863bbe8f628acacc",
+    "protein.csv": "9a1a93c87e4235cb66a035324afb985c9d5f018cdca7abf017ad8b725e39483e"
+  },
+  "integration": {
+    "same_cohort_confirmed": true,
+    "same_biospecimen_confirmed": true,
+    "cohort": "SYN_A",
+    "units_left": "beta",
+    "units_right": "log2_normalized_expression",
+    "feature_pairs": [
+      [
+        "cg_demo1",
+        "rna_demo"
+      ]
+    ]
+  },
+  "model": {
+    "data_kind": "synthetic",
+    "independence_confirmed": true,
+    "train_family": "SYN_A_seed2026",
+    "external_family": "SYN_B_seed892_shifted",
+    "endpoint": "Etiqueta binaria simulada, no diagn\u00f3stico",
+    "feature_units": {
+      "cg_demo1": "beta",
+      "cg_demo2": "beta",
+      "rna_demo": "log2 normalized expression (simulated)",
+      "protein_demo": "log2 normalized protein (simulated)"
+    },
+    "provenance_train": "Simulaci\u00f3n independiente 2026, n=120",
+    "provenance_external": "Simulaci\u00f3n independiente 892, n=100; desplazamiento de distribuci\u00f3n y efecto atenuado"
+  },
+  "regions": [
+    {
+      "id": "demo_promoter",
+      "chrom": "chr7",
+      "start": 1000,
+      "end": 1200
+    }
+  ],
+  "peaks": [
+    {
+      "id": "demo_H3K4me3",
+      "chrom": "chr7",
+      "start": 1100,
+      "end": 1300
+    },
+    {
+      "id": "demo_boundary",
+      "chrom": "chr7",
+      "start": 1200,
+      "end": 1400
+    }
+  ],
+  "assembly_left": "GRCh38",
+  "assembly_right": "GRCh38",
+  "protein_integration": {
+    "same_cohort_confirmed": true,
+    "same_biospecimen_confirmed": true,
+    "cohort": "SYN_A",
+    "units_left": "beta",
+    "units_right": "log2_normalized_protein",
+    "feature_pairs": [
+      [
+        "cg_demo1",
+        "protein_demo"
+      ]
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "language": "es",
   "terminology": "es/en",
   "duration_weeks": 48,
@@ -94,5 +94,19 @@
     "gencode": "v26",
     "prioritization": "heuristic_research_only",
     "network_mode": "explicit_read_only"
+  },
+  "precision_medicine": {
+    "engine": "scripts/precision.py",
+    "sources": [
+      "encode",
+      "roadmap",
+      "tcga",
+      "gdc",
+      "cbioportal"
+    ],
+    "snapshot_directory": "references/precision-data",
+    "network_mode": "explicit_read_only",
+    "model": "fixed_logistic_research_only",
+    "validation": "independent_holdout_synthetic_demo"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "labs": [
     {
       "id": "LAB01",
@@ -426,6 +426,87 @@
         "hpa-gene-ENSG00000157764.json": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54",
         "opentargets-association-ENSG00000115705.json": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d",
         "opentargets-association-ENSG00000157764.json": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
+      }
+    },
+    {
+      "id": "LAB24",
+      "title": "Catálogo epigenómico y oncológico",
+      "week": 21,
+      "objective": "Auditar ENCODE y Roadmap, GDC/TCGA y cBioPortal, hashes y dependencia de cohortes.",
+      "notebook": "assets/notebooks/lab24.ipynb",
+      "data": "public_precision_snapshot",
+      "minutes": 45,
+      "limitations": "Metadatos agregados, no matrices ni evidencia clínica.",
+      "precision_source_hashes": {
+        "cbioportal.json": "c42d3a5b6257538e5efbbf59e4b788777c9ad84e1fc38e146e33a21c0252d4e8",
+        "encode.json": "bcdadea24dc5b3f05657504967ebc7a552c2ec85748ea27908115cc70765eafe",
+        "gdc.json": "27f89ea8f84ef2d5aef2eae278b306d4a2c143fbbcd6da1818c219e753cbd3a2",
+        "roadmap.json": "a002683c10297541c844c6e167dcc7121ea53033814ed29ef62a580ec1f077a1",
+        "tcga.json": "4c89375e48c30f6d403987cfbe5e313dba60f363c716fb4bfaeb2a22dbe40979"
+      }
+    },
+    {
+      "id": "LAB25",
+      "title": "Metilación diferencial",
+      "week": 21,
+      "objective": "Calcular delta beta, p por permutación y q BH.",
+      "notebook": "assets/notebooks/lab25.ipynb",
+      "data": "synthetic_precision",
+      "minutes": 45,
+      "limitations": "Datos ficticios, grupos independientes, sin covariables.",
+      "precision_example_hashes": {
+        "external.csv": "e6f877af9077240888374af0fa57dc8d1d73b4599c4b3acfb51ec10d724c2c09",
+        "train.csv": "bc9af8930c34ed4a5fec00edc08b8fa67306a8214d89d055812d397d4e76f205",
+        "rna.csv": "ab504dd8e578bd409c75531480bdbd8fa298b2775f6e870c863bbe8f628acacc",
+        "protein.csv": "9a1a93c87e4235cb66a035324afb985c9d5f018cdca7abf017ad8b725e39483e"
+      }
+    },
+    {
+      "id": "LAB26",
+      "title": "Regiones reguladoras y cromatina",
+      "week": 21,
+      "objective": "Comprobar intervalos BED y ensamblaje, distinguir solapamiento y causalidad.",
+      "notebook": "assets/notebooks/lab26.ipynb",
+      "data": "synthetic_precision",
+      "minutes": 45,
+      "limitations": "Coordenadas ficticias; no anotación real.",
+      "precision_example_hashes": {
+        "external.csv": "e6f877af9077240888374af0fa57dc8d1d73b4599c4b3acfb51ec10d724c2c09",
+        "train.csv": "bc9af8930c34ed4a5fec00edc08b8fa67306a8214d89d055812d397d4e76f205",
+        "rna.csv": "ab504dd8e578bd409c75531480bdbd8fa298b2775f6e870c863bbe8f628acacc",
+        "protein.csv": "9a1a93c87e4235cb66a035324afb985c9d5f018cdca7abf017ad8b725e39483e"
+      }
+    },
+    {
+      "id": "LAB27",
+      "title": "Integración metilación-transcriptoma-proteoma",
+      "week": 30,
+      "objective": "Emparejar muestras, reportar exclusiones y correlación.",
+      "notebook": "assets/notebooks/lab27.ipynb",
+      "data": "synthetic_precision",
+      "minutes": 45,
+      "limitations": "Modalidades sintéticas; asociación no causal.",
+      "precision_example_hashes": {
+        "external.csv": "e6f877af9077240888374af0fa57dc8d1d73b4599c4b3acfb51ec10d724c2c09",
+        "train.csv": "bc9af8930c34ed4a5fec00edc08b8fa67306a8214d89d055812d397d4e76f205",
+        "rna.csv": "ab504dd8e578bd409c75531480bdbd8fa298b2775f6e870c863bbe8f628acacc",
+        "protein.csv": "9a1a93c87e4235cb66a035324afb985c9d5f018cdca7abf017ad8b725e39483e"
+      }
+    },
+    {
+      "id": "LAB28",
+      "title": "Modelo con evaluación externa",
+      "week": 48,
+      "objective": "Congelar modelo, medir rendimiento y desplazamiento en cohorte externa.",
+      "notebook": "assets/notebooks/lab28.ipynb",
+      "data": "synthetic_precision",
+      "minutes": 45,
+      "limitations": "Cohorte externa simulada, no validación clínica.",
+      "precision_example_hashes": {
+        "external.csv": "e6f877af9077240888374af0fa57dc8d1d73b4599c4b3acfb51ec10d724c2c09",
+        "train.csv": "bc9af8930c34ed4a5fec00edc08b8fa67306a8214d89d055812d397d4e76f205",
+        "rna.csv": "ab504dd8e578bd409c75531480bdbd8fa298b2775f6e870c863bbe8f628acacc",
+        "protein.csv": "9a1a93c87e4235cb66a035324afb985c9d5f018cdca7abf017ad8b725e39483e"
       }
     }
   ]

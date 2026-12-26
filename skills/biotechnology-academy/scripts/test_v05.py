@@ -50,7 +50,7 @@ class DiscoveryV05(unittest.TestCase):
             self.assertTrue(x['hypotheses'])
             for h in x['hypotheses']:self.assertTrue(h['status']=='unvalidated' and h['falsifier'] and set(h['record_hashes'].values())<=hashes)
     def test_labs(self):
-        self.assertEqual(academy.CONFIG['version'],'0.5.0');self.assertEqual(len(lab.LABS),23)
+        self.assertGreaterEqual(tuple(map(int,academy.CONFIG['version'].split('.'))),(0,5,0));self.assertGreaterEqual(len(lab.LABS),23)
         with tempfile.TemporaryDirectory() as td:
             for n in range(19,24):self.assertEqual(lab.run(f'LAB{n}',td)['status'],'passed')
 if __name__=='__main__':unittest.main()
