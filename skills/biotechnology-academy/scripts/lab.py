@@ -15,7 +15,7 @@ def run(lab_id,out):
     if len(cells)!=1: raise ValueError("Notebook local incompatible: se espera una celda autocontenida")
     source=''.join(cells[0]['source'])
     with tempfile.TemporaryDirectory() as d:
-        p=subprocess.run([sys.executable,'-I','-c',source],cwd=d,timeout=30,capture_output=True,text=True)
+        p=subprocess.run([sys.executable,'-I','-c',source,str(ROOT)],cwd=d,timeout=30,capture_output=True,text=True)
     if p.returncode: raise RuntimeError(f'{lab_id}: {p.stderr}')
     cell=cells[0];cell['execution_count']=1;cell['outputs']=[{'output_type':'stream','name':'stdout','text':p.stdout.splitlines(keepends=True)}]
     if p.stderr: cell['outputs'].append({'output_type':'stream','name':'stderr','text':p.stderr.splitlines(keepends=True)})

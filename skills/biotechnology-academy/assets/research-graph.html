@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Research Lab | Grafo</title>
+<style>
+:root{color-scheme:light;--ink:#142c33;--muted:#64777b;--accent:#13796e;--line:#dce6e5;--bg:#f5f8f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}header{padding:28px max(20px,4vw) 20px;background:white;border-bottom:1px solid var(--line)}h1{margin:0;font-size:clamp(25px,4vw,38px);letter-spacing:-1.4px}p{line-height:1.5}header p{margin:6px 0 0;color:var(--muted)}main{padding:20px max(20px,4vw);max-width:1440px;margin:auto}.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:16px}label{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--muted)}input,select,button{font:inherit;color:var(--ink);border:1px solid var(--line);background:white;border-radius:8px;padding:10px;max-width:100%}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #198c80;outline-offset:2px}.primary{background:var(--accent);color:white;border-color:var(--accent)}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.summary{display:flex;gap:24px;padding:14px 18px;border-bottom:1px solid var(--line)}.summary strong{font-size:19px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:14px}svg{display:block;width:100%;height: min(67vh,650px);min-height:380px;background:radial-gradient(#dfe8e6 0.65px,transparent 0.65px);background-size:20px 20px}.details{padding:18px;overflow-wrap:anywhere}.details h2{font-size:16px;margin:0 0 12px}.details pre{white-space:pre-wrap;font:12px ui-monospace,monospace;color:#425a5d}.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.edge{stroke:#92a4a5;stroke-width:2;cursor:pointer}.edge:hover{stroke:#13796e;stroke-width:5}.node{cursor:pointer}.node text{font-size:11px;fill:#142c33;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}.node circle{stroke:white;stroke-width:2px}.node:hover circle,.node:focus circle{stroke:#0f2929;stroke-width:3px}.note{font-size:12px;color:var(--muted)}#error{color:#a12b2b}#items{max-height:210px;overflow:auto;display:grid;gap:5px}#items button{text-align:left;font-size:12px}.details .hint{color:var(--muted)}@media(max-width:800px){.layout{grid-template-columns:1fr}.controls label{flex:1 1 145px}.summary{gap:14px}.details{min-height:160px}}
+</style></head><body>
+<header><h1>Grafo de investigación</h1><p>AI Research Lab · explorar procedencia, asociaciones y anotaciones.</p></header>
+<main>
+<div class="controls"><label>Archivo JSON<input id="file" type="file" accept=".json,application/json"></label><label>Buscar nodo<input id="query" type="search" placeholder="TPO, vía, publicación…"></label><label>Tipo de nodo<select id="type"><option value="">Todos</option></select></label><label>Score mínimo STRING<select id="score"><option value="0">Todos</option><option value="0.4">0,40</option><option value="0.7">0,70</option><option value="0.9">0,90</option></select></label><button id="reset" class="primary">Restaurar ejemplo</button></div>
+<p id="error" role="alert"></p>
+<div class="layout"><section class="panel"><div class="summary"><span><strong id="countN">0</strong> nodos</span><span><strong id="countE">0</strong> relaciones</span></div><svg id="graph" viewBox="0 0 800 540" role="group" aria-label="Grafo interactivo"></svg><div class="legend" id="legend"></div></section>
+<aside class="panel details"><h2>Detalle y procedencia</h2><p class="hint">Selecciona un nodo o relación. También puedes usar la lista.</p><pre id="detail" aria-live="polite"></pre><h2>Nodos visibles</h2><div id="items"></div></aside></div><p id="note" class="note"></p>
+</main><script type="application/json" id="example">{
+  "schema_version": "research-0.4",
+  "nodes": [
+    {
+      "id": "pmid:42905598",
+      "label": "Association of thyroid peroxidase antibodies with thyroid nodules and differentiated thyroid cancer in Graves' disease: a retrospective cohort study.",
+      "type": "publication",
+      "source": "pubmed",
+      "record_hash": "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+    },
+    {
+      "id": "pmid:42484956",
+      "label": "Role of thyroid peroxidase in health and disease: A comprehensive update on TPO gene and protein expression, enzymatic activity and pharmacological modulation.",
+      "type": "publication",
+      "source": "pubmed",
+      "record_hash": "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+    },
+    {
+      "id": "pmid:41778292",
+      "label": "DNA Hypermethylation Suppresses Thyroid Peroxidase Expression and May Be a Promising Diagnostic Marker for Thyroid Cancer.",
+      "type": "publication",
+      "source": "pubmed",
+      "record_hash": "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+    },
+    {
+      "id": "pmid:41153035",
+      "label": "The association of thyroid peroxidase antibodies with microvascular invasion in patients with papillary thyroid carcinoma.",
+      "type": "publication",
+      "source": "europepmc",
+      "record_hash": "1bcb6f88929af3969dd17b60aafa182805e73c5584aecb7e1f23db78e3c6ade0"
+    },
+    {
+      "id": "pmid:41383805",
+      "label": "Relationship between thyroid nodule, prolactin, and thyroid peroxidase antibody levels: A case-control study.",
+      "type": "publication",
+      "source": "europepmc",
+      "record_hash": "1bcb6f88929af3969dd17b60aafa182805e73c5584aecb7e1f23db78e3c6ade0"
+    },
+    {
+      "id": "pmid:43168588",
+      "label": "Outcome uncertainty in the association between thyroid peroxidase antibodies and nodal involvement in papillary thyroid carcinoma with ultrasound-defined thyroiditis.",
+      "type": "publication",
+      "source": "pubmed",
+      "record_hash": "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+    },
+    {
+      "id": "pmid:41548106",
+      "label": "Insights into the role of chemotherapy and thyroid peroxidase antibodies in risk for primary hypothyroidism among childhood cancer survivors.",
+      "type": "publication",
+      "source": "pubmed",
+      "record_hash": "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+    },
+    {
+      "id": "reactome:R-HSA-209968",
+      "label": "Thyroxine biosynthesis",
+      "type": "pathway",
+      "source": "reactome",
+      "record_hash": "b2ec64ee757e82c29d082cb40da26f144633b3ae1ffabede8d7ded23d843660c"
+    },
+    {
+      "id": "uniprot:P07202",
+      "label": "P07202",
+      "type": "protein",
+      "source": "reactome",
+      "record_hash": "b2ec64ee757e82c29d082cb40da26f144633b3ae1ffabede8d7ded23d843660c"
+    },
+    {
+      "id": "string:9606.ENSP00000220616",
+      "label": "TG",
+      "type": "protein",
+      "source": "string",
+      "record_hash": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
+    },
+    {
+      "id": "string:9606.ENSP00000373691",
+      "label": "DUOX2",
+      "type": "protein",
+      "source": "string",
+      "record_hash": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
+    },
+    {
+      "id": "string:9606.ENSP00000329869",
+      "label": "TPO",
+      "type": "protein",
+      "source": "string",
+      "record_hash": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
+    }
+  ],
+  "edges": [
+    {
+      "source": "uniprot:P07202",
+      "target": "reactome:R-HSA-209968",
+      "relation": "catalog_pathway_membership",
+      "level": "U",
+      "source_url": "https://reactome.org/ContentService/data/mapping/UniProt/P07202/pathways",
+      "record_hash": "b2ec64ee757e82c29d082cb40da26f144633b3ae1ffabede8d7ded23d843660c",
+      "scope": "Catalog membership; not pathway activation or causal evidence"
+    },
+    {
+      "source": "string:9606.ENSP00000220616",
+      "target": "string:9606.ENSP00000373691",
+      "relation": "functional_association",
+      "score": 0.696,
+      "level": "U",
+      "source_url": "https://string-db.org/api/json/network?identifiers=TPO%0DTG%0DDUOX2\u0026species=9606\u0026required_score=400\u0026add_nodes=0\u0026network_type=functional\u0026caller_identity=biotechnology_academy",
+      "record_hash": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad",
+      "scope": "STRING combined association score; not physical binding or causal proof"
+    },
+    {
+      "source": "string:9606.ENSP00000220616",
+      "target": "string:9606.ENSP00000329869",
+      "relation": "functional_association",
+      "score": 0.992,
+      "level": "U",
+      "source_url": "https://string-db.org/api/json/network?identifiers=TPO%0DTG%0DDUOX2\u0026species=9606\u0026required_score=400\u0026add_nodes=0\u0026network_type=functional\u0026caller_identity=biotechnology_academy",
+      "record_hash": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad",
+      "scope": "STRING combined association score; not physical binding or causal proof"
+    },
+    {
+      "source": "string:9606.ENSP00000329869",
+      "target": "string:9606.ENSP00000373691",
+      "relation": "functional_association",
+      "score": 0.665,
+      "level": "U",
+      "source_url": "https://string-db.org/api/json/network?identifiers=TPO%0DTG%0DDUOX2\u0026species=9606\u0026required_score=400\u0026add_nodes=0\u0026network_type=functional\u0026caller_identity=biotechnology_academy",
+      "record_hash": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad",
+      "scope": "STRING combined association score; not physical binding or causal proof"
+    }
+  ],
+  "limitations": "No inferred links across independent sources; isolated pathway/article nodes are intentional. Evidence level U pending primary review."
+}
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";
+const base=JSON.parse($("example").textContent);let current=base;
+const colors={protein:"#13796e",pathway:"#6676bf",publication:"#c58d32",ncbi:"#4778a9",uniprot:"#13796e",geo:"#9b67b1",pride:"#c58d32",alphafold:"#b85e75"};
+function kind(n){return n.type||n.source||"otro"}
+function valid(g){if(!g||!Array.isArray(g.nodes)||!Array.isArray(g.edges)||g.nodes.length>500||g.edges.length>3000)throw Error("Formato incorrecto o grafo demasiado grande (500 nodos/3000 aristas).");const ids=new Set();for(const n of g.nodes){if(!n||typeof n.id!=="string"||!n.id||ids.has(n.id))throw Error("ID de nodo vacío o duplicado");ids.add(n.id)}for(const e of g.edges){if(!e||!ids.has(e.source)||!ids.has(e.target))throw Error("Relación con extremo inexistente")}return g}
+function el(tag,attrs,parent){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));parent.append(e);return e}
+function details(obj){$("detail").textContent=JSON.stringify(obj,null,2)}
+function load(g){current=valid(g);$("type").replaceChildren(new Option("Todos",""));for(const k of [...new Set(g.nodes.map(kind))].sort())$("type").add(new Option(k,k));$("type").value="";$("query").value="";$("score").value="0";$("detail").textContent="";$("error").textContent="";render()}
+function render(){const q=$("query").value.toLowerCase().trim(),t=$("type").value,min=Number($("score").value);const nodes=current.nodes.filter(n=>(!t||kind(n)===t)&&(!q||[n.id,n.label,kind(n)].some(v=>String(v||"").toLowerCase().includes(q))));const ids=new Set(nodes.map(n=>n.id));const edges=current.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)&&(e.score==null||Number(e.score)>=min));const svg=$("graph");svg.replaceChildren();$("countN").textContent=nodes.length;$("countE").textContent=edges.length;$("note").textContent=String(current.limitations||current.note||"Las relaciones de catálogo no establecen causalidad.");const coords=new Map();const groups=[...new Set(nodes.map(kind))];let ix=0;
+for(const k of groups){const arr=nodes.filter(n=>kind(n)===k);for(const n of arr){const a=2*Math.PI*ix/Math.max(nodes.length,1)-Math.PI/2;const r=nodes.length===1?0:Math.min(210,70+nodes.length*11);coords.set(n.id,[400+r*Math.cos(a)*1.32,270+r*Math.sin(a)]);ix++}}
+for(const e of edges){const a=coords.get(e.source),b=coords.get(e.target);const line=el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:"edge",tabindex:0,role:"button","aria-label":e.relation||"Relación"},svg);if(e.score!=null)line.style.strokeWidth=String(1+3*Number(e.score));line.addEventListener("click",()=>details(e));line.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();details(e)}})}
+$("items").replaceChildren();for(const n of nodes){const [x,y]=coords.get(n.id),name=String(n.label||n.id),g=el("g",{class:"node",tabindex:0,role:"button","aria-label":name},svg);el("circle",{cx:x,cy:y,r:9,fill:colors[kind(n)]||"#87989a"},g);const label=el("text",{x,y:y-14,"text-anchor":"middle"},g);label.textContent=name.length>30?name.slice(0,27)+"…":name;const title=el("title",{},g);title.textContent=name;g.addEventListener("click",()=>details(n));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();details(n)}});const b=document.createElement("button");b.textContent=name;b.addEventListener("click",()=>details(n));$("items").append(b)}
+$("legend").replaceChildren();for(const k of groups){const span=document.createElement("span"),dot=document.createElement("i");dot.className="dot";dot.style.background=colors[k]||"#87989a";span.append(dot,document.createTextNode(k));$("legend").append(span)}}
+$("file").addEventListener("change",async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>5e6)throw Error("Archivo mayor de 5 MB");load(JSON.parse(await f.text()))}catch(err){$("error").textContent=err.message}});for(const id of ["query","type","score"])$(id).addEventListener(id==="query"?"input":"change",render);$("reset").addEventListener("click",()=>{$("file").value="";load(base)});load(base);
+</script></body></html>

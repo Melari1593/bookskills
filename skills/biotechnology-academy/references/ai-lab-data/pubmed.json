@@ -1,0 +1,102 @@
+[
+  {
+    "schema": "ai-lab-record-1",
+    "engine_version": "0.4.0",
+    "source": "pubmed",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=thyroid+peroxidase%5BTitle%5D+AND+thyroid+cancer&retmode=json&retmax=5&retstart=0&tool=biotechnology_academy",
+    "retrieved_at": "2026-12-26T01:22:31.044534+00:00",
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "raw_sha256": "84cd9eef939d6a1a01a2655a4bb1d819be4e91657d62dcbfbcf9e0f23bf59c0a",
+    "raw_bytes": 721,
+    "raw_stored": false,
+    "payload": {
+      "query": "thyroid peroxidase[Title] AND thyroid cancer",
+      "total": 107,
+      "offset": 0,
+      "limit": 5,
+      "ids": [
+        "43168588",
+        "42905598",
+        "42484956",
+        "41778292",
+        "41548106"
+      ],
+      "records": []
+    },
+    "record_sha256": "d75336498fe78a7a2df5bb797f4d2f4c56aa028d3f6b7f3d443de5818b62f8d2"
+  },
+  {
+    "schema": "ai-lab-record-1",
+    "engine_version": "0.4.0",
+    "source": "pubmed",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43168588%2C42905598%2C42484956%2C41778292%2C41548106&retmode=json&tool=biotechnology_academy",
+    "retrieved_at": "2026-12-26T01:22:35.087937+00:00",
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8"
+    },
+    "raw_sha256": "903ae888db7fdaea3ad2ef334f7012b9f4b84f120004187d68d777511665e858",
+    "raw_bytes": 9899,
+    "raw_stored": false,
+    "payload": {
+      "query": "thyroid peroxidase[Title] AND thyroid cancer",
+      "search_hash": "d75336498fe78a7a2df5bb797f4d2f4c56aa028d3f6b7f3d443de5818b62f8d2",
+      "records": [
+        {
+          "pmid": "43168588",
+          "doi": "10.3389/fendo.2026.2002967",
+          "title": "Outcome uncertainty in the association between thyroid peroxidase antibodies and nodal involvement in papillary thyroid carcinoma with ultrasound-defined thyroiditis.",
+          "year": "2026",
+          "journal": "Front Endocrinol (Lausanne)",
+          "publication_types": [
+            "Journal Article"
+          ]
+        },
+        {
+          "pmid": "42905598",
+          "doi": "10.20945/2359-4292-2026-0123",
+          "title": "Association of thyroid peroxidase antibodies with thyroid nodules and differentiated thyroid cancer in Graves' disease: a retrospective cohort study.",
+          "year": "2026",
+          "journal": "Arch Endocrinol Metab",
+          "publication_types": [
+            "Journal Article"
+          ]
+        },
+        {
+          "pmid": "42484956",
+          "doi": "10.1007/s11154-026-10072-3",
+          "title": "Role of thyroid peroxidase in health and disease: A comprehensive update on TPO gene and protein expression, enzymatic activity and pharmacological modulation.",
+          "year": "2026",
+          "journal": "Rev Endocr Metab Disord",
+          "publication_types": [
+            "Journal Article",
+            "Review"
+          ]
+        },
+        {
+          "pmid": "41778292",
+          "doi": "10.1177/10507256261427034",
+          "title": "DNA Hypermethylation Suppresses Thyroid Peroxidase Expression and May Be a Promising Diagnostic Marker for Thyroid Cancer.",
+          "year": "2026",
+          "journal": "Thyroid",
+          "publication_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ]
+        },
+        {
+          "pmid": "41548106",
+          "doi": "10.1002/cncr.70260",
+          "title": "Insights into the role of chemotherapy and thyroid peroxidase antibodies in risk for primary hypothyroidism among childhood cancer survivors.",
+          "year": "2026",
+          "journal": "Cancer",
+          "publication_types": [
+            "Editorial"
+          ]
+        }
+      ]
+    },
+    "record_sha256": "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+  }
+]

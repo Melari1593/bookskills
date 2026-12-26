@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "labs": [
     {
       "id": "LAB01",
@@ -215,6 +215,88 @@
           "record_sha256": "3dbaed2ea304774758055e6a0b5471b45693411b50ff72dfc3306f2ef01adf81"
         }
       ]
+    },
+    {
+      "id": "LAB14",
+      "title": "Revisión bibliográfica reproducible",
+      "week": 30,
+      "objective": "Auditar búsquedas, deduplicar identificadores y dejar decisiones pendientes.",
+      "notebook": "assets/notebooks/lab14.ipynb",
+      "data": "public_ai_snapshot",
+      "minutes": 45,
+      "limitations": "Muestra limitada; no revisión exhaustiva ni decisiones automáticas.",
+      "ai_source_hashes": {
+        "pubmed.json": [
+          "d75336498fe78a7a2df5bb797f4d2f4c56aa028d3f6b7f3d443de5818b62f8d2",
+          "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+        ],
+        "europepmc.json": [
+          "1bcb6f88929af3969dd17b60aafa182805e73c5584aecb7e1f23db78e3c6ade0"
+        ]
+      }
+    },
+    {
+      "id": "LAB15",
+      "title": "Expresión diferencial por permutación",
+      "week": 19,
+      "objective": "Calcular log2FC, p bilateral y FDR BH para grupos independientes.",
+      "notebook": "assets/notebooks/lab15.ipynb",
+      "data": "synthetic_ai",
+      "minutes": 45,
+      "limitations": "Solo valores log2 normalizados sintéticos; no RNA-seq crudo ni ajuste por covariables."
+    },
+    {
+      "id": "LAB16",
+      "title": "Enriquecimiento funcional ORA",
+      "week": 21,
+      "objective": "Calcular cola hipergeométrica, universo y FDR sobre términos sintéticos.",
+      "notebook": "assets/notebooks/lab16.ipynb",
+      "data": "synthetic_ai",
+      "minutes": 45,
+      "limitations": "ORA de conjuntos sintéticos; no GSEA ni activación biológica."
+    },
+    {
+      "id": "LAB17",
+      "title": "Reactome y STRING: grafo de evidencia",
+      "week": 21,
+      "objective": "Examinar anotaciones de vías y asociaciones funcionales y sus puntuaciones.",
+      "notebook": "assets/notebooks/lab17.ipynb",
+      "data": "public_ai_snapshot",
+      "minutes": 45,
+      "limitations": "No asumir unión molecular, mecanismo causal ni cross-mapping STRING–UniProt.",
+      "ai_source_hashes": {
+        "reactome.json": [
+          "b2ec64ee757e82c29d082cb40da26f144633b3ae1ffabede8d7ded23d843660c"
+        ],
+        "string.json": [
+          "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
+        ]
+      }
+    },
+    {
+      "id": "LAB18",
+      "title": "Proyecto AI Research Lab",
+      "week": 48,
+      "objective": "Verificar instantáneas bibliográficas y moleculares, visualizar un grafo trazable.",
+      "notebook": "assets/notebooks/lab18.ipynb",
+      "data": "public_ai_snapshot",
+      "minutes": 45,
+      "limitations": "Grafo de catálogo; sin evaluación clínica. Abrir assets/research-graph.html para explorar.",
+      "ai_source_hashes": {
+        "pubmed.json": [
+          "d75336498fe78a7a2df5bb797f4d2f4c56aa028d3f6b7f3d443de5818b62f8d2",
+          "f4acdb49c88da4b16674e83a94e8ddf65691cb458ae653e6d0718eecc3539788"
+        ],
+        "europepmc.json": [
+          "1bcb6f88929af3969dd17b60aafa182805e73c5584aecb7e1f23db78e3c6ade0"
+        ],
+        "reactome.json": [
+          "b2ec64ee757e82c29d082cb40da26f144633b3ae1ffabede8d7ded23d843660c"
+        ],
+        "string.json": [
+          "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
+        ]
+      }
     }
   ]
 }

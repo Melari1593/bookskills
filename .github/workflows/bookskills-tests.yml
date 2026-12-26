@@ -34,3 +34,4 @@ jobs:
           python scripts/academy.py validate
           python scripts/quiz.py validate
           python scripts/research.py verify --records references/public-data
+          python scripts/ai_lab.py verify --records references/ai-lab-data/*.json --out "$RUNNER_TEMP/academy-ai-verified.json"

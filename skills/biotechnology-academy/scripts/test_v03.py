@@ -39,7 +39,7 @@ class ResearchV03(unittest.TestCase):
             with self.assertRaises(ValueError):research.quantified(a,b,m)
     def test_real_notebooks(self):
         self.assertEqual(sum(x['data']=='public_snapshot' for x in lab.LABS.values()),5)
-        self.assertEqual(academy.CONFIG['version'],'0.3.0')
+        self.assertGreaterEqual(tuple(map(int,academy.CONFIG['version'].split('.'))),(0,3,0))
         for x in lab.LABS.values():
             if x['data']=='public_snapshot':
                 for r in x['source_records']:self.assertEqual(self.records[r['source'],r['accession']]['record_sha256'],r['record_sha256'])

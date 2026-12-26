@@ -1,0 +1,70 @@
+[
+  {
+    "schema": "ai-lab-record-1",
+    "engine_version": "0.4.0",
+    "source": "europepmc",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22thyroid+peroxidase%22+AND+%22thyroid+cancer%22&format=json&resultType=lite&pageSize=5&cursorMark=%2A",
+    "retrieved_at": "2026-12-26T01:22:30.932971+00:00",
+    "headers": {
+      "Content-Type": "application/json;charset=UTF-8"
+    },
+    "raw_sha256": "bc2d0cf797fce910fce5e770df09a8dcadf8bee2c702481762b6d6d8e82b0407",
+    "raw_bytes": 4890,
+    "raw_stored": false,
+    "payload": {
+      "query": "TITLE:\"thyroid peroxidase\" AND \"thyroid cancer\"",
+      "total": 62,
+      "cursor": "*",
+      "next_cursor": "AoIIQFCOzyg1NDQ0MTgwMQ==",
+      "limit": 5,
+      "records": [
+        {
+          "pmid": "42905598",
+          "doi": "10.20945/2359-4292-2026-0123",
+          "title": "Association of thyroid peroxidase antibodies with thyroid nodules and differentiated thyroid cancer in Graves' disease: a retrospective cohort study.",
+          "year": "2026",
+          "journal": "Arch Endocrinol Metab",
+          "source_id": "MED:42905598",
+          "publication_types": "research-article; journal article"
+        },
+        {
+          "pmid": "42484956",
+          "doi": "10.1007/s11154-026-10072-3",
+          "title": "Role of thyroid peroxidase in health and disease: A comprehensive update on TPO gene and protein expression, enzymatic activity and pharmacological modulation.",
+          "year": "2026",
+          "journal": "Rev Endocr Metab Disord",
+          "source_id": "MED:42484956",
+          "publication_types": "review-article; review; journal article"
+        },
+        {
+          "pmid": "41778292",
+          "doi": "10.1177/10507256261427034",
+          "title": "DNA Hypermethylation Suppresses Thyroid Peroxidase Expression and May Be a Promising Diagnostic Marker for Thyroid Cancer.",
+          "year": "2026",
+          "journal": "Thyroid",
+          "source_id": "MED:41778292",
+          "publication_types": "research support, non-u.s. gov't; journal article"
+        },
+        {
+          "pmid": "41153035",
+          "doi": "10.1186/s40001-025-03313-9",
+          "title": "The association of thyroid peroxidase antibodies with microvascular invasion in patients with papillary thyroid carcinoma.",
+          "year": "2025",
+          "journal": "Eur J Med Res",
+          "source_id": "MED:41153035",
+          "publication_types": "research-article; journal article"
+        },
+        {
+          "pmid": "41383805",
+          "doi": "10.22088/cjim.16.4.712",
+          "title": "Relationship between thyroid nodule, prolactin, and thyroid peroxidase antibody levels: A case-control study.",
+          "year": "2025",
+          "journal": "Caspian J Intern Med",
+          "source_id": "MED:41383805",
+          "publication_types": "research-article; journal article"
+        }
+      ]
+    },
+    "record_sha256": "1bcb6f88929af3969dd17b60aafa182805e73c5584aecb7e1f23db78e3c6ade0"
+  }
+]

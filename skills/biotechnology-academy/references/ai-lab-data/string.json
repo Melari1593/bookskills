@@ -1,0 +1,70 @@
+[
+  {
+    "schema": "ai-lab-record-1",
+    "engine_version": "0.4.0",
+    "source": "string",
+    "url": "https://string-db.org/api/json/network?identifiers=TPO%0DTG%0DDUOX2&species=9606&required_score=400&add_nodes=0&network_type=functional&caller_identity=biotechnology_academy",
+    "retrieved_at": "2026-12-26T01:22:31.215543+00:00",
+    "headers": {
+      "Content-Type": "text/json; charset=utf-8"
+    },
+    "raw_sha256": "c707ce8c5e590a556357c6b461b73af9431419965903d8541cbca5f3315ce56f",
+    "raw_bytes": 814,
+    "raw_stored": false,
+    "payload": {
+      "query": "TPO,TG,DUOX2",
+      "species": 9606,
+      "minimum_score": 400,
+      "network_type": "functional",
+      "additional_nodes": 0,
+      "edges": [
+        {
+          "stringId_A": "9606.ENSP00000220616",
+          "stringId_B": "9606.ENSP00000373691",
+          "preferredName_A": "TG",
+          "preferredName_B": "DUOX2",
+          "ncbiTaxonId": "9606",
+          "score": 0.696,
+          "nscore": 0,
+          "fscore": 0,
+          "pscore": 0,
+          "ascore": 0.079,
+          "escore": 0.061,
+          "dscore": 0,
+          "tscore": 0.677
+        },
+        {
+          "stringId_A": "9606.ENSP00000220616",
+          "stringId_B": "9606.ENSP00000329869",
+          "preferredName_A": "TG",
+          "preferredName_B": "TPO",
+          "ncbiTaxonId": "9606",
+          "score": 0.992,
+          "nscore": 0,
+          "fscore": 0,
+          "pscore": 0,
+          "ascore": 0.063,
+          "escore": 0.52,
+          "dscore": 0,
+          "tscore": 0.985
+        },
+        {
+          "stringId_A": "9606.ENSP00000329869",
+          "stringId_B": "9606.ENSP00000373691",
+          "preferredName_A": "TPO",
+          "preferredName_B": "DUOX2",
+          "ncbiTaxonId": "9606",
+          "score": 0.665,
+          "nscore": 0,
+          "fscore": 0,
+          "pscore": 0,
+          "ascore": 0,
+          "escore": 0.05,
+          "dscore": 0.5,
+          "tscore": 0.353
+        }
+      ]
+    },
+    "record_sha256": "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
+  }
+]
