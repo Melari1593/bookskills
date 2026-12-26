@@ -3,7 +3,7 @@ from pathlib import Path
 import academy, lab, quiz
 class AcademyV02(unittest.TestCase):
     def test_lab_all(self):
-        self.assertEqual(len(lab.LABS),8)
+        self.assertEqual(sum(x["data"]=="synthetic" for x in lab.LABS.values()),8)
         with tempfile.TemporaryDirectory() as d:
             for k in lab.LABS:
                 r=lab.run(k,d)
@@ -28,5 +28,5 @@ class AcademyV02(unittest.TestCase):
             s=academy.init_state('clinico-regenerativo'); academy.write(p,s)
             self.assertEqual(academy.state(p)['version'],'0.1.0')
             self.assertEqual(academy.next_week(academy.state(p))['weeks_mastered'],0)
-        self.assertEqual(academy.CONFIG['version'],'0.2.0')
+        self.assertEqual(academy.CONFIG['state_schema_version'],'0.1.0')
 if __name__=='__main__':unittest.main()

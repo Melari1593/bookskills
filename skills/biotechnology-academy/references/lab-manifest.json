@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "labs": [
     {
       "id": "LAB01",
@@ -80,6 +80,141 @@
       "data": "synthetic",
       "minutes": 45,
       "limitations": "La exactitud del ejemplo no representa rendimiento clínico. Separar por paciente, ajustar preprocesamiento dentro de entrenamiento y evaluar externamente."
+    },
+    {
+      "id": "LAB09",
+      "title": "Genómica y proteómica: referencia cruzada TPO",
+      "week": 18,
+      "objective": "Comprobar accesión GeneID, taxón y versión UniProt.",
+      "notebook": "assets/notebooks/lab09.ipynb",
+      "data": "public_snapshot",
+      "minutes": 45,
+      "limitations": "La referencia cruzada conecta identidad catalogada; no mide abundancia, actividad ni causalidad.",
+      "source_records": [
+        {
+          "source": "ncbi",
+          "accession": "7173",
+          "record_sha256": "0db5ce910331cd35196006585237ae810f2f077e0dcef79c234bfd0b2c0cedc6"
+        },
+        {
+          "source": "uniprot",
+          "accession": "P07202",
+          "record_sha256": "3dbaed2ea304774758055e6a0b5471b45693411b50ff72dfc3306f2ef01adf81"
+        }
+      ]
+    },
+    {
+      "id": "LAB10",
+      "title": "Transcriptómica GEO: valores RMA reales",
+      "week": 19,
+      "objective": "Comparar sondas compartidas del subconjunto público.",
+      "notebook": "assets/notebooks/lab10.ipynb",
+      "data": "public_snapshot",
+      "minutes": 45,
+      "limitations": "Son los valores RMA de la vista quick de dos muestras, no el estudio completo. No se ha mapeado ninguna sonda a TPO, no se ha comprobado el emparejamiento biológico ni se han calculado p-valores.",
+      "source_records": [
+        {
+          "source": "geo",
+          "accession": "GSE33630",
+          "record_sha256": "58a0712e14f5ae53dde5951da670e85ba999c52644a624a1c7107950804dd605"
+        },
+        {
+          "source": "geo",
+          "accession": "GSM831769",
+          "record_sha256": "a62b1bc932f34de8aec103be4640e0f1848a9ee9512c9b9371a3772d64227028"
+        },
+        {
+          "source": "geo",
+          "accession": "GSM831818",
+          "record_sha256": "036e433fd3822d9eb76211f17120eca6fd8f14cf1abbbf20eaf7531d377122ed"
+        }
+      ]
+    },
+    {
+      "id": "LAB11",
+      "title": "Proteómica PRIDE: auditar un proyecto",
+      "week": 20,
+      "objective": "Identificar accesión, especie, modalidad de depósito y licencia.",
+      "notebook": "assets/notebooks/lab11.ipynb",
+      "data": "public_snapshot",
+      "minutes": 45,
+      "limitations": "Esto es metadato del proyecto; no se descargaron espectros, intensidades ni identificaciones de TPO. Una fecha de publicación del proyecto no equivale a publicación científica revisada.",
+      "source_records": [
+        {
+          "source": "pride",
+          "accession": "PXD044900",
+          "record_sha256": "a647500b732c8c923555e581316ea2c20bf95a9756645c75f1b6c893730fbda2"
+        }
+      ]
+    },
+    {
+      "id": "LAB12",
+      "title": "Estructuras AlphaFold: modelos e isoformas",
+      "week": 26,
+      "objective": "Examinar cobertura del modelo canónico y diferenciar isoformas.",
+      "notebook": "assets/notebooks/lab12.ipynb",
+      "data": "public_snapshot",
+      "minutes": 45,
+      "limitations": "No atribuir significado más específico a la métrica si el campo de tipo no está presente. La predicción no valida función, actividad o utilidad clínica; no se analizaron coordenadas experimentales.",
+      "source_records": [
+        {
+          "source": "uniprot",
+          "accession": "P07202",
+          "record_sha256": "3dbaed2ea304774758055e6a0b5471b45693411b50ff72dfc3306f2ef01adf81"
+        },
+        {
+          "source": "alphafold",
+          "accession": "P07202",
+          "record_sha256": "4aac8858db324126b4fb9094ddad6ec43a7c29f4f9896b91b16355852940c8f2"
+        }
+      ]
+    },
+    {
+      "id": "LAB13",
+      "title": "Investigación multiómica: integrar registros públicos",
+      "week": 21,
+      "objective": "Auditar procedencia, mapear entidades y separar hipótesis de evidencia.",
+      "notebook": "assets/notebooks/lab13.ipynb",
+      "data": "public_snapshot",
+      "minutes": 45,
+      "limitations": "No fusionar matrices de cohortes independientes. El caso no demuestra cambio de TPO, correlación ARN-proteína, mecanismo ni rendimiento diagnóstico.",
+      "source_records": [
+        {
+          "source": "alphafold",
+          "accession": "P07202",
+          "record_sha256": "4aac8858db324126b4fb9094ddad6ec43a7c29f4f9896b91b16355852940c8f2"
+        },
+        {
+          "source": "geo",
+          "accession": "GSE33630",
+          "record_sha256": "58a0712e14f5ae53dde5951da670e85ba999c52644a624a1c7107950804dd605"
+        },
+        {
+          "source": "geo",
+          "accession": "GSM831769",
+          "record_sha256": "a62b1bc932f34de8aec103be4640e0f1848a9ee9512c9b9371a3772d64227028"
+        },
+        {
+          "source": "geo",
+          "accession": "GSM831818",
+          "record_sha256": "036e433fd3822d9eb76211f17120eca6fd8f14cf1abbbf20eaf7531d377122ed"
+        },
+        {
+          "source": "ncbi",
+          "accession": "7173",
+          "record_sha256": "0db5ce910331cd35196006585237ae810f2f077e0dcef79c234bfd0b2c0cedc6"
+        },
+        {
+          "source": "pride",
+          "accession": "PXD044900",
+          "record_sha256": "a647500b732c8c923555e581316ea2c20bf95a9756645c75f1b6c893730fbda2"
+        },
+        {
+          "source": "uniprot",
+          "accession": "P07202",
+          "record_sha256": "3dbaed2ea304774758055e6a0b5471b45693411b50ff72dfc3306f2ef01adf81"
+        }
+      ]
     }
   ]
 }

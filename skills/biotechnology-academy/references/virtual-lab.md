@@ -11,3 +11,6 @@ Los ocho laboratorios son ejercicios computacionales autónomos basados en datos
 6. Cuando se soliciten datos reales, utilizar fuentes públicas con acceso y licencia comprobados; no inferir accesiones, expresión o utilidad clínica. Registrar versión de datos, procedencia, criterios de inclusión, unidades y metadatos.
 
 No se incluyen experimentos húmedos, diseño operativo de edición genética, patógenos o procedimientos clínicos. No presentar simulaciones como resultados experimentales. La estadística introductoria no sustituye diseño inferencial, control de confusión ni validación independiente.
+
+## Ampliación v0.3
+LAB09–LAB13 usan capturas de campos públicos reales verificadas el 25 de diciembre de 2026 (no son simulaciones). Se ejecutan offline con los registros incorporados; leer research-workflow.md para recuperación nueva, trazabilidad y límites científicos. LAB01–LAB08 permanecen sintéticos.
