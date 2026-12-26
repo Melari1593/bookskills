@@ -1,0 +1,43 @@
+{
+  "schema": "discovery-record-1",
+  "engine_version": "0.5.0",
+  "source": "hpa",
+  "kind": "gene",
+  "identifier": "ENSG00000115705",
+  "url": "https://www.proteinatlas.org/ENSG00000115705.json",
+  "method": "GET",
+  "parameters": null,
+  "request_sha256": null,
+  "retrieved_at": "2026-12-26T12:31:21.700141+00:00",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "e98ad48152d13afe46119037bc985fddd8d4bdab37f9c3c9c5bd25f6247f1c7d",
+  "raw_bytes": 7767,
+  "raw_stored": false,
+  "payload": {
+    "Gene": "TPO",
+    "Ensembl": "ENSG00000115705",
+    "Uniprot": [
+      "P07202"
+    ],
+    "Evidence": "Evidence at protein level",
+    "HPA evidence": "Evidence at protein level",
+    "RNA tissue specificity": "Tissue enriched",
+    "RNA tissue specific nTPM": {
+      "thyroid gland": "1387.6"
+    },
+    "Protein tissue specificity": "Tissue enriched",
+    "Protein tissue specific Intensity": {
+      "lung": "21456.3"
+    },
+    "Reliability (IH)": "Enhanced",
+    "Subcellular location": null,
+    "RNA cancer specificity": "Cancer enriched",
+    "RNA cancer specific pTPM": {
+      "Thyroid Carcinoma (TCGA)": "512.0"
+    },
+    "scope": "atlas_annotation_not_diagnostic_validity"
+  },
+  "record_sha256": "2ddd6bcfdb595ecc8bed2a8fc215e9f825a774269df8627d353ef0face474af6"
+}

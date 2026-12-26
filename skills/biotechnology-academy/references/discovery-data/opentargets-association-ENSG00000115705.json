@@ -1,0 +1,37 @@
+{
+  "schema": "discovery-record-1",
+  "engine_version": "0.5.0",
+  "source": "opentargets",
+  "kind": "association",
+  "identifier": "ENSG00000115705",
+  "url": "https://api.platform.opentargets.org/api/v4/graphql",
+  "method": "POST",
+  "parameters": {
+    "g": "ENSG00000115705",
+    "d": "MONDO_0005075"
+  },
+  "request_sha256": "d86decb463208fefc1d0705752b7011a865bef210bf8029ad00fe533daf0bcff",
+  "retrieved_at": "2026-12-26T12:31:18.720418+00:00",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "5027696eeac0883662cb8cbcf40d38394ac06e4f60a10b0034b9d3198167c72d",
+  "raw_bytes": 2017,
+  "raw_stored": false,
+  "payload": {
+    "gene_id": "ENSG00000115705",
+    "symbol": "TPO",
+    "disease": {
+      "id": "MONDO_0005075",
+      "name": "thyroid gland papillary carcinoma"
+    },
+    "swissprot": [
+      "P07202"
+    ],
+    "direct_association_score": 0.10702866039469022,
+    "filtered_count": 1,
+    "indirect": false,
+    "scope": "catalog_association_not_causality"
+  },
+  "record_sha256": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d"
+}

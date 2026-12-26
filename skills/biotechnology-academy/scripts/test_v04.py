@@ -57,7 +57,7 @@ class ResearchV04(unittest.TestCase):
         embedded=(a.ROOT/'assets/research-graph.html').read_text().split('id="example">')[1].split('</script>')[0]
         self.assertEqual(json.loads(embedded),g)
     def test_new_labs_and_config(self):
-        self.assertEqual(academy.CONFIG['version'],'0.4.0');self.assertEqual(len(lab.LABS),18)
+        self.assertGreaterEqual(tuple(map(int,academy.CONFIG['version'].split('.'))),(0,4,0));self.assertGreaterEqual(len(lab.LABS),18)
         with tempfile.TemporaryDirectory() as d:
             for n in range(14,19):self.assertEqual(lab.run(f'LAB{n}',d)['status'],'passed')
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,51 @@
+{
+  "schema": "discovery-record-1",
+  "engine_version": "0.5.0",
+  "source": "hpa",
+  "kind": "gene",
+  "identifier": "ENSG00000157764",
+  "url": "https://www.proteinatlas.org/ENSG00000157764.json",
+  "method": "GET",
+  "parameters": null,
+  "request_sha256": null,
+  "retrieved_at": "2026-12-26T12:30:58.474497+00:00",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "83a07bc4f70a8a6fbdc0626dd71b690d3e74a0b47c2f5fce8b71f0e6765785ca",
+  "raw_bytes": 10587,
+  "raw_stored": false,
+  "payload": {
+    "Gene": "BRAF",
+    "Ensembl": "ENSG00000157764",
+    "Uniprot": [
+      "P15056"
+    ],
+    "Evidence": "Evidence at protein level",
+    "HPA evidence": "Evidence at protein level",
+    "RNA tissue specificity": "Low tissue specificity",
+    "RNA tissue specific nTPM": null,
+    "Protein tissue specificity": "Group enriched",
+    "Protein tissue specific Intensity": {
+      "bone marrow": "663710.3",
+      "cerebral cortex": "1522106.4",
+      "Stomach": "994163.0"
+    },
+    "Reliability (IH)": "Supported",
+    "Subcellular location": [
+      "Vesicles",
+      "Plasma membrane",
+      "Primary cilium",
+      "Centriolar satellite",
+      "Basal body",
+      "Cytosol",
+      "Mid piece",
+      "Principal piece",
+      "End piece"
+    ],
+    "RNA cancer specificity": "Low cancer specificity",
+    "RNA cancer specific pTPM": null,
+    "scope": "atlas_annotation_not_diagnostic_validity"
+  },
+  "record_sha256": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54"
+}

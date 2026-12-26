@@ -1,0 +1,34 @@
+{
+  "schema": "discovery-record-1",
+  "engine_version": "0.5.0",
+  "source": "chembl",
+  "kind": "targets",
+  "identifier": "P15056",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=P15056&limit=50",
+  "method": "GET",
+  "parameters": null,
+  "request_sha256": null,
+  "retrieved_at": "2026-12-26T12:31:07.884827+00:00",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "1970f229b44f43a423c7091cd0903b40c2e6a88f1f2c73090c9109c6d6f0f3ae",
+  "raw_bytes": 243868,
+  "raw_stored": false,
+  "payload": {
+    "accession": "P15056",
+    "targets": [
+      {
+        "id": "CHEMBL5145",
+        "name": "Serine/threonine-protein kinase B-raf",
+        "accession": "P15056",
+        "organism": "Homo sapiens",
+        "target_type": "SINGLE PROTEIN"
+      }
+    ],
+    "total_count": 6,
+    "complete": true,
+    "scope": "human_single_protein_only"
+  },
+  "record_sha256": "39aa6a232a6d4cec34acfb0ae6cc5d0e4307752d909735e1ef883120e125c556"
+}

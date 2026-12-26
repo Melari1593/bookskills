@@ -1,0 +1,37 @@
+{
+  "schema": "discovery-record-1",
+  "engine_version": "0.5.0",
+  "source": "opentargets",
+  "kind": "association",
+  "identifier": "ENSG00000157764",
+  "url": "https://api.platform.opentargets.org/api/v4/graphql",
+  "method": "POST",
+  "parameters": {
+    "g": "ENSG00000157764",
+    "d": "MONDO_0005075"
+  },
+  "request_sha256": "7559735ac4e1ec618136ef2d576219dbeba51cf7be56ff4ab6e32125bf9af141",
+  "retrieved_at": "2026-12-26T12:30:55.727499+00:00",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "6b2845b8d60fdc6f32829f04c37823c8eda862d09230e99a6ae5bf9fb3a3b5e0",
+  "raw_bytes": 2484,
+  "raw_stored": false,
+  "payload": {
+    "gene_id": "ENSG00000157764",
+    "symbol": "BRAF",
+    "disease": {
+      "id": "MONDO_0005075",
+      "name": "thyroid gland papillary carcinoma"
+    },
+    "swissprot": [
+      "P15056"
+    ],
+    "direct_association_score": 0.41224708889997547,
+    "filtered_count": 1,
+    "indirect": false,
+    "scope": "catalog_association_not_causality"
+  },
+  "record_sha256": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
+}

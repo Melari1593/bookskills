@@ -1,0 +1,60 @@
+{
+  "schema": "discovery-record-1",
+  "engine_version": "0.5.0",
+  "source": "chembl",
+  "kind": "mechanisms",
+  "identifier": "CHEMBL1839",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?target_chembl_id=CHEMBL1839&limit=100",
+  "method": "GET",
+  "parameters": null,
+  "request_sha256": null,
+  "retrieved_at": "2026-12-26T12:31:31.716752+00:00",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_sha256": "63be09fd1d1ce8368d397833686ddaef9596edc75d4f46b45cf5817b55a4b5a4",
+  "raw_bytes": 2881,
+  "raw_stored": false,
+  "payload": {
+    "target_id": "CHEMBL1839",
+    "mechanisms": [
+      {
+        "mec_id": 231,
+        "molecule_chembl_id": "CHEMBL1515",
+        "target_chembl_id": "CHEMBL1839",
+        "action_type": "INHIBITOR",
+        "max_phase": 4,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "molecular_mechanism": 1,
+        "variant": null
+      },
+      {
+        "mec_id": 232,
+        "molecule_chembl_id": "CHEMBL1518",
+        "target_chembl_id": "CHEMBL1839",
+        "action_type": "INHIBITOR",
+        "max_phase": 4,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "molecular_mechanism": 1,
+        "variant": null
+      },
+      {
+        "mec_id": 6654,
+        "molecule_chembl_id": "CHEMBL508102",
+        "target_chembl_id": "CHEMBL1839",
+        "action_type": "INHIBITOR",
+        "max_phase": 4,
+        "direct_interaction": 1,
+        "disease_efficacy": 1,
+        "molecular_mechanism": 1,
+        "variant": null
+      }
+    ],
+    "total_count": 3,
+    "complete": true,
+    "scope": "catalog_mechanisms_not_indication_or_safety"
+  },
+  "record_sha256": "53d445622c878c18cd7cbdbafb6efa2bf37c5ab0e82302e33f37d0737151737c"
+}

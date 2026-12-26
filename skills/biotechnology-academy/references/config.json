@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "language": "es",
   "terminology": "es/en",
   "duration_weeks": 48,
@@ -79,5 +79,20 @@
     "network_mode": "explicit_read_only",
     "review_mode": "human_screening_required",
     "statistics": "permutation_and_hypergeometric_bh"
+  },
+  "biomedical_discovery": {
+    "engine": "scripts/discovery.py",
+    "snapshot_directory": "references/discovery-data",
+    "sources": [
+      "opentargets",
+      "chembl",
+      "ensembl",
+      "gtex",
+      "hpa"
+    ],
+    "dataset": "gtex_v8",
+    "gencode": "v26",
+    "prioritization": "heuristic_research_only",
+    "network_mode": "explicit_read_only"
   }
 }

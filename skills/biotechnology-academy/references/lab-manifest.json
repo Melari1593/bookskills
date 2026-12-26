@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "labs": [
     {
       "id": "LAB01",
@@ -296,6 +296,136 @@
         "string.json": [
           "3602ea64ba2ba0eccf48cf952952bc5223d303ef60ebc091cfb12788a38159ad"
         ]
+      }
+    },
+    {
+      "id": "LAB19",
+      "title": "Identidad de genes y versiones",
+      "week": 18,
+      "objective": "Verificar ENSG, concordancia y GENCODE v26 vs Ensembl actual.",
+      "notebook": "assets/notebooks/lab19.ipynb",
+      "data": "public_discovery_snapshot",
+      "minutes": 45,
+      "limitations": "Versiones de referencia distintas no implican cambio de expresión.",
+      "discovery_source_hashes": {
+        "chembl-mechanisms-CHEMBL1839.json": "53d445622c878c18cd7cbdbafb6efa2bf37c5ab0e82302e33f37d0737151737c",
+        "chembl-mechanisms-CHEMBL5145.json": "70da2b59de73bec3756ad9baa8759495fe4f32e230ecace5ba5205b15c259ed8",
+        "chembl-targets-P07202.json": "cb4b4e0229daebd74abd0075c8e839183204435ede1799f668bc0096f0601c8e",
+        "chembl-targets-P15056.json": "39aa6a232a6d4cec34acfb0ae6cc5d0e4307752d909735e1ef883120e125c556",
+        "ensembl-gene-ENSG00000115705.json": "1bd6d365c2ffee54c5e2dd913ee0e937574982ac4f44fa4c1fb0beb3853e83ff",
+        "ensembl-gene-ENSG00000157764.json": "c96836d75149448ef2c1694ebce80f73563eb6cf34ad36a997c1ba508da415c1",
+        "gtex-expression-ENSG00000115705.20.json": "b8cc8296960d9d461945b4a3f044722b35e4829800c061d1d5130f3d224a3f33",
+        "gtex-expression-ENSG00000157764.12.json": "bb13d1ef3303b4ebf6edac24d51d11c2d1301c12e52a420d67a8b1b2654893a2",
+        "gtex-reference-ENSG00000115705.json": "6993f467d7b9a611c3505174fc73c3ed309a8c82d4ce383c1becbfbf0974e80c",
+        "gtex-reference-ENSG00000157764.json": "e014654d271d0c329914e0eeeba414f0adc2b2a6a210a6d391b4a737024507c6",
+        "hpa-gene-ENSG00000115705.json": "2ddd6bcfdb595ecc8bed2a8fc215e9f825a774269df8627d353ef0face474af6",
+        "hpa-gene-ENSG00000157764.json": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54",
+        "opentargets-association-ENSG00000115705.json": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d",
+        "opentargets-association-ENSG00000157764.json": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
+      }
+    },
+    {
+      "id": "LAB20",
+      "title": "GTEx y Human Protein Atlas",
+      "week": 19,
+      "objective": "Comparar contexto tisular de genes mediante mediana TPM y anotaciones HPA.",
+      "notebook": "assets/notebooks/lab20.ipynb",
+      "data": "public_discovery_snapshot",
+      "minutes": 45,
+      "limitations": "Tejido normal, no cohortes tumorales ni validación biomarcadora.",
+      "discovery_source_hashes": {
+        "chembl-mechanisms-CHEMBL1839.json": "53d445622c878c18cd7cbdbafb6efa2bf37c5ab0e82302e33f37d0737151737c",
+        "chembl-mechanisms-CHEMBL5145.json": "70da2b59de73bec3756ad9baa8759495fe4f32e230ecace5ba5205b15c259ed8",
+        "chembl-targets-P07202.json": "cb4b4e0229daebd74abd0075c8e839183204435ede1799f668bc0096f0601c8e",
+        "chembl-targets-P15056.json": "39aa6a232a6d4cec34acfb0ae6cc5d0e4307752d909735e1ef883120e125c556",
+        "ensembl-gene-ENSG00000115705.json": "1bd6d365c2ffee54c5e2dd913ee0e937574982ac4f44fa4c1fb0beb3853e83ff",
+        "ensembl-gene-ENSG00000157764.json": "c96836d75149448ef2c1694ebce80f73563eb6cf34ad36a997c1ba508da415c1",
+        "gtex-expression-ENSG00000115705.20.json": "b8cc8296960d9d461945b4a3f044722b35e4829800c061d1d5130f3d224a3f33",
+        "gtex-expression-ENSG00000157764.12.json": "bb13d1ef3303b4ebf6edac24d51d11c2d1301c12e52a420d67a8b1b2654893a2",
+        "gtex-reference-ENSG00000115705.json": "6993f467d7b9a611c3505174fc73c3ed309a8c82d4ce383c1becbfbf0974e80c",
+        "gtex-reference-ENSG00000157764.json": "e014654d271d0c329914e0eeeba414f0adc2b2a6a210a6d391b4a737024507c6",
+        "hpa-gene-ENSG00000115705.json": "2ddd6bcfdb595ecc8bed2a8fc215e9f825a774269df8627d353ef0face474af6",
+        "hpa-gene-ENSG00000157764.json": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54",
+        "opentargets-association-ENSG00000115705.json": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d",
+        "opentargets-association-ENSG00000157764.json": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
+      }
+    },
+    {
+      "id": "LAB21",
+      "title": "Open Targets y ChEMBL",
+      "week": 25,
+      "objective": "Diferenciar asociación de enfermedad y mecanismos de catálogo.",
+      "notebook": "assets/notebooks/lab21.ipynb",
+      "data": "public_discovery_snapshot",
+      "minutes": 45,
+      "limitations": "Mecanismo no implica eficacia clínica en enfermedad consultada; no prescribir.",
+      "discovery_source_hashes": {
+        "chembl-mechanisms-CHEMBL1839.json": "53d445622c878c18cd7cbdbafb6efa2bf37c5ab0e82302e33f37d0737151737c",
+        "chembl-mechanisms-CHEMBL5145.json": "70da2b59de73bec3756ad9baa8759495fe4f32e230ecace5ba5205b15c259ed8",
+        "chembl-targets-P07202.json": "cb4b4e0229daebd74abd0075c8e839183204435ede1799f668bc0096f0601c8e",
+        "chembl-targets-P15056.json": "39aa6a232a6d4cec34acfb0ae6cc5d0e4307752d909735e1ef883120e125c556",
+        "ensembl-gene-ENSG00000115705.json": "1bd6d365c2ffee54c5e2dd913ee0e937574982ac4f44fa4c1fb0beb3853e83ff",
+        "ensembl-gene-ENSG00000157764.json": "c96836d75149448ef2c1694ebce80f73563eb6cf34ad36a997c1ba508da415c1",
+        "gtex-expression-ENSG00000115705.20.json": "b8cc8296960d9d461945b4a3f044722b35e4829800c061d1d5130f3d224a3f33",
+        "gtex-expression-ENSG00000157764.12.json": "bb13d1ef3303b4ebf6edac24d51d11c2d1301c12e52a420d67a8b1b2654893a2",
+        "gtex-reference-ENSG00000115705.json": "6993f467d7b9a611c3505174fc73c3ed309a8c82d4ce383c1becbfbf0974e80c",
+        "gtex-reference-ENSG00000157764.json": "e014654d271d0c329914e0eeeba414f0adc2b2a6a210a6d391b4a737024507c6",
+        "hpa-gene-ENSG00000115705.json": "2ddd6bcfdb595ecc8bed2a8fc215e9f825a774269df8627d353ef0face474af6",
+        "hpa-gene-ENSG00000157764.json": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54",
+        "opentargets-association-ENSG00000115705.json": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d",
+        "opentargets-association-ENSG00000157764.json": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
+      }
+    },
+    {
+      "id": "LAB22",
+      "title": "Priorización bajo incertidumbre",
+      "week": 30,
+      "objective": "Examinar dos scores independientes, sensibilidad de ranking, faltantes e hipótesis falsables.",
+      "notebook": "assets/notebooks/lab22.ipynb",
+      "data": "public_discovery_snapshot",
+      "minutes": 45,
+      "limitations": "Pesos heurísticos no calibrados; no probabilidades ni indicación clínica.",
+      "discovery_source_hashes": {
+        "chembl-mechanisms-CHEMBL1839.json": "53d445622c878c18cd7cbdbafb6efa2bf37c5ab0e82302e33f37d0737151737c",
+        "chembl-mechanisms-CHEMBL5145.json": "70da2b59de73bec3756ad9baa8759495fe4f32e230ecace5ba5205b15c259ed8",
+        "chembl-targets-P07202.json": "cb4b4e0229daebd74abd0075c8e839183204435ede1799f668bc0096f0601c8e",
+        "chembl-targets-P15056.json": "39aa6a232a6d4cec34acfb0ae6cc5d0e4307752d909735e1ef883120e125c556",
+        "ensembl-gene-ENSG00000115705.json": "1bd6d365c2ffee54c5e2dd913ee0e937574982ac4f44fa4c1fb0beb3853e83ff",
+        "ensembl-gene-ENSG00000157764.json": "c96836d75149448ef2c1694ebce80f73563eb6cf34ad36a997c1ba508da415c1",
+        "gtex-expression-ENSG00000115705.20.json": "b8cc8296960d9d461945b4a3f044722b35e4829800c061d1d5130f3d224a3f33",
+        "gtex-expression-ENSG00000157764.12.json": "bb13d1ef3303b4ebf6edac24d51d11c2d1301c12e52a420d67a8b1b2654893a2",
+        "gtex-reference-ENSG00000115705.json": "6993f467d7b9a611c3505174fc73c3ed309a8c82d4ce383c1becbfbf0974e80c",
+        "gtex-reference-ENSG00000157764.json": "e014654d271d0c329914e0eeeba414f0adc2b2a6a210a6d391b4a737024507c6",
+        "hpa-gene-ENSG00000115705.json": "2ddd6bcfdb595ecc8bed2a8fc215e9f825a774269df8627d353ef0face474af6",
+        "hpa-gene-ENSG00000157764.json": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54",
+        "opentargets-association-ENSG00000115705.json": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d",
+        "opentargets-association-ENSG00000157764.json": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
+      }
+    },
+    {
+      "id": "LAB23",
+      "title": "Grafo de descubrimiento biomédico",
+      "week": 48,
+      "objective": "Conectar genes, enfermedad, anotaciones, mecanismos y procedencia; verificar extremos de aristas.",
+      "notebook": "assets/notebooks/lab23.ipynb",
+      "data": "public_discovery_snapshot",
+      "minutes": 45,
+      "limitations": "Grafo de catálogo separado de grafo curricular; enlaces U no adjudicados.",
+      "discovery_source_hashes": {
+        "chembl-mechanisms-CHEMBL1839.json": "53d445622c878c18cd7cbdbafb6efa2bf37c5ab0e82302e33f37d0737151737c",
+        "chembl-mechanisms-CHEMBL5145.json": "70da2b59de73bec3756ad9baa8759495fe4f32e230ecace5ba5205b15c259ed8",
+        "chembl-targets-P07202.json": "cb4b4e0229daebd74abd0075c8e839183204435ede1799f668bc0096f0601c8e",
+        "chembl-targets-P15056.json": "39aa6a232a6d4cec34acfb0ae6cc5d0e4307752d909735e1ef883120e125c556",
+        "ensembl-gene-ENSG00000115705.json": "1bd6d365c2ffee54c5e2dd913ee0e937574982ac4f44fa4c1fb0beb3853e83ff",
+        "ensembl-gene-ENSG00000157764.json": "c96836d75149448ef2c1694ebce80f73563eb6cf34ad36a997c1ba508da415c1",
+        "gtex-expression-ENSG00000115705.20.json": "b8cc8296960d9d461945b4a3f044722b35e4829800c061d1d5130f3d224a3f33",
+        "gtex-expression-ENSG00000157764.12.json": "bb13d1ef3303b4ebf6edac24d51d11c2d1301c12e52a420d67a8b1b2654893a2",
+        "gtex-reference-ENSG00000115705.json": "6993f467d7b9a611c3505174fc73c3ed309a8c82d4ce383c1becbfbf0974e80c",
+        "gtex-reference-ENSG00000157764.json": "e014654d271d0c329914e0eeeba414f0adc2b2a6a210a6d391b4a737024507c6",
+        "hpa-gene-ENSG00000115705.json": "2ddd6bcfdb595ecc8bed2a8fc215e9f825a774269df8627d353ef0face474af6",
+        "hpa-gene-ENSG00000157764.json": "ec85ac4c8e7b42e18a3368527d82c354e1eb887ce3a56c1d2a39504abe974d54",
+        "opentargets-association-ENSG00000115705.json": "e3244e280bb4d8a139495a70b7a27089c5701e66773358224a77e894af69ac3d",
+        "opentargets-association-ENSG00000157764.json": "3384ae182e76dce49da89f56883c3831ddf9e6c22456e4bcf0534cad4044ab28"
       }
     }
   ]
