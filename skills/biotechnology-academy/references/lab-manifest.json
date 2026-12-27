@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "labs": [
     {
       "id": "LAB01",
@@ -567,6 +567,86 @@
       "minutes": 45,
       "limitations": "Datos sintéticos, no biomarcadores validados.",
       "matrix_sha256": "5cd3faa338b06223b4f8ecd707dea0a27076ac624c6494f34b18f5343d8ceaae"
+    },
+    {
+      "id": "LAB34",
+      "title": "BioModels: catálogo y trazabilidad",
+      "week": 30,
+      "objective": "Comprobar tres accesiones reales y estado KEGG",
+      "notebook": "assets/notebooks/lab34.ipynb",
+      "data": "public_systems_snapshot",
+      "minutes": 45,
+      "limitations": "Metadatos públicos o datos ficticios, no validación clínica.",
+      "systems_example_hashes": {
+        "liana.csv": "a8206cdb0040bf335f3744e8024b56118b78a59ba0007aad437ed5f51811a273",
+        "metabolic.json": "1b03ef58c2cbf3c1bd66fe8eb13834c0fcbce3c9103dd0bea3ba07f908c7469e",
+        "parameters.json": "09f7f9746547c5c9a16b295b7ec8ac5c6df5c0d055fc3a1dd84216196a0d152d",
+        "scenic.csv": "200ca1a688888d4a54cf5c19b87330e359c6023c39bd0f9b6eb10f50cba15f8e"
+      }
+    },
+    {
+      "id": "LAB35",
+      "title": "Dinámica de sistemas",
+      "week": 31,
+      "objective": "Integrar ecuaciones adimensionales y verificar convergencia",
+      "notebook": "assets/notebooks/lab35.ipynb",
+      "data": "synthetic_systems",
+      "minutes": 45,
+      "limitations": "Metadatos públicos o datos ficticios, no validación clínica.",
+      "systems_example_hashes": {
+        "liana.csv": "a8206cdb0040bf335f3744e8024b56118b78a59ba0007aad437ed5f51811a273",
+        "metabolic.json": "1b03ef58c2cbf3c1bd66fe8eb13834c0fcbce3c9103dd0bea3ba07f908c7469e",
+        "parameters.json": "09f7f9746547c5c9a16b295b7ec8ac5c6df5c0d055fc3a1dd84216196a0d152d",
+        "scenic.csv": "200ca1a688888d4a54cf5c19b87330e359c6023c39bd0f9b6eb10f50cba15f8e"
+      }
+    },
+    {
+      "id": "LAB36",
+      "title": "Redes reguladoras",
+      "week": 30,
+      "objective": "Importar aristas SCENIC sin asignar causalidad",
+      "notebook": "assets/notebooks/lab36.ipynb",
+      "data": "synthetic_systems",
+      "minutes": 45,
+      "limitations": "Metadatos públicos o datos ficticios, no validación clínica.",
+      "systems_example_hashes": {
+        "liana.csv": "a8206cdb0040bf335f3744e8024b56118b78a59ba0007aad437ed5f51811a273",
+        "metabolic.json": "1b03ef58c2cbf3c1bd66fe8eb13834c0fcbce3c9103dd0bea3ba07f908c7469e",
+        "parameters.json": "09f7f9746547c5c9a16b295b7ec8ac5c6df5c0d055fc3a1dd84216196a0d152d",
+        "scenic.csv": "200ca1a688888d4a54cf5c19b87330e359c6023c39bd0f9b6eb10f50cba15f8e"
+      }
+    },
+    {
+      "id": "LAB37",
+      "title": "Comunicación celular",
+      "week": 30,
+      "objective": "Distinguir candidato de interacción física",
+      "notebook": "assets/notebooks/lab37.ipynb",
+      "data": "synthetic_systems",
+      "minutes": 45,
+      "limitations": "Metadatos públicos o datos ficticios, no validación clínica.",
+      "systems_example_hashes": {
+        "liana.csv": "a8206cdb0040bf335f3744e8024b56118b78a59ba0007aad437ed5f51811a273",
+        "metabolic.json": "1b03ef58c2cbf3c1bd66fe8eb13834c0fcbce3c9103dd0bea3ba07f908c7469e",
+        "parameters.json": "09f7f9746547c5c9a16b295b7ec8ac5c6df5c0d055fc3a1dd84216196a0d152d",
+        "scenic.csv": "200ca1a688888d4a54cf5c19b87330e359c6023c39bd0f9b6eb10f50cba15f8e"
+      }
+    },
+    {
+      "id": "LAB38",
+      "title": "Grafo multicapas e hipótesis",
+      "week": 48,
+      "objective": "Separar capas, hashes y falsadores",
+      "notebook": "assets/notebooks/lab38.ipynb",
+      "data": "synthetic_systems",
+      "minutes": 45,
+      "limitations": "Metadatos públicos o datos ficticios, no validación clínica.",
+      "systems_example_hashes": {
+        "liana.csv": "a8206cdb0040bf335f3744e8024b56118b78a59ba0007aad437ed5f51811a273",
+        "metabolic.json": "1b03ef58c2cbf3c1bd66fe8eb13834c0fcbce3c9103dd0bea3ba07f908c7469e",
+        "parameters.json": "09f7f9746547c5c9a16b295b7ec8ac5c6df5c0d055fc3a1dd84216196a0d152d",
+        "scenic.csv": "200ca1a688888d4a54cf5c19b87330e359c6023c39bd0f9b6eb10f50cba15f8e"
+      }
     }
   ],
   "advanced_labs": [
@@ -575,6 +655,27 @@
       "notebook": "assets/notebooks/scanpy-workflow.ipynb",
       "requirements": "references/singlecell-requirements.txt",
       "data": "synthetic_singlecell",
+      "scope": "optional dependency; execute independently"
+    },
+    {
+      "id": "COBRA01",
+      "notebook": "assets/notebooks/cobra01-workflow.ipynb",
+      "requirements": "references/systems-requirements.txt",
+      "data": "synthetic_systems",
+      "scope": "optional dependency; execute independently"
+    },
+    {
+      "id": "LIANA01",
+      "notebook": "assets/notebooks/liana01-workflow.ipynb",
+      "requirements": "references/systems-requirements.txt",
+      "data": "synthetic_systems",
+      "scope": "optional dependency; execute independently"
+    },
+    {
+      "id": "SCENIC01",
+      "notebook": "assets/notebooks/scenic01-workflow.ipynb",
+      "requirements": "references/scenic-requirements.txt",
+      "data": "synthetic_systems",
       "scope": "optional dependency; execute independently"
     }
   ]

@@ -30,8 +30,8 @@ class SingleCellV07(unittest.TestCase):
         self.assertFalse(self.r['clinical_validation']);g=self.r['graph'];ids={x['id'] for x in g['nodes']}
         self.assertTrue(g['edges']);self.assertTrue(all(e['source'] in ids and e['target'] in ids and e['record_hash']==self.m['matrix_sha256'] and e['data_kind']=='synthetic' for e in g['edges']))
     def test_manifest(self):
-        self.assertEqual(academy.CONFIG['version'],'0.7.0')
-        self.assertEqual(len(lab.LABS),33)
+        self.assertGreaterEqual(tuple(map(int,academy.CONFIG['version'].split('.'))),(0,7,0))
+        self.assertGreaterEqual(len(lab.LABS),33)
         for k,h in lab.LABS['LAB29']['singlecell_source_hashes'].items():self.assertEqual(s.verify(s.load(s.REF/'singlecell-data'/k))['record_sha256'],h)
     @unittest.skipUnless(importlib.util.find_spec('scanpy') and importlib.util.find_spec('anndata'),'Optional Scanpy dependencies not installed')
     def test_scanpy(self):

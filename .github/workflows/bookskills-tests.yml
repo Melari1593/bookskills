@@ -23,19 +23,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependencies (including Scanpy and AnnData)
-        run: python -m pip install 'networkx>=3,<4' -r skills/biotechnology-academy/references/singlecell-requirements.txt
-      - name: Confirm required single-cell dependencies
+      - name: Install single-cell and systems modeling dependencies
+        run: python -m pip install 'networkx>=3,<4' -r skills/biotechnology-academy/references/systems-requirements.txt
+      - name: Confirm required single-cell and systems dependencies
         run: |
           python -m pip check
-          python -c "from importlib.metadata import version; import scanpy, anndata; assert version('scanpy') == '1.11.5'; assert version('anndata') == '0.12.7'; print('Scanpy', version('scanpy'), 'AnnData', version('anndata'))"
+          python -c "from importlib.metadata import version; import scanpy, anndata, cobra, libsbml, liana; expected = {'scanpy': '1.11.5', 'anndata': '0.12.7', 'cobra': '0.30.0', 'python-libsbml': '5.20.5', 'liana': '1.6.1'}; assert all(version(k) == v for k,v in expected.items()); print(expected)"
       - run: python -m compileall -q engine research_lab tests
       - run: python -m unittest discover -s tests -v
       - run: python apps/bookskills/validate.py
       - name: Biotechnology Academy tests
         working-directory: skills/biotechnology-academy
         run: |
-          python -m unittest discover -s scripts -v
+          python - <<'PYTHON'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("scripts")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          expected = {"test_v08.SystemsV08.test_scenic"}
+          skipped = {test.id() for test, reason in result.skipped}
+          if not result.wasSuccessful() or skipped != expected:
+              raise SystemExit(f"Unexpected skip/failure: {skipped}")
+          PYTHON
           python scripts/academy.py validate
           python scripts/quiz.py validate
           python scripts/research.py verify --records references/public-data
@@ -45,15 +53,56 @@ jobs:
           python scripts/precision.py demo --out "$RUNNER_TEMP/academy-precision-demo.json"
           python scripts/singlecell.py verify --out "$RUNNER_TEMP/academy-singlecell-verified.json"
           python scripts/singlecell.py demo --out "$RUNNER_TEMP/academy-singlecell-demo.json"
-      - name: Execute advanced Scanpy and AnnData notebook
+          python scripts/systems.py verify --out "$RUNNER_TEMP/academy-systems-verified.json"
+          python scripts/systems.py demo --out "$RUNNER_TEMP/academy-systems-demo.json"
+      - name: Execute advanced Scanpy, COBRApy and LIANA notebooks
         working-directory: skills/biotechnology-academy
         run: |
           python - <<'PYTHON'
           import json
           from pathlib import Path
-          notebook = json.loads(Path("assets/notebooks/scanpy-workflow.ipynb").read_text())
+          for name in ["scanpy-workflow", "cobra01-workflow", "liana01-workflow"]:
+              notebook = json.loads((Path("assets/notebooks") / (name + ".ipynb")).read_text())
+              scope = {"__name__": "__main__"}
+              for cell in notebook["cells"]:
+                  if cell["cell_type"] == "code":
+                      exec(compile("".join(cell["source"]), name, "exec"), scope)
+              print("PASS", name)
+          PYTHON
+  scenic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated pySCENIC dependencies
+        run: python -m pip install -r skills/biotechnology-academy/references/scenic-requirements.txt
+      - name: Confirm pySCENIC and compatible environment
+        run: |
+          python -m pip check
+          python -c "from importlib.metadata import version; from pyscenic.aucell import aucell; expected = {'pyscenic': '0.12.1', 'numpy': '1.26.4', 'pyarrow': '18.1.0', 'setuptools': '80.9.0'}; assert all(version(k) == v for k,v in expected.items()); print(expected)"
+      - name: Run required pySCENIC AUCell test
+        working-directory: skills/biotechnology-academy
+        run: |
+          python - <<'PYTHON'
+          import sys, unittest
+          sys.path.insert(0, "scripts")
+          suite = unittest.defaultTestLoader.loadTestsFromName("test_v08.SystemsV08.test_scenic")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.skipped or result.testsRun != 1:
+              raise SystemExit("Required AUCell test did not pass")
+          PYTHON
+      - name: Execute advanced pySCENIC notebook
+        working-directory: skills/biotechnology-academy
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          notebook = json.loads(Path("assets/notebooks/scenic01-workflow.ipynb").read_text())
           scope = {"__name__": "__main__"}
           for cell in notebook["cells"]:
               if cell["cell_type"] == "code":
-                  exec(compile("".join(cell["source"]), "<scanpy-workflow>", "exec"), scope)
+                  exec(compile("".join(cell["source"]), "scenic01-workflow", "exec"), scope)
+          print("PASS scenic01-workflow")
           PYTHON

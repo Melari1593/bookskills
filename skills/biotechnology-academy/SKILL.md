@@ -1,9 +1,9 @@
 ---
 name: biotechnology-academy
-description: Curso universitario adaptativo de biotecnología en español, 48 semanas, laboratorios, evaluación, notebooks, proyectos y grafos trazables. Investigación multiómica NCBI, UniProt, GEO, PRIDE, AlphaFold; AI Research Lab PubMed, Europe PMC, Reactome, STRING; Biomedical Discovery Open Targets, ChEMBL, Ensembl, GTEx, HPA; Epigenomics & Precision Medicine ENCODE, Roadmap, TCGA, GDC, cBioPortal; Single-Cell & Spatial Biology Engine HCA, CELLxGENE, Single Cell Expression Atlas, HuBMAP, Scanpy, AnnData, poblaciones celulares, transcriptómica espacial, pseudobulk y biomarcadores exploratorios. Usar para iniciar, continuar, repasar o personalizar formación en biotecnología, bioinformática, ómicas, ingeniería tisular, medicina regenerativa, terapia génica, biomateriales, bioprocesos, biosensores e innovación.
+description: Curso universitario adaptativo de biotecnología en español, 48 semanas, laboratorios, evaluación, notebooks, proyectos y grafos trazables. Investigación multiómica NCBI, UniProt, GEO, PRIDE, AlphaFold; AI Research Lab PubMed, Europe PMC, Reactome, STRING; Biomedical Discovery Open Targets, ChEMBL, Ensembl, GTEx, HPA; Epigenomics & Precision Medicine ENCODE, Roadmap, TCGA, GDC, cBioPortal; Single-Cell & Spatial Biology Engine HCA, CELLxGENE, Single Cell Expression Atlas, HuBMAP, Scanpy, AnnData, poblaciones celulares, transcriptómica espacial, pseudobulk y biomarcadores exploratorios; Systems Biology BioModels, SBML, KEGG, SCENIC, COBRApy, LIANA, regulación, metabolismo y modelos regenerativos exploratorios. Usar para iniciar, continuar, repasar o personalizar formación en biotecnología, bioinformática, ómicas, ingeniería tisular, medicina regenerativa, terapia génica, biomateriales, bioprocesos, biosensores e innovación.
 ---
 
-# Biotechnology Academy v0.7.0
+# Biotechnology Academy v0.8.0
 
 ## Flujo de trabajo
 1. Identificar modo: iniciar, lección, práctica, evaluar, repasar, proyecto, investigar, grafo o progreso. Si no hay estado, partir de la evaluación diagnóstica y el currículo de `references/curriculum.json`; no asumir competencias por profesión.
@@ -71,3 +71,8 @@ Los porcentajes se obtienen de evidencias y rúbricas, nunca por inferencia. Los
 - Leer references/singlecell-spatial.md. Usar scripts/singlecell.py fetch para HCA, CELLxGENE, SCEA vía BioStudies y HuBMAP público. verify indica fuentes sin snapshot; no inventar API ni asumir cohortes independientes.
 - Ejecutar python scripts/singlecell.py demo --out demo.json y LAB29–LAB33 (QC, composición por donante, pseudobulk, análisis espacial y grafo). Usar analyze para matrices autorizadas con manifiesto y hash. Ejemplos cuantitativos v0.7 sintéticos, genes ficticios; distinguir proximidad, asociación y causalidad.
 - Con entorno opcional Scanpy/AnnData declarado en references/singlecell-requirements.txt, usar subcomando scanpy o assets/notebooks/scanpy-workflow.ipynb. Valida H5AD, conteos, coordenadas y procedencia. No confundir clúster con tipo biológico, células con donantes ni candidatos con biomarcadores clínicos.
+
+## Systems Biology & Computational Modeling Engine v0.8
+- Leer references/systems-biology.md; ejecutar scripts/systems.py verify y demo. Recuperar metadatos BioModels con fetch y archivos SBML mediante download-sbml (checksum oficial y libSBML). KEGG solo con autorización académica explícita y sin redistribución.
+- LAB34–LAB38 cubren catálogo, dinámica RK4 y sensibilidad, GRN, comunicación y grafo multicapa. Usar requirements opcionales para COBRA01 (FBA/FVA y SBML), LIANA01 (candidatos ligand-receptor) y SCENIC01 (AUCell de firma predefinida en entorno separado); no confundir importación de adjacencias o AUCell con inferencia SCENIC completa.
+- Distinguir modelos sintéticos adimensionales, hipótesis y observaciones. Mantener grafos científicos separados; identificar falsadores, diseño y validación independiente. No convertir ejemplos regenerativos en predicción clínica, diseño de terapia o parámetros experimentales.

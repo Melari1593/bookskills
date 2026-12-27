@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "language": "es",
   "terminology": "es/en",
   "duration_weeks": 48,
@@ -122,5 +122,25 @@
     "advanced_notebook": "assets/notebooks/scanpy-workflow.ipynb",
     "analysis": "donor_pseudobulk_and_section_spatial",
     "network_mode": "explicit_read_only"
+  },
+  "systems_biology": {
+    "engine": "scripts/systems.py",
+    "sources": [
+      "biomodels",
+      "kegg"
+    ],
+    "snapshot_directory": "references/systems-data",
+    "network_mode": "explicit_read_only_academic_kegg",
+    "requirements": "references/systems-requirements.txt",
+    "scenic_requirements": "references/scenic-requirements.txt",
+    "modeling": [
+      "rk4",
+      "fba",
+      "fva",
+      "scenic_adjacency_import",
+      "aucell_predefined",
+      "liana_cellphonedb",
+      "multilayer_graph"
+    ]
   }
 }
