@@ -39,7 +39,7 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover("scripts")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          expected = {"test_v08.SystemsV08.test_scenic"}
+          expected = {"test_v08.SystemsV08.test_scenic", "test_v09.TissueV09.test_fipy", "test_v09.TissueV09.test_fenics"}
           skipped = {test.id() for test, reason in result.skipped}
           if not result.wasSuccessful() or skipped != expected:
               raise SystemExit(f"Unexpected skip/failure: {skipped}")
@@ -55,6 +55,8 @@ jobs:
           python scripts/singlecell.py demo --out "$RUNNER_TEMP/academy-singlecell-demo.json"
           python scripts/systems.py verify --out "$RUNNER_TEMP/academy-systems-verified.json"
           python scripts/systems.py demo --out "$RUNNER_TEMP/academy-systems-demo.json"
+          python scripts/tissue.py verify --out "$RUNNER_TEMP/academy-tissue-verified.json"
+          python scripts/tissue.py demo --out "$RUNNER_TEMP/academy-tissue-demo.json"
       - name: Execute advanced Scanpy, COBRApy and LIANA notebooks
         working-directory: skills/biotechnology-academy
         run: |
@@ -105,4 +107,103 @@ jobs:
               if cell["cell_type"] == "code":
                   exec(compile("".join(cell["source"]), "scenic01-workflow", "exec"), scope)
           print("PASS scenic01-workflow")
+          PYTHON
+  fipy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FiPy and validate dependencies
+        run: |
+          python -m pip install -r skills/biotechnology-academy/references/tissue-requirements.txt
+          python -m pip check
+          python -c "import fipy; assert fipy.__version__ == '4.0.1'; print(fipy.__version__)"
+      - name: Required FiPy convergence, flux balance and MultiCellDS reader tests
+        working-directory: skills/biotechnology-academy
+        run: |
+          python - <<'PYTHON'
+          import sys, unittest
+          sys.path.insert(0, "scripts")
+          suite = unittest.defaultTestLoader.loadTestsFromName("test_v09.TissueV09.test_fipy")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.skipped or result.testsRun != 1:
+              raise SystemExit("Required FiPy test did not pass")
+          PYTHON
+      - name: Execute advanced FiPy notebook
+        working-directory: skills/biotechnology-academy
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          notebook = json.loads(Path("assets/notebooks/fipy01-workflow.ipynb").read_text())
+          scope = {"__name__": "__main__"}
+          for cell in notebook["cells"]:
+              if cell["cell_type"] == "code":
+                  exec(compile("".join(cell["source"]), "fipy01-workflow", "exec"), scope)
+          print("PASS fipy01-workflow")
+          PYTHON
+  fenics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull pinned official DOLFINx 0.10 image
+        run: docker pull ghcr.io/fenics/dolfinx/dolfinx:v0.10.0-r1@sha256:25a4952542107766402a1de448ab1b387df70243e10f9d3f717d8c353f2acae4
+      - name: Required FEniCSx diffusion and elasticity test and notebook
+        run: |
+          docker run --rm -i --entrypoint bash -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE:/work:ro" -w /work/skills/biotechnology-academy ghcr.io/fenics/dolfinx/dolfinx:v0.10.0-r1@sha256:25a4952542107766402a1de448ab1b387df70243e10f9d3f717d8c353f2acae4 -c 'set -e; source /usr/local/bin/dolfinx-real-mode; python3 -' <<'PYTHON'
+          import sys, unittest, json, dolfinx
+          from pathlib import Path
+          from mpi4py import MPI
+          assert dolfinx.__version__.startswith("0.10.0") and MPI.COMM_WORLD.size == 1
+          print("DOLFINx", dolfinx.__version__)
+          sys.path.insert(0, "scripts")
+          suite = unittest.defaultTestLoader.loadTestsFromName("test_v09.TissueV09.test_fenics")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.skipped or result.testsRun != 1:
+              raise SystemExit("Required FEniCSx test did not pass")
+          notebook = json.loads(Path("assets/notebooks/fenics01-workflow.ipynb").read_text())
+          scope = {"__name__": "__main__"}
+          for cell in notebook["cells"]:
+              if cell["cell_type"] == "code":
+                  exec(compile("".join(cell["source"]), "fenics01-workflow", "exec"), scope)
+          print("PASS fenics01-workflow")
+          PYTHON
+  physicell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MultiCellDS reader dependencies
+        run: |
+          python -m pip install -r skills/biotechnology-academy/references/tissue-requirements.txt
+          python -m pip check
+      - name: Fetch and compile pinned PhysiCell 1.14.2 stock template
+        run: |
+          git clone --depth 1 --branch 1.14.2 https://github.com/MathCancer/PhysiCell.git "$RUNNER_TEMP/physicell"
+          cd "$RUNNER_TEMP/physicell"
+          test "$(git rev-parse HEAD)" = dbd3499250141b27600e91e501c54c46f68f2763
+          make template
+          make -j2
+      - name: Execute native synthetic smoke test and verify MultiCellDS
+        working-directory: skills/biotechnology-academy
+        run: |
+          python scripts/tissue.py physicell-prepare --source "$RUNNER_TEMP/physicell" --out "$RUNNER_TEMP/physicell-run"
+          (cd "$RUNNER_TEMP/physicell" && timeout 60 ./project "$RUNNER_TEMP/physicell-run/settings.xml")
+          XML="$RUNNER_TEMP/physicell-run/output/final.xml"
+          MAT="$RUNNER_TEMP/physicell-run/output/final_cells.mat"
+          python scripts/tissue.py physicell-import --xml "$XML" --xml-sha256 "$(sha256sum "$XML" | cut -d' ' -f1)" --mat "$MAT" --mat-sha256 "$(sha256sum "$MAT" | cut -d' ' -f1)" --out "$RUNNER_TEMP/physicell-native-result.json"
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ["RUNNER_TEMP"]) / "physicell-native-result.json").read_text())
+          assert r["cell_count"] == 5 and sum(r["cell_type_counts"].values()) == 5
+          assert r["time_units"] == "min" and 0.19 <= r["time"] <= 0.22
+          assert r["data_kind"] == "synthetic" and not r["clinical_validation"]
+          print("PASS PhysiCell native smoke test", r)
           PYTHON

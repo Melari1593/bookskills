@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "labs": [
     {
       "id": "LAB01",
@@ -647,6 +647,90 @@
         "parameters.json": "09f7f9746547c5c9a16b295b7ec8ac5c6df5c0d055fc3a1dd84216196a0d152d",
         "scenic.csv": "200ca1a688888d4a54cf5c19b87330e359c6023c39bd0f9b6eb10f50cba15f8e"
       }
+    },
+    {
+      "id": "LAB39",
+      "title": "Difusión y conservación",
+      "week": 28,
+      "objective": "Comparar geometrías y convergencia",
+      "notebook": "assets/notebooks/lab39.ipynb",
+      "data": "synthetic_tissue",
+      "minutes": 45,
+      "limitations": "Ejemplo educativo no calibrado; no validación clínica.",
+      "tissue_example_hashes": {
+        "parameters.json": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+        "physicell-demo.xml": "7c9e7d50418772053a6e854861cb85b51cf483cd49c28bcdda40d8946fb28001"
+      }
+    },
+    {
+      "id": "LAB40",
+      "title": "Mecanobiología y matriz extracelular",
+      "week": 33,
+      "objective": "Interpretar cotas elásticas y límites",
+      "notebook": "assets/notebooks/lab40.ipynb",
+      "data": "synthetic_tissue",
+      "minutes": 45,
+      "limitations": "Ejemplo educativo no calibrado; no validación clínica.",
+      "tissue_example_hashes": {
+        "parameters.json": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+        "physicell-demo.xml": "7c9e7d50418772053a6e854861cb85b51cf483cd49c28bcdda40d8946fb28001"
+      }
+    },
+    {
+      "id": "LAB41",
+      "title": "Arquitectura de andamios",
+      "week": 34,
+      "objective": "Medir conectividad y fracción porosa",
+      "notebook": "assets/notebooks/lab41.ipynb",
+      "data": "synthetic_tissue",
+      "minutes": 45,
+      "limitations": "Ejemplo educativo no calibrado; no validación clínica.",
+      "tissue_example_hashes": {
+        "parameters.json": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+        "physicell-demo.xml": "7c9e7d50418772053a6e854861cb85b51cf483cd49c28bcdda40d8946fb28001"
+      }
+    },
+    {
+      "id": "LAB42",
+      "title": "Organoides idealizados",
+      "week": 35,
+      "objective": "Comparar concentración y tamaño normalizado",
+      "notebook": "assets/notebooks/lab42.ipynb",
+      "data": "synthetic_tissue",
+      "minutes": 45,
+      "limitations": "Ejemplo educativo no calibrado; no validación clínica.",
+      "tissue_example_hashes": {
+        "parameters.json": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+        "physicell-demo.xml": "7c9e7d50418772053a6e854861cb85b51cf483cd49c28bcdda40d8946fb28001"
+      }
+    },
+    {
+      "id": "LAB43",
+      "title": "MultiCellDS y trazabilidad",
+      "week": 35,
+      "objective": "Leer metadatos sintéticos sin inferir recuentos",
+      "notebook": "assets/notebooks/lab43.ipynb",
+      "data": "synthetic_tissue",
+      "minutes": 45,
+      "limitations": "Ejemplo educativo no calibrado; no validación clínica.",
+      "tissue_example_hashes": {
+        "parameters.json": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+        "physicell-demo.xml": "7c9e7d50418772053a6e854861cb85b51cf483cd49c28bcdda40d8946fb28001"
+      }
+    },
+    {
+      "id": "LAB44",
+      "title": "Grafo multicapas de ingeniería tisular",
+      "week": 48,
+      "objective": "Identificar hipótesis y falsadores",
+      "notebook": "assets/notebooks/lab44.ipynb",
+      "data": "synthetic_tissue",
+      "minutes": 45,
+      "limitations": "Ejemplo educativo no calibrado; no validación clínica.",
+      "tissue_example_hashes": {
+        "parameters.json": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+        "physicell-demo.xml": "7c9e7d50418772053a6e854861cb85b51cf483cd49c28bcdda40d8946fb28001"
+      }
     }
   ],
   "advanced_labs": [
@@ -676,6 +760,20 @@
       "notebook": "assets/notebooks/scenic01-workflow.ipynb",
       "requirements": "references/scenic-requirements.txt",
       "data": "synthetic_systems",
+      "scope": "optional dependency; execute independently"
+    },
+    {
+      "id": "FIPY01",
+      "notebook": "assets/notebooks/fipy01-workflow.ipynb",
+      "requirements": "references/tissue-requirements.txt",
+      "data": "synthetic_tissue",
+      "scope": "optional dependency; execute independently"
+    },
+    {
+      "id": "FENICS01",
+      "notebook": "assets/notebooks/fenics01-workflow.ipynb",
+      "requirements": "references/tissue-fenics-environment.yml",
+      "data": "synthetic_tissue",
       "scope": "optional dependency; execute independently"
     }
   ]

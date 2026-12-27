@@ -1,9 +1,9 @@
 ---
 name: biotechnology-academy
-description: Curso universitario adaptativo de biotecnología en español, 48 semanas, laboratorios, evaluación, notebooks, proyectos y grafos trazables. Investigación multiómica NCBI, UniProt, GEO, PRIDE, AlphaFold; AI Research Lab PubMed, Europe PMC, Reactome, STRING; Biomedical Discovery Open Targets, ChEMBL, Ensembl, GTEx, HPA; Epigenomics & Precision Medicine ENCODE, Roadmap, TCGA, GDC, cBioPortal; Single-Cell & Spatial Biology Engine HCA, CELLxGENE, Single Cell Expression Atlas, HuBMAP, Scanpy, AnnData, poblaciones celulares, transcriptómica espacial, pseudobulk y biomarcadores exploratorios; Systems Biology BioModels, SBML, KEGG, SCENIC, COBRApy, LIANA, regulación, metabolismo y modelos regenerativos exploratorios. Usar para iniciar, continuar, repasar o personalizar formación en biotecnología, bioinformática, ómicas, ingeniería tisular, medicina regenerativa, terapia génica, biomateriales, bioprocesos, biosensores e innovación.
+description: Curso universitario adaptativo de biotecnología en español, 48 semanas, laboratorios, evaluación, notebooks, proyectos y grafos trazables. Investigación multiómica NCBI, UniProt, GEO, PRIDE, AlphaFold; AI Research Lab PubMed, Europe PMC, Reactome, STRING; Biomedical Discovery Open Targets, ChEMBL, Ensembl, GTEx, HPA; Epigenomics & Precision Medicine ENCODE, Roadmap, TCGA, GDC, cBioPortal; Single-Cell & Spatial Biology Engine HCA, CELLxGENE, Single Cell Expression Atlas, HuBMAP, Scanpy, AnnData, poblaciones celulares, transcriptómica espacial, pseudobulk y biomarcadores exploratorios; Systems Biology BioModels, SBML, KEGG, SCENIC, COBRApy, LIANA, regulación, metabolismo y modelos regenerativos exploratorios; tejidos FEniCSx, FiPy, PhysiCell, mecanobiología, ECM, andamios, organoides y difusión. Usar para iniciar, continuar, repasar o personalizar formación en biotecnología, bioinformática, ómicas, ingeniería tisular, terapia génica, biomateriales, bioprocesos, biosensores e innovación.
 ---
 
-# Biotechnology Academy v0.8.0
+# Biotechnology Academy v0.9.0
 
 ## Flujo de trabajo
 1. Identificar modo: iniciar, lección, práctica, evaluar, repasar, proyecto, investigar, grafo o progreso. Si no hay estado, partir de la evaluación diagnóstica y el currículo de `references/curriculum.json`; no asumir competencias por profesión.
@@ -76,3 +76,9 @@ Los porcentajes se obtienen de evidencias y rúbricas, nunca por inferencia. Los
 - Leer references/systems-biology.md; ejecutar scripts/systems.py verify y demo. Recuperar metadatos BioModels con fetch y archivos SBML mediante download-sbml (checksum oficial y libSBML). KEGG solo con autorización académica explícita y sin redistribución.
 - LAB34–LAB38 cubren catálogo, dinámica RK4 y sensibilidad, GRN, comunicación y grafo multicapa. Usar requirements opcionales para COBRA01 (FBA/FVA y SBML), LIANA01 (candidatos ligand-receptor) y SCENIC01 (AUCell de firma predefinida en entorno separado); no confundir importación de adjacencias o AUCell con inferencia SCENIC completa.
 - Distinguir modelos sintéticos adimensionales, hipótesis y observaciones. Mantener grafos científicos separados; identificar falsadores, diseño y validación independiente. No convertir ejemplos regenerativos en predicción clínica, diseño de terapia o parámetros experimentales.
+
+## Regenerative Medicine & Tissue Engineering Engine v0.9
+- Leer references/tissue-engineering.md; usar scripts/tissue.py verify, demo y diffusion. LAB39–LAB44: transporte, ECM, mecánica, andamios, organoides, MultiCellDS y grafo. Todos los parámetros son normalizados; no dimensionamiento clínico o fabricación.
+- Ejecutar FIPY01 en entorno FiPy aislado y FENICS01 en entorno DOLFINx separado; verificar convergencia contra solución analítica y balance en el motor FV. No afirmar ejecución cuando falte el backend.
+- Para PhysiCell, usar fuente 1.14.2 fijada, preparar una prueba corta del template mediante physicell-prepare, compilar y ejecutar de forma explícita y aislada; importar salidas locales mediante physicell-import con hashes. No confundir smoke test y análisis de organoides reales.
+- Distinguir propiedades geométricas, proxies mecánicos e hipótesis de mediciones biológicas. Exportar grafo separado del curricular y exigir validación independiente.

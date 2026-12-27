@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "language": "es",
   "terminology": "es/en",
   "duration_weeks": 48,
@@ -142,5 +142,25 @@
       "liana_cellphonedb",
       "multilayer_graph"
     ]
+  },
+  "tissue_engineering": {
+    "engine": "scripts/tissue.py",
+    "data_kind": "synthetic",
+    "methods": [
+      "radial_finite_volume",
+      "voigt_reuss",
+      "voxel_connectivity",
+      "organoid_diffusion",
+      "multilayer_graph"
+    ],
+    "optional_backends": [
+      "fipy",
+      "fenicsx",
+      "physicell"
+    ],
+    "requirements": "references/tissue-requirements.txt",
+    "fenics_environment": "references/tissue-fenics-environment.yml",
+    "physicell_source_commit": "dbd3499250141b27600e91e501c54c46f68f2763",
+    "clinical_validation": false
   }
 }

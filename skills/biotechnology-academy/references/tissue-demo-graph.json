@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "material:DEMO_SCAFFOLD",
+      "label": "DEMO_SCAFFOLD",
+      "layer": "material",
+      "data_kind": "synthetic"
+    },
+    {
+      "id": "ecm:DEMO_MATRIX",
+      "label": "DEMO_MATRIX",
+      "layer": "ecm",
+      "data_kind": "synthetic"
+    },
+    {
+      "id": "mechanics:DEMO_STIFFNESS",
+      "label": "DEMO_STIFFNESS",
+      "layer": "mechanics",
+      "data_kind": "synthetic"
+    },
+    {
+      "id": "transport:DEMO_DIFFUSION",
+      "label": "DEMO_DIFFUSION",
+      "layer": "transport",
+      "data_kind": "synthetic"
+    },
+    {
+      "id": "cell:DEMO_CELL",
+      "label": "DEMO_CELL",
+      "layer": "cell",
+      "data_kind": "synthetic"
+    },
+    {
+      "id": "organoid:DEMO_ORGANOID",
+      "label": "DEMO_ORGANOID",
+      "layer": "organoid",
+      "data_kind": "synthetic"
+    },
+    {
+      "id": "molecular:DEMO_MECHANOSENSOR",
+      "label": "DEMO_MECHANOSENSOR",
+      "layer": "molecular",
+      "data_kind": "synthetic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "material:DEMO_SCAFFOLD",
+      "target": "transport:DEMO_DIFFUSION",
+      "type": "hypothesis_not_tested",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Compare measured effective transport in matched geometries"
+    },
+    {
+      "source": "ecm:DEMO_MATRIX",
+      "target": "mechanics:DEMO_STIFFNESS",
+      "type": "hypothesis_not_tested",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Independent mechanical characterization"
+    },
+    {
+      "source": "mechanics:DEMO_STIFFNESS",
+      "target": "molecular:DEMO_MECHANOSENSOR",
+      "type": "hypothesis_not_tested",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Independent molecular assay; toy proxy is not expression"
+    },
+    {
+      "source": "molecular:DEMO_MECHANOSENSOR",
+      "target": "cell:DEMO_CELL",
+      "type": "hypothesis_not_tested",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Independent cell-state observations"
+    },
+    {
+      "source": "transport:DEMO_DIFFUSION",
+      "target": "organoid:DEMO_ORGANOID",
+      "type": "model_term",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Independent concentration profiles"
+    },
+    {
+      "source": "cell:DEMO_CELL",
+      "target": "organoid:DEMO_ORGANOID",
+      "type": "hypothesis_not_tested",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Cell composition measurements"
+    },
+    {
+      "source": "material:DEMO_SCAFFOLD",
+      "target": "ecm:DEMO_MATRIX",
+      "type": "hypothesis_not_tested",
+      "evidence": "D",
+      "data_kind": "synthetic",
+      "record_hash": "937b9d0133785adc72fd93125e93c1185d9cb4ce7eec7af421b14c91580fc0e7",
+      "falsifier": "Independent matrix measurements"
+    }
+  ],
+  "clinical_validation": false
+}

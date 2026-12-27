@@ -33,7 +33,7 @@ class SystemsV08(unittest.TestCase):
         self.assertTrue(all(e['source'] in ids and e['target'] in ids and e['record_hash'] in hashes for e in g['edges']))
         self.assertTrue(any(e.get('falsifier') for e in g['edges']))
     def test_manifest(self):
-        self.assertEqual(academy.CONFIG['version'],'0.8.0');self.assertEqual(len(lab.LABS),38)
+        self.assertGreaterEqual(tuple(map(int,academy.CONFIG['version'].split('.'))),(0,8,0));self.assertGreaterEqual(len(lab.LABS),38)
         for n in range(34,39): self.assertEqual(lab.LABS[f'LAB{n}']['systems_example_hashes'],s.manifest()['files'])
     @unittest.skipUnless(importlib.util.find_spec('cobra') and importlib.util.find_spec('libsbml'),'optional COBRApy/libSBML environment')
     def test_cobra(self):
