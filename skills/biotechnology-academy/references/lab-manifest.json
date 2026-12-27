@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "labs": [
     {
       "id": "LAB01",
@@ -508,6 +508,74 @@
         "rna.csv": "ab504dd8e578bd409c75531480bdbd8fa298b2775f6e870c863bbe8f628acacc",
         "protein.csv": "9a1a93c87e4235cb66a035324afb985c9d5f018cdca7abf017ad8b725e39483e"
       }
+    },
+    {
+      "id": "LAB29",
+      "title": "Atlas celulares",
+      "week": 19,
+      "objective": "Verificar metadatos y fuentes faltantes",
+      "notebook": "assets/notebooks/lab29.ipynb",
+      "data": "public_singlecell_snapshot",
+      "minutes": 45,
+      "limitations": "Metadatos de catálogo; no mediciones.",
+      "singlecell_source_hashes": {
+        "hubmap.json": "dbf4c921e099dc831b0c36b809a6a42d293d3ba5cf64920cb9e201415fa9062f",
+        "scea.json": "5e9934a34396e7004cd002e34b195af32d5afc112ccf3d35d996b9f85339a80b",
+        "hca.json": "a95804a9a0dbba7499123852d658a89bda171006682b5e616ab32d9f6c7d1226"
+      }
+    },
+    {
+      "id": "LAB30",
+      "title": "QC y composición celular",
+      "week": 19,
+      "objective": "Cuantificar células retenidas y fracciones por donante",
+      "notebook": "assets/notebooks/lab30.ipynb",
+      "data": "synthetic_singlecell",
+      "minutes": 45,
+      "limitations": "Datos sintéticos, no biomarcadores validados.",
+      "matrix_sha256": "5cd3faa338b06223b4f8ecd707dea0a27076ac624c6494f34b18f5343d8ceaae"
+    },
+    {
+      "id": "LAB31",
+      "title": "Pseudobulk por donante",
+      "week": 30,
+      "objective": "Evaluar diferencias por población y FDR",
+      "notebook": "assets/notebooks/lab31.ipynb",
+      "data": "synthetic_singlecell",
+      "minutes": 45,
+      "limitations": "Datos sintéticos, no biomarcadores validados.",
+      "matrix_sha256": "5cd3faa338b06223b4f8ecd707dea0a27076ac624c6494f34b18f5343d8ceaae"
+    },
+    {
+      "id": "LAB32",
+      "title": "Transcriptómica espacial",
+      "week": 30,
+      "objective": "Proximidad y autocorrelación por sección",
+      "notebook": "assets/notebooks/lab32.ipynb",
+      "data": "synthetic_singlecell",
+      "minutes": 45,
+      "limitations": "Datos sintéticos, no biomarcadores validados.",
+      "matrix_sha256": "5cd3faa338b06223b4f8ecd707dea0a27076ac624c6494f34b18f5343d8ceaae"
+    },
+    {
+      "id": "LAB33",
+      "title": "Grafo de candidatos celulares",
+      "week": 48,
+      "objective": "Examinar efectos, hashes, faltantes y falsadores",
+      "notebook": "assets/notebooks/lab33.ipynb",
+      "data": "synthetic_singlecell",
+      "minutes": 45,
+      "limitations": "Datos sintéticos, no biomarcadores validados.",
+      "matrix_sha256": "5cd3faa338b06223b4f8ecd707dea0a27076ac624c6494f34b18f5343d8ceaae"
+    }
+  ],
+  "advanced_labs": [
+    {
+      "id": "SCANPY01",
+      "notebook": "assets/notebooks/scanpy-workflow.ipynb",
+      "requirements": "references/singlecell-requirements.txt",
+      "data": "synthetic_singlecell",
+      "scope": "optional dependency; execute independently"
     }
   ]
 }

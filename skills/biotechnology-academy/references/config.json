@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "language": "es",
   "terminology": "es/en",
   "duration_weeks": 48,
@@ -108,5 +108,19 @@
     "network_mode": "explicit_read_only",
     "model": "fixed_logistic_research_only",
     "validation": "independent_holdout_synthetic_demo"
+  },
+  "singlecell_spatial": {
+    "engine": "scripts/singlecell.py",
+    "sources": [
+      "hca",
+      "cellxgene",
+      "scea",
+      "hubmap"
+    ],
+    "snapshot_directory": "references/singlecell-data",
+    "optional_requirements": "references/singlecell-requirements.txt",
+    "advanced_notebook": "assets/notebooks/scanpy-workflow.ipynb",
+    "analysis": "donor_pseudobulk_and_section_spatial",
+    "network_mode": "explicit_read_only"
   }
 }
