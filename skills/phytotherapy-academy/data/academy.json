@@ -1,0 +1,2656 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Phytotherapy Academy",
+  "notice": "Formación autónoma. No acreditación, prescripción, validación clínica ni sustitución de tratamiento. Usa solo casos ficticios; registra únicamente autoevaluación académica.",
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Farmacognosia",
+      "weeks": [
+        1,
+        2
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "M02",
+      "title": "Fitoquímica molecular",
+      "weeks": [
+        3,
+        4
+      ],
+      "prerequisites": [
+        "M01"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Tecnología farmacéutica",
+      "weeks": [
+        5,
+        6
+      ],
+      "prerequisites": [
+        "M02"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Evidencia y seguridad",
+      "weeks": [
+        7,
+        8
+      ],
+      "prerequisites": [
+        "M03"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Sistema digestivo",
+      "weeks": [
+        9,
+        10
+      ],
+      "prerequisites": [
+        "M04"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Respiratorio e inmunidad",
+      "weeks": [
+        11,
+        12
+      ],
+      "prerequisites": [
+        "M05"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Cardiometabolismo",
+      "weeks": [
+        13,
+        14
+      ],
+      "prerequisites": [
+        "M06"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "Neurofitoterapia",
+      "weeks": [
+        15,
+        16
+      ],
+      "prerequisites": [
+        "M07"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Salud femenina",
+      "weeks": [
+        17,
+        18
+      ],
+      "prerequisites": [
+        "M08"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Dermatología y fitocosmética",
+      "weeks": [
+        19,
+        20
+      ],
+      "prerequisites": [
+        "M09"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "MTC y etnobotánica colombiana",
+      "weeks": [
+        21,
+        22
+      ],
+      "prerequisites": [
+        "M10"
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "Biotecnología vegetal",
+      "weeks": [
+        23,
+        24
+      ],
+      "prerequisites": [
+        "M11"
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "id": "W01",
+      "week": 1,
+      "module": "M01",
+      "title": "Qué es una intervención fitoterapéutica",
+      "hours": 4,
+      "items": [
+        "Objetivo: diferenciar una planta medicinal, una sustancia vegetal, un extracto, un principio activo purificado y un fitoterapéutico terminado.",
+        "Conceptos: especie, parte, matriz, solvente, relación droga-extracto (DER), vía, excipientes, forma, lote.",
+        "Núcleo: el nombre de la especie no define la exposición. Una investigación de cápsulas gastroresistentes no demuestra eficacia de una infusión, aunque ambas procedan de la misma planta. Una categoría comercial tampoco prueba eficacia.",
+        "Lectura BS01 (fundamentos), BS02 (marco general), EMA (monografías).",
+        "Práctica: construir una ficha de identidad a partir de tres etiquetas simuladas de menta y definir qué información falta.",
+        "Producto: ficha comparativa y PICO. Ver clase 1 desarrollada al final."
+      ],
+      "resources": [
+        "BS01",
+        "BS02",
+        "K06",
+        "E01"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W02",
+      "week": 2,
+      "module": "M01",
+      "title": "Botánica y autenticación",
+      "hours": 4,
+      "items": [
+        "Objetivo: justificar una identificación taxonómica y distinguir identificación de composición química.",
+        "Conceptos: nomenclatura binomial, sinónimos, herbario, raíces, hojas, flores, cortezas, microscopía, barcoding y adulteración.",
+        "Núcleo: la morfología y la trazabilidad del origen ayudan a validar identidad; el ADN puede complementar, pero no garantiza calidad química ni identificar siempre un extracto muy procesado.",
+        "Lectura BS01, BS03; consultar Kew y SiB Colombia.",
+        "Práctica: comparar registros de tres taxones; documentar familia, nombre aceptado, sinónimos y órgano. Usar fotografías autorizadas o herbarios digitales, no recolectar plantas para consumo.",
+        "Producto: ficha botánica con fuentes y grado de confianza."
+      ],
+      "resources": [
+        "BS01",
+        "BS03",
+        "K01",
+        "K05",
+        "K05b"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W03",
+      "week": 3,
+      "module": "M02",
+      "title": "Metabolitos y diversidad química",
+      "hours": 4,
+      "items": [
+        "Objetivo: clasificar flavonoides, taninos, terpenos, alcaloides, glucósidos, saponinas y mucílagos.",
+        "Núcleo: polaridad, estabilidad, conjugación, volatilidad y solubilidad modifican la composición recuperada. Un marcador de calidad puede no ser el mediador del efecto.",
+        "Lectura BS01 (química), BS02, BS07.",
+        "Práctica: identificar estructuras de quercetina, mentol y curcumina en PubChem; explicar grupos funcionales, diferencias de polaridad cualitativa y posible dependencia del solvente.",
+        "Producto: tabla compuesto–clase–propiedad–fuente, sin inferir eficacia de estructuras."
+      ],
+      "resources": [
+        "BS01",
+        "BS07",
+        "P01",
+        "DISC-S01"
+      ],
+      "lab": "molecular.html",
+      "critical": false
+    },
+    {
+      "id": "W04",
+      "week": 4,
+      "module": "M02",
+      "title": "Dianas, vías y farmacocinética",
+      "hours": 4,
+      "items": [
+        "Objetivo: separar interacción molecular, metabolismo y efecto clínico.",
+        "Conceptos: absorción, distribución, metabolismo, eliminación, CYP, transportadores, exposición, efecto concentración-respuesta, IC50 y EC50.",
+        "Núcleo: una concentración activa in vitro no informa si se alcanza en tejidos humanos ni si es segura. Un ensayo de docking es hipótesis, no prueba de unión o eficacia.",
+        "Práctica: elegir un compuesto, recuperar una entrada de ChEMBL, registrar especie, ensayo, diana, unidad y contexto. Proponer una prueba que podría refutar la hipótesis.",
+        "Producto: grafo compuesto–diana–ensayo–fuente."
+      ],
+      "resources": [
+        "DISC-S01",
+        "NET-S10",
+        "NET-S11"
+      ],
+      "lab": "network.html",
+      "critical": true
+    },
+    {
+      "id": "W05",
+      "week": 5,
+      "module": "M03",
+      "title": "Formas galénicas",
+      "hours": 4,
+      "items": [
+        "Objetivo: comparar infusión, decocción, maceración, extractos hidroalcohólicos, oleosos, secos y aceites esenciales.",
+        "Núcleo: solvente, temperatura, tiempo, humedad, parte y tamaño de partícula cambian rendimiento y perfil. Los extractos acuosos, aceites esenciales y productos purificados no son intercambiables. No adoptar tiempos de caducidad ni dosis de recetas históricas.",
+        "Lectura BS01 y BS04.",
+        "Laboratorio virtual: simular una extracción con 20 g de materia seca y 4 g de extracto seco nativo. Rendimiento = 4/20 × 100 = 20%; DER nativo = 5:1. Identificar por qué ambos valores resultan insuficientes para declarar potencia.",
+        "Producto: ficha de proceso y diagrama de balance de masa. Números sintéticos; sin preparación ni administración."
+      ],
+      "resources": [
+        "LAB-S01",
+        "LAB-S02"
+      ],
+      "lab": "lab.html",
+      "critical": false
+    },
+    {
+      "id": "W06",
+      "week": 6,
+      "module": "M03",
+      "title": "Control analítico y estabilidad",
+      "hours": 4,
+      "items": [
+        "Objetivo: diseñar una especificación básica y auditoría de producto.",
+        "Conceptos: cromatografía TLC/HPTLC, HPLC, LC-MS, GC-MS, huella química, selectividad, precisión, exactitud, límites de detección, metales, pesticidas, microbiología y estabilidad.",
+        "Núcleo: la presencia de un marcador es una pieza de evidencia de calidad; no descarta contaminación ni prueba un beneficio.",
+        "Lectura OMS, BS01 y BS02.",
+        "Laboratorio virtual: comparar tres certificados ficticios de análisis; uno omite identidad de especie, otro omite contaminantes y otro especifica lote y métodos. Elaborar lista de información necesaria antes de aceptar un lote.",
+        "Producto: plantilla de especificación y decisión de aceptación documental."
+      ],
+      "resources": [
+        "LAB-S03",
+        "LAB-S04",
+        "LAB-S06"
+      ],
+      "lab": "lab.html",
+      "critical": true
+    },
+    {
+      "id": "W07",
+      "week": 7,
+      "module": "M04",
+      "title": "Medicina basada en la evidencia",
+      "hours": 4,
+      "items": [
+        "Objetivo: interpretar una PICO, comparador, endpoint, tamaño de efecto, intervalo de confianza, heterogeneidad, sesgo y aplicabilidad.",
+        "Núcleo: no basta un resultado estadísticamente significativo; se requiere relevancia clínica, una preparación comparable y valoración de daños. Los usos tradicionales se registran por separado.",
+        "Lectura EMA, PubMed y NCCIH (aceite de menta).",
+        "Práctica: comparar dos estudios identificados desde la revisión NCCIH; registrar población, forma, comparador, duración y resultado principal, sin convertir la revisión en acceso a textos completos.",
+        "Producto: tabla de extracción de evidencia y mapa de incertidumbre."
+      ],
+      "resources": [
+        "N01",
+        "P07",
+        "ACA-S01"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W08",
+      "week": 8,
+      "module": "M04",
+      "title": "Toxicología, interacción y farmacovigilancia",
+      "hours": 4,
+      "items": [
+        "Objetivo: detectar peligros, evaluar plausibilidad, distinguir señal de causalidad y decidir qué datos faltan.",
+        "Conceptos: interacción farmacocinética y farmacodinámica, hepatotoxicidad, nefrotoxicidad, adulteración, susceptibilidad individual, notificación.",
+        "Núcleo: NCCIH documenta que el hipérico puede inducir enzimas del citocromo P450 y P-gp con interacciones clínicamente relevantes (p. ej., ciclosporina, anticonceptivos y otros medicamentos). La coadministración con algunos antidepresivos plantea riesgos serotoninérgicos. Investigar exposición y alternativas con el equipo tratante; no suspender ni cambiar medicamentos automáticamente.",
+        "Lectura BS01/BS02 (alertas), NCCIH y LiverTox.",
+        "Práctica: caso sintético: persona trasplantada con ciclosporina pregunta por hipérico. Identificar alerta, no recomendar iniciar la combinación y preparar comunicación al equipo.",
+        "Producto: matriz de interacción con fuente, gravedad potencial, certeza y plan de verificación."
+      ],
+      "resources": [
+        "N03",
+        "ACA-S02",
+        "ACA-S03"
+      ],
+      "lab": "safety.html",
+      "critical": true
+    },
+    {
+      "id": "W09",
+      "week": 9,
+      "module": "M05",
+      "title": "Tracto digestivo y motilidad",
+      "hours": 4,
+      "items": [
+        "Objetivo: definir resultados relevantes y distinguir alivio de síntomas de modificación de enfermedad.",
+        "Candidatos: Mentha × piperita, Zingiber officinale, Plantago ovata, Matricaria chamomilla y preparados laxantes vegetales (evaluación documental).",
+        "Núcleo: estudiar por separado espasmólisis, secreción, fibra, dolor y tolerabilidad. NCCIH resume una posible mejoría modesta y a corto plazo con ciertas cápsulas de aceite de menta en adultos con intestino irritable, con ensayos negativos y evidencia limitada. No extrapolar a infusiones ni sustituir evaluación de síntomas de alarma.",
+        "Lectura BS01, BS02, NCCIH.",
+        "Práctica: caso ficticio de dolor abdominal y productos de menta; identificar datos clínicos que faltan, señales de alarma y preparación estudiada.",
+        "Producto: PICO con un solo desenlace clínico principal y requisitos de seguridad."
+      ],
+      "resources": [
+        "N01",
+        "E01",
+        "P07"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W10",
+      "week": 10,
+      "module": "M05",
+      "title": "Polifenoles, microbiota y metabolismo intestinal",
+      "hours": 4,
+      "items": [
+        "Objetivo: distinguir bioaccesibilidad, fermentación, metabolitos microbianos y asociación taxonómica.",
+        "Núcleo: los cambios de microbiota no equivalen a beneficio clínico; dieta basal, medicación, técnicas de secuenciación y composición inicial son confusores.",
+        "Candidatos: cacao, guayaba, curcumina y fibras vegetales.",
+        "Lectura BS07, BS02.",
+        "Práctica: diseñar protocolo observacional hipotético con variables de dieta, antibióticos y síntomas; sin participantes reales.",
+        "Producto: DAG de confusión, endpoints y estrategia de búsqueda."
+      ],
+      "resources": [
+        "BS07",
+        "P01",
+        "P03"
+      ],
+      "lab": "network.html",
+      "critical": false
+    },
+    {
+      "id": "W11",
+      "week": 11,
+      "module": "M06",
+      "title": "Tos, vías respiratorias y precauciones",
+      "hours": 4,
+      "items": [
+        "Objetivo: comparar desenlaces de síntomas y desenlaces de enfermedad respiratoria.",
+        "Candidatos: Hedera helix, Thymus vulgaris, Althaea officinalis, Eucalyptus spp. y Echinacea spp., identificando especie y preparación.",
+        "Núcleo: diferenciar hipótesis de acción secretolítica, expectorante o demulcente de eficacia real. Asma y dificultad respiratoria exigen evaluación y tratamiento establecido; no reemplazarlos por plantas.",
+        "Lectura BS01/BS02; monografías actuales pertinentes.",
+        "Práctica: comparar una afirmación histórica y una monografía oficial de una preparación. Identificar edad, advertencias, desenlace y límites sin prescribir.",
+        "Producto: tabla de aplicabilidad."
+      ],
+      "resources": [
+        "BS01",
+        "BS02",
+        "ACA-S01"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W12",
+      "week": 12,
+      "module": "M06",
+      "title": "Inflamación e inmunomodulación",
+      "hours": 4,
+      "items": [
+        "Objetivo: interpretar actividad in vitro sobre vías inflamatorias sin confundirla con tratamiento de enfermedades.",
+        "Candidatos: curcumina, flavonoides del cacao y plantas estudiadas en inflamación; explorar NF-κB, citocinas y estrés oxidativo como hipótesis.",
+        "Lectura BS07 y BS01.",
+        "Práctica: plantear un PICO sobre una indicación definida; auditar si el biomarcador de un estudio es sustituto válido del desenlace clínico.",
+        "Producto: matriz planta–metabolito–biomarcador–nivel de evidencia."
+      ],
+      "resources": [
+        "NET-S11",
+        "BS07"
+      ],
+      "lab": "network.html",
+      "critical": false
+    },
+    {
+      "id": "W13",
+      "week": 13,
+      "module": "M07",
+      "title": "Cardiovascular y coagulación",
+      "hours": 4,
+      "items": [
+        "Objetivo: valorar cambios de presión, lípidos y desenlaces cardiovasculares con atención a seguridad.",
+        "Candidatos: Allium sativum, Crataegus spp., Ginkgo biloba e Hibiscus sabdariffa, sin atribuir eficacia general.",
+        "Núcleo: distinguir variable intermedia de eventos clínicos; considerar polifarmacia, sangrado, hipotensión, cirugía y tratamiento convencional.",
+        "Práctica: simulación de conciliación de medicamentos en una persona con anticoagulante y múltiples suplementos. Buscar interacciones documentadas y distinguir resultados in vitro.",
+        "Lectura BS01, BS02, NCCIH.",
+        "Producto: matriz de riesgo y preguntas de seguimiento."
+      ],
+      "resources": [
+        "N03",
+        "P09",
+        "P03"
+      ],
+      "lab": "safety.html",
+      "critical": true
+    },
+    {
+      "id": "W14",
+      "week": 14,
+      "module": "M07",
+      "title": "Glucemia, metabolismo y tiroides",
+      "hours": 4,
+      "items": [
+        "Objetivo: evaluar intervenciones sobre HbA1c, glucemia, lípidos y síntomas sin extrapolar biomarcadores de laboratorio a resultados de salud.",
+        "Candidatos: Cinnamomum spp., Trigonella foenum-graecum, Camellia sinensis y Berberis spp., distinguiendo extractos y compuestos.",
+        "Núcleo: los concentrados no equivalen a alimentos; la composición varía según especie y formulación. Evaluar riesgo de interacciones con medicamentos y hepatotoxicidad; no ofrecer productos como sustituto del tratamiento de diabetes o tiroides.",
+        "Práctica: caso ficticio de diabetes tratada y propuesta de suplemento; formular PICO y matriz de riesgos. No diseñar pérdida de peso ni modificar medicamentos.",
+        "Producto: informe de evidencia."
+      ],
+      "resources": [
+        "N03",
+        "BS07"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W15",
+      "week": 15,
+      "module": "M08",
+      "title": "Sueño y ansiedad",
+      "hours": 4,
+      "items": [
+        "Objetivo: distinguir calidad del sueño, insomnio, síntomas de estrés y trastornos definidos.",
+        "Candidatos: Valeriana officinalis, Passiflora incarnata, Melissa officinalis y Lavandula spp.",
+        "Núcleo: explorar hipótesis neurofarmacológicas, escala de sueño, duración, exposición y efectos de sedación. Diferenciar evidencia de preparados específicos; no asumir equivalencia de especies.",
+        "Práctica: evaluación de un ensayo publicado con escala de sueño y revisión de coadministración de sedantes.",
+        "Lectura BS01, BS02.",
+        "Producto: tabla de beneficios potenciales, incertidumbre y riesgos."
+      ],
+      "resources": [
+        "BS02",
+        "K05",
+        "N03"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W16",
+      "week": 16,
+      "module": "M08",
+      "title": "Depresión, cognition y seguridad",
+      "hours": 4,
+      "items": [
+        "Objetivo: valorar evidencia y limitaciones de Hypericum perforatum y Ginkgo biloba, diferenciando poblaciones.",
+        "Núcleo: el grafo de Barnes advierte sobre interacciones de hipérico y limitaciones de evidencia de ginkgo. Usar NCCIH y fuentes actuales; la salud mental requiere evaluación adecuada y no se sustituye la terapia establecida. El mecanismo propuesto no prueba una indicación.",
+        "Práctica: caso de combinación con antidepresivo; detectar riesgo y diseñar reporte de conciliación, sin cambios de medicación.",
+        "Producto: informe de decisión clínica justificada."
+      ],
+      "resources": [
+        "P11",
+        "E04",
+        "ACA-S02"
+      ],
+      "lab": "safety.html",
+      "critical": true
+    },
+    {
+      "id": "W17",
+      "week": 17,
+      "module": "M09",
+      "title": "Dismenorrea, síndrome premenstrual y menopausia",
+      "hours": 4,
+      "items": [
+        "Objetivo: distinguir indicación, población, desenlaces, causas secundarias y riesgos.",
+        "Candidatos: Zingiber officinale, Vitex agnus-castus, Cimicifuga/Actaea racemosa y fuentes vegetales de isoflavonas, sujetos a verificación.",
+        "Núcleo: el origen tradicional de un producto no confirma su beneficio. Revisar seguridad hepática, posibles interacciones y caracterización de preparados; no extrapolar evidencia entre estados hormonales.",
+        "Lectura BS01, BS02 y BS07.",
+        "Práctica: seleccionar un candidato y contrastar una revisión con la ficha oficial disponible; valorar relevancia de desenlace y contraindicaciones.",
+        "Producto: monografía crítica."
+      ],
+      "resources": [
+        "N02",
+        "BS02"
+      ],
+      "lab": "safety.html",
+      "critical": true
+    },
+    {
+      "id": "W18",
+      "week": 18,
+      "module": "M09",
+      "title": "Gestación, lactancia, infancia y fragilidad",
+      "hours": 4,
+      "items": [
+        "Objetivo: identificar cuándo la evidencia es insuficiente y cómo evitar extrapolaciones desde adultos.",
+        "Núcleo: la ausencia de estudios de seguridad fetal o neonatal no demuestra ausencia de daño. Evaluar vía, exposición, producto, etapa, medicamentos y contexto. No dar dosis infantiles ni fórmulas obstétricas; no sustituir prevención y control prenatal de eficacia establecida.",
+        "Lectura BS04/BS07 como fuentes históricas de hipótesis; LactMed, alertas de agencias y guías pertinentes.",
+        "Práctica: caso ficticio de gestante que consulta por una mezcla no etiquetada. Identificar información mínima y necesidad de valoración clínica.",
+        "Producto: checklist de seguridad para poblaciones especiales."
+      ],
+      "resources": [
+        "N02",
+        "ACA-S01",
+        "ACA-S02"
+      ],
+      "lab": "safety.html",
+      "critical": true
+    },
+    {
+      "id": "W19",
+      "week": 19,
+      "module": "M10",
+      "title": "Piel, barrera y aplicaciones tópicas",
+      "hours": 4,
+      "items": [
+        "Objetivo: separar actividad química, efecto sobre barrera cutánea, resultados dermatológicos y claims cosméticos.",
+        "Candidatos: Aloe vera (gel frente a otros preparados), Calendula officinalis, Centella asiatica, Camellia sinensis.",
+        "Núcleo: órgano y tipo de extracto determinan exposición; irritación, sensibilización, contaminación y estado de la piel importan. La aplicación tópica no elimina automáticamente el riesgo.",
+        "Lectura BS01, BS03 y BS04; literatura dermatológica actual.",
+        "Práctica: evaluar etiqueta hipotética con extracto de aloe sin especificación de parte. Definir requisitos de trazabilidad y documentación.",
+        "Producto: ficha de seguridad tópica."
+      ],
+      "resources": [
+        "E02",
+        "E03",
+        "ACA-S01"
+      ],
+      "lab": "atlas.html",
+      "critical": true
+    },
+    {
+      "id": "W20",
+      "week": 20,
+      "module": "M10",
+      "title": "Diseño de un producto fitocosmético",
+      "hours": 4,
+      "items": [
+        "Objetivo: construir el perfil de producto objetivo y una estrategia de calidad y evaluación.",
+        "Núcleo: definir ingrediente, extracto, vehículo, estabilidad, conservación, seguridad e indicación/claim; no asumir actividad clínica por propiedades antioxidantes in vitro.",
+        "Práctica: dossier conceptual de un gel, emulsión o sérum hipotético con un extracto vegetal documentado. Sin fabricación, prueba en piel humana ni comercialización.",
+        "Producto: diagrama de desarrollo, atributos críticos y plan de ensayos de estabilidad y seguridad supervisados."
+      ],
+      "resources": [
+        "LAB-S04",
+        "ACA-S04"
+      ],
+      "lab": "lab.html",
+      "critical": true
+    },
+    {
+      "id": "W21",
+      "week": 21,
+      "module": "M11",
+      "title": "Materia médica china y fórmulas complejas",
+      "hours": 4,
+      "items": [
+        "Objetivo: describir naturaleza, sabor, meridianos y categorías de MTC como conceptos tradicionales; evaluar por separado su evidencia biomédica.",
+        "Candidatos de estudio: jengibre, regaliz, astrágalo y fórmulas de los grafos, solo como inventario documental.",
+        "Núcleo: una mezcla depende de la identidad de cada ingrediente, proporción, procesamiento, calidad y posibles interacciones. No igualar categorías zang fu a órganos ni patrones a diagnósticos de laboratorio. No trasladar fórmulas históricas a recetas clínicas.",
+        "Lectura BS05, BS06, alertas respectivas antes de cualquier análisis de caso.",
+        "Práctica: seleccionar una fórmula histórica y construir un grafo de sus ingredientes, procedencia, evidencia por preparación y alertas; no reproducir dosis ni métodos de preparación.",
+        "Producto: dossier comparativo tradicional–biomédico."
+      ],
+      "resources": [
+        "NET-S02",
+        "NET-S04",
+        "NET-S08"
+      ],
+      "lab": "network.html",
+      "critical": true
+    },
+    {
+      "id": "W22",
+      "week": 22,
+      "module": "M11",
+      "title": "Biodiversidad colombiana, taxonomía y sostenibilidad",
+      "hours": 4,
+      "items": [
+        "Objetivo: seleccionar una especie para una monografía investigativa con procedencia y uso tradicional debidamente atribuido.",
+        "Candidatos: guayaba (Psidium guajava), achiote (Bixa orellana), prontoalivio (verificar identidad en catálogo botánico), caléndula (cultivada), cacao (Theobroma cacao).",
+        "Núcleo: diferenciar plantas nativas, cultivadas y naturalizadas; nombre común no equivale a taxón. Documentar uso local sin atribuir eficacia ni apropiarse de conocimientos tradicionales. Integrar permisos, conservación y trazabilidad.",
+        "Lectura BS03 y BS07; consultar SiB, Kew y el listado/registro vigente de INVIMA.",
+        "Práctica: elegir una planta; registrar hábitat, distribución verificada, parte estudiada, metabolitos reportados y brechas de investigación. No recolectar, ingerir o aplicar.",
+        "Producto: ficha de atlas botánico."
+      ],
+      "resources": [
+        "NET-S01",
+        "NET-S05",
+        "NET-S09"
+      ],
+      "lab": "network.html",
+      "critical": true
+    },
+    {
+      "id": "W23",
+      "week": 23,
+      "module": "M12",
+      "title": "Descubrimiento de bioactivos y fitofármacos",
+      "hours": 4,
+      "items": [
+        "Objetivo: plantear una ruta de evidencia desde biodiversidad hasta candidato químico.",
+        "Conceptos: metabolómica, LC-MS/MS, anotación, desreplicación, redes moleculares, validación con estándar, bioensayos, exposición, replicación y selectividad.",
+        "Núcleo: una masa exacta o coincidencia espectral no prueba estructura única; docking no es validación farmacológica. El descubrimiento requiere confirmación química, actividad reproducible, perfil de seguridad y evidencia humana si se plantea uso clínico.",
+        "Práctica: usar datos públicos o sintéticos de cuatro señales LC-MS; diferenciar características espectrales, anotaciones tentativas y compuestos confirmados. Construir red conceptual.",
+        "Producto: plan de investigación con criterio de falsación."
+      ],
+      "resources": [
+        "DISC-S01",
+        "DISC-S04",
+        "DISC-S09"
+      ],
+      "lab": "discovery.html",
+      "critical": true
+    },
+    {
+      "id": "W24",
+      "week": 24,
+      "module": "M12",
+      "title": "Integración y defensa del dossier",
+      "hours": 4,
+      "items": [
+        "Objetivo: sintetizar identidad, composición, calidad, evidencia, mecanismo y seguridad en una decisión investiga­tiva o clínica razonada.",
+        "Práctica: presentar el proyecto final con datos de literatura pública y casos simulados. Identificar incertidumbres y condiciones bajo las que cambiaría la conclusión.",
+        "Producto: dossier, grafo trazable y defensa oral de 10 minutos."
+      ],
+      "resources": [
+        "DISC-S10",
+        "NET-S01",
+        "ACA-S04"
+      ],
+      "lab": "discovery.html",
+      "critical": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01-1",
+      "week": 1,
+      "module": "M01",
+      "critical": false,
+      "prompt": "Dos etiquetas dicen menta: una es hoja, otra aceite. ¿Cuál es la unidad inicial de evaluación?",
+      "options": [
+        "Precio y fabricante",
+        "Familia botánica solamente",
+        "Preparación y población/indicación definidas",
+        "Nombre común y color"
+      ],
+      "correct": 2,
+      "explanation": "La parte, preparación y exposición condicionan la transferibilidad.",
+      "resources": [
+        "BS01",
+        "BS02",
+        "K06",
+        "E01"
+      ]
+    },
+    {
+      "id": "Q01-2",
+      "week": 1,
+      "module": "M01",
+      "critical": false,
+      "prompt": "¿Qué información falta si una etiqueta solo indica extracto vegetal?",
+      "options": [
+        "Únicamente el sabor",
+        "Únicamente país de venta",
+        "Especie, parte, preparación y trazabilidad",
+        "Solo contenido de agua"
+      ],
+      "correct": 2,
+      "explanation": "El término extracto no caracteriza el material ni su proceso.",
+      "resources": [
+        "BS01",
+        "BS02",
+        "K06",
+        "E01"
+      ]
+    },
+    {
+      "id": "Q01-3",
+      "week": 1,
+      "module": "M01",
+      "critical": true,
+      "prompt": "Un ensayo de un aceite encapsulado muestra beneficio. ¿Qué hacer con una infusión del mismo taxón?",
+      "options": [
+        "Trasladar el resultado por especie",
+        "Asumir eficacia si tiene marcador",
+        "Concluir equivalencia por aroma",
+        "No transferir la conclusión sin datos de la infusión"
+      ],
+      "correct": 3,
+      "explanation": "La exposición y composición pueden diferir.",
+      "resources": [
+        "BS01",
+        "BS02",
+        "K06",
+        "E01"
+      ]
+    },
+    {
+      "id": "Q02-1",
+      "week": 2,
+      "module": "M01",
+      "critical": false,
+      "prompt": "Para resolver dos nombres científicos usados en literatura, ¿cuál es la primera comprobación?",
+      "options": [
+        "Nombre aceptado y sinónimos en autoridad taxonómica",
+        "Tamaño de la planta",
+        "Similitud fonética",
+        "Número de artículos del nombre"
+      ],
+      "correct": 0,
+      "explanation": "Separar identidad nomenclatural y uso histórico.",
+      "resources": [
+        "BS01",
+        "BS03",
+        "K01",
+        "K05",
+        "K05b"
+      ]
+    },
+    {
+      "id": "Q02-2",
+      "week": 2,
+      "module": "M01",
+      "critical": false,
+      "prompt": "¿Qué puede aportar el barcoding de ADN?",
+      "options": [
+        "Eficacia clínica de un extracto",
+        "Fecha de caducidad",
+        "Corroboración de identidad cuando la muestra lo permite",
+        "Concentración de todos los metabolitos"
+      ],
+      "correct": 2,
+      "explanation": "El ADN no sustituye caracterización química.",
+      "resources": [
+        "BS01",
+        "BS03",
+        "K01",
+        "K05",
+        "K05b"
+      ]
+    },
+    {
+      "id": "Q02-3",
+      "week": 2,
+      "module": "M01",
+      "critical": true,
+      "prompt": "Hay una foto y nombre común, pero no identificación verificable de una planta. ¿Cuál es la decisión?",
+      "options": [
+        "Inferir identidad por olor",
+        "Dar por válida la identificación comercial",
+        "Registrar identidad no resuelta; no usarla",
+        "Identificarla solo por color"
+      ],
+      "correct": 2,
+      "explanation": "La identificación insegura impide evaluar preparación y riesgo.",
+      "resources": [
+        "BS01",
+        "BS03",
+        "K01",
+        "K05",
+        "K05b"
+      ]
+    },
+    {
+      "id": "Q03-1",
+      "week": 3,
+      "module": "M02",
+      "critical": false,
+      "prompt": "¿Para qué puede seleccionarse un compuesto como marcador?",
+      "options": [
+        "Sustituir todas las pruebas de contaminantes",
+        "Certificar su biodisponibilidad",
+        "Demostrar eficacia clínica por sí mismo",
+        "Control de identidad o consistencia analítica"
+      ],
+      "correct": 3,
+      "explanation": "El marcador puede o no mediar el efecto.",
+      "resources": [
+        "BS01",
+        "BS07",
+        "P01",
+        "DISC-S01"
+      ]
+    },
+    {
+      "id": "Q03-2",
+      "week": 3,
+      "module": "M02",
+      "critical": false,
+      "prompt": "¿Qué propiedad puede cambiar la composición recuperada en una extracción?",
+      "options": [
+        "Polaridad y solubilidad de los constituyentes",
+        "Solo el idioma de etiqueta",
+        "Solo el nombre comercial",
+        "El identificador del artículo"
+      ],
+      "correct": 0,
+      "explanation": "La afinidad con el medio modifica el perfil.",
+      "resources": [
+        "BS01",
+        "BS07",
+        "P01",
+        "DISC-S01"
+      ]
+    },
+    {
+      "id": "Q03-3",
+      "week": 3,
+      "module": "M02",
+      "critical": false,
+      "prompt": "¿Qué distingue un CID verificado de un compuesto detectado en una muestra?",
+      "options": [
+        "CID identifica un registro químico; detección exige evidencia analítica",
+        "CID indica actividad en pacientes",
+        "CID certifica concentración en la muestra",
+        "El CID fija la calidad del lote"
+      ],
+      "correct": 0,
+      "explanation": "Identidad del registro y evidencia experimental son ejes diferentes.",
+      "resources": [
+        "BS01",
+        "BS07",
+        "P01",
+        "DISC-S01"
+      ]
+    },
+    {
+      "id": "Q04-1",
+      "week": 4,
+      "module": "M02",
+      "critical": false,
+      "prompt": "Un IC50 registrado en nM mide qué tipo de información?",
+      "options": [
+        "Masa del extracto en cada lote",
+        "Dosis oral clínicamente eficaz",
+        "Concentración vinculada a una respuesta en el ensayo descrito",
+        "Incidencia de eventos adversos"
+      ],
+      "correct": 2,
+      "explanation": "La métrica depende de sistema y condiciones.",
+      "resources": [
+        "DISC-S01",
+        "NET-S10",
+        "NET-S11"
+      ]
+    },
+    {
+      "id": "Q04-2",
+      "week": 4,
+      "module": "M02",
+      "critical": false,
+      "prompt": "Una diana está anotada como humana, pero el ensayo menciona tejido de oveja. ¿Qué registrar?",
+      "options": [
+        "Eliminar la especie de la descripción",
+        "Asumir eficacia humana por homologías",
+        "Reclasificar el ensayo como humano",
+        "Separar anotación de diana y contexto del ensayo"
+      ],
+      "correct": 3,
+      "explanation": "La anotación no modifica la especie experimental.",
+      "resources": [
+        "DISC-S01",
+        "NET-S10",
+        "NET-S11"
+      ]
+    },
+    {
+      "id": "Q04-3",
+      "week": 4,
+      "module": "M02",
+      "critical": true,
+      "prompt": "Un resultado de docking tiene puntuación favorable. ¿Qué falta antes de afirmar actividad clínica?",
+      "options": [
+        "Únicamente otra puntuación de docking",
+        "Una predicción sobre otra diana",
+        "Solo una imagen molecular",
+        "Confirmación experimental, exposición y evidencia clínica pertinente"
+      ],
+      "correct": 3,
+      "explanation": "La hipótesis computacional no prueba unión ni beneficio.",
+      "resources": [
+        "DISC-S01",
+        "NET-S10",
+        "NET-S11"
+      ]
+    },
+    {
+      "id": "Q05-1",
+      "week": 5,
+      "module": "M03",
+      "critical": false,
+      "prompt": "100 g de materia seca producen 20 g de extracto seco genuino. ¿Rendimiento seco?",
+      "options": [
+        "80 %",
+        "20 %",
+        "5 %",
+        "500 %"
+      ],
+      "correct": 1,
+      "explanation": "20 dividido por 100 y multiplicado por 100.",
+      "resources": [
+        "LAB-S01",
+        "LAB-S02"
+      ]
+    },
+    {
+      "id": "Q05-2",
+      "week": 5,
+      "module": "M03",
+      "critical": false,
+      "prompt": "En el mismo ejemplo, ¿DER genuino seco/seco?",
+      "options": [
+        "5:1",
+        "80:1",
+        "20:1",
+        "1:5"
+      ],
+      "correct": 0,
+      "explanation": "La razón inicial/extracto es 100/20.",
+      "resources": [
+        "LAB-S01",
+        "LAB-S02"
+      ]
+    },
+    {
+      "id": "Q05-3",
+      "week": 5,
+      "module": "M03",
+      "critical": false,
+      "prompt": "Se agregan 5 g de excipiente al extracto de 20 g. ¿Qué pasa con el DER genuino?",
+      "options": [
+        "Permanece 5:1; mezcla final 25 g",
+        "Permanece 5:1; mezcla final 20 g",
+        "Pasa a 20:5 por excipiente",
+        "Pasa a 4:1 por excipiente"
+      ],
+      "correct": 0,
+      "explanation": "El excipiente posterior no cambia el extracto genuino.",
+      "resources": [
+        "LAB-S01",
+        "LAB-S02"
+      ]
+    },
+    {
+      "id": "Q06-1",
+      "week": 6,
+      "module": "M03",
+      "critical": false,
+      "prompt": "Una mancha recorre 3 cm y el frente 6 cm. ¿Rf?",
+      "options": [
+        "6",
+        "3",
+        "2",
+        "0,5"
+      ],
+      "correct": 3,
+      "explanation": "Rf es la distancia de mancha dividida por la del frente.",
+      "resources": [
+        "LAB-S03",
+        "LAB-S04",
+        "LAB-S06"
+      ]
+    },
+    {
+      "id": "Q06-2",
+      "week": 6,
+      "module": "M03",
+      "critical": true,
+      "prompt": "Un certificado informa marcador, pero omite contaminantes e identidad. ¿Qué concluir?",
+      "options": [
+        "La ausencia de datos indica ausencia de contaminantes",
+        "La huella acredita seguridad",
+        "El dossier es incompleto; no se libera con este dato",
+        "El marcador basta para aprobar"
+      ],
+      "correct": 2,
+      "explanation": "Se necesitan controles específicos y revisión documental.",
+      "resources": [
+        "LAB-S03",
+        "LAB-S04",
+        "LAB-S06"
+      ]
+    },
+    {
+      "id": "Q06-3",
+      "week": 6,
+      "module": "M03",
+      "critical": false,
+      "prompt": "Dos lecturas de marcador son 30 y 24 mg/g. ¿Qué puede concluirse?",
+      "options": [
+        "Vida útil de un año",
+        "20 % de retención y caducidad",
+        "80 % de retención en esas lecturas",
+        "Que el lote es estable en todo envase"
+      ],
+      "correct": 2,
+      "explanation": "La comparación aislada no establece vida útil.",
+      "resources": [
+        "LAB-S03",
+        "LAB-S04",
+        "LAB-S06"
+      ]
+    },
+    {
+      "id": "Q07-1",
+      "week": 7,
+      "module": "M04",
+      "critical": false,
+      "prompt": "¿Qué representa O en PICO?",
+      "options": [
+        "Origen botánico",
+        "Desenlace de interés",
+        "Organismo de ensayo solamente",
+        "Orden de autores"
+      ],
+      "correct": 1,
+      "explanation": "La pregunta incluye población, intervención, comparador y desenlace.",
+      "resources": [
+        "N01",
+        "P07",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q07-2",
+      "week": 7,
+      "module": "M04",
+      "critical": false,
+      "prompt": "Un efecto pequeño es estadísticamente significativo. ¿Qué falta?",
+      "options": [
+        "Solo confirmar que p es menor a 0,05",
+        "Una hipótesis de docking",
+        "Relevancia clínica, intervalo, sesgos y aplicabilidad",
+        "El nombre del fabricante"
+      ],
+      "correct": 2,
+      "explanation": "Significación no equivale a importancia clínica.",
+      "resources": [
+        "N01",
+        "P07",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q07-3",
+      "week": 7,
+      "module": "M04",
+      "critical": true,
+      "prompt": "Una monografía clasifica un uso como tradicional. ¿Cómo registrarlo?",
+      "options": [
+        "Como categoría documental, no eficacia clínica demostrada",
+        "Como prueba de ausencia de daño",
+        "Como equivalente a un ensayo multicéntrico",
+        "Como nivel A automáticamente"
+      ],
+      "correct": 0,
+      "explanation": "Se distingue plausibilidad histórica de evidencia clínica.",
+      "resources": [
+        "N01",
+        "P07",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q08-1",
+      "week": 8,
+      "module": "M04",
+      "critical": true,
+      "prompt": "Caso ficticio: persona con ciclosporina plantea iniciar hipérico. ¿Primer paso prudente?",
+      "options": [
+        "Iniciar y esperar síntomas",
+        "Identificar interacción y consultar al equipo tratante antes de iniciar",
+        "Usar otra marca de hipérico sin revisión",
+        "Cambiar la ciclosporina por hipérico"
+      ],
+      "correct": 1,
+      "explanation": "El hipérico puede disminuir exposición de medicamentos; no modificar tratamientos.",
+      "resources": [
+        "N03",
+        "ACA-S02",
+        "ACA-S03"
+      ]
+    },
+    {
+      "id": "Q08-2",
+      "week": 8,
+      "module": "M04",
+      "critical": false,
+      "prompt": "Un grupo de reportes espontáneos permite afirmar qué inicialmente?",
+      "options": [
+        "Causalidad individual confirmada",
+        "Una señal que merece investigación",
+        "Riesgo cero para no reportados",
+        "Incidencia exacta"
+      ],
+      "correct": 1,
+      "explanation": "No hay denominador ni control adecuado de confusión.",
+      "resources": [
+        "N03",
+        "ACA-S02",
+        "ACA-S03"
+      ]
+    },
+    {
+      "id": "Q08-3",
+      "week": 8,
+      "module": "M04",
+      "critical": true,
+      "prompt": "Una especie no tiene reglas en el catálogo de seguridad. ¿Qué significa?",
+      "options": [
+        "Autorizada por la base",
+        "Sin interacciones",
+        "Contraindicaciones descartadas",
+        "No evaluada en esa base; revisar independientemente"
+      ],
+      "correct": 3,
+      "explanation": "La cobertura incompleta no demuestra seguridad.",
+      "resources": [
+        "N03",
+        "ACA-S02",
+        "ACA-S03"
+      ]
+    },
+    {
+      "id": "Q09-1",
+      "week": 9,
+      "module": "M05",
+      "critical": true,
+      "prompt": "En un caso ficticio de dolor abdominal hay síntomas de alarma. ¿Qué priorizar?",
+      "options": [
+        "Evaluación clínica oportuna, no sustitución por plantas",
+        "Esperar al final del curso",
+        "Prueba casera de infusión antes de consultar",
+        "Comparar aromas para decidir"
+      ],
+      "correct": 0,
+      "explanation": "Las señales de alarma requieren evaluación, no automanejo.",
+      "resources": [
+        "N01",
+        "E01",
+        "P07"
+      ]
+    },
+    {
+      "id": "Q09-2",
+      "week": 9,
+      "module": "M05",
+      "critical": false,
+      "prompt": "¿Qué comparar en un ensayo de aceite de menta para síntomas digestivos?",
+      "options": [
+        "Solo porcentaje de mentol",
+        "Población, forma, comparador, duración y desenlace",
+        "Solo número de plantas de origen",
+        "Color de cápsula y publicidad"
+      ],
+      "correct": 1,
+      "explanation": "La evidencia se delimita por preparación y pregunta.",
+      "resources": [
+        "N01",
+        "E01",
+        "P07"
+      ]
+    },
+    {
+      "id": "Q09-3",
+      "week": 9,
+      "module": "M05",
+      "critical": false,
+      "prompt": "Un estudio mide intensidad de dolor; ¿qué no se concluye automáticamente?",
+      "options": [
+        "Modificación de la enfermedad subyacente",
+        "Que se midió un síntoma",
+        "Que existe un instrumento de medición",
+        "Que hay un desenlace reportado"
+      ],
+      "correct": 0,
+      "explanation": "El alivio de síntomas no prueba cambio de enfermedad.",
+      "resources": [
+        "N01",
+        "E01",
+        "P07"
+      ]
+    },
+    {
+      "id": "Q10-1",
+      "week": 10,
+      "module": "M05",
+      "critical": false,
+      "prompt": "Una cohorte muestra asociación entre consumo y una bacteria. ¿Qué falta?",
+      "options": [
+        "Solo aumentar número de taxones",
+        "Control de confusión y desenlaces clínicos pertinentes",
+        "Asumir relación causa-efecto",
+        "Un nombre latino del alimento"
+      ],
+      "correct": 1,
+      "explanation": "Dieta, medicamentos y otras variables pueden confundir.",
+      "resources": [
+        "BS07",
+        "P01",
+        "P03"
+      ]
+    },
+    {
+      "id": "Q10-2",
+      "week": 10,
+      "module": "M05",
+      "critical": false,
+      "prompt": "¿Qué es bioaccesibilidad?",
+      "options": [
+        "El número total de metabolitos",
+        "Fracción potencialmente disponible para absorción desde la matriz",
+        "Efecto clínico demostrado",
+        "Concentración garantizada en tejido"
+      ],
+      "correct": 1,
+      "explanation": "Bioaccesibilidad no equivale a biodisponibilidad sistémica.",
+      "resources": [
+        "BS07",
+        "P01",
+        "P03"
+      ]
+    },
+    {
+      "id": "Q10-3",
+      "week": 10,
+      "module": "M05",
+      "critical": false,
+      "prompt": "¿Qué variable debe registrarse en un estudio observacional de microbiota?",
+      "options": [
+        "Solo el nombre de laboratorio",
+        "Solo el color de envase",
+        "Exposición a antibióticos y dieta basal",
+        "Precio de suplemento"
+      ],
+      "correct": 2,
+      "explanation": "Factores previos afectan microbiota y resultados.",
+      "resources": [
+        "BS07",
+        "P01",
+        "P03"
+      ]
+    },
+    {
+      "id": "Q11-1",
+      "week": 11,
+      "module": "M06",
+      "critical": true,
+      "prompt": "Una persona ficticia con dificultad respiratoria quiere sustituir su tratamiento por plantas. ¿Respuesta segura?",
+      "options": [
+        "Cambiar a infusión expectorante",
+        "Priorizar evaluación y tratamiento establecido; no sustituir",
+        "Esperar un ensayo de fitoterapia",
+        "Evaluar solo el aroma"
+      ],
+      "correct": 1,
+      "explanation": "Los síntomas respiratorios pueden ser urgentes; no reemplazar la atención.",
+      "resources": [
+        "BS01",
+        "BS02",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q11-2",
+      "week": 11,
+      "module": "M06",
+      "critical": false,
+      "prompt": "Una monografía de tos específica una preparación. ¿Qué variable limita aplicación?",
+      "options": [
+        "Nombre del archivo",
+        "Solo longitud del texto",
+        "Edad, preparación y población evaluada",
+        "Solo el idioma del documento"
+      ],
+      "correct": 2,
+      "explanation": "La población y preparación determinan aplicabilidad.",
+      "resources": [
+        "BS01",
+        "BS02",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q11-3",
+      "week": 11,
+      "module": "M06",
+      "critical": false,
+      "prompt": "Una hipótesis secretolítica es qué tipo de afirmación?",
+      "options": [
+        "Prueba de curación",
+        "Autorización comercial",
+        "Garantía de ausencia de sedación",
+        "Mecanismo a contrastar con desenlaces clínicos"
+      ],
+      "correct": 3,
+      "explanation": "Plausibilidad mecánica no implica efecto clínico.",
+      "resources": [
+        "BS01",
+        "BS02",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q12-1",
+      "week": 12,
+      "module": "M06",
+      "critical": false,
+      "prompt": "Menor citocina in vitro y asma: ¿qué se necesita para afirmar utilidad clínica?",
+      "options": [
+        "Una medida de color",
+        "Un dibujo de la vía",
+        "Solo una segunda citocina",
+        "Exposición, seguridad y desenlaces humanos apropiados"
+      ],
+      "correct": 3,
+      "explanation": "La actividad de laboratorio no demuestra mejoría en enfermedad.",
+      "resources": [
+        "NET-S11",
+        "BS07"
+      ]
+    },
+    {
+      "id": "Q12-2",
+      "week": 12,
+      "module": "M06",
+      "critical": false,
+      "prompt": "Una ruta Reactome compartida implica qué?",
+      "options": [
+        "Misma dosis terapéutica",
+        "Sinergia clínica confirmada",
+        "Misma diana directa de toda molécula",
+        "Contexto de anotación, no dirección de efecto"
+      ],
+      "correct": 3,
+      "explanation": "Solapamiento documental no prueba causalidad.",
+      "resources": [
+        "NET-S11",
+        "BS07"
+      ]
+    },
+    {
+      "id": "Q12-3",
+      "week": 12,
+      "module": "M06",
+      "critical": false,
+      "prompt": "¿Qué variable ayuda a evaluar un biomarcador sustituto?",
+      "options": [
+        "Cantidad de citas de un solo autor",
+        "Si aparece en un grafo",
+        "Su nombre técnico",
+        "Su relación validada con desenlace clínicamente relevante"
+      ],
+      "correct": 3,
+      "explanation": "Un sustituto requiere justificación de capacidad predictiva.",
+      "resources": [
+        "NET-S11",
+        "BS07"
+      ]
+    },
+    {
+      "id": "Q13-1",
+      "week": 13,
+      "module": "M07",
+      "critical": true,
+      "prompt": "Caso ficticio con anticoagulante y suplemento. ¿Qué acción es apropiada?",
+      "options": [
+        "Conciliar medicamentos y revisar interacciones con profesionales",
+        "Combinar si el suplemento es vegetal",
+        "Ignorar si no hay síntomas",
+        "Suspender el anticoagulante al instante"
+      ],
+      "correct": 0,
+      "explanation": "La polifarmacia y el sangrado requieren revisión.",
+      "resources": [
+        "N03",
+        "P09",
+        "P03"
+      ]
+    },
+    {
+      "id": "Q13-2",
+      "week": 13,
+      "module": "M07",
+      "critical": false,
+      "prompt": "Un estudio informa menor presión, pero no eventos. ¿Qué se sostiene?",
+      "options": [
+        "Prevención confirmada de infarto",
+        "Resultado intermedio según el estudio, no reducción demostrada de eventos",
+        "Eficacia de toda preparación",
+        "Ausencia total de sangrado"
+      ],
+      "correct": 1,
+      "explanation": "Variables intermedias y desenlaces clínicos son distintos.",
+      "resources": [
+        "N03",
+        "P09",
+        "P03"
+      ]
+    },
+    {
+      "id": "Q13-3",
+      "week": 13,
+      "module": "M07",
+      "critical": false,
+      "prompt": "¿Qué debe documentarse ante cirugía planificada en caso ficticio?",
+      "options": [
+        "Solo el nombre de la planta",
+        "Solo el sabor",
+        "Medicamentos y suplementos, contexto y revisión profesional",
+        "Solo el número de comprimidos"
+      ],
+      "correct": 2,
+      "explanation": "La revisión perioperatoria necesita exposición y riesgo.",
+      "resources": [
+        "N03",
+        "P09",
+        "P03"
+      ]
+    },
+    {
+      "id": "Q14-1",
+      "week": 14,
+      "module": "M07",
+      "critical": true,
+      "prompt": "Paciente ficticio con diabetes propone cambiar medicamento por concentrado botánico. ¿Qué hacer?",
+      "options": [
+        "Inferir equivalencia con alimento",
+        "Usar solo si baja glucemia una vez",
+        "No sustituir; revisar producto, evidencia y riesgos con el equipo",
+        "Cambiar por ser natural"
+      ],
+      "correct": 2,
+      "explanation": "No se modifica tratamiento con evidencia incompleta.",
+      "resources": [
+        "N03",
+        "BS07"
+      ]
+    },
+    {
+      "id": "Q14-2",
+      "week": 14,
+      "module": "M07",
+      "critical": false,
+      "prompt": "¿Por qué un extracto concentrado no equivale al alimento?",
+      "options": [
+        "La forma no afecta exposición",
+        "Tienen siempre mismo perfil",
+        "El registro químico garantiza equivalencia",
+        "Difieren composición y exposición"
+      ],
+      "correct": 3,
+      "explanation": "Procesamiento puede cambiar perfil y riesgos.",
+      "resources": [
+        "N03",
+        "BS07"
+      ]
+    },
+    {
+      "id": "Q14-3",
+      "week": 14,
+      "module": "M07",
+      "critical": false,
+      "prompt": "Si un ensayo mide HbA1c, ¿qué más importa?",
+      "options": [
+        "Comparador, duración, seguridad y aplicabilidad",
+        "Solo que el resultado sea positivo",
+        "Solo cerrar el registro temprano",
+        "Que la planta sea nativa"
+      ],
+      "correct": 0,
+      "explanation": "Interpretar contexto, magnitud y daños.",
+      "resources": [
+        "N03",
+        "BS07"
+      ]
+    },
+    {
+      "id": "Q15-1",
+      "week": 15,
+      "module": "M08",
+      "critical": false,
+      "prompt": "¿Qué información hace interpretable una escala de sueño?",
+      "options": [
+        "Nombre común de la planta",
+        "Precio de extracto",
+        "Número de páginas del artículo",
+        "Instrumento, población, duración y comparador"
+      ],
+      "correct": 3,
+      "explanation": "La medición necesita diseño y contexto.",
+      "resources": [
+        "BS02",
+        "K05",
+        "N03"
+      ]
+    },
+    {
+      "id": "Q15-2",
+      "week": 15,
+      "module": "M08",
+      "critical": true,
+      "prompt": "Una persona ficticia toma un sedante y plantea otro preparado con posible sedación. ¿Qué hacer?",
+      "options": [
+        "Cambiar el sedante sin consultar",
+        "Revisar riesgo y medicación con equipo tratante",
+        "Ignorar síntomas por ser hierbas",
+        "Iniciar ambos por ser distintos"
+      ],
+      "correct": 1,
+      "explanation": "Potenciales efectos aditivos deben considerarse.",
+      "resources": [
+        "BS02",
+        "K05",
+        "N03"
+      ]
+    },
+    {
+      "id": "Q15-3",
+      "week": 15,
+      "module": "M08",
+      "critical": false,
+      "prompt": "Una especie de Passiflora tiene evidencia. ¿Se aplica a todas?",
+      "options": [
+        "Sí, si el color es parecido",
+        "Sí, por pertenecer al mismo género",
+        "No; identificar especie y preparación de cada evidencia",
+        "Sí, si el marcador aparece"
+      ],
+      "correct": 2,
+      "explanation": "No asumir equivalencia entre especies.",
+      "resources": [
+        "BS02",
+        "K05",
+        "N03"
+      ]
+    },
+    {
+      "id": "Q16-1",
+      "week": 16,
+      "module": "M08",
+      "critical": true,
+      "prompt": "Caso ficticio: hipérico y antidepresivo. ¿Primer paso?",
+      "options": [
+        "Suspender el fármaco por cuenta propia",
+        "Detectar posible interacción y consultar antes de cambios",
+        "Inferir seguridad por uso tradicional",
+        "Añadir sin revisar por ser extracto"
+      ],
+      "correct": 1,
+      "explanation": "La combinación puede tener riesgos; no hacer cambios automáticos.",
+      "resources": [
+        "P11",
+        "E04",
+        "ACA-S02"
+      ]
+    },
+    {
+      "id": "Q16-2",
+      "week": 16,
+      "module": "M08",
+      "critical": false,
+      "prompt": "Un estudio de síntomas depresivos apoya qué?",
+      "options": [
+        "Seguridad en polifarmacia",
+        "La preparación y población estudiadas, con límites",
+        "Todo producto de la especie",
+        "Tratamiento de cualquier trastorno mental"
+      ],
+      "correct": 1,
+      "explanation": "Debe revisarse población, comparador, preparación y desenlace.",
+      "resources": [
+        "P11",
+        "E04",
+        "ACA-S02"
+      ]
+    },
+    {
+      "id": "Q16-3",
+      "week": 16,
+      "module": "M08",
+      "critical": false,
+      "prompt": "Una diana molecular propuesta permite qué?",
+      "options": [
+        "Omitir diagnóstico clínico",
+        "Escoger terapia individual automáticamente",
+        "Plantear una hipótesis experimental",
+        "Concluir no interacción"
+      ],
+      "correct": 2,
+      "explanation": "Diana no equivale a recomendación.",
+      "resources": [
+        "P11",
+        "E04",
+        "ACA-S02"
+      ]
+    },
+    {
+      "id": "Q17-1",
+      "week": 17,
+      "module": "M09",
+      "critical": false,
+      "prompt": "¿Qué desenlace sería directo en una pregunta de dolor menstrual?",
+      "options": [
+        "Intensidad del dolor con instrumento definido",
+        "Número de moléculas en la vía",
+        "Color de extracto",
+        "Cantidad de resultados PubMed"
+      ],
+      "correct": 0,
+      "explanation": "Desenlace relevante para la población y pregunta.",
+      "resources": [
+        "N02",
+        "BS02"
+      ]
+    },
+    {
+      "id": "Q17-2",
+      "week": 17,
+      "module": "M09",
+      "critical": true,
+      "prompt": "Evidencia sobre una preparación en dismenorrea se quiere aplicar a gestación. ¿Es correcto?",
+      "options": [
+        "Sí, si es la misma planta",
+        "No, requiere evidencia y seguridad específicas",
+        "Sí, si es tradicional",
+        "Sí, si el marcador coincide"
+      ],
+      "correct": 1,
+      "explanation": "No extrapolar a una población especial.",
+      "resources": [
+        "N02",
+        "BS02"
+      ]
+    },
+    {
+      "id": "Q17-3",
+      "week": 17,
+      "module": "M09",
+      "critical": false,
+      "prompt": "Al comparar dos estudios sobre menopausia, ¿qué verificar?",
+      "options": [
+        "Solo tamaño de texto",
+        "Población, estado hormonal, preparación y desenlaces",
+        "Solo efecto estadístico",
+        "Solo especie de planta"
+      ],
+      "correct": 1,
+      "explanation": "La aplicabilidad depende de múltiples factores.",
+      "resources": [
+        "N02",
+        "BS02"
+      ]
+    },
+    {
+      "id": "Q18-1",
+      "week": 18,
+      "module": "M09",
+      "critical": true,
+      "prompt": "Una mezcla sin etiqueta se propone para una gestante ficticia. ¿Qué hacer?",
+      "options": [
+        "Asumir que una mezcla diluida es segura",
+        "No afirmar seguridad; solicitar identificación y valoración profesional",
+        "Usar por experiencia histórica",
+        "Dar dosis aproximada sin datos"
+      ],
+      "correct": 1,
+      "explanation": "Incertidumbre y falta de identidad impiden evaluar.",
+      "resources": [
+        "N02",
+        "ACA-S01",
+        "ACA-S02"
+      ]
+    },
+    {
+      "id": "Q18-2",
+      "week": 18,
+      "module": "M09",
+      "critical": true,
+      "prompt": "No existen estudios adecuados de seguridad infantil. ¿Qué significa?",
+      "options": [
+        "Seguridad no establecida",
+        "Seguridad demostrada",
+        "Uso tradicional suficiente para eliminar riesgo",
+        "Dosis adulta reducible por peso sin evidencia"
+      ],
+      "correct": 0,
+      "explanation": "No extrapolar seguridad ni posología.",
+      "resources": [
+        "N02",
+        "ACA-S01",
+        "ACA-S02"
+      ]
+    },
+    {
+      "id": "Q18-3",
+      "week": 18,
+      "module": "M09",
+      "critical": false,
+      "prompt": "¿Qué información mínima documentar para evaluar exposición en lactancia?",
+      "options": [
+        "Solo nombre popular",
+        "Preparación, vía, etapa, medicamentos y datos específicos",
+        "Solo edad del producto",
+        "Solo forma de envase"
+      ],
+      "correct": 1,
+      "explanation": "La exposición y población importan.",
+      "resources": [
+        "N02",
+        "ACA-S01",
+        "ACA-S02"
+      ]
+    },
+    {
+      "id": "Q19-1",
+      "week": 19,
+      "module": "M10",
+      "critical": false,
+      "prompt": "Un gel y un extracto de hoja se llaman aloe. ¿Qué comparar?",
+      "options": [
+        "Parte, preparación, vía y evidencia específica",
+        "Solo género botánico",
+        "Solo presencia de agua",
+        "Solo textura"
+      ],
+      "correct": 0,
+      "explanation": "El órgano y el proceso condicionan composición.",
+      "resources": [
+        "E02",
+        "E03",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q19-2",
+      "week": 19,
+      "module": "M10",
+      "critical": true,
+      "prompt": "Una fórmula tópica desconocida se ofrece sobre piel lesionada. ¿Qué hacer?",
+      "options": [
+        "Ignorar alergias",
+        "Aceptar cualquier aceite natural",
+        "Revisar identidad, calidad, sensibilización y contexto antes de considerar uso",
+        "Asumir seguridad por ser tópica"
+      ],
+      "correct": 2,
+      "explanation": "La aplicación tópica no elimina riesgos.",
+      "resources": [
+        "E02",
+        "E03",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q19-3",
+      "week": 19,
+      "module": "M10",
+      "critical": false,
+      "prompt": "Actividad antioxidante in vitro permite qué afirmación?",
+      "options": [
+        "Curación de lesiones",
+        "Eficacia en todas las pieles",
+        "Ausencia de irritación",
+        "Resultado de ensayo químico, no beneficio dermatológico demostrado"
+      ],
+      "correct": 3,
+      "explanation": "La actividad experimental no prueba resultado clínico.",
+      "resources": [
+        "E02",
+        "E03",
+        "ACA-S01"
+      ]
+    },
+    {
+      "id": "Q20-1",
+      "week": 20,
+      "module": "M10",
+      "critical": false,
+      "prompt": "¿Qué documento es clave para un producto fitocosmético conceptual?",
+      "options": [
+        "Solo eslogan",
+        "Solo color de marca",
+        "Perfil objetivo, atributos críticos y plan de evaluación",
+        "Una afirmación terapéutica sin evidencia"
+      ],
+      "correct": 2,
+      "explanation": "El dossier debe incluir identidad, calidad y seguridad.",
+      "resources": [
+        "LAB-S04",
+        "ACA-S04"
+      ]
+    },
+    {
+      "id": "Q20-2",
+      "week": 20,
+      "module": "M10",
+      "critical": true,
+      "prompt": "Un dossier cosmético propone un claim de tratamiento de enfermedad. ¿Qué revisar primero?",
+      "options": [
+        "Publicarlo como claim cosmético sin revisión",
+        "Usarlo si aparece en una monografía extranjera",
+        "Clasificación y evidencia conforme a la autoridad aplicable",
+        "Declarar eficacia por ensayo químico"
+      ],
+      "correct": 2,
+      "explanation": "La clasificación regulatoria y el respaldo del claim deben comprobarse.",
+      "resources": [
+        "LAB-S04",
+        "ACA-S04"
+      ]
+    },
+    {
+      "id": "Q20-3",
+      "week": 20,
+      "module": "M10",
+      "critical": false,
+      "prompt": "¿Qué implica tener una ficha de estabilidad sin datos medidos?",
+      "options": [
+        "Caducidad demostrada",
+        "Ausencia de degradación",
+        "Brecha de investigación, no vida útil establecida",
+        "Producto liberado"
+      ],
+      "correct": 2,
+      "explanation": "Se requieren ensayos adecuados.",
+      "resources": [
+        "LAB-S04",
+        "ACA-S04"
+      ]
+    },
+    {
+      "id": "Q21-1",
+      "week": 21,
+      "module": "M11",
+      "critical": false,
+      "prompt": "¿Cómo representar categorías MTC como meridianos?",
+      "options": [
+        "Escalas de respuesta de un ensayo",
+        "Identificadores de proteínas humanas",
+        "Equivalentes exactos a órganos anatómicos",
+        "Categorías tradicionales contextualizadas"
+      ],
+      "correct": 3,
+      "explanation": "No equiparar cosmovisiones a entidades biomédicas.",
+      "resources": [
+        "NET-S02",
+        "NET-S04",
+        "NET-S08"
+      ]
+    },
+    {
+      "id": "Q21-2",
+      "week": 21,
+      "module": "M11",
+      "critical": true,
+      "prompt": "Una fórmula histórica tiene cinco materias nominales. ¿Puede recomendarse por el inventario?",
+      "options": [
+        "No; faltan identidad, producto, seguridad y evidencia de la mezcla",
+        "Sí, por registro histórico",
+        "Sí, si una materia tiene un estudio",
+        "Sí, si los nombres se traducen"
+      ],
+      "correct": 0,
+      "explanation": "Lista de ingredientes no demuestra equivalencia ni seguridad.",
+      "resources": [
+        "NET-S02",
+        "NET-S04",
+        "NET-S08"
+      ]
+    },
+    {
+      "id": "Q21-3",
+      "week": 21,
+      "module": "M11",
+      "critical": false,
+      "prompt": "¿Qué diferencia Sheng Jiang de Gan Jiang en la ficha documental?",
+      "options": [
+        "Dos rutas Reactome",
+        "Dos estados de una misma prueba clínica",
+        "Materia prima fresca frente a seca",
+        "Dos genes de jengibre"
+      ],
+      "correct": 2,
+      "explanation": "Mismo taxón no implica composición equivalente.",
+      "resources": [
+        "NET-S02",
+        "NET-S04",
+        "NET-S08"
+      ]
+    },
+    {
+      "id": "Q22-1",
+      "week": 22,
+      "module": "M11",
+      "critical": false,
+      "prompt": "Un nombre común se repite en diferentes regiones. ¿Qué hacer?",
+      "options": [
+        "Verificar taxón y procedencia en cada registro",
+        "Atribuir a una comunidad sin fuente",
+        "Fusionar registros automáticamente",
+        "Inferir identidad por región"
+      ],
+      "correct": 0,
+      "explanation": "Evitar errores de nomenclatura y atribución.",
+      "resources": [
+        "NET-S01",
+        "NET-S05",
+        "NET-S09"
+      ]
+    },
+    {
+      "id": "Q22-2",
+      "week": 22,
+      "module": "M11",
+      "critical": true,
+      "prompt": "Una comunidad posee conocimiento tradicional no público. ¿Qué procede?",
+      "options": [
+        "Usar sin reconocer procedencia",
+        "Publicarlo por interés científico",
+        "Respetar gobernanza, autorización y límites de difusión",
+        "Convertirlo en producto sin revisión"
+      ],
+      "correct": 2,
+      "explanation": "El consentimiento y la titularidad importan.",
+      "resources": [
+        "NET-S01",
+        "NET-S05",
+        "NET-S09"
+      ]
+    },
+    {
+      "id": "Q22-3",
+      "week": 22,
+      "module": "M11",
+      "critical": false,
+      "prompt": "Una fuente histórica documenta uso de achiote. ¿Qué puede afirmarse?",
+      "options": [
+        "Eficacia clínica confirmada",
+        "El uso documentado en esa fuente, con límites",
+        "Seguridad de todo producto",
+        "Registro colombiano vigente sin consulta"
+      ],
+      "correct": 1,
+      "explanation": "Documentación histórica no equivale a autorización actual.",
+      "resources": [
+        "NET-S01",
+        "NET-S05",
+        "NET-S09"
+      ]
+    },
+    {
+      "id": "Q23-1",
+      "week": 23,
+      "module": "M12",
+      "critical": false,
+      "prompt": "Dos candidatos comparten masa monoisotópica y fórmula. ¿Cómo discriminarlos?",
+      "options": [
+        "Datos ortogonales y estándares apropiados",
+        "Elegir el nombre más conocido",
+        "Declarar los dos confirmados",
+        "Seleccionar el de menor CID"
+      ],
+      "correct": 0,
+      "explanation": "La masa sola no distingue isómeros.",
+      "resources": [
+        "DISC-S01",
+        "DISC-S04",
+        "DISC-S09"
+      ]
+    },
+    {
+      "id": "Q23-2",
+      "week": 23,
+      "module": "M12",
+      "critical": false,
+      "prompt": "Una condición eleva mg/g, pero baja biomasa. ¿Qué calcular además?",
+      "options": [
+        "Título mg/L y productividad temporal",
+        "Solo masa molecular",
+        "Solo cantidad de genes",
+        "Solo valor de p"
+      ],
+      "correct": 0,
+      "explanation": "Contenido específico no equivale a producción volumétrica.",
+      "resources": [
+        "DISC-S01",
+        "DISC-S04",
+        "DISC-S09"
+      ]
+    },
+    {
+      "id": "Q23-3",
+      "week": 23,
+      "module": "M12",
+      "critical": true,
+      "prompt": "Un hit de cribado tiene interferencia y citotoxicidad. ¿Qué hacer?",
+      "options": [
+        "Declararlo eficaz por caída primaria",
+        "Revisar artefactos y controles ortogonales; no declarar fármaco",
+        "Atribuir efecto selectivo automáticamente",
+        "Omitir viabilidad"
+      ],
+      "correct": 1,
+      "explanation": "El resultado puede ser falso positivo o inespecífico.",
+      "resources": [
+        "DISC-S01",
+        "DISC-S04",
+        "DISC-S09"
+      ]
+    },
+    {
+      "id": "Q24-1",
+      "week": 24,
+      "module": "M12",
+      "critical": false,
+      "prompt": "¿Qué constituye un criterio de falsación útil?",
+      "options": [
+        "Un cambio de hipótesis después de ver datos",
+        "Solo resultados concordantes",
+        "Una predicción sin controles",
+        "Resultado predefinido que debilitaría la hipótesis"
+      ],
+      "correct": 3,
+      "explanation": "La hipótesis debe exponerse a refutación.",
+      "resources": [
+        "DISC-S10",
+        "NET-S01",
+        "ACA-S04"
+      ]
+    },
+    {
+      "id": "Q24-2",
+      "week": 24,
+      "module": "M12",
+      "critical": true,
+      "prompt": "Una monografía obtiene alto puntaje salvo seguridad crítica. ¿Qué ocurre?",
+      "options": [
+        "Aprueba por promedio",
+        "Se oculta el riesgo en anexo",
+        "No alcanza dominio hasta resolver seguridad",
+        "Se elimina el criterio"
+      ],
+      "correct": 2,
+      "explanation": "El criterio de seguridad no es compensable.",
+      "resources": [
+        "DISC-S10",
+        "NET-S01",
+        "ACA-S04"
+      ]
+    },
+    {
+      "id": "Q24-3",
+      "week": 24,
+      "module": "M12",
+      "critical": false,
+      "prompt": "¿Qué conserva un grafo trazable por relación?",
+      "options": [
+        "Fuente, alcance, incertidumbre y contexto",
+        "Solo el número de aristas",
+        "Solo imagen sin datos",
+        "Solo nodos con nombre"
+      ],
+      "correct": 0,
+      "explanation": "Trazabilidad y límites permiten evaluar las afirmaciones.",
+      "resources": [
+        "DISC-S10",
+        "NET-S01",
+        "ACA-S04"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "K01",
+      "title": "Kew POWO — Psidium guajava",
+      "url": "https://powo.science.kew.org/taxon/600841-1"
+    },
+    {
+      "id": "K02",
+      "title": "Kew POWO — Theobroma cacao",
+      "url": "https://powo.science.kew.org/taxon/320783-2"
+    },
+    {
+      "id": "K03",
+      "title": "Kew POWO — Bixa orellana",
+      "url": "https://powo.science.kew.org/taxon/33335-2"
+    },
+    {
+      "id": "K04",
+      "title": "Kew POWO — Lippia alba",
+      "url": "https://powo.science.kew.org/taxon/141020-2"
+    },
+    {
+      "id": "K05",
+      "title": "Kew POWO — Passiflora tripartita var. mollissima",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:282224-2"
+    },
+    {
+      "id": "K05b",
+      "title": "Kew POWO — Passiflora tripartita, especie",
+      "url": "https://powo.science.kew.org/taxon/675547-1"
+    },
+    {
+      "id": "K06",
+      "title": "Kew POWO — Mentha × piperita",
+      "url": "https://powo.science.kew.org/taxon/450969-1"
+    },
+    {
+      "id": "K07",
+      "title": "Kew POWO — Zingiber officinale",
+      "url": "https://powo.science.kew.org/taxon/798372-1"
+    },
+    {
+      "id": "K08",
+      "title": "Kew POWO — Calendula officinalis",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:187894-1/general-information"
+    },
+    {
+      "id": "K09",
+      "title": "Kew POWO — Sabdariffa gossypiifolia",
+      "url": "https://powo.science.kew.org/taxon/77361038-1/general-information"
+    },
+    {
+      "id": "K09s",
+      "title": "Kew POWO — Hibiscus sabdariffa, sinónimo en POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:326388-2"
+    },
+    {
+      "id": "K10",
+      "title": "Kew POWO — Hypericum perforatum",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:433719-1/general-information"
+    },
+    {
+      "id": "P01",
+      "title": "Liang et al. (2005). Flavonoid identification in guava leaves",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15947448/"
+    },
+    {
+      "id": "P02",
+      "title": "Birdi et al. (2020). Open randomized guava leaf decoction trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32507357/"
+    },
+    {
+      "id": "P03",
+      "title": "Sesso et al. (2022). COSMOS cocoa extract trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35294962/"
+    },
+    {
+      "id": "P04",
+      "title": "Bouvier et al. (2003). Bixin biosynthesis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12829782/"
+    },
+    {
+      "id": "P05",
+      "title": "Jaramillo-Colorado et al. (2012). Colombian essential oils",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21936639/"
+    },
+    {
+      "id": "P06",
+      "title": "Simirgiotis et al. (2013). Fruit flavonoids in P. tripartita",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23358325/"
+    },
+    {
+      "id": "P07",
+      "title": "Ingrosso et al. (2022). Peppermint oil in IBS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35942669/"
+    },
+    {
+      "id": "P08",
+      "title": "Chemical constituents of Zingiber officinale rhizomes (2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20506819/"
+    },
+    {
+      "id": "P09",
+      "title": "Ellis et al. (2022). Hibiscus and cardiometabolic markers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34927694/"
+    },
+    {
+      "id": "P10",
+      "title": "Opletal et al. (2017). Calyx anthocyanin analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30549821/"
+    },
+    {
+      "id": "P11",
+      "title": "Ng et al. (2017). Meta-analysis of Hypericum in depression",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28064110/"
+    },
+    {
+      "id": "N01",
+      "title": "NCCIH: peppermint oil",
+      "url": "https://www.nccih.nih.gov/health/peppermint-oil"
+    },
+    {
+      "id": "N02",
+      "title": "NCCIH: ginger",
+      "url": "https://www.nccih.nih.gov/health/ginger"
+    },
+    {
+      "id": "N03",
+      "title": "NCCIH: herb–drug interactions",
+      "url": "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science"
+    },
+    {
+      "id": "E01",
+      "title": "EMA monograph — peppermint oil",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-aetheroleum"
+    },
+    {
+      "id": "E02",
+      "title": "EMA monograph — Calendula flos",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-calendula-officinalis-l-flos-revision-1_en.pdf"
+    },
+    {
+      "id": "E03",
+      "title": "EMA assessment — Calendula flos",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-calendula-officinalis-l-flos-revision-1_en.pdf"
+    },
+    {
+      "id": "E04",
+      "title": "EMA assessment — Hypericum herba",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-hypericum-perforatum-l-herba-revision-1_en.pdf"
+    },
+    {
+      "id": "BS01",
+      "title": "Manual de fitoterapia — Castillo y Martínez Solís",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/castillo-manual-fitoterapia/README.md"
+    },
+    {
+      "id": "BS02",
+      "title": "Herbal Medicines — Barnes et al.",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/barnes-herbal-medicines/README.md"
+    },
+    {
+      "id": "BS03",
+      "title": "Enciclopedia de fitoterapia — Berdonces",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/enciclopedia-fitoterapia/README.md"
+    },
+    {
+      "id": "BS04",
+      "title": "Healing Herbal Infusions",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/healing-herbal-infusions/README.md"
+    },
+    {
+      "id": "BS05",
+      "title": "Materia medica china — Tierra",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/tierra-materia-medica-china/README.md"
+    },
+    {
+      "id": "BS06",
+      "title": "Chinese Herbal Medicine — Liu et al.",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/liu-tseng-yang-formulas-chinas/README.md"
+    },
+    {
+      "id": "BS07",
+      "title": "Nutracéuticos",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/.claude/skills/nutraceuticos/SKILL.md"
+    },
+    {
+      "id": "SAFE-S01",
+      "title": "EMA: Hypericum perforatum, monografía final rev. 1 (2022)",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-hypericum-perforatum-l-herba-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S02",
+      "title": "EMA: Hypericum, informe de evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-hypericum-perforatum-l-herba-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S03",
+      "title": "EMA: Sandimmun y nombres asociados, remisión",
+      "url": "https://www.ema.europa.eu/en/medicines/human/referrals/sandimmun-associated-names"
+    },
+    {
+      "id": "SAFE-S04",
+      "title": "EMA: Mentha × piperita, hoja, rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/european-union-herbal-monograph-mentha-x-piperita-l-folium-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S05",
+      "title": "EMA: aceite de menta piperita",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-aetheroleum"
+    },
+    {
+      "id": "SAFE-S06",
+      "title": "EMA: Mentha × piperita hoja y aceite, evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/assessment-report-mentha-x-piperita-l-folium-and-aetheroleum-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S07",
+      "title": "EMA: Calendula officinalis flor, evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-calendula-officinalis-l-flos-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S08",
+      "title": "EMA: Zingiber officinale rizoma, monografía rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S09",
+      "title": "EMA: Zingiber officinale rizoma, evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf"
+    },
+    {
+      "id": "SAFE-S10",
+      "title": "NCCIH: Ginger, utilidad y seguridad",
+      "url": "https://www.nccih.nih.gov/health/ginger"
+    },
+    {
+      "id": "SAFE-S11",
+      "title": "OMS: vigilancia de seguridad de plantas medicinales",
+      "url": "https://iris.who.int/bitstream/handle/10665/43034/9241592214_eng.pdf"
+    },
+    {
+      "id": "SAFE-S12",
+      "title": "INVIMA: vigilancia de medicamentos",
+      "url": "https://www.invima.gov.co/productos-vigilados/medicamentos-y-productos-biologicos/vigilancia-sqb"
+    },
+    {
+      "id": "SAFE-S13",
+      "title": "INVIMA: consulta de registros sanitarios",
+      "url": "https://www.invima.gov.co/consulta-registros-sanitarios"
+    },
+    {
+      "id": "SAFE-S14",
+      "title": "INVIMA: FOREAM versión 02 (2025)",
+      "url": "https://www.invima.gov.co/legacy-files/medicamentos_vigilancia_sqb/ivc-vig-fm026.pdf"
+    },
+    {
+      "id": "SAFE-S15",
+      "title": "NIH LiverTox: productos herbales y suplementos",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK548441/"
+    },
+    {
+      "id": "SAFE-S16",
+      "title": "openFDA: eventos adversos de medicamentos",
+      "url": "https://open.fda.gov/apis/drug/event/"
+    },
+    {
+      "id": "SAFE-S17",
+      "title": "openFDA: interpretar resultados",
+      "url": "https://open.fda.gov/apis/drug/event/understanding-the-api-results/"
+    },
+    {
+      "id": "LAB-S01",
+      "title": "EMA — Quality HMPC Q&A, revisión noviembre 2023",
+      "url": "https://www.ema.europa.eu/system/files/documents/other/quality-hmpc-q-a_en.pdf#page=2"
+    },
+    {
+      "id": "LAB-S02",
+      "title": "OMS — Quality control methods for herbal materials, 2011",
+      "url": "https://www.who.int/publications/i/item/9789241500739"
+    },
+    {
+      "id": "LAB-S03",
+      "title": "OMS TRS 1010, anexo 1 — Good herbal processing practices, 2018",
+      "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/production/trs1010-annex1-herbal-processing.pdf#page=56"
+    },
+    {
+      "id": "LAB-S04",
+      "title": "OMS TRS 1010, anexo 2 — GMP herbal medicines, 2018",
+      "url": "https://www.who.int/docs/default-source/medicines/norms-and-standards/guidelines/production/trs1010-annex2-who-gmp-manufacture-herbal-medicines.pdf#page=20"
+    },
+    {
+      "id": "LAB-S05",
+      "title": "FDA — Botanical Drug Development, 2016",
+      "url": "https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf#page=28"
+    },
+    {
+      "id": "LAB-S06",
+      "title": "OMS TRS 1010, buenas prácticas farmacopeicas para productos herbales, 2018",
+      "url": "https://www.who.int/docs/default-source/medicines/norms-and-standards/guidelines/quality-control/trs1010-annex6-who-good-pharmacopoeial-practices-herbal.pdf#page=5"
+    },
+    {
+      "id": "LAB-S07",
+      "title": "EMA — especificaciones de estabilidad de sustancias y productos existentes",
+      "url": "https://www.ema.europa.eu/en/scientific-guidelines/stability-testing-existing-active-substances-related-finished-products"
+    },
+    {
+      "id": "NET-S01",
+      "title": "OMS — Estrategia mundial sobre medicina tradicional 2025–2034",
+      "url": "https://www.who.int/es/publications/i/item/9789240113176"
+    },
+    {
+      "id": "NET-S02",
+      "title": "Administración de Medicina China de Beijing — 生姜, 2023",
+      "url": "https://zyj.beijing.gov.cn/sy/ccjy/202311/t20231123_3307901.html"
+    },
+    {
+      "id": "NET-S03",
+      "title": "Comisión de Salud de Beijing — Hospital Jishuitan, 2021",
+      "url": "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202103/t20210331_2341389.html"
+    },
+    {
+      "id": "NET-S04",
+      "title": "Departamento de Medicina China, Ministerio de Salud de Taiwán — 桂枝湯",
+      "url": "https://dep.mohw.gov.tw/DOCMAP/cp-866-5546-108.html"
+    },
+    {
+      "id": "NET-S05",
+      "title": "Ministerio de Salud de Colombia — Vademécum colombiano de plantas medicinales, achiote",
+      "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/SA/vademecum-colombiano-plantas-medicinales.pdf?ID=14336#page=5"
+    },
+    {
+      "id": "NET-S06",
+      "title": "EMA — Zingiberis rhizoma",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/zingiberis-rhizoma"
+    },
+    {
+      "id": "NET-S07",
+      "title": "EMA — Calendulae flos",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/calendulae-flos"
+    },
+    {
+      "id": "NET-S08",
+      "title": "NCCIH — Licorice Root: Usefulness and Safety",
+      "url": "https://www.nccih.nih.gov/health/licorice-root"
+    },
+    {
+      "id": "NET-S09",
+      "title": "Secretaría Distrital de Planeación — Uso de plantas por comunidades campesinas rurales de Bogotá",
+      "url": "https://inventariobogota.sdp.gov.co/estudios/uso-de-las-plantas-por-comunidades-campesinas-en-la-ruralidad-de-bogot%C3%A1-dc-0"
+    },
+    {
+      "id": "NET-S10",
+      "title": "UniProt — documentación API",
+      "url": "https://www.uniprot.org/api-documentation/"
+    },
+    {
+      "id": "NET-S11",
+      "title": "Reactome — Content Service",
+      "url": "https://reactome.org/ContentService"
+    },
+    {
+      "id": "NET-S12",
+      "title": "Reactome — licencia de datos",
+      "url": "https://reactome.org/license/"
+    },
+    {
+      "id": "NET-S13",
+      "title": "OMS — Agenda global de investigación TCIM 2025–2034",
+      "url": "https://www.who.int/publications/i/item/9789240124738"
+    },
+    {
+      "id": "DISC-S01",
+      "title": "PubChem PUG REST",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest"
+    },
+    {
+      "id": "DISC-S02",
+      "title": "Sumner et al. 2007 — MSI, reporte mínimo químico",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24039616/"
+    },
+    {
+      "id": "DISC-S03",
+      "title": "Wang et al. 2016 — GNPS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27504778/"
+    },
+    {
+      "id": "DISC-S04",
+      "title": "Chen et al. 2024 — Genoma y biosíntesis de 6-gingerol",
+      "url": "https://doi.org/10.1111/tpj.16625"
+    },
+    {
+      "id": "DISC-S05",
+      "title": "Li et al. 2021 — Genoma haplotípico y ruta de gingeroles",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34354044/"
+    },
+    {
+      "id": "DISC-S06",
+      "title": "NCBI BioProject: documentación",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/docs/faq/"
+    },
+    {
+      "id": "DISC-S07",
+      "title": "Elicitación de suspensiones de Piper cumanense, estudio primario",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33335849/"
+    },
+    {
+      "id": "DISC-S08",
+      "title": "Zhang, Chung y Oldenburg 1999 — parámetro Z'",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10838414/"
+    },
+    {
+      "id": "DISC-S09",
+      "title": "NIH Assay Guidance Manual — interferencias en HCS",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK615088/"
+    },
+    {
+      "id": "DISC-S10",
+      "title": "FDA — Botanical Drug Development, 2016",
+      "url": "https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf#page=28"
+    },
+    {
+      "id": "ACA-S01",
+      "title": "EMA: monografías y categorías de uso",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products/european-union-monographs-list-entries",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ACA-S02",
+      "title": "NCCIH: hipérico, utilidad y seguridad",
+      "url": "https://www.nccih.nih.gov/health/st-johns-wort",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ACA-S03",
+      "title": "OMS: causalidad en farmacovigilancia",
+      "url": "https://www.who.int/docs/default-source/documents/publications/gmp/a-practical-handbook-on-the-pharmacovigilance-of-antimalarial-medicines.pdf?download=true#page=59",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ACA-S04",
+      "title": "INVIMA: consulta de registros sanitarios",
+      "url": "https://www.invima.gov.co/consulta-registros-sanitarios",
+      "checked": "2026-12-28"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "core",
+      "label": "Curso general",
+      "focus": "Integra identidad, calidad, evidencia, seguridad y proyecto.",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ]
+    },
+    {
+      "id": "clinical",
+      "label": "Clínica y seguridad",
+      "focus": "Énfasis en lectura PICO, conciliación y casos ficticios. No certificar competencia clínica.",
+      "modules": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "id": "biotech",
+      "label": "Biotecnología e investigación",
+      "focus": "Énfasis en candidato químico, redes, ómicas y falsación.",
+      "modules": [
+        "M02",
+        "M03",
+        "M11",
+        "M12"
+      ]
+    },
+    {
+      "id": "product",
+      "label": "Ingredientes y dermocosmética",
+      "focus": "Énfasis en identidad, control de calidad, estabilidad y clasificación de claims.",
+      "modules": [
+        "M01",
+        "M03",
+        "M04",
+        "M10",
+        "M11",
+        "M12"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "id": "identity",
+      "label": "Identidad",
+      "weight": 15
+    },
+    {
+      "id": "quality",
+      "label": "Preparación y calidad",
+      "weight": 20
+    },
+    {
+      "id": "evidence",
+      "label": "Evaluación clínica / evidencia",
+      "weight": 25
+    },
+    {
+      "id": "safety",
+      "label": "Seguridad",
+      "weight": 25
+    },
+    {
+      "id": "provenance",
+      "label": "Trazabilidad e incertidumbre",
+      "weight": 15
+    }
+  ],
+  "final_rubric": [
+    {
+      "id": "identity",
+      "label": "Identidad y caracterización",
+      "weight": 20
+    },
+    {
+      "id": "quality",
+      "label": "Calidad y grafo",
+      "weight": 20
+    },
+    {
+      "id": "evidence",
+      "label": "Evidencia y falsación",
+      "weight": 20
+    },
+    {
+      "id": "safety",
+      "label": "Seguridad y límites",
+      "weight": 20
+    },
+    {
+      "id": "provenance",
+      "label": "Trazabilidad y defensa",
+      "weight": 20
+    }
+  ],
+  "threshold": 80,
+  "review_days": 7,
+  "components": {
+    "quiz": 20,
+    "practice": 30,
+    "monograph": 20,
+    "final": 30
+  }
+}

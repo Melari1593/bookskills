@@ -1,0 +1,207 @@
+{
+  "features": [
+    {
+      "id": "FEAT-01",
+      "qc": {
+        "blank_ratio": 0.002,
+        "cv_pct": 2.0,
+        "status": "pasa filtro docente"
+      },
+      "candidates": [
+        {
+          "cid": 5280445,
+          "label": "Luteolina",
+          "formula": "C15H10O6",
+          "theoretical_mz": 285.040461563379,
+          "ppm": 0.13484619276408566
+        },
+        {
+          "cid": 5280863,
+          "label": "Kaempferol",
+          "formula": "C15H10O6",
+          "theoretical_mz": 285.040461563379,
+          "ppm": 0.13484619276408566
+        }
+      ],
+      "status": "compatibilidad de masa; no identificación"
+    },
+    {
+      "id": "FEAT-02",
+      "qc": {
+        "blank_ratio": 0.005,
+        "cv_pct": 3.125,
+        "status": "pasa filtro docente"
+      },
+      "candidates": [
+        {
+          "cid": 162350,
+          "label": "Isovitexina",
+          "formula": "C21H20O10",
+          "theoretical_mz": 431.098370363379,
+          "ppm": 0.06874677121003125
+        },
+        {
+          "cid": 5280441,
+          "label": "Vitexina",
+          "formula": "C21H20O10",
+          "theoretical_mz": 431.098370363379,
+          "ppm": 0.06874677121003125
+        }
+      ],
+      "status": "compatibilidad de masa; no identificación"
+    },
+    {
+      "id": "FEAT-03",
+      "qc": {
+        "blank_ratio": 0.004,
+        "cv_pct": 1.763834207376394,
+        "status": "pasa filtro docente"
+      },
+      "candidates": [
+        {
+          "cid": 442793,
+          "label": "6-Gingerol",
+          "formula": "C17H26O4",
+          "theoretical_mz": 295.19038577662104,
+          "ppm": 0.3869481678518155
+        }
+      ],
+      "status": "compatibilidad de masa; no identificación"
+    },
+    {
+      "id": "FEAT-04",
+      "qc": {
+        "blank_ratio": 0.01,
+        "cv_pct": 2.5,
+        "status": "pasa filtro docente"
+      },
+      "candidates": [],
+      "status": "sin candidato en panel"
+    },
+    {
+      "id": "FEAT-05",
+      "qc": {
+        "blank_ratio": 0.5,
+        "cv_pct": 97.59211778257094,
+        "status": "revisar QC"
+      },
+      "candidates": [],
+      "status": "QC insuficiente; no anotar"
+    }
+  ],
+  "cultures": [
+    {
+      "id": "CULT-A",
+      "biomass_mean": 10,
+      "content_mean": 5,
+      "titre_mean": 50,
+      "titre_sd": 5.0,
+      "productivity_mean": 5.0
+    },
+    {
+      "id": "CULT-B",
+      "biomass_mean": 6,
+      "content_mean": 9.333333333333334,
+      "titre_mean": 55.666666666666664,
+      "titre_sd": 6.6583281184793925,
+      "productivity_mean": 5.566666666666666
+    },
+    {
+      "id": "CULT-C",
+      "biomass_mean": 12,
+      "content_mean": 6,
+      "titre_mean": 72,
+      "titre_sd": 6.0,
+      "productivity_mean": 6.0
+    }
+  ],
+  "screens": [
+    {
+      "id": "HIT-A",
+      "zprime": 0.894590744661054,
+      "primary_pct": 68.88888888888889,
+      "reasons": [],
+      "status": "candidato ficticio a revisión adicional"
+    },
+    {
+      "id": "HIT-B",
+      "zprime": 0.894590744661054,
+      "primary_pct": 88.88888888888889,
+      "reasons": [
+        "interferencia",
+        "sin confirmación ortogonal docente"
+      ],
+      "status": "revisar/descartar hipótesis docente"
+    },
+    {
+      "id": "HIT-C",
+      "zprime": 0.894590744661054,
+      "primary_pct": 88.88888888888889,
+      "reasons": [
+        "viabilidad reducida"
+      ],
+      "status": "revisar/descartar hipótesis docente"
+    },
+    {
+      "id": "HIT-D",
+      "zprime": 0.894590744661054,
+      "primary_pct": 61.111111111111114,
+      "reasons": [
+        "controles faltantes"
+      ],
+      "status": "revisar/descartar hipótesis docente"
+    }
+  ],
+  "similarities": [
+    {
+      "a": "FEAT-01",
+      "b": "FEAT-02",
+      "cosine": 0.9993770002851419
+    },
+    {
+      "a": "FEAT-01",
+      "b": "FEAT-03",
+      "cosine": null
+    },
+    {
+      "a": "FEAT-01",
+      "b": "FEAT-04",
+      "cosine": null
+    },
+    {
+      "a": "FEAT-01",
+      "b": "FEAT-05",
+      "cosine": 0.9945456662889682
+    },
+    {
+      "a": "FEAT-02",
+      "b": "FEAT-03",
+      "cosine": null
+    },
+    {
+      "a": "FEAT-02",
+      "b": "FEAT-04",
+      "cosine": null
+    },
+    {
+      "a": "FEAT-02",
+      "b": "FEAT-05",
+      "cosine": 0.9936009238367345
+    },
+    {
+      "a": "FEAT-03",
+      "b": "FEAT-04",
+      "cosine": 0.14475809877793958
+    },
+    {
+      "a": "FEAT-03",
+      "b": "FEAT-05",
+      "cosine": null
+    },
+    {
+      "a": "FEAT-04",
+      "b": "FEAT-05",
+      "cosine": null
+    }
+  ]
+}

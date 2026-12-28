@@ -1,0 +1,80 @@
+name: Phytotherapy Academy tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/phytotherapy-academy/**'
+      - '.github/workflows/phytotherapy-academy.yml'
+  pull_request:
+    paths:
+      - 'skills/phytotherapy-academy/**'
+      - '.github/workflows/phytotherapy-academy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  academy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/phytotherapy-academy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate snapshots, rebuild all stages and run Python tests
+        run: |
+          python engine.py validate
+          python engine.py build
+          python molecular.py build
+          python safety.py build
+          python lab.py build
+          python network.py build
+          python discovery.py build
+          python academy.py validate
+          python academy.py build
+          python academy.py status --progress data/progress_template.json --today 2026-12-28
+          python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Run seven offline interface logic suites
+        run: |
+          node tests/ui_logic.cjs
+          node tests/molecular_ui.cjs
+          node tests/safety_ui.cjs
+          node tests/lab_ui.cjs
+          node tests/network_ui.cjs
+          node tests/discovery_ui.cjs
+          node tests/academy_ui.cjs
+      - name: Execute the included discovery notebook
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          nb = json.loads(Path("Discovery_Lab_v0.7.ipynb").read_text())
+          scope = {"__name__": "__main__"}
+          for cell in nb["cells"]:
+              if cell["cell_type"] == "code":
+                  exec(compile("".join(cell["source"]), "discovery-notebook", "exec"), scope)
+          PY
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/phytotherapy-academy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install 'playwright==1.52.0'
+          python -m playwright install --with-deps chromium
+      - name: Real browser smoke tests (desktop and mobile)
+        run: |
+          for test in tests/browser_smoke.py tests/molecular_browser.py tests/safety_browser.py tests/lab_browser.py tests/network_browser.py tests/discovery_browser.py tests/academy_browser.py; do
+            python "$test"
+          done

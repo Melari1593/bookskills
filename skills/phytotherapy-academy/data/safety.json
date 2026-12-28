@@ -1,0 +1,994 @@
+{
+  "schema_version": "0.4.0",
+  "date": "2026-12-27",
+  "sources": [
+    {
+      "id": "SAFE-S01",
+      "title": "EMA: Hypericum perforatum, monografía final rev. 1 (2022)",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-hypericum-perforatum-l-herba-revision-1_en.pdf",
+      "section": "4.3–4.6, 4.8, 5.2",
+      "kind": "monografía institucional",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S02",
+      "title": "EMA: Hypericum, informe de evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-hypericum-perforatum-l-herba-revision-1_en.pdf",
+      "section": "5.5.4, interacciones, p. 209",
+      "kind": "informe de evaluación",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S03",
+      "title": "EMA: Sandimmun y nombres asociados, remisión",
+      "url": "https://www.ema.europa.eu/en/medicines/human/referrals/sandimmun-associated-names",
+      "section": "contraindicaciones 4.3",
+      "kind": "información de medicamentos",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S04",
+      "title": "EMA: Mentha × piperita, hoja, rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/european-union-herbal-monograph-mentha-x-piperita-l-folium-revision-1_en.pdf",
+      "section": "4.4–4.6, p. 5",
+      "kind": "monografía institucional",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S05",
+      "title": "EMA: aceite de menta piperita",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-aetheroleum",
+      "section": "riesgos según vía e indicación",
+      "kind": "resumen institucional",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S06",
+      "title": "EMA: Mentha × piperita hoja y aceite, evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/assessment-report-mentha-x-piperita-l-folium-and-aetheroleum-revision-1_en.pdf",
+      "section": "5.6, p. 95",
+      "kind": "informe de evaluación",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S07",
+      "title": "EMA: Calendula officinalis flor, evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-calendula-officinalis-l-flos-revision-1_en.pdf",
+      "section": "5.5–5.6, p. 35",
+      "kind": "informe de evaluación",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S08",
+      "title": "EMA: Zingiber officinale rizoma, monografía rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf",
+      "section": "4.6, p. 7",
+      "kind": "monografía institucional",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S09",
+      "title": "EMA: Zingiber officinale rizoma, evaluación rev. 1",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf",
+      "section": "5.5.4, pp. 66 y 70–71",
+      "kind": "informe de evaluación",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S10",
+      "title": "NCCIH: Ginger, utilidad y seguridad",
+      "url": "https://www.nccih.nih.gov/health/ginger",
+      "section": "seguridad y embarazo",
+      "kind": "resumen institucional",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S11",
+      "title": "OMS: vigilancia de seguridad de plantas medicinales",
+      "url": "https://iris.who.int/bitstream/handle/10665/43034/9241592214_eng.pdf",
+      "section": "4.3–4.4, pp. 30–32",
+      "kind": "guía farmacovigilancia",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S12",
+      "title": "INVIMA: vigilancia de medicamentos",
+      "url": "https://www.invima.gov.co/productos-vigilados/medicamentos-y-productos-biologicos/vigilancia-sqb",
+      "section": "canales y datos de reporte",
+      "kind": "autoridad Colombia",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S13",
+      "title": "INVIMA: consulta de registros sanitarios",
+      "url": "https://www.invima.gov.co/consulta-registros-sanitarios",
+      "section": "consulta de producto",
+      "kind": "autoridad Colombia",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S14",
+      "title": "INVIMA: FOREAM versión 02 (2025)",
+      "url": "https://www.invima.gov.co/legacy-files/medicamentos_vigilancia_sqb/ivc-vig-fm026.pdf",
+      "section": "p. 3; incluye fitoterapéuticos",
+      "kind": "autoridad Colombia",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S15",
+      "title": "NIH LiverTox: productos herbales y suplementos",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK548441/",
+      "section": "dificultades de evaluación causal",
+      "kind": "revisión institucional",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S16",
+      "title": "openFDA: eventos adversos de medicamentos",
+      "url": "https://open.fda.gov/apis/drug/event/",
+      "section": "limitaciones de FAERS",
+      "kind": "documentación API",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "SAFE-S17",
+      "title": "openFDA: interpretar resultados",
+      "url": "https://open.fda.gov/apis/drug/event/understanding-the-api-results/",
+      "section": "agregados y limitaciones",
+      "kind": "documentación API",
+      "checked": "2026-12-27"
+    }
+  ],
+  "preparations": {
+    "PL10": [
+      {
+        "id": "hypericum_oral",
+        "label": "Hipérico · preparado medicinal oral"
+      },
+      {
+        "id": "hypericum_topical",
+        "label": "Hipérico · preparado tópico"
+      }
+    ],
+    "PL06": [
+      {
+        "id": "mint_leaf",
+        "label": "Menta · hoja medicinal"
+      },
+      {
+        "id": "mint_oil_gi",
+        "label": "Menta · aceite oral para síntomas digestivos"
+      },
+      {
+        "id": "mint_oil_other",
+        "label": "Menta · aceite para otra indicación/vía"
+      }
+    ],
+    "PL07": [
+      {
+        "id": "ginger_medicinal",
+        "label": "Jengibre · rizoma medicinal/suplemento"
+      }
+    ],
+    "PL08": [
+      {
+        "id": "calendula_skin",
+        "label": "Caléndula · flor, uso cutáneo"
+      },
+      {
+        "id": "calendula_oromucosal",
+        "label": "Caléndula · flor, vía oromucosa"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "SAFE-R01",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "ciclosporina",
+        "tacrolimus",
+        "everolimus",
+        "sirolimus"
+      ],
+      "title": "Inmunosupresores de margen estrecho",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "La EMA documenta incompatibilidad con preparados orales definidos; el descenso de exposición puede comprometer la inmunosupresión.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible. La referencia a tacrolimus es para uso sistémico; no extrapolar al tópico.",
+      "sources": [
+        "SAFE-S01",
+        "SAFE-S02",
+        "SAFE-S03"
+      ],
+      "mechanism": "Inducción de enzimas CYP y del transportador P-gp; puede reducir exposición al fármaco."
+    },
+    {
+      "id": "SAFE-R02",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "warfarina",
+        "acenocumarol",
+        "fenprocumon"
+      ],
+      "title": "Anticoagulantes cumarínicos",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "La interacción puede reducir el efecto anticoagulante; los cambios en uso del hipérico también pueden modificar la exposición.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible.",
+      "sources": [
+        "SAFE-S01",
+        "SAFE-S02"
+      ],
+      "mechanism": "Inducción de enzimas CYP y del transportador P-gp; puede reducir exposición al fármaco."
+    },
+    {
+      "id": "SAFE-R03",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "indinavir",
+        "fosamprenavir"
+      ],
+      "title": "Antirretrovirales: ejemplos documentados",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "Se describe disminución de la exposición a determinados antirretrovirales.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible. No extrapolar a todos los antirretrovirales automáticamente.",
+      "sources": [
+        "SAFE-S01",
+        "SAFE-S02"
+      ],
+      "mechanism": "Inducción de enzimas CYP y del transportador P-gp; puede reducir exposición al fármaco."
+    },
+    {
+      "id": "SAFE-R04",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "imatinib",
+        "irinotecan"
+      ],
+      "title": "Antineoplásicos: ejemplos documentados",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "La autoridad advierte incompatibilidades para fármacos oncológicos concretos.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible. No sustituye revisión del esquema oncológico.",
+      "sources": [
+        "SAFE-S01",
+        "SAFE-S02"
+      ],
+      "mechanism": "Inducción de enzimas CYP y del transportador P-gp; puede reducir exposición al fármaco."
+    },
+    {
+      "id": "SAFE-R05",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "anticonceptivos_hormonales"
+      ],
+      "title": "Anticoncepción hormonal",
+      "priority": "prioritaria",
+      "evidence": "advertencia documentada",
+      "summary": "Puede disminuir la exposición hormonal y comprometer la fiabilidad anticonceptiva.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": "Inducción de enzimas CYP y del transportador P-gp; puede reducir exposición al fármaco."
+    },
+    {
+      "id": "SAFE-R06",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "digoxina",
+        "simvastatina",
+        "alprazolam",
+        "diazepam",
+        "midazolam",
+        "metadona",
+        "fexofenadina",
+        "finasterida",
+        "amitriptilina"
+      ],
+      "title": "Interacciones farmacocinéticas de revisión",
+      "priority": "prioritaria",
+      "evidence": "advertencia documentada",
+      "summary": "La monografía enumera fármacos cuya concentración puede reducirse; el riesgo depende del producto y del medicamento.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": "Inducción de enzimas CYP y del transportador P-gp; puede reducir exposición al fármaco."
+    },
+    {
+      "id": "SAFE-R07",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "drug",
+      "values": [
+        "sertralina",
+        "paroxetina",
+        "buspirona",
+        "isrs"
+      ],
+      "title": "Fármacos serotoninérgicos",
+      "priority": "prioritaria",
+      "evidence": "advertencia documentada",
+      "summary": "Los efectos serotoninérgicos pueden sumarse; se han descrito episodios de toxicidad serotoninérgica.",
+      "limitation": "Preparados orales de hipérico. La monografía diferencia extractos de uso establecido y preparados tradicionales según hiperforina y duración; el umbral descrito en la monografía no constituye una dosis recomendada. Si se desconoce el producto, no debe clasificarse como compatible. La lista no es exhaustiva.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": "Interacción farmacodinámica; no se calcula una probabilidad individual."
+    },
+    {
+      "id": "SAFE-R08",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "context",
+      "values": [
+        "embarazo",
+        "lactancia"
+      ],
+      "title": "Embarazo y lactancia",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "La monografía desaconseja el uso medicinal en estas situaciones por ausencia de seguridad establecida y señales preclínicas.",
+      "limitation": "No es una evaluación de una exposición real ni de riesgo fetal individual.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R09",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "context",
+      "values": [
+        "menor_18"
+      ],
+      "title": "Edad pediátrica",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "No se recomienda el uso oral medicinal en menores de edad según las indicaciones cubiertas.",
+      "limitation": "No extrapolar a preparaciones tópicas.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R10",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "context",
+      "values": [
+        "cirugia"
+      ],
+      "title": "Período perioperatorio",
+      "priority": "prioritaria",
+      "evidence": "advertencia documentada",
+      "summary": "La autoridad indica revisar posibles interacciones con anestésicos antes de una cirugía.",
+      "limitation": "No se propone intervalo de suspensión ni cambio autónomo de tratamiento.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R11",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral",
+        "hypericum_topical"
+      ],
+      "trigger": "context",
+      "values": [
+        "uv_intensa"
+      ],
+      "title": "Exposición UV intensa",
+      "priority": "revision",
+      "evidence": "advertencia documentada",
+      "summary": "Se advierte riesgo de fotosensibilidad durante el uso medicinal; en uso tópico la advertencia se refiere a las zonas tratadas.",
+      "limitation": "Depende de preparación, vía y exposición; no estima riesgo individual.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R12",
+      "plant_id": "PL10",
+      "preparations": [
+        "hypericum_oral"
+      ],
+      "trigger": "context",
+      "values": [
+        "cualquier_medicacion"
+      ],
+      "title": "Revisión de otros medicamentos",
+      "priority": "revision",
+      "evidence": "advertencia documentada",
+      "summary": "Se requiere revisión de medicación concomitante aunque el fármaco no aparezca en este catálogo.",
+      "limitation": "La lista de ejemplos y productos no es exhaustiva.",
+      "sources": [
+        "SAFE-S01"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R13",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_leaf"
+      ],
+      "trigger": "context",
+      "values": [
+        "reflujo"
+      ],
+      "title": "Menta hoja y reflujo",
+      "priority": "revision",
+      "evidence": "advertencia documentada",
+      "summary": "Las preparaciones de hoja pueden agravar la pirosis en personas con reflujo.",
+      "limitation": "No extrapolar a todos los preparados de aceite ni al uso culinario.",
+      "sources": [
+        "SAFE-S04"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R14",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_leaf"
+      ],
+      "trigger": "context",
+      "values": [
+        "litiasis_biliar",
+        "trastorno_biliar"
+      ],
+      "title": "Menta hoja y trastorno biliar",
+      "priority": "revision",
+      "evidence": "advertencia documentada",
+      "summary": "La monografía solicita precaución con cálculos u otras enfermedades biliares.",
+      "limitation": "La hoja no se equipara al aceite esencial.",
+      "sources": [
+        "SAFE-S04"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R15",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_leaf"
+      ],
+      "trigger": "context",
+      "values": [
+        "embarazo",
+        "lactancia",
+        "menor_4"
+      ],
+      "title": "Menta hoja: poblaciones con datos escasos",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "La seguridad del uso medicinal no está establecida en embarazo, lactancia y menores de cuatro años.",
+      "limitation": "Se circunscribe a preparados de hoja.",
+      "sources": [
+        "SAFE-S04"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R16",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_oil_gi"
+      ],
+      "trigger": "context",
+      "values": [
+        "litiasis_biliar",
+        "trastorno_biliar",
+        "hepatopatia",
+        "aclorhidria"
+      ],
+      "title": "Aceite oral de menta para síntomas digestivos",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "La EMA restringe el uso de aceite medicinal para molestias abdominales en determinados trastornos hepáticos, biliares o acidez gástrica ausente.",
+      "limitation": "No se aplica a la hoja, ni a usos de aceite por otras vías.",
+      "sources": [
+        "SAFE-S05",
+        "SAFE-S06"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R17",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_oil_gi"
+      ],
+      "trigger": "context",
+      "values": [
+        "reflujo"
+      ],
+      "title": "Aceite oral de menta y pirosis",
+      "priority": "revision",
+      "evidence": "advertencia documentada",
+      "summary": "El aceite tomado por vía oral puede producir o agravar ardor; importa la formulación.",
+      "limitation": "No extrapolar resultados de cápsulas a aceite sin formular.",
+      "sources": [
+        "SAFE-S06"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R18",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_oil_gi",
+        "mint_oil_other"
+      ],
+      "trigger": "context",
+      "values": [
+        "menor_2"
+      ],
+      "title": "Aceite de menta en menores de dos años",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "La EMA excluye el uso medicinal de aceite de menta en menores de dos años.",
+      "limitation": "Existen restricciones adicionales según indicación y vía que no están cubiertas por esta regla.",
+      "sources": [
+        "SAFE-S05"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R19",
+      "plant_id": "PL06",
+      "preparations": [
+        "mint_oil_gi",
+        "mint_oil_other"
+      ],
+      "trigger": "context",
+      "values": [
+        "embarazo",
+        "lactancia"
+      ],
+      "title": "Aceite de menta: embarazo y lactancia",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "El informe considera insuficiente la información de seguridad en estas poblaciones.",
+      "limitation": "No se trata de una evaluación del consumo culinario.",
+      "sources": [
+        "SAFE-S06"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R20",
+      "plant_id": "PL08",
+      "preparations": [
+        "calendula_skin",
+        "calendula_oromucosal"
+      ],
+      "trigger": "context",
+      "values": [
+        "alergia_asteraceae"
+      ],
+      "title": "Caléndula y alergia a Asteraceae",
+      "priority": "prioritaria",
+      "evidence": "contraindicación documentada en alcance",
+      "summary": "Las preparaciones medicinales de flor están contraindicadas en personas con hipersensibilidad a la planta o a su familia botánica.",
+      "limitation": "No determina el riesgo de una formulación cosmética específica.",
+      "sources": [
+        "SAFE-S07"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R21",
+      "plant_id": "PL08",
+      "preparations": [
+        "calendula_skin",
+        "calendula_oromucosal"
+      ],
+      "trigger": "context",
+      "values": [
+        "embarazo",
+        "lactancia"
+      ],
+      "title": "Caléndula en embarazo y lactancia",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "La evaluación no establece seguridad suficiente y no recomienda el uso medicinal en estas poblaciones.",
+      "limitation": "Preparaciones cutáneas u oromucosas evaluadas, no extrapolar.",
+      "sources": [
+        "SAFE-S07"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R22",
+      "plant_id": "PL08",
+      "preparations": [
+        "calendula_skin"
+      ],
+      "trigger": "context",
+      "values": [
+        "menor_6"
+      ],
+      "title": "Caléndula cutánea en infancia",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "El informe no recomienda el uso cutáneo medicinal por debajo de seis años.",
+      "limitation": "Distinto de la vía oromucosa.",
+      "sources": [
+        "SAFE-S07"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R23",
+      "plant_id": "PL08",
+      "preparations": [
+        "calendula_oromucosal"
+      ],
+      "trigger": "context",
+      "values": [
+        "menor_12"
+      ],
+      "title": "Caléndula oromucosa en infancia",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "El uso oromucoso medicinal por debajo de doce años no se recomienda por insuficiencia de información.",
+      "limitation": "Distinto de la vía cutánea.",
+      "sources": [
+        "SAFE-S07"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R24",
+      "plant_id": "PL07",
+      "preparations": [
+        "ginger_medicinal"
+      ],
+      "trigger": "context",
+      "values": [
+        "embarazo"
+      ],
+      "title": "Jengibre medicinal en embarazo",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "NCCIH describe posible beneficio para náusea gestacional; la monografía europea de 2025 conserva una precaución de evitar uso medicinal por insuficiencia de datos de seguridad.",
+      "limitation": "No equivale a prohibición del jengibre alimentario ni a estimación del riesgo individual.",
+      "sources": [
+        "SAFE-S08",
+        "SAFE-S09",
+        "SAFE-S10"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R25",
+      "plant_id": "PL07",
+      "preparations": [
+        "ginger_medicinal"
+      ],
+      "trigger": "context",
+      "values": [
+        "lactancia"
+      ],
+      "title": "Jengibre medicinal en lactancia",
+      "priority": "revision",
+      "evidence": "precaución por datos insuficientes",
+      "summary": "La monografía no establece seguridad durante lactancia.",
+      "limitation": "No extrapolar al uso alimentario.",
+      "sources": [
+        "SAFE-S08"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R26",
+      "plant_id": "PL07",
+      "preparations": [
+        "ginger_medicinal"
+      ],
+      "trigger": "drug",
+      "values": [
+        "warfarina",
+        "fenprocumon",
+        "rivaroxaban"
+      ],
+      "title": "Jengibre y anticoagulantes: señal no confirmada",
+      "priority": "revision",
+      "evidence": "señal clínica incierta",
+      "summary": "El informe de evaluación revisa casos aislados de sangrado o variaciones de coagulación, pero considera insuficiente la evidencia para establecer una advertencia causal general en la monografía.",
+      "limitation": "No convertir casos aislados ni datos in vitro en contraindicación clínica demostrada; requiere evaluación profesional.",
+      "sources": [
+        "SAFE-S09"
+      ],
+      "mechanism": null
+    },
+    {
+      "id": "SAFE-R27",
+      "plant_id": "PL07",
+      "preparations": [
+        "ginger_medicinal"
+      ],
+      "trigger": "context",
+      "values": [
+        "sintomas_gi"
+      ],
+      "title": "Jengibre y síntomas digestivos",
+      "priority": "revision",
+      "evidence": "advertencia documentada",
+      "summary": "Se describen molestias digestivas y pirosis tras uso oral.",
+      "limitation": "No atribuir automáticamente cada síntoma al jengibre.",
+      "sources": [
+        "SAFE-S10"
+      ],
+      "mechanism": null
+    }
+  ],
+  "gaps": [
+    {
+      "plant_id": "PL01",
+      "reason": "No se curaron reglas de seguridad específicas para este taxón/preparación en esta edición. La ausencia de alertas no demuestra seguridad.",
+      "status": "no_evaluado"
+    },
+    {
+      "plant_id": "PL02",
+      "reason": "No se curaron reglas de seguridad específicas para este taxón/preparación en esta edición. La ausencia de alertas no demuestra seguridad.",
+      "status": "no_evaluado"
+    },
+    {
+      "plant_id": "PL03",
+      "reason": "No se curaron reglas de seguridad específicas para este taxón/preparación en esta edición. La ausencia de alertas no demuestra seguridad.",
+      "status": "no_evaluado"
+    },
+    {
+      "plant_id": "PL04",
+      "reason": "No se curaron reglas de seguridad específicas para este taxón/preparación en esta edición. La ausencia de alertas no demuestra seguridad.",
+      "status": "no_evaluado"
+    },
+    {
+      "plant_id": "PL05",
+      "reason": "No se curaron reglas de seguridad específicas para este taxón/preparación en esta edición. La ausencia de alertas no demuestra seguridad.",
+      "status": "no_evaluado"
+    },
+    {
+      "plant_id": "PL09",
+      "reason": "No se curaron reglas de seguridad específicas para este taxón/preparación en esta edición. La ausencia de alertas no demuestra seguridad.",
+      "status": "no_evaluado"
+    }
+  ],
+  "drug_aliases": {
+    "ciclosporina": [
+      "ciclosporine",
+      "cyclosporine",
+      "cyclosporin",
+      "ciclosporin",
+      "sandimmun",
+      "neoral"
+    ],
+    "tacrolimus": [
+      "tacrolimús",
+      "prograf"
+    ],
+    "everolimus": [],
+    "sirolimus": [],
+    "warfarina": [
+      "warfarin"
+    ],
+    "acenocumarol": [
+      "acenocoumarol"
+    ],
+    "fenprocumon": [
+      "phenprocoumon",
+      "fenprocumón"
+    ],
+    "indinavir": [],
+    "fosamprenavir": [],
+    "imatinib": [],
+    "irinotecan": [
+      "irinotecán"
+    ],
+    "anticonceptivos_hormonales": [
+      "anticonceptivos hormonales",
+      "anticonceptivo hormonal",
+      "anticonceptivo oral",
+      "oral contraceptive",
+      "hormonal contraceptive"
+    ],
+    "digoxina": [
+      "digoxin"
+    ],
+    "simvastatina": [
+      "simvastatin"
+    ],
+    "alprazolam": [],
+    "diazepam": [],
+    "midazolam": [],
+    "metadona": [
+      "methadone"
+    ],
+    "fexofenadina": [
+      "fexofenadine"
+    ],
+    "finasterida": [
+      "finasteride"
+    ],
+    "amitriptilina": [
+      "amitriptyline"
+    ],
+    "sertralina": [
+      "sertraline"
+    ],
+    "paroxetina": [
+      "paroxetine"
+    ],
+    "buspirona": [
+      "buspirone"
+    ],
+    "isrs": [
+      "ssri",
+      "inhibidores selectivos de la recaptacion de serotonina"
+    ],
+    "rivaroxaban": [
+      "rivaroxabán"
+    ]
+  },
+  "contexts": {
+    "embarazo": "Embarazo",
+    "lactancia": "Lactancia",
+    "menor_2": "Edad < 2 años",
+    "menor_4": "Edad < 4 años",
+    "menor_6": "Edad < 6 años",
+    "menor_12": "Edad < 12 años",
+    "menor_18": "Edad < 18 años",
+    "cirugia": "Cirugía programada",
+    "uv_intensa": "Exposición UV intensa",
+    "cualquier_medicacion": "Otra medicación",
+    "reflujo": "Reflujo gastroesofágico",
+    "litiasis_biliar": "Litiasis biliar",
+    "trastorno_biliar": "Otro trastorno biliar",
+    "hepatopatia": "Enfermedad hepática",
+    "aclorhidria": "Aclorhidria",
+    "alergia_asteraceae": "Alergia Asteraceae",
+    "sintomas_gi": "Molestias gastrointestinales"
+  },
+  "cases": [
+    {
+      "id": "CASO-01",
+      "title": "Hipérico y tacrolimus",
+      "plant": "PL10",
+      "prep": "hypericum_oral",
+      "drugs": [
+        "tacrolimus"
+      ],
+      "contexts": [],
+      "expected": [
+        "SAFE-R01",
+        "SAFE-R12"
+      ],
+      "why": "Revisar riesgo de pérdida de exposición y alcance del preparado; no ajustar la medicación desde el visor."
+    },
+    {
+      "id": "CASO-02",
+      "title": "Jengibre y warfarina",
+      "plant": "PL07",
+      "prep": "ginger_medicinal",
+      "drugs": [
+        "warfarina"
+      ],
+      "contexts": [],
+      "expected": [
+        "SAFE-R26"
+      ],
+      "why": "Es una señal clínica incierta, no una contraindicación causal demostrada."
+    },
+    {
+      "id": "CASO-03",
+      "title": "Hoja de menta y litiasis biliar",
+      "plant": "PL06",
+      "prep": "mint_leaf",
+      "drugs": [],
+      "contexts": [
+        "litiasis_biliar"
+      ],
+      "expected": [
+        "SAFE-R14"
+      ],
+      "why": "Precaución de hoja, no contraindicaciones del aceite."
+    },
+    {
+      "id": "CASO-04",
+      "title": "Aceite oral de menta y litiasis",
+      "plant": "PL06",
+      "prep": "mint_oil_gi",
+      "drugs": [],
+      "contexts": [
+        "litiasis_biliar"
+      ],
+      "expected": [
+        "SAFE-R16"
+      ],
+      "why": "Preparación diferente, advertencia regulatoria específica."
+    },
+    {
+      "id": "CASO-05",
+      "title": "Caléndula cutánea y alergia",
+      "plant": "PL08",
+      "prep": "calendula_skin",
+      "drugs": [],
+      "contexts": [
+        "alergia_asteraceae"
+      ],
+      "expected": [
+        "SAFE-R20"
+      ],
+      "why": "Hipersensibilidad en la preparación medicinal cubierta."
+    },
+    {
+      "id": "CASO-06",
+      "title": "Guayaba y medicamento no catalogado",
+      "plant": "PL01",
+      "prep": "unknown",
+      "drugs": [
+        "medicamento ficticio"
+      ],
+      "contexts": [],
+      "expected": [],
+      "why": "Brecha de cobertura: no hay una conclusión de seguridad."
+    },
+    {
+      "id": "CASO-07",
+      "title": "Embarazo y jengibre medicinal",
+      "plant": "PL07",
+      "prep": "ginger_medicinal",
+      "drugs": [],
+      "contexts": [
+        "embarazo"
+      ],
+      "expected": [
+        "SAFE-R24"
+      ],
+      "why": "Distinguir evidencia de eficacia de la precaución en seguridad y del consumo como alimento."
+    }
+  ]
+}

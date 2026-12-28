@@ -1,0 +1,28 @@
+{
+  "url": "https://www.ebi.ac.uk/chembl/api/data/document/CHEMBL1938238.json",
+  "retrieved_at": "2026-12-27T17:51:26.806350+00:00",
+  "data": {
+    "abstract": "Data on phytochemical constituents of plants commonly used in traditional Indonesian medicine have been compiled as a computer database. This database (the Indonesian Herbal constituents database, IHD) currently contains details on ∼1,000 compounds found in 33 different plants. For each entry, the IHD gives details of chemical structure, trivial and systematic name, CAS registry number, pharmacology (where known), toxicology (LD(50)), botanical species, the part(s) of the plant(s) where the compounds are found, typical dosage(s) and reference(s). A second database has been also been compiled for plant-derived compounds with known activity against the enzyme, aldose reductase (AR). This database (the aldose reductase inhibitors database, ARID) contains the same details as the IHD, and currently comprises information on 120 different AR inhibitors. Virtual screening of all compounds in the IHD has been performed using Random Forest (RF) modelling, in a search for novel leads active against AR-to provide for new forms of symptomatic relief in diabetic patients. For the RF modelling, a set of simple 2D chemical descriptors were employed to classify all compounds in the combined ARID and IHD databases as either active or inactive as AR inhibitors. The resulting RF models (which gave misclassification rates of 21%) were used to identify putative new AR inhibitors in the IHD, with such compounds being identified as those giving RF scores >0.5 (in each of the three different RF models developed). In vitro assays were subsequently performed for four of the compounds obtained as hits in this in silico screening, to determine their inhibitory activity against human recombinant AR. The two compounds having the highest RF scores (prunetin and ononin) were shown to have the highest activities experimentally (giving ∼58% and ∼52% inhibition at a concentration of 15μM, respectively), while the compounds with lowest RF scores (vanillic acid and cinnamic acid) showed the lowest activities experimentally (giving ∼29% and ∼44% inhibition at a concentration of 15μM, respectively). These simple virtual screening studies were thus helpful in identifying novel inhibitors of AR, but yielded compounds with only very modest (micromolar) potency.",
+    "authors": "Naeem S, Hylands P, Barlow D.",
+    "chembl_release": {
+      "chembl_release": "CHEMBL_14",
+      "creation_date": "2012-06-27"
+    },
+    "contact": null,
+    "doc_type": "PUBLICATION",
+    "document_chembl_id": "CHEMBL1938238",
+    "doi": "10.1016/j.bmc.2011.12.033",
+    "doi_chembl": null,
+    "first_page": "1251",
+    "issue": "3",
+    "journal": "Bioorg Med Chem",
+    "journal_full_title": "Bioorganic & medicinal chemistry.",
+    "last_page": "1258",
+    "patent_id": null,
+    "pubmed_id": 22261024,
+    "src_id": 1,
+    "title": "Construction of an Indonesian herbal constituents database and its use in Random Forest modelling in a search for inhibitors of aldose reductase.",
+    "volume": "20",
+    "year": 2012
+  }
+}

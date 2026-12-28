@@ -1,0 +1,835 @@
+{
+  "schema_version": "0.3.0",
+  "scope": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+  "compounds": [
+    {
+      "label": "Quercetina",
+      "query_name": "quercetin",
+      "cid": 5280343,
+      "expected_inchikey": "REFJWTPEDVJJIY-UHFFFAOYSA-N",
+      "plant_id": "PL01",
+      "claim_id": "CL01",
+      "identity_scope": "Candidato estructural para el nombre; no confirma estereoquímica, pureza ni concentración en la muestra.",
+      "status": {
+        "pubchem": "verified_exact",
+        "chembl": "exact_unique",
+        "activity": "retrieved_sample",
+        "pubmed": "retrieved_candidates"
+      },
+      "requests": [
+        "73ea7d145d2fec5fe134",
+        "d4cc457b8156bc49af4d",
+        "36b978c5a281df9cd282",
+        "ae5d7f98391c748ad19d",
+        "f22e65956d48170a472b",
+        "ae5d7f98391c748ad19d",
+        "83cd6ac4d940b479ac42",
+        "58b515c2ac74193261b5",
+        "2c0940414bbe4f34eec2"
+      ],
+      "activities": [
+        {
+          "activity_id": 99649,
+          "molecule_chembl_id": "CHEMBL50",
+          "target_chembl_id": "CHEMBL2275",
+          "target_pref_name": "Sorbitol dehydrogenase",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL803972",
+          "assay_type": "B",
+          "assay_description": "In vitro inhibitory activity against sorbitol dehydrogenase (SD) from sheep liver",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "35600.0",
+          "standard_units": "nM",
+          "data_validity_comment": null,
+          "document_chembl_id": "CHEMBL1136757",
+          "pchembl_value": "4.45",
+          "raw_ref": "36b978c5a281df9cd282",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Sorbitol dehydrogenase",
+            "uniprot_accessions": [
+              "Q00796"
+            ],
+            "raw_ref": "ae5d7f98391c748ad19d"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1136757",
+            "pmid": 12672241,
+            "doi": "10.1021/jm030762f",
+            "title": "Novel, highly potent aldose reductase inhibitors: cyano(2-oxo-2,3-dihydroindol-3-yl)acetic acid derivatives.",
+            "raw_ref": "f22e65956d48170a472b"
+          }
+        },
+        {
+          "activity_id": 276953,
+          "molecule_chembl_id": "CHEMBL50",
+          "target_chembl_id": "CHEMBL2275",
+          "target_pref_name": "Sorbitol dehydrogenase",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL803029",
+          "assay_type": "B",
+          "assay_description": "Inhibition of sorbitol dehydrogenase from sheep liver (40 U/mg of protein)",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "177000.0",
+          "standard_units": "nM",
+          "data_validity_comment": "Outside typical range",
+          "document_chembl_id": "CHEMBL1129380",
+          "pchembl_value": null,
+          "raw_ref": "36b978c5a281df9cd282",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Sorbitol dehydrogenase",
+            "uniprot_accessions": [
+              "Q00796"
+            ],
+            "raw_ref": "ae5d7f98391c748ad19d"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1129380",
+            "pmid": 8893834,
+            "doi": "10.1021/jm960124f",
+            "title": "Synthesis, activity, and molecular modeling of a new series of tricyclic pyridazinones as selective aldose reductase inhibitors.",
+            "raw_ref": "83cd6ac4d940b479ac42"
+          }
+        }
+      ],
+      "literature": [
+        {
+          "pmid": "37257051",
+          "title": "Integration of molecular docking, molecular dynamics and network pharmacology to explore the multi-target pharmacology of fenugreek against diabetes.",
+          "year": "2023 Jul",
+          "journal": "J Cell Mol Med",
+          "raw_ref": "2c0940414bbe4f34eec2",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "35303581",
+          "title": "Network pharmacology prediction and molecular docking-based strategy to explore the potential mechanism of Huanglian Jiedu Decoction against sepsis.",
+          "year": "2022 May",
+          "journal": "Comput Biol Med",
+          "raw_ref": "2c0940414bbe4f34eec2",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "39765297",
+          "title": "Integrating network pharmacology to investigate the mechanism of quercetin's action through AKT inhibition in co-expressed genes associated with polycystic ovary syndrome and endometrial cancer.",
+          "year": "2025 Mar",
+          "journal": "Int J Biol Macromol",
+          "raw_ref": "2c0940414bbe4f34eec2",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        }
+      ],
+      "identity": {
+        "CID": 5280343,
+        "MolecularFormula": "C15H10O7",
+        "MolecularWeight": "302.23",
+        "SMILES": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
+        "InChIKey": "REFJWTPEDVJJIY-UHFFFAOYSA-N",
+        "raw_ref": "73ea7d145d2fec5fe134"
+      },
+      "chembl_matches": [
+        {
+          "chembl_id": "CHEMBL50",
+          "name": "QUERCETIN",
+          "raw_ref": "d4cc457b8156bc49af4d"
+        }
+      ],
+      "activity_total": 184,
+      "pubmed_query": "(\"quercetin\"[Title/Abstract]) AND (pharmacology[Title/Abstract] OR mechanism[Title/Abstract])",
+      "pubmed_total": "5992"
+    },
+    {
+      "label": "Kaempferol",
+      "query_name": "kaempferol",
+      "cid": 5280863,
+      "expected_inchikey": "IYRMWMYZSQPJKC-UHFFFAOYSA-N",
+      "plant_id": "PL01",
+      "claim_id": "CL01",
+      "identity_scope": "Candidato estructural para el nombre; no confirma estereoquímica, pureza ni concentración en la muestra.",
+      "status": {
+        "pubchem": "verified_exact",
+        "chembl": "exact_unique",
+        "activity": "retrieved_sample",
+        "pubmed": "retrieved_candidates"
+      },
+      "requests": [
+        "5238a9ad4ae462891fe7",
+        "97232ff0c23a7a64709a",
+        "69c1217057b458b4d6c8",
+        "b62a1af438cc35797c41",
+        "fc5d4e5d530c27ca60df",
+        "306c2bb36f95d5754cc7",
+        "fc5d4e5d530c27ca60df",
+        "750f93be6730f3b289f7",
+        "fd05c9453d96d8790407"
+      ],
+      "activities": [
+        {
+          "activity_id": 1407660,
+          "molecule_chembl_id": "CHEMBL150",
+          "target_chembl_id": "CHEMBL1907600",
+          "target_pref_name": "Cyclin-dependent kinase 5/CDK5 activator 1",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL876996",
+          "assay_type": "B",
+          "assay_description": "Inhibition of Cyclin-dependent kinase 5-p25nck5a",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "51000.0",
+          "standard_units": "nM",
+          "data_validity_comment": null,
+          "document_chembl_id": "CHEMBL1141883",
+          "pchembl_value": "4.29",
+          "raw_ref": "69c1217057b458b4d6c8",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "PROTEIN COMPLEX",
+            "organism": "Homo sapiens",
+            "name": "Cyclin-dependent kinase 5/CDK5 activator 1",
+            "uniprot_accessions": [
+              "Q00535",
+              "Q15078"
+            ],
+            "raw_ref": "b62a1af438cc35797c41"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1141883",
+            "pmid": 15689157,
+            "doi": "10.1021/jm049353p",
+            "title": "Crystal structure of a human cyclin-dependent kinase 6 complex with a flavonol inhibitor, fisetin.",
+            "raw_ref": "fc5d4e5d530c27ca60df"
+          }
+        },
+        {
+          "activity_id": 1407661,
+          "molecule_chembl_id": "CHEMBL150",
+          "target_chembl_id": "CHEMBL2094127",
+          "target_pref_name": "Cyclin-dependent kinase 1/cyclin B",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL832848",
+          "assay_type": "B",
+          "assay_description": "Inhibition of cyclin-dependent kinase 1/cyclinB",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "41000.0",
+          "standard_units": "nM",
+          "data_validity_comment": null,
+          "document_chembl_id": "CHEMBL1141883",
+          "pchembl_value": "4.39",
+          "raw_ref": "69c1217057b458b4d6c8",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "PROTEIN COMPLEX GROUP",
+            "organism": "Homo sapiens",
+            "name": "Cyclin-dependent kinase 1/cyclin B",
+            "uniprot_accessions": [
+              "P06493",
+              "P14635",
+              "Q8WWL7",
+              "O95067"
+            ],
+            "raw_ref": "306c2bb36f95d5754cc7"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1141883",
+            "pmid": 15689157,
+            "doi": "10.1021/jm049353p",
+            "title": "Crystal structure of a human cyclin-dependent kinase 6 complex with a flavonol inhibitor, fisetin.",
+            "raw_ref": "fc5d4e5d530c27ca60df"
+          }
+        }
+      ],
+      "literature": [
+        {
+          "pmid": "35303581",
+          "title": "Network pharmacology prediction and molecular docking-based strategy to explore the potential mechanism of Huanglian Jiedu Decoction against sepsis.",
+          "year": "2022 May",
+          "journal": "Comput Biol Med",
+          "raw_ref": "fd05c9453d96d8790407",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "39310787",
+          "title": "Combining network pharmacology, machine learning, molecular docking and molecular dynamic to explore the mechanism of Chufeng Qingpi decoction in treating schistosomiasis.",
+          "year": "2024",
+          "journal": "Front Cell Infect Microbiol",
+          "raw_ref": "fd05c9453d96d8790407",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "39561922",
+          "title": "Kaempferol regulating macrophage foaming and atherosclerosis through Piezo1-mediated MAPK/NF-κB and Nrf2/HO-1 signaling pathway.",
+          "year": "2025 Sep",
+          "journal": "J Adv Res",
+          "raw_ref": "fd05c9453d96d8790407",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        }
+      ],
+      "identity": {
+        "CID": 5280863,
+        "MolecularFormula": "C15H10O6",
+        "MolecularWeight": "286.24",
+        "SMILES": "C1=CC(=CC=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O",
+        "InChIKey": "IYRMWMYZSQPJKC-UHFFFAOYSA-N",
+        "raw_ref": "5238a9ad4ae462891fe7"
+      },
+      "chembl_matches": [
+        {
+          "chembl_id": "CHEMBL150",
+          "name": "KAEMPFEROL",
+          "raw_ref": "97232ff0c23a7a64709a"
+        }
+      ],
+      "activity_total": 47,
+      "pubmed_query": "(\"kaempferol\"[Title/Abstract]) AND (pharmacology[Title/Abstract] OR mechanism[Title/Abstract])",
+      "pubmed_total": "2443"
+    },
+    {
+      "label": "Vitexina",
+      "query_name": "vitexin",
+      "cid": 5280441,
+      "expected_inchikey": "SGEWCQFRYRRZDC-VPRICQMDSA-N",
+      "plant_id": "PL05",
+      "claim_id": "CL10",
+      "identity_scope": "Candidato estructural para el nombre; no confirma estereoquímica, pureza ni concentración en la muestra.",
+      "status": {
+        "pubchem": "verified_exact",
+        "chembl": "exact_unique",
+        "activity": "retrieved_sample",
+        "pubmed": "retrieved_candidates"
+      },
+      "requests": [
+        "dd8d5dff9131f0f7e958",
+        "bcc0964fbd6dfedac6a6",
+        "0130d3d13a7f1f01213d",
+        "12c3cc2478a5105aea1f",
+        "e4776be3bad9c88e0681",
+        "e47b2e6d2a2ca8f3fe56",
+        "5d8b4c42f32777440a66",
+        "88580d83b1bc097c00cd",
+        "0619df28714238f7ef8f"
+      ],
+      "activities": [
+        {
+          "activity_id": 7999735,
+          "molecule_chembl_id": "CHEMBL487417",
+          "target_chembl_id": "CHEMBL1900",
+          "target_pref_name": "Aldo-keto reductase family 1 member B1",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL1942674",
+          "assay_type": "B",
+          "assay_description": "Inhibition of human recombinant aldose reductase using D-glyceraldehyde as substrate preincubated for 10 mins before substrate addition measured for every 10 secs for 50 mins by spectrophotometry",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "566660.0",
+          "standard_units": "nM",
+          "data_validity_comment": "Outside typical range",
+          "document_chembl_id": "CHEMBL1938238",
+          "pchembl_value": null,
+          "raw_ref": "0130d3d13a7f1f01213d",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Aldo-keto reductase family 1 member B1",
+            "uniprot_accessions": [
+              "P15121"
+            ],
+            "raw_ref": "12c3cc2478a5105aea1f"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1938238",
+            "pmid": 22261024,
+            "doi": "10.1016/j.bmc.2011.12.033",
+            "title": "Construction of an Indonesian herbal constituents database and its use in Random Forest modelling in a search for inhibitors of aldose reductase.",
+            "raw_ref": "e4776be3bad9c88e0681"
+          }
+        },
+        {
+          "activity_id": 24399556,
+          "molecule_chembl_id": "CHEMBL487417",
+          "target_chembl_id": "CHEMBL3575",
+          "target_pref_name": "2-5A-dependent ribonuclease",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL5043470",
+          "assay_type": "B",
+          "assay_description": "Inhibition of recombinant full length H-RNAase L (1 to 741 residues) expressed in Escherichia coli BL21 (DE3) assessed as inhibition rate in presence of 2-5A and ATP/MgCl2 by STD-NMR spectroscopy",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "190000.0",
+          "standard_units": "nM",
+          "data_validity_comment": "Outside typical range",
+          "document_chembl_id": "CHEMBL5042491",
+          "pchembl_value": null,
+          "raw_ref": "0130d3d13a7f1f01213d",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "2-5A-dependent ribonuclease",
+            "uniprot_accessions": [
+              "Q05823"
+            ],
+            "raw_ref": "e47b2e6d2a2ca8f3fe56"
+          },
+          "document": {
+            "chembl_id": "CHEMBL5042491",
+            "pmid": 34841869,
+            "doi": "10.1021/acs.jmedchem.1c01156",
+            "title": "Identification of Small Molecule Inhibitors of RNase L by Fragment-Based Drug Discovery.",
+            "raw_ref": "5d8b4c42f32777440a66"
+          }
+        }
+      ],
+      "literature": [
+        {
+          "pmid": "39272040",
+          "title": "Discovery of vitexin as a novel VDR agonist that mitigates the transition from chronic intestinal inflammation to colorectal cancer.",
+          "year": "2024 Sep 13",
+          "journal": "Mol Cancer",
+          "raw_ref": "0619df28714238f7ef8f",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "30876978",
+          "title": "Vitexin protects against ischemia/reperfusion-induced brain endothelial permeability.",
+          "year": "2019 Jun 15",
+          "journal": "Eur J Pharmacol",
+          "raw_ref": "0619df28714238f7ef8f",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "37102042",
+          "title": "Beneficial Role of Vitexin in Parkinson's Disease.",
+          "year": "2023 Apr",
+          "journal": "Malays J Med Sci",
+          "raw_ref": "0619df28714238f7ef8f",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        }
+      ],
+      "identity": {
+        "CID": 5280441,
+        "MolecularFormula": "C21H20O10",
+        "MolecularWeight": "432.4",
+        "SMILES": "C1=CC(=CC=C1C2=CC(=O)C3=C(O2)C(=C(C=C3O)O)[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O",
+        "InChIKey": "SGEWCQFRYRRZDC-VPRICQMDSA-N",
+        "raw_ref": "dd8d5dff9131f0f7e958"
+      },
+      "chembl_matches": [
+        {
+          "chembl_id": "CHEMBL487417",
+          "name": "VITEXIN",
+          "raw_ref": "bcc0964fbd6dfedac6a6"
+        }
+      ],
+      "activity_total": 2,
+      "pubmed_query": "(\"vitexin\"[Title/Abstract]) AND (pharmacology[Title/Abstract] OR mechanism[Title/Abstract])",
+      "pubmed_total": "186"
+    },
+    {
+      "label": "Orientina",
+      "query_name": "orientin",
+      "cid": 5281675,
+      "expected_inchikey": "PLAPMLGJVGLZOV-VPRICQMDSA-N",
+      "plant_id": "PL05",
+      "claim_id": "CL10",
+      "identity_scope": "Candidato estructural para el nombre; no confirma estereoquímica, pureza ni concentración en la muestra.",
+      "status": {
+        "pubchem": "verified_exact",
+        "chembl": "exact_unique",
+        "activity": "retrieved_sample",
+        "pubmed": "retrieved_candidates"
+      },
+      "requests": [
+        "9b3f9c0e611b4a1aad40",
+        "c2b28606eb2c062be925",
+        "c12db010585fb9c59612",
+        "27820acfeb927e788ffe",
+        "96727516bc0eabdc0648"
+      ],
+      "activities": [],
+      "literature": [
+        {
+          "pmid": "15635160",
+          "title": "Vasodilatation produced by orientin and its mechanism study.",
+          "year": "2005 Jan",
+          "journal": "Biol Pharm Bull",
+          "raw_ref": "96727516bc0eabdc0648",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "39757367",
+          "title": "Orientin: a natural glycoside with versatile pharmacological activities.",
+          "year": "2025 Dec",
+          "journal": "Nat Prod Res",
+          "raw_ref": "96727516bc0eabdc0648",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "24366367",
+          "title": "Neuroprotective effects of orientin on hydrogen peroxide‑induced apoptosis in SH‑SY5Y cells.",
+          "year": "2014 Mar",
+          "journal": "Mol Med Rep",
+          "raw_ref": "96727516bc0eabdc0648",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        }
+      ],
+      "identity": {
+        "CID": 5281675,
+        "MolecularFormula": "C21H20O11",
+        "MolecularWeight": "448.4",
+        "SMILES": "C1=CC(=C(C=C1C2=CC(=O)C3=C(O2)C(=C(C=C3O)O)[C@H]4[C@@H]([C@H]([C@@H]([C@H](O4)CO)O)O)O)O)O",
+        "InChIKey": "PLAPMLGJVGLZOV-VPRICQMDSA-N",
+        "raw_ref": "9b3f9c0e611b4a1aad40"
+      },
+      "chembl_matches": [
+        {
+          "chembl_id": "CHEMBL520866",
+          "name": "ORIENTIN",
+          "raw_ref": "c2b28606eb2c062be925"
+        }
+      ],
+      "activity_total": 0,
+      "pubmed_query": "(\"orientin\"[Title/Abstract]) AND (pharmacology[Title/Abstract] OR mechanism[Title/Abstract])",
+      "pubmed_total": "61"
+    },
+    {
+      "label": "6-Gingerol",
+      "query_name": "6-gingerol",
+      "cid": 442793,
+      "expected_inchikey": "NLDDIKRKFXEWBK-AWEZNQCLSA-N",
+      "plant_id": "PL07",
+      "claim_id": "CL14",
+      "identity_scope": "Candidato estructural para el nombre; no confirma estereoquímica, pureza ni concentración en la muestra.",
+      "status": {
+        "pubchem": "verified_exact",
+        "chembl": "exact_unique",
+        "activity": "retrieved_sample",
+        "pubmed": "retrieved_candidates"
+      },
+      "requests": [
+        "5b83fff21f34872715d4",
+        "24efeba4f203d29eb9b6",
+        "041caf4f1d40689b8f3d",
+        "1a967fc01a5654e3f2fa",
+        "959de83eba9295a237a8",
+        "c61631cb0d6ec5a35dc0",
+        "959de83eba9295a237a8",
+        "e85f9d11c78330590393",
+        "8a41aa6eeceb315ea4e8"
+      ],
+      "activities": [
+        {
+          "activity_id": 2398963,
+          "molecule_chembl_id": "CHEMBL402978",
+          "target_chembl_id": "CHEMBL221",
+          "target_pref_name": "Prostaglandin G/H synthase 1",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL937779",
+          "assay_type": "B",
+          "assay_description": "Inhibition of COX1",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "129000.0",
+          "standard_units": "nM",
+          "data_validity_comment": "Outside typical range",
+          "document_chembl_id": "CHEMBL1152306",
+          "pchembl_value": null,
+          "raw_ref": "041caf4f1d40689b8f3d",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Prostaglandin G/H synthase 1",
+            "uniprot_accessions": [
+              "P23219"
+            ],
+            "raw_ref": "1a967fc01a5654e3f2fa"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1152306",
+            "pmid": 18976930,
+            "doi": "10.1016/j.bmc.2008.10.038",
+            "title": "Characterization of novel furan compounds on the basis of their radical scavenging activity and cytoprotective effects against glutamate- and lipopolysaccharide-induced insults.",
+            "raw_ref": "959de83eba9295a237a8"
+          }
+        },
+        {
+          "activity_id": 2398964,
+          "molecule_chembl_id": "CHEMBL402978",
+          "target_chembl_id": "CHEMBL230",
+          "target_pref_name": "Prostaglandin G/H synthase 2",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL937780",
+          "assay_type": "B",
+          "assay_description": "Inhibition of COX2",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "125000.0",
+          "standard_units": "nM",
+          "data_validity_comment": "Outside typical range",
+          "document_chembl_id": "CHEMBL1152306",
+          "pchembl_value": null,
+          "raw_ref": "041caf4f1d40689b8f3d",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Prostaglandin G/H synthase 2",
+            "uniprot_accessions": [
+              "P35354"
+            ],
+            "raw_ref": "c61631cb0d6ec5a35dc0"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1152306",
+            "pmid": 18976930,
+            "doi": "10.1016/j.bmc.2008.10.038",
+            "title": "Characterization of novel furan compounds on the basis of their radical scavenging activity and cytoprotective effects against glutamate- and lipopolysaccharide-induced insults.",
+            "raw_ref": "959de83eba9295a237a8"
+          }
+        }
+      ],
+      "literature": [
+        {
+          "pmid": "27318094",
+          "title": "Edible ginger-derived nanoparticles: A novel therapeutic approach for the prevention and treatment of inflammatory bowel disease and colitis-associated cancer.",
+          "year": "2016 Sep",
+          "journal": "Biomaterials",
+          "raw_ref": "8a41aa6eeceb315ea4e8",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "32531697",
+          "title": "6-Gingerol exerts anti-inflammatory effects and protective properties on LTA-induced mastitis.",
+          "year": "2020 Sep",
+          "journal": "Phytomedicine",
+          "raw_ref": "8a41aa6eeceb315ea4e8",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "31801688",
+          "title": "SanWeiGanJiang San relieves liver injury via Nrf2/Bach1.",
+          "year": "2020 Apr 6",
+          "journal": "J Ethnopharmacol",
+          "raw_ref": "8a41aa6eeceb315ea4e8",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        }
+      ],
+      "identity": {
+        "CID": 442793,
+        "MolecularFormula": "C17H26O4",
+        "MolecularWeight": "294.4",
+        "SMILES": "CCCCC[C@@H](CC(=O)CCC1=CC(=C(C=C1)O)OC)O",
+        "InChIKey": "NLDDIKRKFXEWBK-AWEZNQCLSA-N",
+        "raw_ref": "5b83fff21f34872715d4"
+      },
+      "chembl_matches": [
+        {
+          "chembl_id": "CHEMBL402978",
+          "name": "GINGEROL",
+          "raw_ref": "24efeba4f203d29eb9b6"
+        }
+      ],
+      "activity_total": 2,
+      "pubmed_query": "(\"6-gingerol\"[Title/Abstract]) AND (pharmacology[Title/Abstract] OR mechanism[Title/Abstract])",
+      "pubmed_total": "228"
+    },
+    {
+      "label": "6-Shogaol",
+      "query_name": "6-shogaol",
+      "cid": 5281794,
+      "expected_inchikey": "OQWKEEOHDMUXEO-BQYQJAHWSA-N",
+      "plant_id": "PL07",
+      "claim_id": "CL14",
+      "identity_scope": "Candidato estructural para el nombre; no confirma estereoquímica, pureza ni concentración en la muestra.",
+      "status": {
+        "pubchem": "verified_exact",
+        "chembl": "exact_unique",
+        "activity": "retrieved_sample",
+        "pubmed": "retrieved_candidates"
+      },
+      "requests": [
+        "2bae009b6ac128382e6f",
+        "1a89acebcb17ce2368a8",
+        "d70d973eab2a208bae62",
+        "1e46dc4036d209c59c39",
+        "959de83eba9295a237a8",
+        "377ef9b15a7114568e63",
+        "60eafe447324384ce717",
+        "28bf9bc4b4b052b076dd",
+        "f789d0e7a31883c32a22"
+      ],
+      "activities": [
+        {
+          "activity_id": 2398968,
+          "molecule_chembl_id": "CHEMBL25948",
+          "target_chembl_id": "CHEMBL215",
+          "target_pref_name": "Polyunsaturated fatty acid 5-lipoxygenase",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL940424",
+          "assay_type": "B",
+          "assay_description": "Inhibition of 5LOX",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "7400.0",
+          "standard_units": "nM",
+          "data_validity_comment": null,
+          "document_chembl_id": "CHEMBL1152306",
+          "pchembl_value": "5.13",
+          "raw_ref": "d70d973eab2a208bae62",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Polyunsaturated fatty acid 5-lipoxygenase",
+            "uniprot_accessions": [
+              "P09917"
+            ],
+            "raw_ref": "1e46dc4036d209c59c39"
+          },
+          "document": {
+            "chembl_id": "CHEMBL1152306",
+            "pmid": 18976930,
+            "doi": "10.1016/j.bmc.2008.10.038",
+            "title": "Characterization of novel furan compounds on the basis of their radical scavenging activity and cytoprotective effects against glutamate- and lipopolysaccharide-induced insults.",
+            "raw_ref": "959de83eba9295a237a8"
+          }
+        },
+        {
+          "activity_id": 16843490,
+          "molecule_chembl_id": "CHEMBL25948",
+          "target_chembl_id": "CHEMBL4618",
+          "target_pref_name": "Leukotriene A-4 hydrolase",
+          "target_organism": "Homo sapiens",
+          "assay_organism": null,
+          "assay_chembl_id": "CHEMBL3877052",
+          "assay_type": "B",
+          "assay_description": "Inhibition of recombinant C-terminal His-tagged human LTA4H aminopeptidase activity expressed in Escherichia coli using L-alanine-4-nitro-anilide hydrochloride as substrate preincubated for 20 mins followed by substrate addition",
+          "standard_type": "IC50",
+          "standard_relation": "=",
+          "standard_value": "12540.0",
+          "standard_units": "nM",
+          "data_validity_comment": null,
+          "document_chembl_id": "CHEMBL3875224",
+          "pchembl_value": "4.90",
+          "raw_ref": "d70d973eab2a208bae62",
+          "level": "C_or_U_pending_review",
+          "scope": "bioensayo recuperado, no evaluado; target_organism se refiere a la anotación de diana",
+          "limitation": "Identidad química o resultado de bioensayo; no demuestra efecto de una preparación vegetal ni eficacia/seguridad clínica.",
+          "target": {
+            "type": "SINGLE PROTEIN",
+            "organism": "Homo sapiens",
+            "name": "Leukotriene A-4 hydrolase",
+            "uniprot_accessions": [
+              "P09960"
+            ],
+            "raw_ref": "377ef9b15a7114568e63"
+          },
+          "document": {
+            "chembl_id": "CHEMBL3875224",
+            "pmid": 28065501,
+            "doi": "10.1016/j.bmc.2016.12.048",
+            "title": "Synthesis, docking, cytotoxicity, and LTA4H inhibitory activity of new gingerol derivatives as potential colorectal cancer therapy.",
+            "raw_ref": "60eafe447324384ce717"
+          }
+        }
+      ],
+      "literature": [
+        {
+          "pmid": "27318094",
+          "title": "Edible ginger-derived nanoparticles: A novel therapeutic approach for the prevention and treatment of inflammatory bowel disease and colitis-associated cancer.",
+          "year": "2016 Sep",
+          "journal": "Biomaterials",
+          "raw_ref": "f789d0e7a31883c32a22",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "27290916",
+          "title": "Anticancer Potential of Ginger: Mechanistic and Pharmaceutical Aspects.",
+          "year": "2016",
+          "journal": "Curr Pharm Des",
+          "raw_ref": "f789d0e7a31883c32a22",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        },
+        {
+          "pmid": "33793045",
+          "title": "6-Paradol Acts as a Potential Anti-obesity Vanilloid from Grains of Paradise.",
+          "year": "2021 Aug",
+          "journal": "Mol Nutr Food Res",
+          "raw_ref": "f789d0e7a31883c32a22",
+          "level": "U",
+          "status": "Resultado bibliográfico sin evaluación de texto completo"
+        }
+      ],
+      "identity": {
+        "CID": 5281794,
+        "MolecularFormula": "C17H24O3",
+        "MolecularWeight": "276.4",
+        "SMILES": "CCCCC/C=C/C(=O)CCC1=CC(=C(C=C1)O)OC",
+        "InChIKey": "OQWKEEOHDMUXEO-BQYQJAHWSA-N",
+        "raw_ref": "2bae009b6ac128382e6f"
+      },
+      "chembl_matches": [
+        {
+          "chembl_id": "CHEMBL25948",
+          "name": "SHOGAOL",
+          "raw_ref": "1a89acebcb17ce2368a8"
+        }
+      ],
+      "activity_total": 3,
+      "pubmed_query": "(\"6-shogaol\"[Title/Abstract]) AND (pharmacology[Title/Abstract] OR mechanism[Title/Abstract])",
+      "pubmed_total": "133"
+    }
+  ]
+}

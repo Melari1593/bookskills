@@ -1,0 +1,18 @@
+"""Optional browser smoke test once a real Chromium is installed."""
+import os,shutil
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+with sync_playwright() as p:
+    exe=os.environ.get("CHROMIUM") or (p.chromium.executable_path if Path(p.chromium.executable_path).exists() else shutil.which("chromium"))
+    b=p.chromium.launch(executable_path=exe,headless=True,args=["--no-sandbox"])
+    page=b.new_page(viewport={"width":1280,"height":900});errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto((root/"academy.html").as_uri())
+    assert "W01" in page.locator("#nextStep").inner_text()
+    page.locator("#practiceScore").fill("90");page.locator("#practiceSafety").check();page.locator("#savePractice").click()
+    assert "1/24" in page.locator("#stats").inner_text()
+    page.locator("#exportState").click();assert "W01" in page.locator("#backupText").input_value()
+    page.set_viewport_size({"width":390,"height":844});assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors,errors
+    b.close()
+print("Academy browser PASS")

@@ -1,0 +1,44 @@
+"""Short original paraphrases of publicly documented traditions; not clinical claims."""
+from pathlib import Path
+import json
+S=[
+("NET-S01","OMS — Estrategia mundial sobre medicina tradicional 2025–2034","https://www.who.int/es/publications/i/item/9789240113176","Respeto cultural, evidencia, sostenibilidad y seguridad."),
+("NET-S02","Administración de Medicina China de Beijing — 生姜, 2023","https://zyj.beijing.gov.cn/sy/ccjy/202311/t20231123_3307901.html","Categorías de la materia médica china, no evaluación biomédica."),
+("NET-S03","Comisión de Salud de Beijing — Hospital Jishuitan, 2021","https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202103/t20210331_2341389.html","Distinción entre rizoma fresco y seco; categorías tradicionales."),
+("NET-S04","Departamento de Medicina China, Ministerio de Salud de Taiwán — 桂枝湯","https://dep.mohw.gov.tw/DOCMAP/cp-866-5546-108.html","Inventario documental de la fórmula Gui Zhi Tang; no se reproducen proporciones."),
+("NET-S05","Ministerio de Salud de Colombia — Vademécum colombiano de plantas medicinales, achiote","https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/SA/vademecum-colombiano-plantas-medicinales.pdf?ID=14336#page=5","Compendio histórico, no registro actual ni evidencia clínica."),
+("NET-S06","EMA — Zingiberis rhizoma","https://www.ema.europa.eu/en/medicines/herbal/zingiberis-rhizoma","Diferencia de uso tradicional y bien establecido por preparación."),
+("NET-S07","EMA — Calendulae flos","https://www.ema.europa.eu/en/medicines/herbal/calendulae-flos","Categoría de uso tradicional, preparados específicos."),
+("NET-S08","NCCIH — Licorice Root: Usefulness and Safety","https://www.nccih.nih.gov/health/licorice-root","Riesgos del regaliz; no evaluación de fórmula completa."),
+("NET-S09","Secretaría Distrital de Planeación — Uso de plantas por comunidades campesinas rurales de Bogotá","https://inventariobogota.sdp.gov.co/estudios/uso-de-las-plantas-por-comunidades-campesinas-en-la-ruralidad-de-bogot%C3%A1-dc-0","Investigación local de 18 sabedores; no atribuir prácticas concretas sin fuente y consentimiento."),
+("NET-S10","UniProt — documentación API","https://www.uniprot.org/api-documentation/","Identificadores y anotaciones de proteína; CC BY 4.0."),
+("NET-S11","Reactome — Content Service","https://reactome.org/ContentService","Servicio de mapeo a rutas inferiores; no prueba modulación."),
+("NET-S12","Reactome — licencia de datos","https://reactome.org/license/","Atribución de Reactome; datos de base CC0 según acuerdo."),
+("NET-S13","OMS — Agenda global de investigación TCIM 2025–2034","https://www.who.int/publications/i/item/9789240124738","Gobernanza de conocimientos, socios y prioridades de investigación.")
+]
+sources=[dict(id=i,title=t,url=u,scope=s,checked="2026-12-28") for i,t,u,s in S]
+R=[
+dict(id="TRAD-01",plant_id="PL07",system="MTC",title="Sheng Jiang (生姜)",part="rizoma fresco",description="En la fuente se clasifica como acre y de naturaleza templada; se asocia a los meridianos de pulmón, bazo y estómago en el marco tradicional.",limitation="Las categorías no son órganos, dianas, estados fisiológicos o diagnósticos biomédicos; no se extrapola desde rizoma seco.",sources=["NET-S02"]),
+dict(id="TRAD-02",plant_id="PL07",system="MTC",title="Gan Jiang (干姜)",part="rizoma seco",description="El texto institucional distingue la presentación seca, caracterizada como acre y caliente dentro de la materia médica china.",limitation="No implica la misma composición, dosis ni eficacia de Sheng Jiang.",sources=["NET-S03"]),
+dict(id="TRAD-03",plant_id="PL03",system="Etnobotánica documentada",title="Achiote en compendio colombiano",part="semillas",description="El vademécum compila usos digestivos históricos de la semilla.",limitation="La fuente no atribuye una comunidad específica para este registro. No equivale a indicación autorizada actual, eficacia ni seguridad. No reproducir preparados.",sources=["NET-S05"]),
+dict(id="TRAD-04",plant_id="PL07",system="Categoría regulatoria europea",title="Jengibre — uso tradicional EMA",part="preparaciones especificadas del rizoma seco",description="La monografía distingue molestias digestivas leves de la indicación bien establecida para una preparación específica frente a la cinetosis.",limitation="No equiparar uso tradicional con eficacia demostrada. No se transfiere a la planta fresca ni a fórmulas.",sources=["NET-S06"]),
+dict(id="TRAD-05",plant_id="PL08",system="Categoría regulatoria europea",title="Caléndula — uso tradicional EMA",part="preparados de flores de la monografía",description="El comité registra usos tradicionales en molestias cutáneas leves y heridas menores.",limitation="No es una nueva evaluación de eficacia, ni licencia colombiana. Ver CL18 y seguridad v0.4.",sources=["NET-S07"])]
+F=dict(id="FORM-01",title="Gui Zhi Tang (桂枝湯)",system="MTC · inventario documental taiwanés",sources=["NET-S04"],ingredients=[
+dict(id="MAT-01",label="Gui Zhi 桂枝",material="ramita de canela (nombre de materia médica)",status="taxón y producto no verificados para el atlas"),
+dict(id="MAT-02",label="Bai Shao 白芍",material="raíz de peonía blanca (nombre de materia médica)",status="taxón y producto no verificados para el atlas"),
+dict(id="MAT-03",label="Zhi Gan Cao 炙甘草",material="regaliz procesado (nombre de materia médica)",status="taxón y procesamiento específico no verificados; revisar riesgo de regaliz",sources=["NET-S08"]),
+dict(id="MAT-04",label="Sheng Jiang 生姜",material="rizoma fresco de jengibre",plant_id="PL07",tradition_id="TRAD-01",status="vínculo nominal con taxón del atlas, no equivalencia de preparación"),
+dict(id="MAT-05",label="Da Zao 大棗",material="fruto de azufaifo (nombre de materia médica)",status="taxón y producto no verificados para el atlas")],
+limitation="Inventario sin cantidades, proporciones, indicaciones ni método. No se analizó composición, seguridad, eficacia, sinergia ni interacciones de la fórmula.")
+cases=[
+("NET-C01","Taxonomía de un preparado","Compara Sheng Jiang con Gan Jiang: ¿son intercambiables?","No. Mismo taxón nominal, distinta materia prima y proceso; categorías tradicionales no son biomarcadores."),
+("NET-C02","Fórmula compleja","En Gui Zhi Tang, ¿cuántas materias faltan verificar contra el atlas? ¿Una alerta de regaliz implica que se evaluó la mezcla?","Cuatro materias no están verificadas contra el atlas; el enlace de jengibre es nominal. El regaliz requiere evaluación independiente; no se ha evaluado la mezcla."),
+("NET-C03","Ética y etnobotánica","¿Puede atribuirse el uso del achiote a las comunidades rurales de Bogotá únicamente por el estudio local?","No. Son fuentes distintas; registrar procedencia, autorización, contexto y atribución específica antes de cualquier uso de conocimiento."),
+("NET-C04","Contexto del bioensayo","Selecciona quercetina. Compara todos los registros con filtro prudente.","Los dos registros mencionan hígado de oveja; la anotación humana no convierte al ensayo en humano. El filtro los excluye."),
+("NET-C05","Complejos","Selecciona kaempferol y revisa las subunidades de los complejos anotados.","La anotación de un complejo no prueba unión directa a cada componente. Requiere confirmación de diana, especie y selectividad."),
+("NET-C06","Convergencia sin sinergia","Compara gingerol y shogaol por rutas compartidas; activa y desactiva el filtro de calidad.","Una ruta compartida es contexto basado en anotación, no sinergia ni acción terapéutica; el resultado depende de muestra y filtro."),
+("NET-C07","Brecha","Selecciona orientina y busca sus rutas.","No hay bioensayos recuperados en esta muestra. No implica inactividad ni ausencia de dianas."),
+("NET-C08","Plan de falsación","Propón pruebas para una hipótesis sobre una ruta de jengibre.","Primero verificar composición y exposición; después bioensayo reproducible con controles, selectividad, perturbación de la ruta y validación independiente. Un resultado nulo falsaría la hipótesis delimitada.")
+]
+data=dict(schema_version="0.6.0",notice="Documentación histórica o regulatoria y redes de anotaciones. No se proponen tratamientos, dosis, diagnóstico de MTC, equivalencia, eficacia ni seguridad clínica.",sources=sources,traditions=R,formula=F,cases=[dict(id=i,title=t,question=q,answer=a) for i,t,q,a in cases],ethics=["Identidad y parte verificadas; no trasladar nombres comunes entre comunidades.", "Reconocer titularidad y cosmovisión, consentimiento y gobernanza del conocimiento; compartir beneficios de manera justa.", "No extrapolar el estudio campesino distrital a una comunidad o especie no documentada.", "No recolectar, comercializar ni difundir saberes restringidos; consultar permisos y conservación antes de investigación."])
+(Path(__file__).resolve().parent/"tradition.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8")

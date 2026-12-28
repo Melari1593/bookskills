@@ -1,0 +1,455 @@
+{
+  "schema_version": "0.7.0",
+  "notice": "Metadatos públicos reales separados de señales, cultivos y ensayos ficticios. No se identificó una muestra real, no se ejecutó cultivo ni cribado y no se valida un medicamento.",
+  "sources": [
+    {
+      "id": "DISC-S01",
+      "title": "PubChem PUG REST",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+      "scope": "Masa monoisotópica, fórmula, InChIKey, CID.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S02",
+      "title": "Sumner et al. 2007 — MSI, reporte mínimo químico",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24039616/",
+      "scope": "Identificación y anotación requieren distinguir evidencias y documentar contexto.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S03",
+      "title": "Wang et al. 2016 — GNPS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27504778/",
+      "scope": "Redes de espectros MS/MS y curación comunitaria; no se consultó GNPS en esta versión.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S04",
+      "title": "Chen et al. 2024 — Genoma y biosíntesis de 6-gingerol",
+      "url": "https://doi.org/10.1111/tpj.16625",
+      "scope": "Fig. 6 y disponibilidad de datos; ensayos de interacción promotor/TF y reportero.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S05",
+      "title": "Li et al. 2021 — Genoma haplotípico y ruta de gingeroles",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34354044/",
+      "scope": "Ruta de 12 familias propuesta con genoma, transcriptoma y metaboloma.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S06",
+      "title": "NCBI BioProject: documentación",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/docs/faq/",
+      "scope": "Identidad del proyecto de datos; no confirma expresión de un gen.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S07",
+      "title": "Elicitación de suspensiones de Piper cumanense, estudio primario",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33335849/",
+      "scope": "Perfil metabólico dependiente de condiciones; no trasladar a jengibre.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S08",
+      "title": "Zhang, Chung y Oldenburg 1999 — parámetro Z'",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10838414/",
+      "scope": "Separación y dispersión de controles de ensayo.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S09",
+      "title": "NIH Assay Guidance Manual — interferencias en HCS",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK615088/",
+      "scope": "Falsas respuestas por artefactos, citotoxicidad y controles ortogonales.",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "DISC-S10",
+      "title": "FDA — Botanical Drug Development, 2016",
+      "url": "https://www.fda.gov/files/drugs/published/Botanical-Drug-Development--Guidance-for-Industry.pdf#page=28",
+      "scope": "Identidad, consistencia de lotes y evaluación integral; no registro colombiano.",
+      "checked": "2026-12-28"
+    }
+  ],
+  "features": [
+    {
+      "id": "FEAT-01",
+      "label": "Señal isobárica A",
+      "mz": 285.0405,
+      "adduct": "[M-H]-",
+      "rt_min": 4.2,
+      "area": 20000,
+      "blank": 40,
+      "qc": [
+        19600,
+        20400,
+        20000
+      ],
+      "fragments": [
+        100,
+        50,
+        20,
+        0,
+        0,
+        5
+      ]
+    },
+    {
+      "id": "FEAT-02",
+      "label": "Señal isobárica B",
+      "mz": 431.0984,
+      "adduct": "[M-H]-",
+      "rt_min": 6.1,
+      "area": 16000,
+      "blank": 80,
+      "qc": [
+        15500,
+        16000,
+        16500
+      ],
+      "fragments": [
+        90,
+        45,
+        19,
+        0,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "FEAT-03",
+      "label": "Señal de comparación gingerol",
+      "mz": 295.1905,
+      "adduct": "[M+H]+",
+      "rt_min": 8.0,
+      "area": 30000,
+      "blank": 120,
+      "qc": [
+        30200,
+        29400,
+        30400
+      ],
+      "fragments": [
+        0,
+        10,
+        0,
+        90,
+        30,
+        8
+      ]
+    },
+    {
+      "id": "FEAT-04",
+      "label": "Señal sin candidato en panel",
+      "mz": 350.1234,
+      "adduct": "[M+H]+",
+      "rt_min": 5.7,
+      "area": 20000,
+      "blank": 200,
+      "qc": [
+        19500,
+        20000,
+        20500
+      ],
+      "fragments": [
+        10,
+        0,
+        50,
+        0,
+        25,
+        5
+      ]
+    },
+    {
+      "id": "FEAT-05",
+      "label": "Señal con control de calidad insuficiente",
+      "mz": 447.0933,
+      "adduct": "[M-H]-",
+      "rt_min": 7.2,
+      "area": 1200,
+      "blank": 600,
+      "qc": [
+        100,
+        1000,
+        2300
+      ],
+      "fragments": [
+        100,
+        45,
+        30,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "fragment_bins": [
+    75,
+    100,
+    125,
+    150,
+    175,
+    200
+  ],
+  "groups": [
+    {
+      "id": "CULT-A",
+      "label": "Control hipotético",
+      "days": 10,
+      "replicates": [
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "CULT-B",
+      "label": "Condición B hipotética",
+      "days": 10,
+      "replicates": [
+        [
+          6,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "CULT-C",
+      "label": "Condición C hipotética",
+      "days": 12,
+      "replicates": [
+        [
+          12,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          13,
+          6
+        ]
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "HIT-A",
+      "label": "Señal A",
+      "primary": [
+        36,
+        40,
+        38
+      ],
+      "orthogonal_pct": 61,
+      "viability_pct": 95,
+      "interference": false
+    },
+    {
+      "id": "HIT-B",
+      "label": "Señal B",
+      "primary": [
+        20,
+        21,
+        19
+      ],
+      "orthogonal_pct": 4,
+      "viability_pct": 96,
+      "interference": true
+    },
+    {
+      "id": "HIT-C",
+      "label": "Señal C",
+      "primary": [
+        18,
+        20,
+        22
+      ],
+      "orthogonal_pct": 80,
+      "viability_pct": 41,
+      "interference": false
+    },
+    {
+      "id": "HIT-D",
+      "label": "Señal D",
+      "primary": [
+        45,
+        46,
+        44
+      ],
+      "orthogonal_pct": null,
+      "viability_pct": null,
+      "interference": null
+    }
+  ],
+  "controls": {
+    "high": [
+      99,
+      100,
+      101,
+      98,
+      102
+    ],
+    "low": [
+      9,
+      10,
+      11,
+      8,
+      12
+    ]
+  },
+  "genes": [
+    {
+      "id": "BIO-ZoMYB106",
+      "label": "ZoMYB106",
+      "kind": "factor de transcripción",
+      "scope": "Símbolo del artículo; acceso de secuencia no verificado."
+    },
+    {
+      "id": "BIO-ZobHLH148",
+      "label": "ZobHLH148",
+      "kind": "factor de transcripción",
+      "scope": "Símbolo del artículo; acceso de secuencia no verificado."
+    },
+    {
+      "id": "BIO-ZoCCOMT1",
+      "label": "ZoCCOMT1",
+      "kind": "gen de enzima anotada",
+      "scope": "Gen de vía reportada; no se validó acceso ni actividad enzimática local."
+    },
+    {
+      "id": "BIO-ZoCCOMT2",
+      "label": "ZoCCOMT2",
+      "kind": "gen de enzima anotada",
+      "scope": "Gen de vía reportada; no se validó acceso ni actividad enzimática local."
+    }
+  ],
+  "relations": [
+    {
+      "source": "BIO-ZoMYB106",
+      "target": "BIO-ZoCCOMT1",
+      "relation": "unión a promotor y aumento de señal de reportero reportados",
+      "evidence": "Y1H, EMSA y reportero en hojas de tabaco; no demuestra flujo metabólico causal in planta",
+      "sources": [
+        "DISC-S04"
+      ]
+    },
+    {
+      "source": "BIO-ZoMYB106",
+      "target": "BIO-ZoCCOMT2",
+      "relation": "unión a promotor y aumento de señal de reportero reportados",
+      "evidence": "Y1H, EMSA y reportero en hojas de tabaco; no demuestra flujo metabólico causal in planta",
+      "sources": [
+        "DISC-S04"
+      ]
+    },
+    {
+      "source": "BIO-ZobHLH148",
+      "target": "BIO-ZoCCOMT1",
+      "relation": "unión a promotor y aumento de señal de reportero reportados",
+      "evidence": "Y1H, EMSA y reportero en hojas de tabaco; no demuestra flujo metabólico causal in planta",
+      "sources": [
+        "DISC-S04"
+      ]
+    },
+    {
+      "source": "BIO-ZobHLH148",
+      "target": "BIO-ZoCCOMT2",
+      "relation": "unión a promotor y aumento de señal de reportero reportados",
+      "evidence": "Y1H, EMSA y reportero en hojas de tabaco; no demuestra flujo metabólico causal in planta",
+      "sources": [
+        "DISC-S04"
+      ]
+    }
+  ],
+  "families": [
+    "PAL",
+    "C4H",
+    "4CL",
+    "CST",
+    "C3’H",
+    "C3OMT",
+    "CCOMT",
+    "CSE",
+    "PKS",
+    "AOR",
+    "DHN",
+    "DHT"
+  ],
+  "cases": [
+    {
+      "id": "DISC-C01",
+      "title": "Masa no identifica",
+      "question": "FEAT-01 en 5 ppm: ¿qué candidatos coinciden?",
+      "answer": "Kaempferol y luteolina, misma fórmula y masa. Confirmar con estándar y propiedades ortogonales; no hay identidad."
+    },
+    {
+      "id": "DISC-C02",
+      "title": "Isómeros de conjugación",
+      "question": "FEAT-02: ¿se diferencia vitexina de isovitexina por masa?",
+      "answer": "No; misma masa monoisotópica en este panel. Necesita evidencia independiente."
+    },
+    {
+      "id": "DISC-C03",
+      "title": "Candidato único ≠ confirmado",
+      "question": "FEAT-03: interpreta el resultado a 5 ppm.",
+      "answer": "6-gingerol es compatible en el panel, pero no se ha medido en muestra real; no hay identificación ni efecto farmacológico."
+    },
+    {
+      "id": "DISC-C04",
+      "title": "Blanco y precisión",
+      "question": "FEAT-05: ¿debe pasar a anotación?",
+      "answer": "No: blanco alto y CV alto. Revisar controles; no declarar ausencia ni identidad."
+    },
+    {
+      "id": "DISC-C05",
+      "title": "Red molecular simulada",
+      "question": "Compara FEAT-01 y FEAT-02 con FEAT-03 usando el coseno.",
+      "answer": "A/B tienen vectores ficticios similares y misma polaridad. C tiene polaridad distinta: comparación no evaluable. No son espectros publicados."
+    },
+    {
+      "id": "DISC-C06",
+      "title": "Gen y producto",
+      "question": "¿Qué demuestra el artículo de Chen?",
+      "answer": "Interacción con promotores y señal de reportero en modelos descritos; no validación de actividad enzimática ni concentración de producto en cualquier cultivo."
+    },
+    {
+      "id": "DISC-C07",
+      "title": "Rendimiento celular",
+      "question": "Compara CULT-A/B/C: concentra por g, mg/L y productividad media por día.",
+      "answer": "La mayor concentración por g no garantiza el mayor título ni productividad. C tiene más título; revisar duración, variación y balance."
+    },
+    {
+      "id": "DISC-C08",
+      "title": "Cribado y artefactos",
+      "question": "Evalúa HIT-A a HIT-D con los controles fijos.",
+      "answer": "A solo candidato didáctico a revisión; B interferencia, C citotoxicidad, D faltan controles. Ninguno es medicamento."
+    },
+    {
+      "id": "DISC-C09",
+      "title": "Falsación y transferencia",
+      "question": "Diseña un plan para validar una hipótesis de composición/actividad en jengibre.",
+      "answer": "Identidad y estándar, matriz y lote, bioensayos ortogonales, controles, replicación, exposición y seguridad. Resultado nulo reproducido o artefacto descarta la hipótesis delimitada."
+    }
+  ]
+}

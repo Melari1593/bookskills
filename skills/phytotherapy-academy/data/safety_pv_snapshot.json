@@ -1,0 +1,51 @@
+{
+  "id": "SAFE-PV01",
+  "query": "patient.drug.medicinalproduct:(\"ST JOHNS WORT\" OR \"ST JOHN'S WORT\" OR \"HYPERICUM PERFORATUM\")",
+  "url": "https://api.fda.gov/drug/event.json?search=patient.drug.medicinalproduct%3A%28%22ST+JOHNS+WORT%22+OR+%22ST+JOHN%27S+WORT%22+OR+%22HYPERICUM+PERFORATUM%22%29&count=patient.reaction.reactionmeddrapt.exact&limit=8",
+  "retrieved_at": "2026-12-27T17:58:02.806530+00:00",
+  "status": "retrieved_aggregate",
+  "source": "SAFE-S16",
+  "limitation": "Agregados de notificaciones FAERS que coinciden con nombres declarados. No son pacientes únicos, incidencia, riesgo relativo, causalidad ni evidencia de una interacción específica. Mayúsculas y nombres variantes pueden afectar la recuperación.",
+  "data": {
+    "meta": {
+      "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+      "terms": "https://open.fda.gov/terms/",
+      "license": "https://open.fda.gov/license/",
+      "last_updated": "2026-10-28"
+    },
+    "results": [
+      {
+        "term": "FATIGUE",
+        "count": 94
+      },
+      {
+        "term": "ANXIETY",
+        "count": 90
+      },
+      {
+        "term": "DRUG INTERACTION",
+        "count": 86
+      },
+      {
+        "term": "NAUSEA",
+        "count": 86
+      },
+      {
+        "term": "DEPRESSION",
+        "count": 74
+      },
+      {
+        "term": "DIZZINESS",
+        "count": 67
+      },
+      {
+        "term": "SUICIDAL IDEATION",
+        "count": 64
+      },
+      {
+        "term": "HEADACHE",
+        "count": 63
+      }
+    ]
+  }
+}

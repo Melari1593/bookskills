@@ -1,0 +1,1193 @@
+{
+  "schema_version": "0.2.0",
+  "date": "2026-12-27",
+  "title": "Phytotherapy Academy — Atlas botánico y evidencia",
+  "disclaimer": "Educativo, revisión inicial de fuentes seleccionadas; no es guía clínica ni revisión sistemática. No administrar preparados a partir de este atlas.",
+  "levels": {
+    "A": "Alta confianza clínica, no asignada en esta edición",
+    "B": "Evidencia humana con limitaciones",
+    "C": "Preclínica",
+    "D": "Hipótesis computacional",
+    "U": "No evaluada/insuficiente/tradición",
+    "N/A": "Hecho analítico o de seguridad; no nivel de eficacia"
+  },
+  "sources": [
+    {
+      "id": "K01",
+      "title": "Kew POWO — Psidium guajava",
+      "url": "https://powo.science.kew.org/taxon/600841-1",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K02",
+      "title": "Kew POWO — Theobroma cacao",
+      "url": "https://powo.science.kew.org/taxon/320783-2",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K03",
+      "title": "Kew POWO — Bixa orellana",
+      "url": "https://powo.science.kew.org/taxon/33335-2",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K04",
+      "title": "Kew POWO — Lippia alba",
+      "url": "https://powo.science.kew.org/taxon/141020-2",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K05",
+      "title": "Kew POWO — Passiflora tripartita var. mollissima",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:282224-2",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K05b",
+      "title": "Kew POWO — Passiflora tripartita, especie",
+      "url": "https://powo.science.kew.org/taxon/675547-1",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K06",
+      "title": "Kew POWO — Mentha × piperita",
+      "url": "https://powo.science.kew.org/taxon/450969-1",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K07",
+      "title": "Kew POWO — Zingiber officinale",
+      "url": "https://powo.science.kew.org/taxon/798372-1",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K08",
+      "title": "Kew POWO — Calendula officinalis",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:187894-1/general-information",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K09",
+      "title": "Kew POWO — Sabdariffa gossypiifolia",
+      "url": "https://powo.science.kew.org/taxon/77361038-1/general-information",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K09s",
+      "title": "Kew POWO — Hibiscus sabdariffa, sinónimo en POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:326388-2",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "K10",
+      "title": "Kew POWO — Hypericum perforatum",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:433719-1/general-information",
+      "kind": "taxonomía",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P01",
+      "title": "Liang et al. (2005). Flavonoid identification in guava leaves",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15947448/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P02",
+      "title": "Birdi et al. (2020). Open randomized guava leaf decoction trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32507357/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P03",
+      "title": "Sesso et al. (2022). COSMOS cocoa extract trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35294962/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P04",
+      "title": "Bouvier et al. (2003). Bixin biosynthesis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12829782/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P05",
+      "title": "Jaramillo-Colorado et al. (2012). Colombian essential oils",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21936639/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P06",
+      "title": "Simirgiotis et al. (2013). Fruit flavonoids in P. tripartita",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23358325/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P07",
+      "title": "Ingrosso et al. (2022). Peppermint oil in IBS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35942669/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P08",
+      "title": "Chemical constituents of Zingiber officinale rhizomes (2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20506819/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P09",
+      "title": "Ellis et al. (2022). Hibiscus and cardiometabolic markers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34927694/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P10",
+      "title": "Opletal et al. (2017). Calyx anthocyanin analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30549821/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "P11",
+      "title": "Ng et al. (2017). Meta-analysis of Hypericum in depression",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28064110/",
+      "kind": "resumen de artículo",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "N01",
+      "title": "NCCIH: peppermint oil",
+      "url": "https://www.nccih.nih.gov/health/peppermint-oil",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "N02",
+      "title": "NCCIH: ginger",
+      "url": "https://www.nccih.nih.gov/health/ginger",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "N03",
+      "title": "NCCIH: herb–drug interactions",
+      "url": "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "E01",
+      "title": "EMA monograph — peppermint oil",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-aetheroleum",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "E02",
+      "title": "EMA monograph — Calendula flos",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-calendula-officinalis-l-flos-revision-1_en.pdf",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "E03",
+      "title": "EMA assessment — Calendula flos",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-calendula-officinalis-l-flos-revision-1_en.pdf",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "E04",
+      "title": "EMA assessment — Hypericum herba",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-hypericum-perforatum-l-herba-revision-1_en.pdf",
+      "kind": "evaluación institucional",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS01",
+      "title": "Manual de fitoterapia — Castillo y Martínez Solís",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/castillo-manual-fitoterapia/README.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS02",
+      "title": "Herbal Medicines — Barnes et al.",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/barnes-herbal-medicines/README.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS03",
+      "title": "Enciclopedia de fitoterapia — Berdonces",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/enciclopedia-fitoterapia/README.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS04",
+      "title": "Healing Herbal Infusions",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/healing-herbal-infusions/README.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS05",
+      "title": "Materia medica china — Tierra",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/tierra-materia-medica-china/README.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS06",
+      "title": "Chinese Herbal Medicine — Liu et al.",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/grafos/liu-tseng-yang-formulas-chinas/README.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    },
+    {
+      "id": "BS07",
+      "title": "Nutracéuticos",
+      "url": "https://github.com/Melari1593/bookskills/blob/main/.claude/skills/nutraceuticos/SKILL.md",
+      "kind": "apoyo curricular v0.1",
+      "consulted": "2026-12-27"
+    }
+  ],
+  "plants": [
+    {
+      "id": "PL01",
+      "name": "Guayaba",
+      "taxon": "Psidium guajava L.",
+      "family": "Myrtaceae",
+      "group": "Colombia: cultivada",
+      "region": "POWO: cultígeno originario de Perú, introducido en Colombia.",
+      "habit": "Arbusto o árbol",
+      "aliases": [],
+      "organs": [
+        "hoja",
+        "fruto"
+      ],
+      "taxonomy_sources": [
+        "K01"
+      ],
+      "bookskills": [
+        "BS01",
+        "BS07"
+      ],
+      "modules": [
+        1,
+        2,
+        5,
+        11
+      ],
+      "exercise": "Comparar el extracto alcohólico analítico con la decocción ensayada; construir PICO y evaluar sesgo por falta de cegamiento.",
+      "claims": [
+        {
+          "id": "CL01",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "hoja",
+          "preparation": "extracto alcohólico de hojas",
+          "context": "HPLC-UV y HPLC-MS, muestra del estudio",
+          "statement": "Se identificaron quercetina y kaempferol en el extracto de hojas.",
+          "limitation": "No se puede atribuir la composición de esa muestra a todas las decocciones o al fruto.",
+          "sources": [
+            "P01"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Quercetina"
+            },
+            {
+              "kind": "compuesto",
+              "label": "Kaempferol"
+            }
+          ]
+        },
+        {
+          "id": "CL02",
+          "kind": "clínica",
+          "level": "B",
+          "part": "hoja",
+          "preparation": "decocción de hojas, variedad Sardar india",
+          "context": "109 adultos incluidos; ensayo aleatorizado abierto de cinco días",
+          "statement": "El ensayo reportó menor tiempo hasta normalización de deposiciones en un grupo de intervención.",
+          "limitation": "Estudio abierto, registro retrospectivo y variedad específica; no demuestra equivalencia con guayaba colombiana ni sustituye rehidratación.",
+          "sources": [
+            "P02"
+          ],
+          "entities": [
+            {
+              "kind": "indicación investigada",
+              "label": "Diarrea aguda no complicada"
+            },
+            {
+              "kind": "desenlace",
+              "label": "Normalización de deposiciones"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL02",
+      "name": "Cacao",
+      "taxon": "Theobroma cacao L.",
+      "family": "Malvaceae",
+      "group": "Colombia: nativa",
+      "region": "Nativo de América tropical, incluida Colombia, según POWO.",
+      "habit": "Árbol",
+      "aliases": [],
+      "organs": [
+        "semilla"
+      ],
+      "taxonomy_sources": [
+        "K02"
+      ],
+      "bookskills": [
+        "BS07"
+      ],
+      "modules": [
+        2,
+        5,
+        7,
+        11,
+        12
+      ],
+      "exercise": "Distinguir desenlace primario, secundarios y análisis por protocolo de COSMOS.",
+      "claims": [
+        {
+          "id": "CL03",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "semilla",
+          "preparation": "extracto de cacao usado en COSMOS",
+          "context": "Producto específico del ensayo clínico",
+          "statement": "El extracto estudiado aportaba flavanoles, incluida epicatequina.",
+          "limitation": "No equivale a chocolate comercial ni a todas las variedades.",
+          "sources": [
+            "P03"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Epicatequina"
+            },
+            {
+              "kind": "clase química",
+              "label": "Flavanoles"
+            }
+          ]
+        },
+        {
+          "id": "CL04",
+          "kind": "clínica",
+          "level": "B",
+          "part": "semilla",
+          "preparation": "extracto de cacao usado en COSMOS",
+          "context": "21 442 adultos mayores, ensayo doble ciego contra placebo",
+          "statement": "No se demostró una reducción estadísticamente significativa del desenlace cardiovascular compuesto primario.",
+          "limitation": "No interpretar subgrupos o análisis secundarios como éxito primario. Sin extrapolación a cacao alimentario.",
+          "sources": [
+            "P03"
+          ],
+          "entities": [
+            {
+              "kind": "indicación investigada",
+              "label": "Prevención cardiovascular"
+            },
+            {
+              "kind": "desenlace",
+              "label": "Eventos cardiovasculares compuestos"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL03",
+      "name": "Achiote",
+      "taxon": "Bixa orellana L.",
+      "family": "Bixaceae",
+      "group": "Colombia: nativa",
+      "region": "Nativa de México a América tropical, incluida Colombia.",
+      "habit": "Arbusto o árbol",
+      "aliases": [],
+      "organs": [
+        "semilla"
+      ],
+      "taxonomy_sources": [
+        "K03"
+      ],
+      "bookskills": [
+        "BS07"
+      ],
+      "modules": [
+        2,
+        10,
+        11,
+        12
+      ],
+      "exercise": "Diseñar una ficha de identidad y caracterización de pigmento; distinguir colorante de medicamento.",
+      "claims": [
+        {
+          "id": "CL05",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "semilla",
+          "preparation": "pigmento de semilla estudiado",
+          "context": "Trabajo de investigación de biosíntesis",
+          "statement": "La bixina es un pigmento de semillas utilizado en alimentos y cosmética.",
+          "limitation": "La identificación de un pigmento o la ruta biosintética no establece eficacia clínica ni seguridad de un extracto.",
+          "sources": [
+            "P04"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Bixina"
+            }
+          ]
+        },
+        {
+          "id": "CL06",
+          "kind": "clínica",
+          "level": "U",
+          "part": "semilla",
+          "preparation": "extracto no definido",
+          "context": "No se evaluó evidencia humana terapéutica en esta edición",
+          "statement": "No se clasifica ningún beneficio clínico de achiote.",
+          "limitation": "Buscar una preparación y un desenlace definidos. U no significa ineficacia.",
+          "sources": [],
+          "entities": []
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL04",
+      "name": "Prontoalivio (identidad elegida)",
+      "taxon": "Lippia alba (Mill.) N.E.Br. ex Britton & P.Wilson",
+      "family": "Verbenaceae",
+      "group": "Colombia: nativa",
+      "region": "Nativa de América tropical y subtropical, incluida Colombia.",
+      "habit": "Subarbusto o arbusto",
+      "aliases": [],
+      "organs": [
+        "material vegetal para aceite; órgano no especificado en resumen"
+      ],
+      "taxonomy_sources": [
+        "K04"
+      ],
+      "bookskills": [
+        "BS01",
+        "BS03"
+      ],
+      "modules": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "exercise": "Comparar quimiotipos registrados y explicar por qué el nombre común no identifica un lote.",
+      "claims": [
+        {
+          "id": "CL07",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "órgano no especificado en resumen",
+          "preparation": "aceites esenciales de muestras colombianas",
+          "context": "GC-MS en investigación de aceites esenciales",
+          "statement": "Se distinguieron quimiotipos limoneno-carvona y citral (geranial-neral).",
+          "limitation": "El quimiotipo y órgano deben autenticarse en cada muestra; composición no implica indicación.",
+          "sources": [
+            "P05"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Limoneno"
+            },
+            {
+              "kind": "compuesto",
+              "label": "Carvona"
+            },
+            {
+              "kind": "compuesto",
+              "label": "Citral"
+            }
+          ]
+        },
+        {
+          "id": "CL08",
+          "kind": "preclínica",
+          "level": "C",
+          "part": "órgano no especificado en resumen",
+          "preparation": "aceites esenciales de muestras colombianas",
+          "context": "Ensayos bacterianos in vitro descritos en el resumen",
+          "statement": "Se reportó actividad sobre comunicación bacteriana en el sistema experimental.",
+          "limitation": "No es prueba de eficacia frente a infección humana; sin instrucciones de cultivo ni aplicación.",
+          "sources": [
+            "P05"
+          ],
+          "entities": [
+            {
+              "kind": "proceso",
+              "label": "Quorum sensing"
+            }
+          ]
+        },
+        {
+          "id": "CL09",
+          "kind": "clínica",
+          "level": "U",
+          "part": "no definida",
+          "preparation": "producto no definido",
+          "context": "Sin evaluación clínica humana en esta edición",
+          "statement": "No se atribuye eficacia clínica al aceite ni a una infusión.",
+          "limitation": "La actividad in vitro no reemplaza ensayos humanos.",
+          "sources": [],
+          "entities": []
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL05",
+      "name": "Curuba",
+      "taxon": "Passiflora tripartita var. mollissima (Kunth) Holm-Niels. & P.M.Jørg.",
+      "family": "Passifloraceae",
+      "group": "Colombia: nativa",
+      "region": "Variedad nativa de Panamá a Venezuela y Perú, incluida Colombia.",
+      "habit": "Trepadora",
+      "aliases": [
+        "Passiflora mollissima (Kunth) L.H.Bailey"
+      ],
+      "organs": [
+        "fruto"
+      ],
+      "taxonomy_sources": [
+        "K05",
+        "K05b"
+      ],
+      "bookskills": [
+        "BS07"
+      ],
+      "modules": [
+        1,
+        2,
+        5,
+        11,
+        12
+      ],
+      "exercise": "Separar evidencia a nivel de especie de evidencia de la variedad colombiana.",
+      "claims": [
+        {
+          "id": "CL10",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "cáscara y jugo del fruto de P. tripartita; variedad no establecida en resumen",
+          "preparation": "extractos analíticos de fruto de P. tripartita en Chile",
+          "context": "Estudio de especie; HPLC-DAD/ESI-MS-MS, aislamiento",
+          "statement": "En muestras chilenas de la especie se aislaron orientina y vitexina, entre otros flavonoides.",
+          "limitation": "No confirma identidad varietal ni presencia en todos los lotes de curuba colombiana.",
+          "sources": [
+            "P06"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Orientina"
+            },
+            {
+              "kind": "compuesto",
+              "label": "Vitexina"
+            }
+          ]
+        },
+        {
+          "id": "CL11",
+          "kind": "clínica",
+          "level": "U",
+          "part": "fruto",
+          "preparation": "preparación no definida",
+          "context": "Sin evaluación humana terapéutica en esta edición",
+          "statement": "No se concluye beneficio terapéutico del consumo ni de un extracto.",
+          "limitation": "Los datos químicos y antioxidantes no establecen eficacia clínica.",
+          "sources": [],
+          "entities": []
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL06",
+      "name": "Menta piperita",
+      "taxon": "Mentha × piperita L.",
+      "family": "Lamiaceae",
+      "group": "Referencia internacional",
+      "region": "Híbrido aceptado en POWO. No se presume origen colombiano.",
+      "habit": "Hierba híbrida",
+      "aliases": [],
+      "organs": [
+        "hojas y partes floridas"
+      ],
+      "taxonomy_sources": [
+        "K06"
+      ],
+      "bookskills": [
+        "BS01",
+        "BS02"
+      ],
+      "modules": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "exercise": "Contrastar cápsula gastroresistente, aceite sin recubrimiento e infusión; revisar efectos adversos.",
+      "claims": [
+        {
+          "id": "CL12",
+          "kind": "clínica",
+          "level": "B",
+          "part": "hojas y partes floridas",
+          "preparation": "aceite de menta; formas ensayadas",
+          "context": "10 ensayos aleatorizados, 1030 participantes, metaanálisis 2022",
+          "statement": "Mejoría de síntomas de intestino irritable frente a placebo en la síntesis; certeza muy baja (autores).",
+          "limitation": "No extrapolar a hojas o preparados caseros. Los eventos adversos fueron más frecuentes.",
+          "sources": [
+            "P07",
+            "N01",
+            "E01"
+          ],
+          "entities": [
+            {
+              "kind": "indicación investigada",
+              "label": "Síndrome de intestino irritable"
+            },
+            {
+              "kind": "desenlace",
+              "label": "Síntomas globales"
+            }
+          ]
+        },
+        {
+          "id": "CL13",
+          "kind": "seguridad",
+          "level": "N/A",
+          "part": "hojas y partes floridas",
+          "preparation": "aceite de menta oral estudiado",
+          "context": "Revisión y resumen NCCIH",
+          "statement": "Se reportan reflujo y dispepsia, entre otros efectos adversos.",
+          "limitation": "No asumir seguridad de todos los aceites ni vías; revisar ficha de producto y paciente.",
+          "sources": [
+            "N01",
+            "P07"
+          ],
+          "entities": [
+            {
+              "kind": "riesgo",
+              "label": "Reflujo y dispepsia"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL07",
+      "name": "Jengibre",
+      "taxon": "Zingiber officinale Roscoe",
+      "family": "Zingiberaceae",
+      "group": "Referencia internacional",
+      "region": "Origen asiático; cultivado también en partes de Sudamérica.",
+      "habit": "Geófita rizomatosa",
+      "aliases": [],
+      "organs": [
+        "rizoma"
+      ],
+      "taxonomy_sources": [
+        "K07"
+      ],
+      "bookskills": [
+        "BS01",
+        "BS07"
+      ],
+      "modules": [
+        2,
+        5,
+        9
+      ],
+      "exercise": "Diferenciar náusea gestacional, cinetosis y náusea por quimioterapia como PICO independientes.",
+      "claims": [
+        {
+          "id": "CL14",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "rizoma",
+          "preparation": "fracciones químicas de rizoma",
+          "context": "Aislamiento y datos espectrales",
+          "statement": "Se identificaron 6-gingerol y 6-shogaol en el estudio.",
+          "limitation": "No identifica concentraciones en el alimento ni equivalencia de suplementos.",
+          "sources": [
+            "P08"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "6-Gingerol"
+            },
+            {
+              "kind": "compuesto",
+              "label": "6-Shogaol"
+            }
+          ]
+        },
+        {
+          "id": "CL15",
+          "kind": "clínica",
+          "level": "B",
+          "part": "rizoma",
+          "preparation": "suplementos de jengibre estudiados",
+          "context": "Síntesis NCCIH; gestantes con náuseas y vómitos",
+          "statement": "La síntesis refiere posible utilidad en náusea y vómito gestacional; no equivale a utilidad en todas las causas.",
+          "limitation": "No es revisión sistemática propia. Evaluar en contexto prenatal y sin extrapolar a lactancia.",
+          "sources": [
+            "N02"
+          ],
+          "entities": [
+            {
+              "kind": "indicación investigada",
+              "label": "Náusea y vómito gestacional"
+            }
+          ]
+        },
+        {
+          "id": "CL16",
+          "kind": "seguridad",
+          "level": "N/A",
+          "part": "rizoma",
+          "preparation": "suplementos orales",
+          "context": "Resumen NCCIH",
+          "statement": "Puede causar molestias gastrointestinales; información limitada para lactancia.",
+          "limitation": "Revisar medicamentos, forma y contexto. No establecer dosis o recomendación obstétrica.",
+          "sources": [
+            "N02"
+          ],
+          "entities": [
+            {
+              "kind": "riesgo",
+              "label": "Molestias gastrointestinales"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL08",
+      "name": "Caléndula",
+      "taxon": "Calendula officinalis L.",
+      "family": "Asteraceae",
+      "group": "Colombia: registrada",
+      "region": "Kew recoge registros colombianos; no es planta nativa de Colombia.",
+      "habit": "Hierba anual o bienal",
+      "aliases": [],
+      "organs": [
+        "flores"
+      ],
+      "taxonomy_sources": [
+        "K08"
+      ],
+      "bookskills": [
+        "BS01",
+        "BS03",
+        "BS04"
+      ],
+      "modules": [
+        3,
+        4,
+        10,
+        11
+      ],
+      "exercise": "Clasificar por separado uso tradicional EMA y evidencia clínica contemporánea; detectar riesgo alérgico.",
+      "claims": [
+        {
+          "id": "CL17",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "flores",
+          "preparation": "droga vegetal Calendulae flos",
+          "context": "Informe de evaluación EMA / farmacopea citada",
+          "statement": "Se describen flavonoides y saponinas triterpénicas como constituyentes.",
+          "limitation": "Un marcador farmacopeico no demuestra cicatrización clínica.",
+          "sources": [
+            "E03"
+          ],
+          "entities": [
+            {
+              "kind": "clase química",
+              "label": "Flavonoides"
+            },
+            {
+              "kind": "clase química",
+              "label": "Saponinas triterpénicas"
+            }
+          ]
+        },
+        {
+          "id": "CL18",
+          "kind": "tradición",
+          "level": "U",
+          "part": "flores",
+          "preparation": "preparaciones de Calendulae flos de la monografía",
+          "context": "EMA: uso tradicional, no uso bien establecido",
+          "statement": "La monografía recoge uso tradicional en inflamaciones cutáneas menores y como ayuda en heridas menores.",
+          "limitation": "Uso tradicional no equivale a alta certeza clínica ni autoriza uso de cualquier producto.",
+          "sources": [
+            "E02"
+          ],
+          "entities": [
+            {
+              "kind": "uso tradicional",
+              "label": "Inflamación cutánea menor"
+            }
+          ]
+        },
+        {
+          "id": "CL19",
+          "kind": "seguridad",
+          "level": "N/A",
+          "part": "flores",
+          "preparation": "preparaciones de Calendulae flos de la monografía",
+          "context": "Advertencias de la monografía EMA",
+          "statement": "Hipersensibilidad a Asteraceae es contraindicación; seguridad en embarazo y lactancia no establecida.",
+          "limitation": "No inferir seguridad de una formulación casera; consultar evaluación específica.",
+          "sources": [
+            "E02"
+          ],
+          "entities": [
+            {
+              "kind": "riesgo",
+              "label": "Hipersensibilidad a Asteraceae"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL09",
+      "name": "Flor de Jamaica",
+      "taxon": "Sabdariffa gossypiifolia (Mill.) M.M.Hanes & R.L.Barrett",
+      "family": "Malvaceae",
+      "group": "Colombia: cultivada",
+      "region": "POWO: África tropical occidental a Sudán; cultivada y naturalizada en Colombia según fuentes incorporadas.",
+      "habit": "Hierba o subarbusto",
+      "aliases": [
+        "Hibiscus sabdariffa L. (sinónimo en POWO 2026; nombre usado en literatura)"
+      ],
+      "organs": [
+        "cáliz"
+      ],
+      "taxonomy_sources": [
+        "K09",
+        "K09s"
+      ],
+      "bookskills": [
+        "BS07"
+      ],
+      "modules": [
+        1,
+        2,
+        7,
+        11
+      ],
+      "exercise": "Buscar ambos nombres en bases bibliográficas y discutir heterogeneidad estadística.",
+      "claims": [
+        {
+          "id": "CL20",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "cáliz",
+          "preparation": "concentrado de antocianinas de cálices",
+          "context": "Método HPLC validado en artículo",
+          "statement": "Se identificaron derivados sambubiósidos de delfinidina y cianidina en el concentrado.",
+          "limitation": "No extrapolar composición al té, otros lotes ni otras especies de hibisco.",
+          "sources": [
+            "P10"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Delfinidina-3-sambubiósido"
+            },
+            {
+              "kind": "compuesto",
+              "label": "Cianidina-3-sambubiósido"
+            }
+          ]
+        },
+        {
+          "id": "CL21",
+          "kind": "clínica",
+          "level": "B",
+          "part": "cáliz; caracterización por ensayo requiere revisión del texto completo",
+          "preparation": "preparaciones estudiadas bajo nombre Hibiscus sabdariffa",
+          "context": "Metaanálisis de 17 estudios crónicos en adultos; revisión 2022",
+          "statement": "La estimación de presión arterial sistólica frente a placebo fue −7,10 mmHg (IC 95% −13,00 a −1,20); heterogeneidad I²=95%.",
+          "limitation": "Alta heterogeneidad, formas variables y desenlace intermedio; no prueba reducción de eventos ni equivalencia terapéutica.",
+          "sources": [
+            "P09"
+          ],
+          "entities": [
+            {
+              "kind": "indicación investigada",
+              "label": "Presión arterial"
+            },
+            {
+              "kind": "desenlace",
+              "label": "Presión arterial sistólica"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    },
+    {
+      "id": "PL10",
+      "name": "Hipérico",
+      "taxon": "Hypericum perforatum L.",
+      "family": "Hypericaceae",
+      "group": "Referencia internacional",
+      "region": "Origen euroasiático y norafricano según POWO; no se presume origen colombiano.",
+      "habit": "Hierba perenne",
+      "aliases": [],
+      "organs": [
+        "sumidades floridas"
+      ],
+      "taxonomy_sources": [
+        "K10"
+      ],
+      "bookskills": [
+        "BS01",
+        "BS02"
+      ],
+      "modules": [
+        2,
+        4,
+        8
+      ],
+      "exercise": "Simular conciliación en paciente trasplantado; diferenciar exposición a extractos y riesgo de interacción.",
+      "claims": [
+        {
+          "id": "CL22",
+          "kind": "analítica",
+          "level": "N/A",
+          "part": "sumidades floridas secas",
+          "preparation": "Hyperici herba",
+          "context": "Informe EMA",
+          "statement": "Se describen hiperforina e hipericina entre los constituyentes.",
+          "limitation": "Contenido dependiente de material y preparación; no define eficacia por sí solo.",
+          "sources": [
+            "E04"
+          ],
+          "entities": [
+            {
+              "kind": "compuesto",
+              "label": "Hiperforina"
+            },
+            {
+              "kind": "compuesto",
+              "label": "Hipericina"
+            }
+          ]
+        },
+        {
+          "id": "CL23",
+          "kind": "clínica",
+          "level": "B",
+          "part": "sumidades floridas",
+          "preparation": "extractos de hipérico estudiados",
+          "context": "Síntesis NCCIH de evidencia clínica humana y metaanálisis",
+          "statement": "La síntesis informa posible beneficio en depresión de intensidad leve a moderada.",
+          "limitation": "No generalizar a depresión grave, períodos largos o cualquier extracto. No sustituir atención de salud mental.",
+          "sources": [
+            "N03",
+            "P11"
+          ],
+          "entities": [
+            {
+              "kind": "indicación investigada",
+              "label": "Depresión leve a moderada"
+            }
+          ]
+        },
+        {
+          "id": "CL24",
+          "kind": "seguridad",
+          "level": "N/A",
+          "part": "sumidades floridas",
+          "preparation": "productos de hipérico",
+          "context": "Interacciones clínicas documentadas en resumen NCCIH",
+          "statement": "La inducción enzimática y de P-glicoproteína puede afectar exposición a ciclosporina y otros medicamentos; algunos antidepresivos presentan riesgo serotoninérgico.",
+          "limitation": "No recomendar inicio de combinación ni cambios autónomos de medicación; consultar equipo tratante.",
+          "sources": [
+            "N03"
+          ],
+          "entities": [
+            {
+              "kind": "diana farmacológica",
+              "label": "Citocromo P450"
+            },
+            {
+              "kind": "transportador",
+              "label": "P-glicoproteína"
+            },
+            {
+              "kind": "medicamento",
+              "label": "Ciclosporina"
+            },
+            {
+              "kind": "riesgo",
+              "label": "Interacción farmacológica relevante"
+            }
+          ]
+        }
+      ],
+      "regulatory_status": "No se verificó registro de un producto concreto en Colombia.",
+      "safety_note": "Inventario educativo. La falta de datos de seguridad no demuestra inocuidad; no contiene prescripción."
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Farmacognosia",
+      "weeks": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Fitoquímica molecular",
+      "weeks": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Tecnología farmacéutica",
+      "weeks": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Evidencia y seguridad",
+      "weeks": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Sistema digestivo",
+      "weeks": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Respiratorio e inmunidad",
+      "weeks": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Cardiometabolismo",
+      "weeks": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "Neurofitoterapia",
+      "weeks": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Salud femenina",
+      "weeks": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Dermatología y fitocosmética",
+      "weeks": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "MTC y etnobotánica colombiana",
+      "weeks": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "Biotecnología vegetal",
+      "weeks": [
+        23,
+        24
+      ]
+    }
+  ]
+}

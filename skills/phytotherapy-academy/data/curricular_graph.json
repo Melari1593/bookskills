@@ -1,0 +1,501 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "curricular; no científico",
+  "nodes": [
+    {
+      "id": "BS01",
+      "type": "recurso curricular",
+      "label": "Manual de fitoterapia — Castillo y Martínez Solís"
+    },
+    {
+      "id": "BS02",
+      "type": "recurso curricular",
+      "label": "Herbal Medicines — Barnes et al."
+    },
+    {
+      "id": "BS03",
+      "type": "recurso curricular",
+      "label": "Enciclopedia de fitoterapia — Berdonces"
+    },
+    {
+      "id": "BS04",
+      "type": "recurso curricular",
+      "label": "Healing Herbal Infusions"
+    },
+    {
+      "id": "BS05",
+      "type": "recurso curricular",
+      "label": "Materia medica china — Tierra"
+    },
+    {
+      "id": "BS06",
+      "type": "recurso curricular",
+      "label": "Chinese Herbal Medicine — Liu et al."
+    },
+    {
+      "id": "BS07",
+      "type": "recurso curricular",
+      "label": "Nutracéuticos"
+    },
+    {
+      "id": "M01",
+      "type": "módulo",
+      "label": "Farmacognosia"
+    },
+    {
+      "id": "M02",
+      "type": "módulo",
+      "label": "Fitoquímica molecular"
+    },
+    {
+      "id": "M03",
+      "type": "módulo",
+      "label": "Tecnología farmacéutica"
+    },
+    {
+      "id": "M04",
+      "type": "módulo",
+      "label": "Evidencia y seguridad"
+    },
+    {
+      "id": "M05",
+      "type": "módulo",
+      "label": "Sistema digestivo"
+    },
+    {
+      "id": "M06",
+      "type": "módulo",
+      "label": "Respiratorio e inmunidad"
+    },
+    {
+      "id": "M07",
+      "type": "módulo",
+      "label": "Cardiometabolismo"
+    },
+    {
+      "id": "M08",
+      "type": "módulo",
+      "label": "Neurofitoterapia"
+    },
+    {
+      "id": "M09",
+      "type": "módulo",
+      "label": "Salud femenina"
+    },
+    {
+      "id": "M10",
+      "type": "módulo",
+      "label": "Dermatología y fitocosmética"
+    },
+    {
+      "id": "M11",
+      "type": "módulo",
+      "label": "MTC y etnobotánica colombiana"
+    },
+    {
+      "id": "M12",
+      "type": "módulo",
+      "label": "Biotecnología vegetal"
+    },
+    {
+      "id": "PL01",
+      "type": "taxón del atlas",
+      "label": "Guayaba"
+    },
+    {
+      "id": "PL02",
+      "type": "taxón del atlas",
+      "label": "Cacao"
+    },
+    {
+      "id": "PL03",
+      "type": "taxón del atlas",
+      "label": "Achiote"
+    },
+    {
+      "id": "PL04",
+      "type": "taxón del atlas",
+      "label": "Prontoalivio (identidad elegida)"
+    },
+    {
+      "id": "PL05",
+      "type": "taxón del atlas",
+      "label": "Curuba"
+    },
+    {
+      "id": "PL06",
+      "type": "taxón del atlas",
+      "label": "Menta piperita"
+    },
+    {
+      "id": "PL07",
+      "type": "taxón del atlas",
+      "label": "Jengibre"
+    },
+    {
+      "id": "PL08",
+      "type": "taxón del atlas",
+      "label": "Caléndula"
+    },
+    {
+      "id": "PL09",
+      "type": "taxón del atlas",
+      "label": "Flor de Jamaica"
+    },
+    {
+      "id": "PL10",
+      "type": "taxón del atlas",
+      "label": "Hipérico"
+    }
+  ],
+  "edges": [
+    {
+      "id": "CE001",
+      "source": "M01",
+      "target": "PL01",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE002",
+      "source": "M02",
+      "target": "PL01",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE003",
+      "source": "M05",
+      "target": "PL01",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE004",
+      "source": "M11",
+      "target": "PL01",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE005",
+      "source": "PL01",
+      "target": "BS01",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE006",
+      "source": "PL01",
+      "target": "BS07",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE007",
+      "source": "M02",
+      "target": "PL02",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE008",
+      "source": "M05",
+      "target": "PL02",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE009",
+      "source": "M07",
+      "target": "PL02",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE010",
+      "source": "M11",
+      "target": "PL02",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE011",
+      "source": "M12",
+      "target": "PL02",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE012",
+      "source": "PL02",
+      "target": "BS07",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE013",
+      "source": "M02",
+      "target": "PL03",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE014",
+      "source": "M10",
+      "target": "PL03",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE015",
+      "source": "M11",
+      "target": "PL03",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE016",
+      "source": "M12",
+      "target": "PL03",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE017",
+      "source": "PL03",
+      "target": "BS07",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE018",
+      "source": "M01",
+      "target": "PL04",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE019",
+      "source": "M02",
+      "target": "PL04",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE020",
+      "source": "M03",
+      "target": "PL04",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE021",
+      "source": "M11",
+      "target": "PL04",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE022",
+      "source": "M12",
+      "target": "PL04",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE023",
+      "source": "PL04",
+      "target": "BS01",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE024",
+      "source": "PL04",
+      "target": "BS03",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE025",
+      "source": "M01",
+      "target": "PL05",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE026",
+      "source": "M02",
+      "target": "PL05",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE027",
+      "source": "M05",
+      "target": "PL05",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE028",
+      "source": "M11",
+      "target": "PL05",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE029",
+      "source": "M12",
+      "target": "PL05",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE030",
+      "source": "PL05",
+      "target": "BS07",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE031",
+      "source": "M01",
+      "target": "PL06",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE032",
+      "source": "M03",
+      "target": "PL06",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE033",
+      "source": "M04",
+      "target": "PL06",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE034",
+      "source": "M05",
+      "target": "PL06",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE035",
+      "source": "PL06",
+      "target": "BS01",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE036",
+      "source": "PL06",
+      "target": "BS02",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE037",
+      "source": "M02",
+      "target": "PL07",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE038",
+      "source": "M05",
+      "target": "PL07",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE039",
+      "source": "M09",
+      "target": "PL07",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE040",
+      "source": "PL07",
+      "target": "BS01",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE041",
+      "source": "PL07",
+      "target": "BS07",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE042",
+      "source": "M03",
+      "target": "PL08",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE043",
+      "source": "M04",
+      "target": "PL08",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE044",
+      "source": "M10",
+      "target": "PL08",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE045",
+      "source": "M11",
+      "target": "PL08",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE046",
+      "source": "PL08",
+      "target": "BS01",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE047",
+      "source": "PL08",
+      "target": "BS03",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE048",
+      "source": "PL08",
+      "target": "BS04",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE049",
+      "source": "M01",
+      "target": "PL09",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE050",
+      "source": "M02",
+      "target": "PL09",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE051",
+      "source": "M07",
+      "target": "PL09",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE052",
+      "source": "M11",
+      "target": "PL09",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE053",
+      "source": "PL09",
+      "target": "BS07",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE054",
+      "source": "M02",
+      "target": "PL10",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE055",
+      "source": "M04",
+      "target": "PL10",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE056",
+      "source": "M08",
+      "target": "PL10",
+      "relation": "estudia"
+    },
+    {
+      "id": "CE057",
+      "source": "PL10",
+      "target": "BS01",
+      "relation": "lectura de apoyo"
+    },
+    {
+      "id": "CE058",
+      "source": "PL10",
+      "target": "BS02",
+      "relation": "lectura de apoyo"
+    }
+  ]
+}
