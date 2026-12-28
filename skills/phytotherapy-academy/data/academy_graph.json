@@ -6117,7 +6117,7 @@
     {
       "id": "ACADEMY",
       "type": "curso",
-      "label": "Phytotherapy Academy v1.0"
+      "label": "Phytotherapy Academy v1.0.1"
     },
     {
       "id": "ACA-M01",
@@ -6750,6 +6750,21 @@
       "id": "ACA-TRACK:product",
       "type": "ruta curricular de énfasis",
       "label": "Ingredientes y dermocosmética"
+    },
+    {
+      "id": "EX-MON01",
+      "type": "monografía modelo curricular",
+      "label": "Jengibre — monografía de ejemplo"
+    },
+    {
+      "id": "EX-MON02",
+      "type": "monografía modelo curricular",
+      "label": "Caléndula — monografía de ejemplo"
+    },
+    {
+      "id": "EX-MON03",
+      "type": "monografía modelo curricular",
+      "label": "Hipérico — monografía de ejemplo"
     }
   ],
   "edges": [
@@ -15748,6 +15763,142 @@
       "source": "ACA-TRACK:product",
       "target": "ACA-M12",
       "relation": "prioriza repaso opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-848",
+      "source": "ACADEMY",
+      "target": "EX-MON01",
+      "relation": "incluye modelo didáctico",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-849",
+      "source": "EX-MON01",
+      "target": "PL07",
+      "relation": "ejemplo sobre taxón",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-850",
+      "source": "ACA-M02",
+      "target": "EX-MON01",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-851",
+      "source": "ACA-M04",
+      "target": "EX-MON01",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-852",
+      "source": "ACA-M05",
+      "target": "EX-MON01",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-853",
+      "source": "ACA-M09",
+      "target": "EX-MON01",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-854",
+      "source": "ACADEMY",
+      "target": "EX-MON02",
+      "relation": "incluye modelo didáctico",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-855",
+      "source": "EX-MON02",
+      "target": "PL08",
+      "relation": "ejemplo sobre taxón",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-856",
+      "source": "ACA-M03",
+      "target": "EX-MON02",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-857",
+      "source": "ACA-M04",
+      "target": "EX-MON02",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-858",
+      "source": "ACA-M10",
+      "target": "EX-MON02",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-859",
+      "source": "ACA-M11",
+      "target": "EX-MON02",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-860",
+      "source": "ACADEMY",
+      "target": "EX-MON03",
+      "relation": "incluye modelo didáctico",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-861",
+      "source": "EX-MON03",
+      "target": "PL10",
+      "relation": "ejemplo sobre taxón",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-862",
+      "source": "ACA-M02",
+      "target": "EX-MON03",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-863",
+      "source": "ACA-M04",
+      "target": "EX-MON03",
+      "relation": "lectura modelo opcional",
+      "sources": [],
+      "scope": "curricular; no evidencia científica ni dato de estudiante"
+    },
+    {
+      "id": "AE-864",
+      "source": "ACA-M08",
+      "target": "EX-MON03",
+      "relation": "lectura modelo opcional",
       "sources": [],
       "scope": "curricular; no evidencia científica ni dato de estudiante"
     }

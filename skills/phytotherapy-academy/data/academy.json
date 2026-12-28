@@ -2531,6 +2531,36 @@
       "title": "INVIMA: consulta de registros sanitarios",
       "url": "https://www.invima.gov.co/consulta-registros-sanitarios",
       "checked": "2026-12-28"
+    },
+    {
+      "id": "MON-S01",
+      "title": "Ensayo WS 5570 frente a placebo (PMID 12153829)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12153829/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "MON-S02",
+      "title": "Hypericum Depression Trial Study Group, JAMA 2002 (PMID 11939866)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11939866/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "MON-S03",
+      "title": "Grøntved et al., ensayo de cinetosis (PMID 3277342)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3277342/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "MON-S04",
+      "title": "Sharp et al., ensayo de dermatitis por radiación (PMID 23245940)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23245940/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "MON-S05",
+      "title": "EMA: Calendulae flos, resumen de uso tradicional",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/calendulae-flos",
+      "checked": "2026-12-28"
     }
   ],
   "tracks": [
@@ -2591,6 +2621,271 @@
       ]
     }
   ],
+  "examples": {
+    "checked": "2026-12-28",
+    "notice": "Modelos didácticos de redacción, no monografías regulatorias exhaustivas ni prescripciones. Los artículos se examinaron a nivel de resumen y los documentos EMA en las secciones indicadas. No se hizo búsqueda sistemática, análisis GRADE ni ensayo de muestras; no se asigna nivel A. No copiar como entregable propio ni registrar como progreso.",
+    "sources": [
+      {
+        "id": "MON-S01",
+        "title": "Ensayo WS 5570 frente a placebo (PMID 12153829)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12153829/"
+      },
+      {
+        "id": "MON-S02",
+        "title": "Hypericum Depression Trial Study Group, JAMA 2002 (PMID 11939866)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11939866/"
+      },
+      {
+        "id": "MON-S03",
+        "title": "Grøntved et al., ensayo de cinetosis (PMID 3277342)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3277342/"
+      },
+      {
+        "id": "MON-S04",
+        "title": "Sharp et al., ensayo de dermatitis por radiación (PMID 23245940)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23245940/"
+      },
+      {
+        "id": "MON-S05",
+        "title": "EMA: Calendulae flos, resumen de uso tradicional",
+        "url": "https://www.ema.europa.eu/en/medicines/herbal/calendulae-flos"
+      }
+    ],
+    "examples": [
+      {
+        "id": "EX-MON01",
+        "plant": "PL07",
+        "name": "Jengibre",
+        "taxon": "Zingiber officinale Roscoe",
+        "family": "Zingiberaceae",
+        "focus": "Cinetosis: evidencia clínica limitada y diferencias entre preparaciones",
+        "modules": [
+          "M02",
+          "M04",
+          "M05",
+          "M09"
+        ],
+        "sections": [
+          {
+            "id": "identity",
+            "text": "Rizoma (tallo subterráneo), no raíz; planta de la familia Zingiberaceae. El material de referencia es rizoma seco pulverizado, Zingiberis rhizoma. Documentar nombre aceptado, órgano, proveedor, origen, lote y ejemplar o certificado de identidad. No hay una muestra examinada en este ejemplo.",
+            "refs": [
+              "K07",
+              "SAFE-S08"
+            ]
+          },
+          {
+            "id": "quality",
+            "text": "Preparación oral estudiada: polvo de rizoma seco; no equivale a extracto etanólico, aceite esencial, infusión o alimento. El DER de un extracto no aplica al polvo. 6-gingerol y 6-shogaol son candidatos de identificación química, no marcadores clínicos de eficacia. Proponer identidad macro/microscópica, huella HPTLC/HPLC con estándares autenticados, humedad, contaminantes y estabilidad. No se dispone de resultados de lote ni límites farmacopeicos verificados; no aprobar material por el color o aroma.",
+            "refs": [
+              "P08",
+              "SAFE-S09"
+            ]
+          },
+          {
+            "id": "evidence",
+            "text": "PICO: adultos susceptibles a cinetosis durante viaje marítimo; polvo de rizoma seco frente a placebo; vómitos, náusea y otras manifestaciones durante la exposición. Mantener separados los PICO de náusea gestacional y quimioterapia. La EMA conserva la categoría de uso bien establecido para una preparación oral con esta indicación, pero en su revisión de 2025 juzga débiles los estudios antiguos frente a criterios actuales (informe §6). Esta categoría regulatoria no es alta certeza clínica.",
+            "refs": [
+              "SAFE-S08",
+              "SAFE-S09",
+              "MON-S03"
+            ]
+          },
+          {
+            "id": "safety",
+            "text": "Precaución ante acidez y síntomas gastrointestinales. En personas que usan anticoagulantes, casos publicados constituyen una señal incierta, no prueba de interacción causal general. Para embarazo, la revisión EMA no recomienda uso medicinal por insuficiencia de datos, mientras NCCIH señala posible alivio de náusea en estudios; evaluar por separado seguridad, eficacia, forma y población. Lactancia: información insuficiente. No inferir restricciones alimentarias a partir de las medicinales. Caso ficticio: paciente con warfarina y suplemento no caracterizado; registrar producto y remitir revisión al profesional, sin modificar la medicación (SAFE-R24–27).",
+            "refs": [
+              "SAFE-S08",
+              "SAFE-S09",
+              "N02"
+            ]
+          },
+          {
+            "id": "provenance",
+            "text": "Conclusión acotada: existe investigación en cinetosis sobre un polvo determinado; no sustenta extrapolación a cualquier presentación o indicación. Falta verificar artículo completo, riesgo de sesgo, magnitud con intervalos, perfil del lote y registro del producto en Colombia. La EMA documenta categoría europea, no autorización INVIMA. Próximo paso: búsqueda PICO reproducible y verificación de comparabilidad de preparados.",
+            "refs": [
+              "MON-S03",
+              "SAFE-S09",
+              "SAFE-S13"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "level": "B",
+            "type": "Ensayo humano aleatorizado (resumen)",
+            "preparation": "Polvo de rizoma; comparación con placebo",
+            "result": "80 cadetes en mar abierto; se observó disminución de vómitos y sudor frío, pero las diferencias de náusea y vértigo no alcanzaron significación estadística.",
+            "limit": "Muestra restringida y seguimiento breve; no implica eficacia obstétrica, general ni equivalencia de extractos.",
+            "refs": [
+              "MON-S03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EX-MON02",
+        "plant": "PL08",
+        "name": "Caléndula",
+        "taxon": "Calendula officinalis L.",
+        "family": "Asteraceae",
+        "focus": "Uso tradicional cutáneo frente a evidencia clínica de otra indicación",
+        "modules": [
+          "M03",
+          "M04",
+          "M10",
+          "M11"
+        ],
+        "sections": [
+          {
+            "id": "identity",
+            "text": "Flores, Calendulae flos; familia Asteraceae. Diferenciar la especie de otras llamadas caléndula o marigold. En una muestra real registrar órgano, flor seca, procedencia, lote y comprobación botánica. No se ha autenticado un lote físico.",
+            "refs": [
+              "K08",
+              "E03"
+            ]
+          },
+          {
+            "id": "quality",
+            "text": "La literatura EMA distingue droga floral e infusiones o extractos para vía cutánea u oromucosal; aquí se estudia exclusivamente la vía cutánea. Se describen flavonoides y saponinas triterpénicas. El certificado debería detallar solvente, DER cuando corresponda, huella cromatográfica, control microbiológico, contaminantes y estabilidad de la matriz semisólida. No se conoce la concentración ni DER de un lote modelo; no sustituirlos por valores de otra crema.",
+            "refs": [
+              "E03",
+              "MON-S05"
+            ]
+          },
+          {
+            "id": "evidence",
+            "text": "Pregunta principal: en adultos con irritación o lesiones superficiales menores, ¿una preparación cutánea de flor definida, comparada con vehículo, modifica síntomas o evolución? EMA acepta uso tradicional, no evidencia clínica suficiente para uso bien establecido. Un ensayo en dermatitis por radioterapia tiene PICO diferente: pacientes con cáncer de mama irradiadas, crema comercial de caléndula frente a crema acuosa, reacciones cutáneas. Comparador activo y preparación específicos; no confundir ambos contextos.",
+            "refs": [
+              "MON-S04",
+              "MON-S05"
+            ]
+          },
+          {
+            "id": "safety",
+            "text": "Contraindicación por hipersensibilidad a Asteraceae; pueden producirse reacciones alérgicas. La evaluación EMA no recomienda preparados cutáneos medicinales en menores de 6 años, ni oromucosales en menores de 12; seguridad gestacional y en lactancia no establecida. No extrapolar a heridas profundas, infectadas, extensas o a piel irradiada. Caso ficticio: persona con alergia conocida a Asteraceae que quiere usar una crema de caléndula; documentar contraindicación y consultar al profesional (SAFE-R20–23).",
+            "refs": [
+              "E02",
+              "SAFE-S07",
+              "MON-S05"
+            ]
+          },
+          {
+            "id": "provenance",
+            "text": "Conclusión: uso tradicional delimitado para lesiones menores; no afirmar que la crema cura quemaduras por radiación ni que cualquier extracto sea seguro. Falta verificar el texto completo del estudio, comparabilidad de vehículo, caracterización de fórmula y registro colombiano. Un cosmético no hereda una indicación terapéutica de una monografía medicinal.",
+            "refs": [
+              "MON-S04",
+              "MON-S05",
+              "SAFE-S13"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "level": "U",
+            "type": "Uso tradicional documentado",
+            "preparation": "Preparaciones cutáneas de flor incluidas por EMA",
+            "result": "Se recoge utilización tradicional en inflamaciones menores de piel y como apoyo en heridas menores.",
+            "limit": "No es demostración clínica de cicatrización ni permiso para tratar lesiones graves.",
+            "refs": [
+              "MON-S05"
+            ]
+          },
+          {
+            "level": "B",
+            "type": "Ensayo humano aleatorizado (resumen)",
+            "preparation": "Crema Calendula Weleda frente a Essex",
+            "result": "420 aleatorizadas, 411 analizadas; el estudio no detectó diferencia entre grupos en reacciones cutáneas agudas por radioterapia.",
+            "limit": "Ausencia de diferencia significativa no prueba equivalencia; no es evidencia directa para heridas menores.",
+            "refs": [
+              "MON-S04"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "EX-MON03",
+        "plant": "PL10",
+        "name": "Hipérico",
+        "taxon": "Hypericum perforatum L.",
+        "family": "Hypericaceae",
+        "focus": "Dos ensayos con resultados contrastantes e interacciones relevantes",
+        "modules": [
+          "M02",
+          "M04",
+          "M08"
+        ],
+        "sections": [
+          {
+            "id": "identity",
+            "text": "Sumidades floridas secas (Hyperici herba), familia Hypericaceae; no intercambiar con otras especies Hypericum. El dossier requiere ejemplar de referencia o certificado con identidad, órgano, origen, fecha y lote. No hay lote real analizado.",
+            "refs": [
+              "K10",
+              "SAFE-S01"
+            ]
+          },
+          {
+            "id": "quality",
+            "text": "Objeto: extractos orales caracterizados, no infusión ni aceite tópico. Comparar WS 5570 y LI-160 por identidad, solvente, relación droga/extracto (DER), cuantificación de hiperforina e hipericinas y estabilidad; los resúmenes de ensayo no bastan para demostrar equivalencia química. Proponer huella cromatográfica, control de variabilidad, contaminantes y documentación de luz/almacenamiento; no declarar una especificación o ensayo de lote no realizado.",
+            "refs": [
+              "E04",
+              "MON-S01",
+              "MON-S02"
+            ]
+          },
+          {
+            "id": "evidence",
+            "text": "PICO: adultos con episodios depresivos de intensidad leve a moderada; extracto oral definido frente a placebo; cambio en escala Hamilton y respuesta clínica. La EMA reconoce uso bien establecido solo para extractos y categorías definidos (§2 y §4.1); el resultado de un extracto no prueba eficacia de otro. El ensayo LI-160 incluye depresión mayor de mayor gravedad inicial; permite discutir heterogeneidad y sensibilidad del ensayo, no un metaanálisis propio.",
+            "refs": [
+              "SAFE-S01",
+              "MON-S01",
+              "MON-S02"
+            ]
+          },
+          {
+            "id": "safety",
+            "text": "Interacciones farmacocinéticas por inducción de enzimas CYP y P-gp, dependientes de preparación/exposición; pueden disminuir concentraciones de inmunosupresores y otros fármacos. Revisar también anticonceptivos hormonales y fármacos serotoninérgicos, fotosensibilidad y datos insuficientes en embarazo/lactancia. Caso ficticio: persona trasplantada con tacrolimus sistémico; no recomendar combinación, inicio ni suspensión autónoma, derivar a equipo tratante. No utilizar en lugar de atención de salud mental; riesgo de autolesión requiere atención inmediata (SAFE-R01–12).",
+            "refs": [
+              "SAFE-S01",
+              "SAFE-S02",
+              "ACA-S02"
+            ]
+          },
+          {
+            "id": "provenance",
+            "text": "Conclusión: evidencia humana con resultados variables entre productos y poblaciones, y una importante necesidad de conciliación farmacológica. Revisar textos completos, protocolo, pérdidas y sesgos, composición exacta y registro local antes de inferir aplicabilidad. No se comprobó ningún producto en INVIMA; el uso bien establecido europeo no es autorización colombiana.",
+            "refs": [
+              "MON-S01",
+              "MON-S02",
+              "SAFE-S13"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "level": "B",
+            "type": "Ensayo humano aleatorizado (resumen)",
+            "preparation": "Extracto WS 5570 frente a placebo",
+            "result": "375 adultos con depresión mayor leve/moderada; a seis semanas el resumen informa mejoría mayor en HAM-D y mayor respuesta/remisión con extracto.",
+            "limit": "Diseño adaptativo con análisis intermedio; falta evaluar texto completo, efectos absolutos y sesgos.",
+            "refs": [
+              "MON-S01"
+            ]
+          },
+          {
+            "level": "B",
+            "type": "Ensayo humano aleatorizado (resumen)",
+            "preparation": "LI-160 frente a placebo y sertralina",
+            "result": "340 adultos, HAM-D basal ≥20; a ocho semanas no se detectó superioridad de ninguno de los dos tratamientos activos en los desenlaces primarios.",
+            "limit": "El comparador activo tampoco mostró superioridad primaria; posible sensibilidad insuficiente. No prueba equivalencia ni ausencia universal de efecto.",
+            "refs": [
+              "MON-S02"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "rubric": [
     {
       "id": "identity",

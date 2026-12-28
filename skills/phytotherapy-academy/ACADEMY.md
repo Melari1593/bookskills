@@ -1,4 +1,4 @@
-# Phytotherapy Academy v1.0 — academia adaptativa de formación autónoma
+# Phytotherapy Academy v1.0.1 — academia adaptativa de formación autónoma
 28 diciembre 2026 · Español · 12 módulos, 24 semanas, 96 horas de trabajo planificado.
 
 ## Empezar
@@ -21,6 +21,8 @@ Descomprime el ZIP, abre **academy.html** en un navegador moderno. El curso y lo
 Estado local con esquema `1.0.0`: ruta, puntajes, opciones de cuestionarios, fechas, intentos y revisión de seguridad. No envía datos a servidores. No almacena nombre, respuestas abiertas, documentos ni información de paciente. No se modifica el archivo ZIP: cambios viven en localStorage cuando el navegador lo permite. En una vista de archivo que lo bloquee, se conserva solo durante la sesión; usa respaldo JSON. Al cambiar de dispositivo, genera/descarga respaldo y, en la otra copia del curso, pégalo en el formulario e importa con confirmación. La importación valida estructura, valores y fechas (2000–2099), vuelve a calcular las notas a partir de las respuestas, no acepta puntajes de quiz incluidos por terceros. Los respaldos son autoevaluados y editables, no certificados con firma. El borrado exige confirmación; un registro local ilegible no se sobrescribe automáticamente.
 
 ## Proyecto y recursos
+Abre **Monografías modelo** en academy.html o lee [MONOGRAFIAS.md](MONOGRAFIAS.md) para consultar ejemplos completos de jengibre, caléndula e hipérico, tabla de evidencia, caso ficticio y plantilla según los cinco criterios de la rúbrica. Los ejemplos no rellenan el portafolio ni modifican la nota. Se mantiene el esquema de progreso 1.0.0 y la compatibilidad con respaldos originales.
+
 `data/plantilla_portafolio.csv` es un índice editable de entregables de 24 semanas, 3 monografías y proyecto con columnas para evidencia, reflexión y fuente. Úsalo en privado; no incluye datos personales ni campos clínicos. Las semanas no exigen preparar, administrar productos, realizar experimentos con personas o recolectar especies.
 `data/academy.json` registra módulos, semanas, preguntas, lecturas, pesos y rutas; `data/quiz_bank.txt` es fuente reproducible del banco. `academy_graph.json/.graphml` añade nodos de semanas, módulos, preguntas y prerrequisitos al grafo existente sin modificar relaciones de investigación. Todas las aristas nuevas tienen alcance curricular, no científico. Nunca incorpora progreso personal.
 

@@ -1,5 +1,5 @@
 """Self-study engine; latest graded attempt, non-compensable safety and portable progress."""
-import argparse,datetime,json,math
+import argparse,datetime,json,math,html
 import engine
 ROOT=engine.ROOT;DATA=engine.DATA
 DATE=datetime.date
@@ -97,12 +97,21 @@ def validate(d):
         assert len([q for q in d["questions"] if q["module"]==m["id"]])==6
         for w in m["weeks"]:assert len([q for q in d["questions"] if q["week"]==w])==3
     assert sum(d["components"].values())==100 and sum(r["weight"] for r in d["rubric"])==100 and sum(r["weight"] for r in d["final_rubric"])==100
-    return dict(modules=12,weeks=24,hours=96,questions=72,critical_questions=sum(q["critical"] for q in d["questions"]),tracks=len(d["tracks"]))
+    examples=d["examples"]; plants={p["id"]:p for p in engine.load(DATA/"atlas.json")["plants"]}
+    assert len(examples["examples"])==3 and examples["notice"]
+    assert len({m["id"] for m in examples["examples"]})==3
+    for m in examples["examples"]:
+        assert m["id"].startswith("EX-MON") and m["taxon"]==plants[m["plant"]]["taxon"] and m["family"]==plants[m["plant"]]["family"]
+        assert set(m["modules"])<={x["id"] for x in d["modules"]}
+        assert [s["id"] for s in m["sections"]]==[r["id"] for r in d["rubric"]]
+        for x in m["sections"]+m["evidence"]:assert x["refs"] and set(x["refs"])<=refs
+        for x in m["evidence"]:assert x["level"] in {"B","C","D","U","N/A"} and x["limit"] and x["preparation"]
+    return dict(examples=len(examples["examples"]),modules=12,weeks=24,hours=96,questions=72,critical_questions=sum(q["critical"] for q in d["questions"]),tracks=len(d["tracks"]))
 def graph(d):
     b=engine.load(DATA/"discovery_graph.json");n={x["id"]:x for x in b["nodes"]};e=list(b["edges"])
     def node(i,k,l,**kw):assert i not in n;n[i]=dict(id=i,type=k,label=l,**kw)
     def edge(a,b,r):e.append(dict(id="AE-"+str(len(e)+1),source=a,target=b,relation=r,sources=[],scope="curricular; no evidencia científica ni dato de estudiante"))
-    node("ACADEMY","curso","Phytotherapy Academy v1.0")
+    node("ACADEMY","curso","Phytotherapy Academy v1.0.1")
     for m in d["modules"]:
         i="ACA-"+m["id"];node(i,"módulo curricular",m["title"]);edge("ACADEMY",i,"contiene módulo")
         for pre in m["prerequisites"]:edge("ACA-"+pre,i,"prerrequisito curricular")
@@ -113,13 +122,48 @@ def graph(d):
     for t in d["tracks"]:
         i="ACA-TRACK:"+t["id"];node(i,"ruta curricular de énfasis",t["label"]);edge("ACADEMY",i,"opción de énfasis")
         for m in t["modules"]:edge(i,"ACA-"+m,"prioriza repaso opcional")
+    for m in d["examples"]["examples"]:
+        i=m["id"];node(i,"monografía modelo curricular",m["name"]+" — monografía de ejemplo");edge("ACADEMY",i,"incluye modelo didáctico");edge(i,m["plant"],"ejemplo sobre taxón")
+        for mid in m["modules"]:edge("ACA-"+mid,i,"lectura modelo opcional")
     assert len({x["id"] for x in e})==len(e) and all(x["source"] in n and x["target"] in n and set(x["sources"])<=set(n) for x in e)
     return dict(schema_version="1.0.0",kind="Grafo integrado científico y capa curricular explícitamente distinta",nodes=list(n.values()),edges=e)
+def example_html(d):
+    esc=html.escape
+    resources={r["id"]:r for r in d["resources"]}
+    labels={r["id"]:r["label"] for r in d["rubric"]}
+    def refs(ids):
+        return '<p class="small">Fuentes: '+ ' · '.join('<a href="'+esc(resources[i]["url"],quote=True)+'" target="_blank" rel="noopener noreferrer">'+esc(i+" · "+resources[i]["title"])+'</a>' for i in ids)+'</p>'
+    out=['<p class="alert">'+esc(d["examples"]["notice"])+'</p>']
+    for m in d["examples"]["examples"]:
+        out.append('<details class="card mono-example" id="'+esc(m["id"])+'"><summary><strong>'+esc(m["name"])+'</strong> · <i>'+esc(m["taxon"])+'</i><br>'+esc(m["focus"])+'</summary><p class="small">Modelo de lectura · '+esc(", ".join(m["modules"]))+' · '+esc(m["family"])+'</p>')
+        for part in m["sections"]:
+            out.append('<h3>'+esc(labels[part["id"]])+'</h3><p>'+esc(part["text"])+'</p>'+refs(part["refs"]))
+            if part["id"]=="evidence":
+                for e in m["evidence"]:
+                    out.append('<article class="card"><span class="tag">Nivel '+esc(e["level"])+'</span><strong>'+esc(e["type"])+'</strong><p><b>Preparación:</b> '+esc(e["preparation"])+'</p><p><b>Hallazgo:</b> '+esc(e["result"])+'</p><p><b>Límites:</b> '+esc(e["limit"])+'</p>'+refs(e["refs"])+'</article>')
+        out.append("</details>")
+    out.append('<details class="card"><summary>Plantilla para elaborar tu propia monografía</summary><ol>'+''.join('<li><strong>'+esc(r["label"])+' ('+str(r["weight"])+' %)</strong>: '+esc(x)+'</li>' for r,x in zip(d["rubric"],["Nombre aceptado, familia, órgano, procedencia, lote, método de identificación.","Preparación, vía, solvente/DER si aplica, marcadores, métodos y controles; anota datos faltantes.","PICO, tabla de afirmaciones, fuente y nivel por afirmación; hallazgos y límites.","Contraindicaciones, interacciones, poblaciones especiales, alertas y caso ficticio; no prescribir.","Fecha, sección, DOI/PMID y enlace; incertidumbres, vacíos, alcance regulatorio y siguiente paso."]))+'</ol><p>No introducir puntajes hasta elaborar y revisar tu propio trabajo. La seguridad es obligatoria.</p></details>')
+    return "\n".join(out)
+
+def example_markdown(d):
+    refs={r['id']:r for r in d['resources']}; labels={r['id']:r['label'] for r in d['rubric']}
+    def cite(ids):return ' · '.join('['+i+' — '+refs[i]['title']+']('+refs[i]['url']+')' for i in ids)
+    out=['# Monografías modelo — Phytotherapy Academy v1.0.1','Consulta de fuentes: '+d['examples']['checked'],d['examples']['notice']]
+    for m in d['examples']['examples']:
+        out.extend(['## '+m['id']+' · '+m['name']+' — *'+m['taxon']+'*',m['focus']+' · '+', '.join(m['modules'])])
+        for s in m['sections']:
+            out.extend(['### '+labels[s['id']],s['text'],'Fuentes: '+cite(s['refs'])])
+            if s['id']=='evidence':
+                for e in m['evidence']:out.extend(['#### Nivel '+e['level']+' · '+e['type'],'**Preparación:** '+e['preparation'],'**Hallazgo:** '+e['result'],'**Límites:** '+e['limit'],'Fuentes: '+cite(e['refs'])])
+    out.extend(['## Plantilla editable','- Identidad (15 %): nombre aceptado, familia, órgano, origen, lote, método de identidad.','- Preparación y calidad (20 %): forma, vía, DER y solvente cuando corresponda, marcadores, controles y vacíos.','- Evidencia (25 %): PICO, afirmaciones con preparación, nivel, resultado, límite y fuente.','- Seguridad (25 %): interacciones, contraindicaciones, poblaciones especiales, caso ficticio y criterio de derivación.','- Trazabilidad (15 %): fecha de consulta, sección, PMID/DOI, enlace, límites regulatorios, vacío y próximo paso.','La revisión explícita de seguridad y su criterio ≥80 son obligatorios. Elaborar tres monografías propias; los ejemplos no asignan notas.'])
+    return '\n\n'.join(out)+'\n'
+
 def build():
     d=load();stats=validate(d);g=graph(d);stats.update(nodes=len(g["nodes"]),edges=len(g["edges"]))
     engine.save_json(DATA/"academy_graph.json",g);engine.graphml(g,DATA/"academy_graph.graphml");engine.save_json(DATA/"academy_summary.json",stats);engine.save_json(DATA/"progress_template.json",fresh())
     payload=json.dumps(dict(data=d,stats=stats,graph=g),ensure_ascii=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
-    (ROOT/"academy.html").write_text((ROOT/"assets/academy.template.html").read_text().replace("__DATA__",payload),encoding="utf8")
+    (ROOT/"academy.html").write_text((ROOT/"assets/academy.template.html").read_text().replace("__DATA__",payload).replace("__MONOGRAPH_EXAMPLES__",example_html(d)),encoding="utf8")
+    (ROOT/"MONOGRAFIAS.md").write_text(example_markdown(d),encoding="utf8")
     return stats
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["build","validate","status"]);p.add_argument("--progress",default=str(DATA/"progress_template.json"));p.add_argument("--today",default=DATE.today().isoformat());a=p.parse_args()

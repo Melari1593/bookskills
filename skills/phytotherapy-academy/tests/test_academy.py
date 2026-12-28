@@ -16,6 +16,17 @@ class AcademyTests(unittest.TestCase):
     return {"scores":{r["id"]:s for r in rubric},"safety":safe,"date":TODAY}
  def test_curriculum(self):
     r=a.validate(self.d);self.assertEqual((r["weeks"],r["questions"],r["hours"],r["critical_questions"]),(24,72,96,22))
+ def test_example_models(self):
+    self.assertEqual(a.validate(self.d)["examples"],3)
+    self.assertEqual((a.ROOT/"MONOGRAFIAS.md").read_text(),a.example_markdown(self.d))
+    rendered=a.example_html(self.d)
+    for m in self.d["examples"]["examples"]:
+     self.assertIn(m["id"],rendered)
+     self.assertIn(m["taxon"],rendered)
+    self.assertEqual(a.fresh()["monographs"],{})
+ def test_example_bad_reference(self):
+    bad=copy.deepcopy(self.d);bad["examples"]["examples"][0]["sections"][0]["refs"]=["NO-SOURCE"]
+    with self.assertRaises(AssertionError):a.validate(bad)
  def test_initial(self):
     r=a.status(self.d,a.fresh(),TODAY);self.assertEqual((r["complete_weeks"],r["complete_modules"],r["next"]["id"]),(0,0,"W01"));self.assertIsNone(r["weighted_score"])
  def test_pass(self):

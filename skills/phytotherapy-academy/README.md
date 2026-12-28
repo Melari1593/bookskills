@@ -1,6 +1,6 @@
-# Phytotherapy Academy v1.0 — Adaptive Academy
+# Phytotherapy Academy v1.0.1 — Adaptive Academy + monografías modelo
 
-**Entrada:** abrir [academy.html](academy.html). [Guía v1.0](ACADEMY.md), 12 módulos/24 semanas (96 h), 72 preguntas formativas (22 críticas), 4 rutas de énfasis, portafolio, rúbricas y seguimiento local con respaldo JSON. Incluye [SKILL.md](SKILL.md) para uso reutilizable; no instalado ni publicado. Se preservan motores previos.
+**Entrada:** abrir [academy.html](academy.html). [Guía v1.0](ACADEMY.md), 12 módulos/24 semanas (96 h), 72 preguntas formativas (22 críticas), 4 rutas de énfasis, portafolio, rúbricas y seguimiento local con respaldo JSON. Incluye [SKILL.md](SKILL.md) para uso reutilizable; publicado en Bookskills, sin instalación automática. Se preservan motores previos. [Tres monografías de ejemplo y plantilla](MONOGRAFIAS.md), integradas también en el visor offline.
 
 # Phytotherapy Academy v0.7 — Plant Biotechnology & Drug Discovery Engine
 

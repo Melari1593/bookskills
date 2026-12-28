@@ -4,7 +4,7 @@ Skills de Claude basadas en libros y obras de referencia.
 
 | Skill | Descripción |
 |---|---|
-| [`phytotherapy-academy`](skills/phytotherapy-academy/SKILL.md) | Phytotherapy Academy v1.0.0: curso autónomo adaptativo de 24 semanas, 72 preguntas formativas, atlas, fitoquímica, seguridad, laboratorio, medicina tradicional, biotecnología y grafo trazable. [Guía](skills/phytotherapy-academy/ACADEMY.md) · [visor HTML](skills/phytotherapy-academy/academy.html) (descargar carpeta y abrir localmente). |
+| [`phytotherapy-academy`](skills/phytotherapy-academy/SKILL.md) | Phytotherapy Academy v1.0.1: curso autónomo adaptativo de 24 semanas, 72 preguntas formativas, atlas, fitoquímica, seguridad, laboratorio, medicina tradicional, biotecnología y grafo trazable. [Guía](skills/phytotherapy-academy/ACADEMY.md) · [visor HTML](skills/phytotherapy-academy/academy.html) (descargar carpeta y abrir localmente). |
 | [`ideas-a-animacion`](.claude/skills/ideas-a-animacion/SKILL.md) | Convierte ideas de grafos de libros y archivos PDF, TXT o EPUB en guiones, storyboards y prompts de video con fuentes trazables y estilo de animación seleccionado por el usuario. |
 | [`acupuntura-puntos`](.claude/skills/acupuntura-puntos/SKILL.md) | Los 361 puntos clásicos de acupuntura (MTC) por meridiano, con índice por síntoma, categorías (Shu, Yuan, Luo, Xi, Mu, Hui…) y guía de diagnóstico por patrón (lengua, pulso, ocho reglas) con evidencia de fiabilidad. |
 | [`acupresion-grafos`](.claude/skills/acupresion-grafos/SKILL.md) | Grafo combinado de Dalet, Rosenfarb y Patzek: 32 puntos compartidos, evidencia de PubMed por tema (34 artículos con DOI) y alertas comunes de embarazo y hierbas, con buscador por punto o síntoma. |
