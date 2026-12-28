@@ -12,7 +12,9 @@ with sync_playwright() as p:
     page.locator("#practiceScore").fill("90");page.locator("#practiceSafety").check();page.locator("#savePractice").click()
     assert "1/24" in page.locator("#stats").inner_text()
     page.locator("#exportState").click();assert "W01" in page.locator("#backupText").input_value()
-    page.set_viewport_size({"width":390,"height":844});assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width":390,"height":844})
+    overflow=page.evaluate("""() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, offenders: Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,e.className.toString(),Math.round(e.getBoundingClientRect().right)])})""")
+    assert overflow["scroll"] <= overflow["width"], overflow
     assert not errors,errors
     b.close()
 print("Academy browser PASS")
