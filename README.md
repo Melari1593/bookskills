@@ -148,6 +148,10 @@ La skill [`.claude/skills/super-powders-grafo/`](.claude/skills/super-powders-gr
 
 [`grafos/aflatoxinas/`](grafos/aflatoxinas/README.md) tiene un grafo de evidencia y un informe completo sobre las aflatoxinas, construidos desde PubMed y fuentes oficiales. El grafo tiene 9 partes, 37 secciones, 32 ítems y 11 alertas. Cubre toxicología, la sinergia con la hepatitis B, embarazo y lactancia, límites de la UE, el Codex, la FDA y Colombia, la situación en Colombia, la mitigación y la detección por volátiles de *Aspergillus*. 5 de las 11 afirmaciones están contradichas, entre ellas que cocinar las elimina y que la ausencia de olor a moho indica un alimento seguro.
 
+## Guías de medicina interna 2026–2027
+
+[`grafos/guias-medicina-interna-2026/`](grafos/guias-medicina-interna-2026/README.md) tiene un grafo de guías clínicas de cardiología, diabetes (ADA 2027), asma (GINA 2026), EPOC (GOLD 2027) y hematología (ASH 2026), con corte al 29 de diciembre de 2026. Tiene 21 guías, 106 nodos y 222 enlaces. Cada nodo indica su nivel de verificación. Cada guía indica qué cambió y enlaza a la fuente.
+
 ## Grafo de Origami Design Secrets (Lang)
 
 [`grafos/origami-design-secrets/grafo_origami_design_secrets.html`](grafos/origami-design-secrets/grafo_origami_design_secrets.html) es el mapa interactivo de *Origami Design Secrets: Mathematical Methods for an Ancient Art* (Robert J. Lang, A K Peters/CRC Press, 2011): 14 capítulos, 85 secciones, 70 conceptos clave, 2 anexos (Referencias y Glosario) y 193 prerrequisitos, en 6 bloques (fundamentos; bases y puntos; injertos y texturas; teselas y circle packing; moléculas, árbol y algoritmos; box pleating y bases híbridas). Tiene buscador, tres vistas y trazado de prerrequisitos. Los datos están en [`grafo_origami_design_secrets.json`](grafos/origami-design-secrets/grafo_origami_design_secrets.json). La skill [`origami-biotech`](.claude/skills/origami-biotech/SKILL.md) incluye una copia del grafo y `scripts/ruta.py`, que lista la ruta de lectura de una sección, un capítulo o un concepto desde la terminal.
