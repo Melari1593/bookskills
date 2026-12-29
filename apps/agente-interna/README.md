@@ -17,22 +17,89 @@ de seguridad de la skill `apoyo-decision-clinica`.
 | Agentes A1–A4 | Interfaz completa; corre con proveedor simulado |
 | Proveedor real (Anthropic) | Adaptador listo; sin probar contra la API |
 | Evidencia desde la biblioteca local | Adaptador listo; **falta el índice FTS5** |
+| Aplicación web local | Completa y probada (16 pruebas de API) |
 
 El sistema corre de principio a fin sin clave de API, con un proveedor
 simulado determinista. Así se pudo probar todo el flujo.
 
 ## Ejecutar
 
+### Como aplicación (recomendado)
+
 ```bash
 cd apps/agente-interna
-python3 -m pytest tests -q          # 84 pruebas
+pip install fastapi uvicorn
+python3 -m agente_interna.web
+# abra http://127.0.0.1:8787
+```
+
+Con el proveedor real y un registro en disco:
+
+```bash
+export ANTHROPIC_API_KEY=...
+python3 -m agente_interna.web --real --auditoria ./auditoria.jsonl
+```
+
+**Escucha solo en 127.0.0.1.** No la exponga a la red sin autenticación:
+maneja datos de salud (Ley 1581 de 2012). Si cambia `--host`, la aplicación
+lo advierte al arrancar.
+
+La página no carga nada de una CDN, así que el consultorio puede quedarse
+sin internet y la interfaz, los cálculos y la validación de dosis siguen
+funcionando. Solo el modelo y PubMed necesitan red.
+
+### Como CLI o biblioteca
+
+```bash
+python3 -m pytest tests -q          # 100 pruebas
 python3 -m agente_interna.cli       # demostración, sin clave de API
-python3 -m agente_interna.cli --real --auditoria /tmp/auditoria.jsonl
 ```
 
 El proveedor real necesita `ANTHROPIC_API_KEY` en el entorno y el paquete
 `anthropic`. La clave nunca se escribe en un archivo del repositorio ni en
 el log de auditoría.
+
+## La aplicación
+
+Cuatro vistas:
+
+| Vista | Para qué |
+|---|---|
+| **Consulta** | Flujo completo. Datos que identifican, signos, nota libre. Devuelve A1 a A4 con sus alertas. |
+| **Dosis** | Calculadora renal y validador. El resultado de CrCl pasa solo al validador. |
+| **Reglas renales** | Los 100 fármacos de la cola, filtrables por prioridad. |
+| **Auditoría** | Verifica la cadena de hash y muestra las últimas entradas. |
+
+Cuatro decisiones de interfaz:
+
+1. **Los datos que identifican van en su propia caja**, con borde marcado y
+   la nota de que no salen del equipo. No están mezclados con lo clínico.
+2. **Una alerta crítica es un panel que no se cierra**, no una notificación
+   emergente. Toma el foco, se anuncia a un lector de pantalla y el
+   resultado de los agentes no se dibuja.
+3. **Aprobar o rechazar está junto al contenido**, no al final de la página.
+   Rechazar exige motivo y el servidor lo valida; no es solo del navegador.
+4. **Un campo vacío no se asume normal.** La ayuda de signos vitales lo dice
+   y el Guardián emite la alerta de dato faltante.
+
+### La API
+
+| Ruta | Para qué |
+|---|---|
+| `GET /api/salud` | Proveedor, reglas cargadas, estado de la auditoría |
+| `POST /api/calculo/renal` | CrCl, TFGe y TFGe absoluta, con el aviso de que no son intercambiables |
+| `POST /api/dosis` | Validación; bloquea si falta la función renal |
+| `POST /api/banderas-rojas` | Tamizaje determinista, sin LLM |
+| `POST /api/consulta` | Flujo completo |
+| `POST /api/aprobacion` | Registra la decisión del profesional |
+| `GET /api/auditoria` | Entradas y verificación de la cadena |
+| `GET /api/cola-renal` | Los 100 fármacos |
+
+Documentación interactiva en `/api/docs`.
+
+Una consulta bloqueada responde **200, no un error**: un bloqueo clínico es
+un resultado válido del sistema, no un fallo de la petición. Hay una prueba
+que lo fija.
 
 ## Arquitectura
 

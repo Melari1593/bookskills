@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de medicina interna</title>
+<style>
+:root{
+  --fondo:#f7f8fa; --tarjeta:#fff; --borde:#d9dde3; --texto:#14181f;
+  --suave:#5b6472; --acento:#1d4ed8; --acento-sv:#eef2ff;
+  --critica:#b91c1c; --critica-fondo:#fef2f2; --critica-borde:#fca5a5;
+  --mayor:#b45309; --mayor-fondo:#fffbeb; --mayor-borde:#fcd34d;
+  --menor:#0e7490; --menor-fondo:#ecfeff; --menor-borde:#a5f3fc;
+  --ok:#15803d; --ok-fondo:#f0fdf4; --ok-borde:#86efac;
+  --r:10px; --sombra:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-tema="claro"]){
+    --fondo:#0e1117; --tarjeta:#161b22; --borde:#2d333b; --texto:#e6edf3;
+    --suave:#9aa5b1; --acento:#60a5fa; --acento-sv:#172554;
+    --critica:#fca5a5; --critica-fondo:#2a1215; --critica-borde:#7f1d1d;
+    --mayor:#fcd34d; --mayor-fondo:#2a2010; --mayor-borde:#78350f;
+    --menor:#67e8f9; --menor-fondo:#0b2a30; --menor-borde:#155e75;
+    --ok:#86efac; --ok-fondo:#0d2318; --ok-borde:#166534;
+    --sombra:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);
+  font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--tarjeta);border-bottom:1px solid var(--borde);
+  padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  position:sticky;top:0;z-index:20}
+header h1{font-size:16px;margin:0;font-weight:650}
+header .lema{color:var(--suave);font-size:13px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav button{background:none;border:1px solid transparent;color:var(--suave);
+  padding:7px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+nav button[aria-current="page"]{background:var(--acento-sv);color:var(--acento);
+  border-color:var(--borde);font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{outline:2px solid var(--acento);
+  outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 64px}
+.vista[hidden]{display:none}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);
+  border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sombra)}
+.tarjeta>h2{font-size:14px;margin:0 0 4px;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--suave)}
+.tarjeta>p.ayuda{margin:0 0 12px;color:var(--suave);font-size:13px}
+.rejilla{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--borde);
+  border-radius:8px;background:var(--fondo);color:var(--texto);font:inherit}
+textarea{min-height:110px;resize:vertical}
+.casillas{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.casillas label{display:flex;gap:7px;align-items:center;font-weight:400;margin:0}
+.casillas input{width:auto}
+button.accion{background:var(--acento);color:#fff;border:none;padding:10px 18px;
+  border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+button.accion:disabled{opacity:.5;cursor:not-allowed}
+button.secundaria{background:var(--tarjeta);color:var(--texto);
+  border:1px solid var(--borde)}
+.fila-acciones{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.privado{border-left:3px solid var(--acento)}
+.privado .nota{font-size:12px;color:var(--suave);margin:8px 0 0}
+.alerta{border-radius:8px;padding:11px 13px;margin-bottom:9px;border:1px solid}
+.alerta .etiqueta{font-size:11px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;display:block;margin-bottom:3px}
+.alerta p{margin:0 0 4px}
+.alerta .conducta{font-size:13px;opacity:.9;margin:0}
+.CRITICA{background:var(--critica-fondo);border-color:var(--critica-borde);color:var(--critica)}
+.MAYOR{background:var(--mayor-fondo);border-color:var(--mayor-borde);color:var(--mayor)}
+.MENOR{background:var(--menor-fondo);border-color:var(--menor-borde);color:var(--menor)}
+.valido{background:var(--ok-fondo);border:1px solid var(--ok-borde);color:var(--ok);
+  border-radius:8px;padding:11px 13px}
+#bloqueo{background:var(--critica-fondo);border:2px solid var(--critica);
+  border-radius:var(--r);padding:16px;margin-bottom:14px}
+#bloqueo h2{color:var(--critica);margin:0 0 8px;font-size:16px;
+  text-transform:none;letter-spacing:0}
+dl.datos{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:14px}
+dl.datos dt{color:var(--suave);font-weight:600}
+dl.datos dd{margin:0}
+pre{background:var(--fondo);border:1px solid var(--borde);border-radius:8px;
+  padding:11px;overflow:auto;font-size:12.5px;margin:0;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.fuente{display:inline-block;background:var(--acento-sv);color:var(--acento);
+  border-radius:6px;padding:2px 8px;font-size:12.5px;margin:2px 4px 2px 0;
+  font-family:ui-monospace,Menlo,monospace}
+.aprobacion{border:1px solid var(--borde);border-radius:8px;padding:12px;
+  margin-top:10px;background:var(--fondo)}
+.aprobacion h3{margin:0 0 6px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--borde);
+  vertical-align:top}
+th{color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.prio{font-weight:700;font-family:ui-monospace,Menlo,monospace}
+.A{color:var(--critica)} .B{color:var(--mayor)} .C{color:var(--menor)}
+.pie{color:var(--suave);font-size:12.5px;text-align:center;margin-top:22px}
+.cargando{color:var(--suave);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:620px){nav{width:100%;margin:0;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agente de medicina interna</h1>
+  <span class="lema">Apoya la decisión. No diagnostica ni prescribe.</span>
+  <nav aria-label="Secciones">
+    <button data-vista="consulta" aria-current="page">Consulta</button>
+    <button data-vista="dosis">Dosis</button>
+    <button data-vista="cola">Reglas renales</button>
+    <button data-vista="auditoria">Auditoría</button>
+  </nav>
+</header>
+
+<main>
+<section class="vista" id="v-consulta" aria-labelledby="t-consulta">
+  <h2 id="t-consulta" class="sr">Consulta</h2>
+
+  <div id="bloqueo" hidden tabindex="-1" role="alertdialog"
+       aria-labelledby="bloqueo-t" aria-describedby="bloqueo-d">
+    <h2 id="bloqueo-t">Consulta detenida</h2>
+    <div id="bloqueo-d"></div>
+    <p class="conducta"><strong>Esta alerta no se cierra.</strong> Atienda la
+    conducta indicada. Para continuar con el apoyo del sistema, corrija los
+    datos y vuelva a enviar.</p>
+  </div>
+
+  <form id="f-consulta">
+    <div class="tarjeta privado">
+      <h2>Datos que identifican</h2>
+      <p class="ayuda">Se quedan en este equipo. El modelo recibe el texto ya
+      seudonimizado. Puede dejarlos vacíos.</p>
+      <div class="rejilla">
+        <div><label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="off"></div>
+        <div><label for="documento">Documento</label>
+          <input id="documento" name="documento" autocomplete="off"></div>
+        <div><label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" autocomplete="off"></div>
+      </div>
+      <p class="nota">Ley 1581 de 2012: dato sensible. Esta página no los
+      envía a ningún servidor externo.</p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Signos vitales</h2>
+      <p class="ayuda">Un campo vacío no se asume normal: el sistema avisa que
+      falta.</p>
+      <div class="rejilla">
+        <div><label for="fr">Frecuencia respiratoria</label>
+          <input id="fr" type="number" min="0" max="90" inputmode="numeric"></div>
+        <div><label for="pas">Presión sistólica</label>
+          <input id="pas" type="number" min="0" max="300" inputmode="numeric"></div>
+        <div><label for="spo2">SpO₂ (%)</label>
+          <input id="spo2" type="number" min="0" max="100" inputmode="numeric"></div>
+      </div>
+      <div class="casillas">
+        <label><input type="checkbox" id="estado_mental_alterado">
+          Estado mental alterado</label>
+        <label><input type="checkbox" id="dolor_toracico"> Dolor torácico</label>
+        <label><input type="checkbox" id="ecg_alterado"> ECG alterado</label>
+        <label><input type="checkbox" id="deficit_neurologico_agudo">
+          Déficit neurológico agudo</label>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Nota de la consulta</h2>
+      <p class="ayuda">Escriba o dicte en texto libre. A1 la estructura.</p>
+      <label for="nota" class="sr">Nota clínica</label>
+      <textarea id="nota" required placeholder="Motivo, antecedentes, examen…"></textarea>
+      <div style="margin-top:12px">
+        <label for="pregunta">Pregunta de evidencia (opcional)</label>
+        <input id="pregunta" placeholder="p. ej. definición de neuralgia postherpética">
+      </div>
+      <div class="fila-acciones">
+        <button class="accion" type="submit">Procesar consulta</button>
+        <button class="accion secundaria" type="button" id="b-ejemplo">Cargar ejemplo</button>
+        <span class="cargando" id="estado-consulta" aria-live="polite"></span>
+      </div>
+    </div>
+  </form>
+
+  <div id="r-consulta" aria-live="polite"></div>
+</section>
+
+<section class="vista" id="v-dosis" hidden aria-labelledby="t-dosis">
+  <h2 id="t-dosis" class="sr">Validación de dosis</h2>
+  <div class="tarjeta">
+    <h2>Función renal</h2>
+    <p class="ayuda">CrCl y TFGe no son intercambiables. Use la que pida la
+    ficha técnica.</p>
+    <form id="f-renal" class="rejilla">
+      <div><label for="r-edad">Edad (años)</label>
+        <input id="r-edad" type="number" min="1" max="120" required></div>
+      <div><label for="r-peso">Peso (kg)</label>
+        <input id="r-peso" type="number" min="1" max="400" step="0.1" required></div>
+      <div><label for="r-cr">Creatinina (mg/dL)</label>
+        <input id="r-cr" type="number" min="0.1" max="30" step="0.01" required></div>
+      <div><label for="r-sexo">Sexo</label>
+        <select id="r-sexo"><option value="F">F</option><option value="M">M</option></select></div>
+      <div><label for="r-talla">Talla (cm, opcional)</label>
+        <input id="r-talla" type="number" min="30" max="260"></div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="accion" type="submit">Calcular</button></div>
+    </form>
+    <div id="r-renal" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Validar una dosis</h2>
+    <p class="ayuda">Si la regla exige función renal y falta, la validación
+    bloquea.</p>
+    <form id="f-dosis" class="rejilla">
+      <div><label for="d-farmaco">Fármaco</label>
+        <select id="d-farmaco"></select></div>
+      <div><label for="d-dosis">Dosis diaria total (mg)</label>
+        <input id="d-dosis" type="number" min="1" max="5000" required></div>
+      <div><label for="d-crcl">Función renal (mL/min)</label>
+        <input id="d-crcl" type="number" min="0" max="250" step="0.1"
+               placeholder="déjelo vacío para ver el bloqueo"></div>
+      <div><label for="d-frec">Frecuencia</label>
+        <select id="d-frec"><option value="">—</option><option>QD</option>
+          <option>BID</option><option>TID</option></select></div>
+      <div><label for="d-dias">Días con 300 mg/día</label>
+        <input id="d-dias" type="number" min="0" max="999"></div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="accion" type="submit">Validar</button></div>
+    </form>
+    <div id="r-dosis" style="margin-top:12px" aria-live="assertive"></div>
+  </div>
+</section>
+
+<section class="vista" id="v-cola" hidden aria-labelledby="t-cola">
+  <h2 id="t-cola" class="sr">Reglas renales</h2>
+  <div class="tarjeta">
+    <h2>Cola de reglas de ajuste renal</h2>
+    <p class="ayuda">Los 100 fármacos más prescritos que necesitan ajuste. La
+    cola no trae umbrales: cada cifra se toma de la ficha técnica al construir
+    su regla.</p>
+    <div class="fila-acciones">
+      <label for="c-prio" style="margin:0">Prioridad</label>
+      <select id="c-prio" style="width:auto">
+        <option value="">Todas</option><option>A</option><option>B</option>
+        <option>C</option></select>
+      <span class="cargando" id="c-resumen"></span>
+    </div>
+    <div style="overflow:auto;margin-top:12px"><table id="t-cola-tabla">
+      <thead><tr><th>#</th><th>Fármaco</th><th>Clase</th>
+        <th>Riesgo si no se ajusta</th><th>Acción</th><th>Pri.</th><th>Regla</th>
+      </tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="vista" id="v-auditoria" hidden aria-labelledby="t-aud">
+  <h2 id="t-aud" class="sr">Auditoría</h2>
+  <div class="tarjeta">
+    <h2>Registro encadenado</h2>
+    <p class="ayuda">Cada entrada lleva el hash de la anterior. Guarda
+    seudónimos, decisiones y fuentes; nunca identificadores ni claves.</p>
+    <div class="fila-acciones">
+      <button class="accion" type="button" id="b-aud">Verificar cadena</button>
+      <span id="r-aud-estado" aria-live="polite"></span>
+    </div>
+    <pre id="r-aud" style="margin-top:12px">Sin consultar.</pre>
+  </div>
+</section>
+
+<p class="pie">Espacio Clínico · Dra. Karla — apoyo a la decisión clínica.
+No reemplaza el juicio del profesional.</p>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g,
+  (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(ruta, cuerpo) {
+  const opc = cuerpo === undefined
+    ? {}
+    : {method:"POST", headers:{"Content-Type":"application/json"},
+       body: JSON.stringify(cuerpo)};
+  const res = await fetch(ruta, opc);
+  const datos = await res.json().catch(() => ({detail:"Respuesta no legible"}));
+  if (!res.ok) throw new Error(datos.detail || `Error ${res.status}`);
+  return datos;
+}
+
+// --- Navegación ---
+document.querySelectorAll("nav button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach((o) =>
+      o.removeAttribute("aria-current"));
+    b.setAttribute("aria-current", "page");
+    document.querySelectorAll(".vista").forEach((v) => (v.hidden = true));
+    $("#v-" + b.dataset.vista).hidden = false;
+    if (b.dataset.vista === "cola") cargarCola();
+  });
+});
+
+function pintarAlertas(alertas) {
+  if (!alertas || !alertas.length) return "";
+  return alertas.map((a) => `
+    <div class="alerta ${esc(a.gravedad)}">
+      <span class="etiqueta">${esc(a.gravedad)}</span>
+      <p>${esc(a.mensaje)}</p>
+      <p class="conducta">${esc(a.conducta)}</p>
+    </div>`).join("");
+}
+
+// --- Consulta ---
+$("#b-ejemplo").addEventListener("click", () => {
+  $("#nombre").value = "Ana Rodríguez";
+  $("#documento").value = "52.418.906";
+  $("#telefono").value = "3155551234";
+  $("#nota").value = "Mujer de 78 años. Neuralgia postherpética en dermatoma " +
+    "T6 desde hace tres semanas. Dolor 7/10. Toma tramadol 50 mg cada 8 horas. " +
+    "Creatinina 1,4 mg/dL, peso 54 kg.";
+  $("#fr").value = 18; $("#pas").value = 128; $("#spo2").value = 95;
+  $("#pregunta").value = "definición de neuralgia postherpética";
+});
+
+$("#f-consulta").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const num = (id) => $(id).value === "" ? null : Number($(id).value);
+  $("#estado-consulta").textContent = "Procesando…";
+  $("#bloqueo").hidden = true;
+  $("#r-consulta").innerHTML = "";
+  try {
+    const r = await api("/api/consulta", {
+      nota: $("#nota").value,
+      identidad: {nombre:$("#nombre").value, documento:$("#documento").value,
+                  telefono:$("#telefono").value},
+      signos: {
+        fr:num("#fr"), pas:num("#pas"), spo2:num("#spo2"),
+        estado_mental_alterado: $("#estado_mental_alterado").checked,
+        dolor_toracico: $("#dolor_toracico").checked,
+        ecg_alterado: $("#ecg_alterado").checked,
+        deficit_neurologico_agudo: $("#deficit_neurologico_agudo").checked,
+      },
+      pregunta_evidencia: $("#pregunta").value || null,
+    });
+    $("#estado-consulta").textContent = "";
+    pintarConsulta(r);
+  } catch (err) {
+    $("#estado-consulta").textContent = "";
+    $("#r-consulta").innerHTML =
+      `<div class="alerta CRITICA"><span class="etiqueta">Error</span>
+       <p>${esc(err.message)}</p></div>`;
+  }
+});
+
+function pintarConsulta(r) {
+  const criticas = (r.alertas || []).filter((a) => a.bloquea);
+  if (r.bloqueado && criticas.length) {
+    $("#bloqueo-d").innerHTML = pintarAlertas(criticas);
+    $("#bloqueo").hidden = false;
+    $("#bloqueo").focus();
+    $("#bloqueo").scrollIntoView({block:"start"});
+  }
+  let html = "";
+  const otras = (r.alertas || []).filter((a) => !a.bloquea);
+  if (otras.length) html += `<div class="tarjeta"><h2>Alertas</h2>
+    ${pintarAlertas(otras)}</div>`;
+
+  const p = r.pasos || {};
+  if (p.estructuracion) {
+    const e = p.estructuracion;
+    html += `<div class="tarjeta"><h2>A1 · Estructuración</h2><dl class="datos">
+      <dt>Motivo</dt><dd>${esc(e.motivo)}</dd>
+      <dt>Problemas</dt><dd>${esc((e.problemas||[]).join(" · "))}</dd>
+      <dt>Medicamentos</dt><dd>${esc((e.medicamentos||[]).join(" · "))}</dd>
+      <dt>Faltan</dt><dd>${esc((e.datos_faltantes||[]).join(" · ")) || "—"}</dd>
+      </dl></div>`;
+  }
+  if (p.evidencia) {
+    html += `<div class="tarjeta"><h2>A2 · Evidencia</h2>
+      <p>${esc(p.evidencia.respuesta)}</p>
+      <div>${(p.evidencia.fuentes||[]).map((f) =>
+        `<span class="fuente">${esc(f)}</span>`).join("")}</div></div>`;
+  }
+  if (p.diferencial) {
+    const d = p.diferencial;
+    html += `<div class="tarjeta"><h2>A3 · Diferencial</h2><dl class="datos">
+      <dt>Principal</dt><dd>${esc(d.principal) || "sin consenso"}</dd>
+      <dt>Acuerdo</dt><dd>${esc(d.acuerdos)} — ${esc(d.etiqueta)}</dd></dl>
+      <details style="margin-top:10px"><summary>Ver las muestras</summary>
+      <pre>${esc((d.muestras||[]).join("\n\n— — —\n\n"))}</pre></details>
+      ${bloqueAprobacion("diferencial", r)}</div>`;
+  }
+  if (p.documentacion) {
+    html += `<div class="tarjeta"><h2>A4 · Nota propuesta</h2>
+      <pre>${esc(p.documentacion)}</pre>
+      ${bloqueAprobacion("documentacion", r)}</div>`;
+  }
+  if ((r.incidencias||[]).length) {
+    html += `<div class="tarjeta"><h2>Incidencias</h2>
+      <pre>${esc(r.incidencias.join("\n"))}</pre></div>`;
+  }
+  if (r.uso) {
+    html += `<p class="pie">${r.uso.llamadas} llamadas al modelo ·
+      estado: ${esc(r.estado)}</p>`;
+  }
+  $("#r-consulta").innerHTML = html;
+  document.querySelectorAll("[data-aprobar]").forEach((b) =>
+    b.addEventListener("click", () => decidir(b)));
+}
+
+function bloqueAprobacion(paso, r) {
+  if (!(r.pendiente_de_aprobacion || []).includes(paso)) return "";
+  return `<div class="aprobacion">
+    <h3>Requiere su aprobación</h3>
+    <p class="ayuda" style="margin:0 0 8px">El sistema propone. Usted decide.
+    La decisión queda en la auditoría.</p>
+    <label class="sr" for="m-${paso}">Motivo</label>
+    <input id="m-${paso}" placeholder="Motivo (obligatorio si rechaza)">
+    <div class="fila-acciones">
+      <button class="accion" type="button" data-aprobar="${paso}"
+        data-decision="aprobado">Aprobar</button>
+      <button class="accion secundaria" type="button" data-aprobar="${paso}"
+        data-decision="rechazado">Rechazar</button>
+      <span class="cargando" id="e-${paso}"></span>
+    </div></div>`;
+}
+
+async function decidir(boton) {
+  const paso = boton.dataset.aprobar, decision = boton.dataset.decision;
+  const motivo = ($("#m-" + paso)?.value || "").trim();
+  const salida = $("#e-" + paso);
+  try {
+    const r = await api("/api/aprobacion", {paso, decision, motivo});
+    salida.textContent = `Registrado (${decision}) · ${r.hash.slice(0,10)}…`;
+    boton.closest(".aprobacion").querySelectorAll("button")
+      .forEach((b) => (b.disabled = true));
+  } catch (err) { salida.textContent = err.message; }
+}
+
+// --- Función renal ---
+$("#f-renal").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const r = await api("/api/calculo/renal", {
+      edad_anios: Number($("#r-edad").value),
+      peso_kg: Number($("#r-peso").value),
+      creatinina_mg_dl: Number($("#r-cr").value),
+      sexo: $("#r-sexo").value,
+      talla_cm: $("#r-talla").value ? Number($("#r-talla").value) : null,
+    });
+    $("#r-renal").innerHTML = `<dl class="datos">
+      <dt>CrCl (Cockcroft-Gault)</dt><dd><strong>${r.crcl_ml_min} mL/min</strong></dd>
+      <dt>TFGe (CKD-EPI 2021)</dt><dd>${r.tfge_ml_min_173} mL/min/1,73 m²</dd>
+      ${r.tfge_absoluta_ml_min ? `<dt>TFGe absoluta</dt>
+        <dd>${r.tfge_absoluta_ml_min} mL/min (SC ${r.superficie_m2} m²)</dd>` : ""}
+      </dl><div class="alerta MENOR" style="margin-top:10px">
+      <span class="etiqueta">Aviso</span><p>${esc(r.aviso)}</p></div>`;
+    $("#d-crcl").value = r.crcl_ml_min;
+  } catch (err) {
+    $("#r-renal").innerHTML = `<div class="alerta MAYOR">
+      <span class="etiqueta">Error</span><p>${esc(err.message)}</p></div>`;
+  }
+});
+
+// --- Dosis ---
+$("#f-dosis").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const [farmaco, indicacion] = $("#d-farmaco").value.split("/");
+  try {
+    const r = await api("/api/dosis", {
+      farmaco, indicacion,
+      dosis_diaria: Number($("#d-dosis").value),
+      funcion_renal: $("#d-crcl").value === "" ? null : Number($("#d-crcl").value),
+      frecuencia: $("#d-frec").value || null,
+      dias_en_300: $("#d-dias").value === "" ? null : Number($("#d-dias").value),
+    });
+    const rango = r.rango_sugerido
+      ? `<p class="conducta">Rango para esta función renal:
+         ${r.rango_sugerido.min} a ${r.rango_sugerido.max} mg/día.</p>` : "";
+    $("#r-dosis").innerHTML = r.valida
+      ? `<div class="valido"><span class="etiqueta">Dentro del rango</span>
+         <p>${esc(r.mensaje)}</p>${rango}</div>`
+      : `<div class="alerta CRITICA"><span class="etiqueta">Bloqueado</span>
+         <p>${esc(r.mensaje)}</p>${rango}
+         <p class="conducta">Factores: ${esc(r.factores.join(", "))}</p></div>`;
+  } catch (err) {
+    $("#r-dosis").innerHTML = `<div class="alerta MAYOR">
+      <span class="etiqueta">Error</span><p>${esc(err.message)}</p></div>`;
+  }
+});
+
+// --- Cola renal ---
+let COLA = null;
+async function cargarCola() {
+  if (COLA) return pintarCola();
+  try {
+    COLA = await api("/api/cola-renal");
+    pintarCola();
+  } catch (err) {
+    $("#c-resumen").textContent = err.message;
+  }
+}
+$("#c-prio").addEventListener("change", pintarCola);
+function pintarCola() {
+  if (!COLA) return;
+  const filtro = $("#c-prio").value;
+  const filas = COLA.drugs.filter((d) => !filtro || d.priority === filtro);
+  $("#c-resumen").textContent =
+    `${filas.length} de ${COLA.count} · con regla: ` +
+    COLA.drugs.filter((d) => d.rule_status === "done").length;
+  $("#t-cola-tabla tbody").innerHTML = filas.map((d) => `<tr>
+    <td>${d.rank_meps_2024}</td><td><strong>${esc(d.inn)}</strong></td>
+    <td>${esc(d.drug_class)}</td><td>${esc(d.risk_if_unadjusted)}</td>
+    <td>${esc(d.action_type)}</td>
+    <td class="prio ${d.priority}">${d.priority}</td>
+    <td>${d.rule_status === "done" ? "lista" : "—"}</td></tr>`).join("");
+}
+
+// --- Auditoría ---
+$("#b-aud").addEventListener("click", async () => {
+  try {
+    const r = await api("/api/auditoria?limite=30");
+    $("#r-aud-estado").innerHTML = r.integra
+      ? `<span style="color:var(--ok)">✓ ${esc(r.motivo)}</span>`
+      : `<span style="color:var(--critica)">✗ ${esc(r.motivo)}</span>`;
+    $("#r-aud").textContent = r.entradas.map((e) =>
+      `${e.ts}  ${e.evento.padEnd(22)} ${JSON.stringify(e.datos)}`).join("\n")
+      || "Sin entradas.";
+  } catch (err) { $("#r-aud-estado").textContent = err.message; }
+});
+
+// --- Arranque ---
+(async () => {
+  try {
+    const s = await api("/api/salud");
+    document.querySelector("header .lema").textContent =
+      `Proveedor: ${s.proveedor} · ${s.aviso}`;
+    $("#d-farmaco").innerHTML = s.reglas_de_dosis.map((r) =>
+      `<option value="${esc(r)}">${esc(r.split("/")[0])} — ${
+        esc(r.split("/")[1].replace(/_/g, " "))}</option>`).join("");
+  } catch (err) {
+    document.querySelector("header .lema").textContent =
+      "No se pudo contactar al servidor.";
+  }
+})();
+</script>
+</body>
+</html>
