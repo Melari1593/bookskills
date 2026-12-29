@@ -222,6 +222,8 @@ Cada regla vive en `references/reglas-dosis/` como tres archivos: la regla en Ty
 |---|---|---|---|
 | [Pregabalina](references/reglas-dosis/pregabalina-nph.md) | Neuralgia postherpética, adultos | FDA LYRICA, rev. 11/2026 | 2026-12-09 |
 
+Una regla puede existir en dos runtimes. La de pregabalina está en TypeScript aquí y en Python en `apps/agente-interna`. Las dos ejecutan los mismos casos de `apps/agente-interna/fixtures/casos-dosis.json`, desde [`contrato-dosis.test.ts`](references/reglas-dosis/contrato-dosis.test.ts) y `tests/test_contrato_dosis.py`. Si cambia un umbral en un solo lado, una de las dos suites falla.
+
 **Qué regla construir primero:** [`cola-ajuste-renal.md`](references/reglas-dosis/cola-ajuste-renal.md) lista los 100 fármacos más prescritos que necesitan ajuste renal, con el tipo de acción y la prioridad (A, B o C). La versión legible por máquina está en [`cola-ajuste-renal.json`](references/reglas-dosis/cola-ajuste-renal.json). La cola no trae umbrales: cada umbral se toma de la ficha técnica al construir su regla.
 
 Para añadir una regla:

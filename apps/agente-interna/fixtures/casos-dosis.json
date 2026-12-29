@@ -1,0 +1,28 @@
+{
+  "comentario": "Contrato compartido entre la regla en TypeScript (skill apoyo-decision-clinica) y el puerto en Python (apps/agente-interna). Las dos suites ejecutan estos casos. Si divergen, la prueba de contrato falla.",
+  "fuente": "FDA LYRICA 021446s047, Reference ID 5911665, rev. 11/2026, secc. 2.2 y 2.8",
+  "verificado": "2026-12-09",
+  "farmaco": "pregabalina",
+  "indicacion": "neuralgia_postherpetica",
+  "casos": [
+    {"id": "normal-150", "dosis_diaria": 150, "crcl": 80, "frecuencia": "BID", "dias_en_300": null, "valida": true},
+    {"id": "normal-300", "dosis_diaria": 300, "crcl": 80, "frecuencia": "TID", "dias_en_300": null, "valida": true},
+    {"id": "normal-600-titulada", "dosis_diaria": 600, "crcl": 75, "frecuencia": "BID", "dias_en_300": 14, "valida": true},
+    {"id": "sobre-maximo-absoluto", "dosis_diaria": 900, "crcl": 100, "frecuencia": "TID", "dias_en_300": 30, "valida": false, "factor": "max_absoluto"},
+    {"id": "tramo-30-60-excedido", "dosis_diaria": 600, "crcl": 45, "frecuencia": "BID", "dias_en_300": 30, "valida": false, "max_esperado": 300},
+    {"id": "tramo-15-30-excedido", "dosis_diaria": 200, "crcl": 20, "frecuencia": "QD", "dias_en_300": null, "valida": false, "max_esperado": 150},
+    {"id": "tramo-menor-15-excedido", "dosis_diaria": 100, "crcl": 10, "frecuencia": "QD", "dias_en_300": null, "valida": false, "max_esperado": 75},
+    {"id": "sin-crcl-bloquea", "dosis_diaria": 150, "crcl": null, "frecuencia": null, "dias_en_300": null, "valida": false, "factor": "renal_faltante"},
+    {"id": "titulacion-insuficiente", "dosis_diaria": 450, "crcl": 90, "frecuencia": "TID", "dias_en_300": 5, "valida": false, "factor": "titulacion"},
+    {"id": "frecuencia-no-indicada", "dosis_diaria": 75, "crcl": 20, "frecuencia": "TID", "dias_en_300": null, "valida": false, "factor": "frecuencia"},
+    {"id": "limite-crcl-30-usa-tramo-superior", "dosis_diaria": 300, "crcl": 30, "frecuencia": "BID", "dias_en_300": null, "valida": true},
+    {"id": "limite-crcl-60", "dosis_diaria": 600, "crcl": 60, "frecuencia": "BID", "dias_en_300": 20, "valida": true},
+    {"id": "dosis-invalida", "dosis_diaria": 0, "crcl": 80, "frecuencia": null, "dias_en_300": null, "valida": false, "factor": "dosis_invalida"}
+  ],
+  "suplemento_hemodialisis": [
+    {"esquema": "25_QD", "suplemento": [25, 50]},
+    {"esquema": "25-50_QD", "suplemento": [50, 75]},
+    {"esquema": "50-75_QD", "suplemento": [75, 100]},
+    {"esquema": "75_QD", "suplemento": [100, 150]}
+  ]
+}
