@@ -222,6 +222,8 @@ Cada regla vive en `references/reglas-dosis/` como tres archivos: la regla en Ty
 |---|---|---|---|
 | [Pregabalina](references/reglas-dosis/pregabalina-nph.md) | Neuralgia postherpética, adultos | FDA LYRICA, rev. 11/2026 | 2026-12-09 |
 
+**Qué regla construir primero:** [`cola-ajuste-renal.md`](references/reglas-dosis/cola-ajuste-renal.md) lista los 100 fármacos más prescritos que necesitan ajuste renal, con el tipo de acción y la prioridad (A, B o C). La versión legible por máquina está en [`cola-ajuste-renal.json`](references/reglas-dosis/cola-ajuste-renal.json). La cola no trae umbrales: cada umbral se toma de la ficha técnica al construir su regla.
+
 Para añadir una regla:
 
 1. Tome la dosis de una ficha técnica o guía oficial y fechada. No la escriba de memoria.
