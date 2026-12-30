@@ -248,6 +248,11 @@
       "category": "diseno"
     },
     {
+      "id": "prescripcion-ejercicio",
+      "path": ".claude/skills/prescripcion-ejercicio/SKILL.md",
+      "category": "salud"
+    },
+    {
       "id": "super-powders-grafo",
       "path": ".claude/skills/super-powders-grafo/SKILL.md",
       "category": "alimentos"
@@ -829,6 +834,12 @@
       "status": "inferred"
     },
     {
+      "source": "guyton-fisiologia-grafo",
+      "target": "prescripcion-ejercicio",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
       "source": "haider-biomaterial-fabrication",
       "target": "modulo-fitoquimico",
       "type": "shared-category",
@@ -871,6 +882,12 @@
       "status": "inferred"
     },
     {
+      "source": "harrys-cosmeticology",
+      "target": "prescripcion-ejercicio",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
       "source": "hemodinamia-grafo",
       "target": "medical-visual-ai",
       "type": "shared-category",
@@ -891,6 +908,12 @@
     {
       "source": "hemodinamia-grafo",
       "target": "phytotherapy-academy",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "hemodinamia-grafo",
+      "target": "prescripcion-ejercicio",
       "type": "shared-category",
       "status": "inferred"
     },
@@ -949,6 +972,12 @@
       "status": "inferred"
     },
     {
+      "source": "medical-visual-ai",
+      "target": "prescripcion-ejercicio",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
       "source": "modulo-fitoquimico",
       "target": "origami-biotech",
       "type": "shared-category",
@@ -991,6 +1020,12 @@
       "status": "inferred"
     },
     {
+      "source": "nutricion-pediatrica-grafo",
+      "target": "prescripcion-ejercicio",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
       "source": "odorantes-clave",
       "target": "super-powders-grafo",
       "type": "shared-category",
@@ -1017,6 +1052,18 @@
     {
       "source": "pharmacological-knowledge-graph",
       "target": "phytotherapy-academy",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "pharmacological-knowledge-graph",
+      "target": "prescripcion-ejercicio",
+      "type": "shared-category",
+      "status": "inferred"
+    },
+    {
+      "source": "phytotherapy-academy",
+      "target": "prescripcion-ejercicio",
       "type": "shared-category",
       "status": "inferred"
     },
