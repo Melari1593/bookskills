@@ -1,0 +1,155 @@
+{
+  "method": "NJ uncorrected p-distance; codon-aware FAMSA protein MSA; complete deletion; site bootstrap",
+  "taxa": [
+    "Artemisia_absinthium",
+    "Artemisia_annua",
+    "Artemisia_argyi",
+    "Artemisia_dracunculus",
+    "Artemisia_scoparia",
+    "Artemisia_vulgaris",
+    "Chrysanthemum_indicum"
+  ],
+  "loci": [
+    {
+      "locus": "matK",
+      "aligned_sites": 1515,
+      "retained_sites": 1506,
+      "variable_sites": 21
+    },
+    {
+      "locus": "rbcL",
+      "aligned_sites": 1476,
+      "retained_sites": 1455,
+      "variable_sites": 7
+    },
+    {
+      "locus": "ndhF",
+      "aligned_sites": 2223,
+      "retained_sites": 2220,
+      "variable_sites": 23
+    },
+    {
+      "locus": "rpoB",
+      "aligned_sites": 3180,
+      "retained_sites": 3180,
+      "variable_sites": 14
+    },
+    {
+      "locus": "psaA",
+      "aligned_sites": 2250,
+      "retained_sites": 2250,
+      "variable_sites": 4
+    },
+    {
+      "locus": "psbA",
+      "aligned_sites": 1059,
+      "retained_sites": 1059,
+      "variable_sites": 5
+    }
+  ],
+  "sites": 11670,
+  "variable_sites": 74,
+  "bootstrap_replicates": 500,
+  "seed": 42,
+  "outgroup": "Chrysanthemum_indicum",
+  "support": [
+    {
+      "split": [
+        "Artemisia_annua",
+        "Chrysanthemum_indicum"
+      ],
+      "bootstrap": 87.0
+    },
+    {
+      "split": [
+        "Artemisia_annua",
+        "Artemisia_dracunculus",
+        "Chrysanthemum_indicum"
+      ],
+      "bootstrap": 95.6
+    },
+    {
+      "split": [
+        "Artemisia_absinthium",
+        "Artemisia_scoparia"
+      ],
+      "bootstrap": 86.0
+    },
+    {
+      "split": [
+        "Artemisia_argyi",
+        "Artemisia_vulgaris"
+      ],
+      "bootstrap": 97.4
+    }
+  ],
+  "negative_branches": [],
+  "comparisons": [
+    {
+      "gene": "ADS",
+      "reference": "AF138959.1|ADS|Artemisia_annua",
+      "comparison": "DQ241826.1|ADS|Artemisia_annua",
+      "aligned_residues": 546,
+      "identity_pct": 99.084,
+      "reference_coverage_pct": 100.0,
+      "gap_columns": 0,
+      "status": "calculated_similarity_not_orthology"
+    },
+    {
+      "gene": "CYP71AV1",
+      "reference": "DQ453967.1|CYP71AV1|Artemisia_annua",
+      "comparison": "AB706289.1|CYP71AV1|Artemisia_afra",
+      "aligned_residues": 488,
+      "identity_pct": 94.262,
+      "reference_coverage_pct": 100.0,
+      "gap_columns": 7,
+      "status": "calculated_similarity_not_orthology"
+    },
+    {
+      "gene": "CYP71AV1",
+      "reference": "DQ453967.1|CYP71AV1|Artemisia_annua",
+      "comparison": "DQ872632.1|CYP71AV1|Artemisia_annua",
+      "aligned_residues": 488,
+      "identity_pct": 99.385,
+      "reference_coverage_pct": 100.0,
+      "gap_columns": 7,
+      "status": "calculated_similarity_not_orthology"
+    },
+    {
+      "gene": "DBR2",
+      "reference": "EU704257.1|DBR2|Artemisia_annua",
+      "comparison": "AB926434.1|DBR2|Artemisia_annua",
+      "aligned_residues": 385,
+      "identity_pct": 95.065,
+      "reference_coverage_pct": 99.483,
+      "gap_columns": 11,
+      "status": "calculated_similarity_not_orthology"
+    },
+    {
+      "gene": "DBR2",
+      "reference": "EU704257.1|DBR2|Artemisia_annua",
+      "comparison": "JX898527.1|DBR2|Artemisia_annua",
+      "aligned_residues": 387,
+      "identity_pct": 98.966,
+      "reference_coverage_pct": 100.0,
+      "gap_columns": 9,
+      "status": "calculated_similarity_not_orthology"
+    },
+    {
+      "gene": "DBR2",
+      "reference": "EU704257.1|DBR2|Artemisia_annua",
+      "comparison": "JX898526.1|DBR2|Artemisia_annua",
+      "aligned_residues": 387,
+      "identity_pct": 99.742,
+      "reference_coverage_pct": 100.0,
+      "gap_columns": 9,
+      "status": "calculated_similarity_not_orthology"
+    }
+  ],
+  "limitations": [
+    "Plastid linked loci, not a nuclear species tree",
+    "A. caruifolia and A. calcicola excluded from plastid dataset",
+    "No time calibration",
+    "Protein similarity does not establish orthology or activity"
+  ]
+}

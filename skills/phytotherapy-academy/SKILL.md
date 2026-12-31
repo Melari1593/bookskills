@@ -14,3 +14,7 @@ description: "Curso autónomo de fitoterapia clínica, molecular e integrativa e
 - La salida en grafo curricular no es evidencia clínica. Conserva relaciones de procedencia y diferenciar preparación, órgano, población, ensayo y alcance.
 
 - Consulta las tres monografías modelo en el apartado Monografías modelo de `academy.html` o en `MONOGRAFIAS.md`. Son referencias educativas; no constituyen entregables del estudiante ni alteran el progreso.
+
+
+## Laboratorio filogenómico de Artemisia
+Para la monografía de *Artemisia annua*, usar [`artemisia-phylogenomics`](../artemisia-phylogenomics/SKILL.md). Abrir el notebook, revisar el árbol plastidial y sus limitaciones, y comparar las proteínas con sus accesiones NCBI. No inferir capacidad biosintética ni eficacia clínica de una similitud de secuencia. El grafo trazable está en `../artemisia-phylogenomics/assets/results/knowledge_graph.json`.
