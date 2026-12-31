@@ -23,10 +23,11 @@ class ErrorRegla(RuntimeError):
 
 @dataclass(frozen=True)
 class TramoRenal:
-    min_crcl: float           # límite inferior inclusivo
+    min_crcl: float           # límite inferior, inclusivo salvo min_exclusivo
     inicio_diario: float
     max_diario: float
     frecuencias: tuple[Frecuencia, ...]
+    min_exclusivo: bool = False  # True: el límite no pertenece al tramo (CrCl > min)
 
 
 @dataclass(frozen=True)
@@ -68,10 +69,11 @@ PREGABALINA_NPH = ReglaDosis(
     renal_obligatoria=True,
     medida_renal="CrCl_CockcroftGault",
     tramos=(
-        # CrCl 30 cae en el tramo 30-60. Decisión documentada en la ficha
-        # de la regla: la fuente repite el 30 en dos tramos.
+        # CrCl 30 cae en el tramo 15-30, el estricto (decisión clínica de la
+        # Dra. Karla, 2026-12-31; la fuente repite el 30 en dos tramos).
+        # CrCl 60 cae en >= 60, como dice la ficha.
         TramoRenal(60, 150, 600, ("BID", "TID")),
-        TramoRenal(30, 75, 300, ("BID", "TID")),
+        TramoRenal(30, 75, 300, ("BID", "TID"), min_exclusivo=True),
         TramoRenal(15, 25, 150, ("QD", "BID")),
         TramoRenal(0, 25, 75, ("QD",)),
     ),
@@ -103,7 +105,7 @@ def tramo_renal(regla: ReglaDosis, crcl: float) -> TramoRenal:
     if crcl is None or crcl < 0:
         raise ErrorRegla(f"CrCl inválida: {crcl}")
     for t in regla.tramos:
-        if crcl >= t.min_crcl:
+        if (crcl > t.min_crcl) if t.min_exclusivo else (crcl >= t.min_crcl):
             return t
     raise ErrorRegla(f"Sin tramo renal para CrCl {crcl}")
 

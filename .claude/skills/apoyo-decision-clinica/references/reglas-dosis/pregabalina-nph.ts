@@ -11,8 +11,10 @@
 export type Frequency = 'QD' | 'BID' | 'TID';
 
 export interface RenalBand {
-  /** Límite inferior de CrCl (mL/min, Cockcroft-Gault), inclusivo. */
+  /** Límite inferior de CrCl (mL/min, Cockcroft-Gault). Inclusivo salvo minExclusive. */
   minCrCl: number;
+  /** Si es true, el límite inferior no pertenece a este tramo (CrCl > minCrCl). */
+  minExclusive?: boolean;
   /** Dosis diaria mínima de inicio en este tramo (mg/día). */
   startDaily: number;
   /** Dosis diaria máxima en este tramo (mg/día). */
@@ -56,11 +58,12 @@ export const PREGABALIN_PHN: PregabalinPhnRule = {
   absoluteMax: 600,
   renalRequired: true,
   renalMetric: 'CrCl_CockcroftGault',
-  // Orden descendente. CrCl 30 cae en el tramo 30–60 (decisión documentada en
-  // pregabalina-nph.md: la ficha repite el 30 en dos tramos).
+  // Orden descendente. CrCl 30 cae en el tramo 15–30, el estricto (decisión
+  // clínica de la Dra. Karla, 2026-12-31; la ficha repite el 30 en dos tramos).
+  // CrCl 60 cae en ≥ 60, porque la ficha dice "greater than or equal to 60".
   renalBands: [
     { minCrCl: 60, startDaily: 150, maxDaily: 600, freq: ['BID', 'TID'] },
-    { minCrCl: 30, startDaily: 75, maxDaily: 300, freq: ['BID', 'TID'] },
+    { minCrCl: 30, minExclusive: true, startDaily: 75, maxDaily: 300, freq: ['BID', 'TID'] },
     { minCrCl: 15, startDaily: 25, maxDaily: 150, freq: ['QD', 'BID'] },
     { minCrCl: 0, startDaily: 25, maxDaily: 75, freq: ['QD'] },
   ],
@@ -91,7 +94,7 @@ export function getRenalBand(rule: PregabalinPhnRule, crcl: number): RenalBand {
   if (!Number.isFinite(crcl) || crcl < 0) {
     throw new RangeError(`CrCl inválida: ${crcl}`); // un fallo del CDSS debe verse
   }
-  const band = rule.renalBands.find((b) => crcl >= b.minCrCl);
+  const band = rule.renalBands.find((b) => (b.minExclusive ? crcl > b.minCrCl : crcl >= b.minCrCl));
   if (!band) throw new RangeError(`Sin tramo renal para CrCl ${crcl}`);
   return band;
 }

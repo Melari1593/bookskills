@@ -47,7 +47,7 @@
 
 1. **CrCl obligatoria.** El patrón base de `validateDose` omite el ajuste renal si falta la función renal. Para pregabalina eso es inseguro: la regla bloquea con `renal_missing`.
 2. **CrCl, no TFGe.** La ficha usa Cockcroft-Gault. El sistema debe calcular la CrCl o pedirla. No trata la TFGe CKD-EPI como equivalente.
-3. **Límite de tramo en 30.** La ficha repite el 30 en "30–60" y "15–30". El código lo asigna al tramo 30–60 (más permisivo). Revisar con criterio clínico; si se prefiere el tramo estricto, cambiar `minCrCl` y la prueba correspondiente.
+3. **Límite de tramo en 30.** La ficha repite el 30 en "30–60" y "15–30". Decisión clínica (Dra. Karla, 2026-12-31): CrCl de 30 exacta usa el tramo estricto 15–30, con máximo de 150 mg/día. El tramo 30–60 empieza por encima de 30 (`minExclusive`). CrCl de 60 usa el tramo ≥ 60, porque la ficha lo dice así.
 4. **Suplemento posdiálisis por esquema.** "50–75 mg c/24 h" y "75 mg c/24 h" comparten 75 mg pero tienen suplementos distintos. La función recibe el esquema (`HdRegimen`), no los mg.
 5. **Escalada sobre 300 mg/día.** Exige ≥ 14 días previos con 300 mg/día (`daysAt300`).
 

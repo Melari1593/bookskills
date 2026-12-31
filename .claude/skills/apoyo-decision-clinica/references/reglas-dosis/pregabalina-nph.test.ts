@@ -55,8 +55,9 @@ describe('pregabalina NPH — validación de dosis', () => {
     expect(r.factors).toContain('frequency');
   });
 
-  it('asigna CrCl 30 al tramo 30–60 (decisión documentada)', () => {
-    expect(getRenalBand(PREGABALIN_PHN, 30).maxDaily).toBe(300);
+  it('asigna CrCl 30 al tramo estricto 15–30 (decisión clínica)', () => {
+    expect(getRenalBand(PREGABALIN_PHN, 30).maxDaily).toBe(150);
+    expect(getRenalBand(PREGABALIN_PHN, 30.1).maxDaily).toBe(300);
   });
 
   it('asigna CrCl 60 al tramo ≥ 60', () => {
