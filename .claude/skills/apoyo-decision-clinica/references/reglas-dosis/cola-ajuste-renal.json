@@ -1,0 +1,916 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-29",
+  "purpose": "Cola de construccion de reglas de dosis renal para el motor CDSS",
+  "ranking_source": {
+    "name": "ClinCalc DrugStats (MEPS 2014-2024, AHRQ), Top 300 of 2024",
+    "version": "2026.08",
+    "license": "CC BY-SA 4.0",
+    "consulted": "2026-12-29"
+  },
+  "classification_source": "propia; criterio farmacologico. Verificar cada fila contra la ficha tecnica.",
+  "thresholds": "NO incluidos. Cada umbral vive en el archivo .ts de su regla, tomado de la ficha tecnica.",
+  "count": 100,
+  "drugs": [
+    {
+      "rank_meps_2024": 3,
+      "inn": "Metformina",
+      "drug_class": "Biguanida",
+      "risk_if_unadjusted": "Acidosis láctica",
+      "action_type": "Umbral de contraindicación",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 11,
+      "inn": "Gabapentina",
+      "drug_class": "Gabapentinoide",
+      "risk_if_unadjusted": "Sedación, mioclonías, caídas",
+      "action_type": "Reducir dosis y espaciar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 25,
+      "inn": "Apixabán",
+      "drug_class": "Anticoagulante oral directo",
+      "risk_if_unadjusted": "Sangrado mayor",
+      "action_type": "Reducir por criterios combinados",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 27,
+      "inn": "Insulina glargina",
+      "drug_class": "Insulina basal",
+      "risk_if_unadjusted": "Hipoglucemia prolongada",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 28,
+      "inn": "Empagliflozina",
+      "drug_class": "iSGLT2",
+      "risk_if_unadjusted": "Pérdida de eficacia; depleción",
+      "action_type": "Umbral de inicio",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 29,
+      "inn": "Furosemida",
+      "drug_class": "Diurético de asa",
+      "risk_if_unadjusted": "Pérdida de eficacia",
+      "action_type": "Aumentar dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 30,
+      "inn": "Meloxicam",
+      "drug_class": "AINE",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 38,
+      "inn": "Ibuprofeno",
+      "drug_class": "AINE",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 42,
+      "inn": "Cloruro de potasio",
+      "drug_class": "Electrolito",
+      "risk_if_unadjusted": "Hiperpotasemia grave",
+      "action_type": "Evitar o vigilar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 44,
+      "inn": "Alopurinol",
+      "drug_class": "Inhibidor de xantina oxidasa",
+      "risk_if_unadjusted": "Hipersensibilidad grave",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 50,
+      "inn": "Espironolactona",
+      "drug_class": "Antagonista de aldosterona",
+      "risk_if_unadjusted": "Hiperpotasemia grave",
+      "action_type": "Umbral y vigilancia de K⁺",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 59,
+      "inn": "Pregabalina",
+      "drug_class": "Gabapentinoide",
+      "risk_if_unadjusted": "Sedación, caídas",
+      "action_type": "Reducir y espaciar",
+      "priority": "A",
+      "rule_status": "done"
+    },
+    {
+      "rank_meps_2024": 66,
+      "inn": "Diclofenaco",
+      "drug_class": "AINE",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 67,
+      "inn": "Insulina lispro",
+      "drug_class": "Insulina prandial",
+      "risk_if_unadjusted": "Hipoglucemia",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 79,
+      "inn": "Insulina aspart",
+      "drug_class": "Insulina prandial",
+      "risk_if_unadjusted": "Hipoglucemia",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 80,
+      "inn": "Celecoxib",
+      "drug_class": "AINE COX-2",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 96,
+      "inn": "Rivaroxabán",
+      "drug_class": "Anticoagulante oral directo",
+      "risk_if_unadjusted": "Sangrado mayor",
+      "action_type": "Reducir y umbral",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 103,
+      "inn": "Valaciclovir",
+      "drug_class": "Antiviral",
+      "risk_if_unadjusted": "Neurotoxicidad, cristaluria",
+      "action_type": "Reducir y espaciar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 111,
+      "inn": "Baclofeno",
+      "drug_class": "Relajante muscular",
+      "risk_if_unadjusted": "Encefalopatía",
+      "action_type": "Reducir o evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 112,
+      "inn": "Naproxeno",
+      "drug_class": "AINE",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 117,
+      "inn": "Levetiracetam",
+      "drug_class": "Antiepiléptico",
+      "risk_if_unadjusted": "Sedación, alteración conductual",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 122,
+      "inn": "Insulina degludec",
+      "drug_class": "Insulina basal",
+      "risk_if_unadjusted": "Hipoglucemia prolongada",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 135,
+      "inn": "Sulfametoxazol/trimetoprima",
+      "drug_class": "Antibiótico",
+      "risk_if_unadjusted": "Hiperpotasemia, toxicidad",
+      "action_type": "Reducir y umbral",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 137,
+      "inn": "Nitrofurantoína",
+      "drug_class": "Antibiótico urinario",
+      "risk_if_unadjusted": "Fallo terapéutico, neuropatía",
+      "action_type": "Umbral de contraindicación",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 140,
+      "inn": "Hidroclorotiazida/triamtereno",
+      "drug_class": "Diurético combinado",
+      "risk_if_unadjusted": "Hiperpotasemia",
+      "action_type": "Evitar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 145,
+      "inn": "Metotrexato",
+      "drug_class": "Antimetabolito",
+      "risk_if_unadjusted": "Mielosupresión, mucositis",
+      "action_type": "Reducir y umbral",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 164,
+      "inn": "Memantina",
+      "drug_class": "Antagonista NMDA",
+      "risk_if_unadjusted": "Confusión, mareo",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 167,
+      "inn": "Litio",
+      "drug_class": "Estabilizador del ánimo",
+      "risk_if_unadjusted": "Intoxicación",
+      "action_type": "Reducir y vigilar litemia",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 187,
+      "inn": "Aciclovir",
+      "drug_class": "Antiviral",
+      "risk_if_unadjusted": "Neurotoxicidad, cristaluria",
+      "action_type": "Reducir y espaciar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 188,
+      "inn": "Morfina",
+      "drug_class": "Opioide",
+      "risk_if_unadjusted": "Depresión respiratoria por metabolito",
+      "action_type": "Reducir o cambiar fármaco",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 191,
+      "inn": "Nirmatrelvir/ritonavir",
+      "drug_class": "Antiviral",
+      "risk_if_unadjusted": "Toxicidad",
+      "action_type": "Reducir y umbral",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 192,
+      "inn": "Emtricitabina/tenofovir",
+      "drug_class": "Antirretroviral",
+      "risk_if_unadjusted": "Toxicidad, daño tubular",
+      "action_type": "Espaciar y umbral",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 202,
+      "inn": "Ketorolaco",
+      "drug_class": "AINE parenteral",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Contraindicado",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 203,
+      "inn": "Flecainida",
+      "drug_class": "Antiarrítmico",
+      "risk_if_unadjusted": "Proarritmia",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 206,
+      "inn": "Risperidona",
+      "drug_class": "Antipsicótico",
+      "risk_if_unadjusted": "Sedación, hipotensión, caídas",
+      "action_type": "Reducir e iniciar bajo",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 207,
+      "inn": "Colchicina",
+      "drug_class": "Antigotoso",
+      "risk_if_unadjusted": "Toxicidad grave (digestiva, neuromuscular)",
+      "action_type": "Reducir y umbral",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 216,
+      "inn": "Metoclopramida",
+      "drug_class": "Procinético",
+      "risk_if_unadjusted": "Síntomas extrapiramidales",
+      "action_type": "Reducir dosis",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 218,
+      "inn": "Oseltamivir",
+      "drug_class": "Antiviral",
+      "risk_if_unadjusted": "Toxicidad",
+      "action_type": "Reducir y espaciar",
+      "priority": "A",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 5,
+      "inn": "Lisinopril",
+      "drug_class": "IECA",
+      "risk_if_unadjusted": "Hiperpotasemia, caída de TFG",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 18,
+      "inn": "Hidroclorotiazida",
+      "drug_class": "Tiazida",
+      "risk_if_unadjusted": "Pérdida de eficacia",
+      "action_type": "Umbral de eficacia",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 22,
+      "inn": "Amoxicilina",
+      "drug_class": "Betalactámico",
+      "risk_if_unadjusted": "Acumulación, convulsiones",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 26,
+      "inn": "Simvastatina",
+      "drug_class": "Estatina",
+      "risk_if_unadjusted": "Miopatía",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 31,
+      "inn": "Acetaminofén/hidrocodona",
+      "drug_class": "Opioide combinado",
+      "risk_if_unadjusted": "Acumulación de metabolito",
+      "action_type": "Reducir dosis",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 34,
+      "inn": "Duloxetina",
+      "drug_class": "IRSN",
+      "risk_if_unadjusted": "Toxicidad",
+      "action_type": "Umbral de contraindicación",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 37,
+      "inn": "Famotidina",
+      "drug_class": "Anti-H2",
+      "risk_if_unadjusted": "Confusión, delirio",
+      "action_type": "Reducir o espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 41,
+      "inn": "Tramadol",
+      "drug_class": "Opioide atípico",
+      "risk_if_unadjusted": "Convulsiones, sedación",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 47,
+      "inn": "Cetirizina",
+      "drug_class": "Antihistamínico",
+      "risk_if_unadjusted": "Sedación",
+      "action_type": "Reducir dosis",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 51,
+      "inn": "Oxicodona",
+      "drug_class": "Opioide",
+      "risk_if_unadjusted": "Depresión respiratoria",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 53,
+      "inn": "Ácido acetilsalicílico",
+      "drug_class": "AINE / antiagregante",
+      "risk_if_unadjusted": "Lesión renal (dosis analgésica)",
+      "action_type": "Evitar en dosis alta",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 56,
+      "inn": "Lamotrigina",
+      "drug_class": "Antiepiléptico",
+      "risk_if_unadjusted": "Acumulación de metabolito",
+      "action_type": "Reducir en mantenimiento",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 63,
+      "inn": "Pravastatina",
+      "drug_class": "Estatina",
+      "risk_if_unadjusted": "Miopatía",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 71,
+      "inn": "Atenolol",
+      "drug_class": "Betabloqueador",
+      "risk_if_unadjusted": "Bradicardia, hipotensión",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 72,
+      "inn": "Lisdexanfetamina",
+      "drug_class": "Psicoestimulante",
+      "risk_if_unadjusted": "Toxicidad",
+      "action_type": "Tope de dosis diaria",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 74,
+      "inn": "Amoxicilina/clavulanato",
+      "drug_class": "Betalactámico + inhibidor",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir y umbral de presentación",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 76,
+      "inn": "Hidroclorotiazida/lisinopril",
+      "drug_class": "Combinación",
+      "risk_if_unadjusted": "Hiperpotasemia; pérdida de eficacia",
+      "action_type": "Umbral de la combinación",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 85,
+      "inn": "Cefalexina",
+      "drug_class": "Cefalosporina",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 86,
+      "inn": "Alendronato",
+      "drug_class": "Bisfosfonato",
+      "risk_if_unadjusted": "Sin datos de seguridad",
+      "action_type": "Umbral de contraindicación",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 87,
+      "inn": "Topiramato",
+      "drug_class": "Antiepiléptico",
+      "risk_if_unadjusted": "Acidosis, litiasis, sedación",
+      "action_type": "Reducir a la mitad",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 89,
+      "inn": "Dapagliflozina",
+      "drug_class": "iSGLT2",
+      "risk_if_unadjusted": "Pérdida de eficacia",
+      "action_type": "Umbral de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 90,
+      "inn": "Acetaminofén/oxicodona",
+      "drug_class": "Opioide combinado",
+      "risk_if_unadjusted": "Depresión respiratoria",
+      "action_type": "Reducir dosis",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 91,
+      "inn": "Hidroclorotiazida/losartán",
+      "drug_class": "Combinación",
+      "risk_if_unadjusted": "Hiperpotasemia; pérdida de eficacia",
+      "action_type": "Umbral de la combinación",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 97,
+      "inn": "Fenofibrato",
+      "drug_class": "Fibrato",
+      "risk_if_unadjusted": "Miopatía, rabdomiólisis",
+      "action_type": "Reducir y umbral",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 107,
+      "inn": "Metocarbamol",
+      "drug_class": "Relajante muscular",
+      "risk_if_unadjusted": "Acumulación del vehículo IV",
+      "action_type": "Evitar o precaución",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 124,
+      "inn": "Hidralazina",
+      "drug_class": "Vasodilatador",
+      "risk_if_unadjusted": "Hipotensión",
+      "action_type": "Espaciar intervalo",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 127,
+      "inn": "Sitagliptina",
+      "drug_class": "iDPP-4",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir por tramos",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 128,
+      "inn": "Glimepirida",
+      "drug_class": "Sulfonilurea",
+      "risk_if_unadjusted": "Hipoglucemia prolongada",
+      "action_type": "Iniciar bajo y titular",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 129,
+      "inn": "Clortalidona",
+      "drug_class": "Tiazídico",
+      "risk_if_unadjusted": "Pérdida de eficacia",
+      "action_type": "Umbral de eficacia",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 141,
+      "inn": "Levocetirizina",
+      "drug_class": "Antihistamínico",
+      "risk_if_unadjusted": "Sedación",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 147,
+      "inn": "Desvenlafaxina",
+      "drug_class": "IRSN",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir y tope",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 157,
+      "inn": "Metronidazol",
+      "drug_class": "Antibiótico/antiparasitario",
+      "risk_if_unadjusted": "Acumulación de metabolitos",
+      "action_type": "Reducir en enfermedad grave",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 159,
+      "inn": "Ciprofloxacino",
+      "drug_class": "Fluoroquinolona",
+      "risk_if_unadjusted": "Toxicidad, tendinopatía",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 160,
+      "inn": "Sildenafil",
+      "drug_class": "iPDE5",
+      "risk_if_unadjusted": "Hipotensión",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 170,
+      "inn": "Cefdinir",
+      "drug_class": "Cefalosporina",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 174,
+      "inn": "Fluconazol",
+      "drug_class": "Antifúngico azólico",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir mantenimiento",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 175,
+      "inn": "Rimegepant",
+      "drug_class": "Antagonista CGRP",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Evitar en enfermedad grave",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 182,
+      "inn": "Benazepril",
+      "drug_class": "IECA",
+      "risk_if_unadjusted": "Hiperpotasemia",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 210,
+      "inn": "Oxcarbazepina",
+      "drug_class": "Antiepiléptico",
+      "risk_if_unadjusted": "Hiponatremia, sedación",
+      "action_type": "Iniciar a la mitad",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 235,
+      "inn": "Levofloxacino",
+      "drug_class": "Fluoroquinolona",
+      "risk_if_unadjusted": "Toxicidad, tendinopatía",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 244,
+      "inn": "Pramipexol",
+      "drug_class": "Agonista dopaminérgico",
+      "risk_if_unadjusted": "Somnolencia, alucinaciones",
+      "action_type": "Reducir y espaciar",
+      "priority": "B",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 88,
+      "inn": "Tizanidina",
+      "drug_class": "Relajante muscular",
+      "risk_if_unadjusted": "Hipotensión, sedación",
+      "action_type": "Precaución, iniciar bajo",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 134,
+      "inn": "Hidroxicloroquina",
+      "drug_class": "Antipalúdico / inmunomodulador",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Precaución y vigilancia",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 171,
+      "inn": "Sales de magnesio",
+      "drug_class": "Electrolito",
+      "risk_if_unadjusted": "Hipermagnesemia",
+      "action_type": "Evitar",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 184,
+      "inn": "Sacubitrilo/valsartán",
+      "drug_class": "ARNI",
+      "risk_if_unadjusted": "Hiperpotasemia, hipotensión",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 186,
+      "inn": "Nebivolol",
+      "drug_class": "Betabloqueador",
+      "risk_if_unadjusted": "Hipotensión",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 190,
+      "inn": "Amlodipino/benazepril",
+      "drug_class": "Combinación",
+      "risk_if_unadjusted": "Hiperpotasemia",
+      "action_type": "Umbral de la combinación",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 196,
+      "inn": "Enalapril",
+      "drug_class": "IECA",
+      "risk_if_unadjusted": "Hiperpotasemia",
+      "action_type": "Reducir dosis de inicio",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 209,
+      "inn": "Insulina humana / isófana",
+      "drug_class": "Insulina",
+      "risk_if_unadjusted": "Hipoglucemia",
+      "action_type": "Reducir dosis",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 220,
+      "inn": "Dorzolamida/timolol",
+      "drug_class": "Antiglaucomatoso tópico",
+      "risk_if_unadjusted": "Acidosis metabólica",
+      "action_type": "Evitar en enfermedad grave",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 224,
+      "inn": "Acetaminofén/codeína",
+      "drug_class": "Opioide combinado",
+      "risk_if_unadjusted": "Acumulación de metabolito",
+      "action_type": "Reducir o evitar",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 228,
+      "inn": "Bisoprolol",
+      "drug_class": "Betabloqueador",
+      "risk_if_unadjusted": "Bradicardia",
+      "action_type": "Tope de dosis",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 229,
+      "inn": "Solifenacina",
+      "drug_class": "Antimuscarínico",
+      "risk_if_unadjusted": "Efectos anticolinérgicos",
+      "action_type": "Tope de dosis",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 237,
+      "inn": "Ramipril",
+      "drug_class": "IECA",
+      "risk_if_unadjusted": "Hiperpotasemia",
+      "action_type": "Reducir dosis",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 239,
+      "inn": "Mirabegrón",
+      "drug_class": "Agonista β3",
+      "risk_if_unadjusted": "Hipertensión, acumulación",
+      "action_type": "Tope y umbral",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 243,
+      "inn": "Ubrogepant",
+      "drug_class": "Antagonista CGRP",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir en enfermedad grave",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 248,
+      "inn": "Fexofenadina",
+      "drug_class": "Antihistamínico",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Reducir dosis",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 258,
+      "inn": "Terbinafina",
+      "drug_class": "Antifúngico",
+      "risk_if_unadjusted": "Acumulación",
+      "action_type": "Evitar según umbral",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 272,
+      "inn": "Nabumetona",
+      "drug_class": "AINE",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 290,
+      "inn": "Micofenolato mofetilo",
+      "drug_class": "Inmunosupresor",
+      "risk_if_unadjusted": "Toxicidad digestiva, mielosupresión",
+      "action_type": "Tope de dosis",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 292,
+      "inn": "Indometacina",
+      "drug_class": "AINE",
+      "risk_if_unadjusted": "Lesión renal aguda",
+      "action_type": "Evitar",
+      "priority": "C",
+      "rule_status": "pending"
+    },
+    {
+      "rank_meps_2024": 296,
+      "inn": "Fenazopiridina",
+      "drug_class": "Analgésico urinario",
+      "risk_if_unadjusted": "Metahemoglobinemia, acumulación",
+      "action_type": "Umbral de contraindicación",
+      "priority": "C",
+      "rule_status": "pending"
+    }
+  ]
+}

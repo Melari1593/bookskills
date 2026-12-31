@@ -1,0 +1,19 @@
+[project]
+name = "agente-interna"
+version = "0.1.0"
+description = "Agente de medicina interna para Espacio Clínico · Dra. Karla"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+real = ["anthropic>=0.40,<1"]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+dev = ["pytest>=8,<10", "httpx>=0.27", "fastapi>=0.115,<1"]
+
+[project.scripts]
+agente-interna = "agente_interna.cli:main"
+agente-interna-web = "agente_interna.web:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
